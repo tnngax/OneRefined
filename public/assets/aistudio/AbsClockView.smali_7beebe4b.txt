@@ -1,0 +1,6371 @@
+.class public abstract Lcom/samsung/android/uniform/widget/clock/AbsClockView;
+.super Lcom/samsung/android/clockpack/plugins/clock/ClockView;
+.source "SourceFile"
+
+# interfaces
+.implements Lja/g;
+.implements Lba/t;
+.implements Lv9/c;
+
+
+# static fields
+.field public static final t0:[Landroid/net/Uri;
+
+
+# instance fields
+.field public A:Ljava/lang/String;
+
+.field public B:Landroidx/appcompat/widget/u;
+
+.field public C:Z
+
+.field public D:Lha/b;
+
+.field public E:Lv9/d;
+
+.field public F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+.field public G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+.field public H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+.field public I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+.field public J:Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+.field public K:I
+
+.field public L:I
+
+.field public M:I
+
+.field public N:Z
+
+.field public O:I
+
+.field public P:I
+
+.field public Q:I
+
+.field public R:Ljava/lang/String;
+
+.field public S:Ljava/lang/CharSequence;
+
+.field public T:Ljava/lang/CharSequence;
+
+.field public U:I
+
+.field public V:Z
+
+.field public W:F
+
+.field public a0:Z
+
+.field public b0:Ljava/lang/Boolean;
+
+.field public c:Ljava/lang/String;
+
+.field public c0:Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+.field public d:J
+
+.field public d0:Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+.field public final e:Ljava/text/SimpleDateFormat;
+
+.field public e0:Z
+
+.field public f:Z
+
+.field public f0:Z
+
+.field public g:I
+
+.field public g0:I
+
+.field public h:Lcom/samsung/android/clockpack/plugins/Category;
+
+.field public h0:I
+
+.field public i:Z
+
+.field public i0:Ljava/lang/String;
+
+.field public j:Z
+
+.field public j0:Z
+
+.field public k:Z
+
+.field public k0:Z
+
+.field public l:Le2/e;
+
+.field public l0:Z
+
+.field public m:Le2/e;
+
+.field public m0:I
+
+.field public n:Le2/e;
+
+.field public final n0:Z
+
+.field public o:I
+
+.field public final o0:F
+
+.field public p:I
+
+.field public final p0:Z
+
+.field public q:F
+
+.field public q0:Z
+
+.field public r:Lja/i;
+
+.field public r0:Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;
+
+.field public s:Landroidx/appcompat/widget/u;
+
+.field public final s0:Lo0/b;
+
+.field public t:Lja/h;
+
+.field public u:Lja/c;
+
+.field public v:Ljava/lang/String;
+
+.field public w:Lja/i;
+
+.field public x:Ljava/lang/String;
+
+.field public y:Landroidx/appcompat/widget/u;
+
+.field public z:Lja/i;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 4
+
+    const-string v0, "aodlock_support_lunar"
+
+    invoke-static {v0}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v0
+
+    const-string v1, "aodlock_support_hijri"
+
+    invoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v1
+
+    const/4 v2, 0x2
+
+    new-array v2, v2, [Landroid/net/Uri;
+
+    const/4 v3, 0x0
+
+    aput-object v0, v2, v3
+
+    const/4 v0, 0x1
+
+    aput-object v1, v2, v0
+
+    sput-object v2, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t0:[Landroid/net/Uri;
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+    .registers 9
+
+    invoke-direct {p0, p1, p2, p3, p4}, Lcom/samsung/android/clockpack/plugins/clock/ClockView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-wide/16 v0, -0x1
+
+    iput-wide v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d:J
+
+    new-instance v0, Ljava/text/SimpleDateFormat;
+
+    const-string v1, "[yyyy-MM-dd HH:mm:ss]"
+
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object v2
+
+    invoke-direct {v0, v1, v2}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->e:Ljava/text/SimpleDateFormat;
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    sget-object v1, Lcom/samsung/android/clockpack/plugins/Category;->AOD:Lcom/samsung/android/clockpack/plugins/Category;
+
+    iput-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j:Z
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o:I
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->p:I
+
+    const/high16 v1, 0x3f800000  # 1.0f
+
+    iput v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->q:F
+
+    sget-object v1, Lha/b;->Preset:Lha/b;
+
+    iput-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M:I
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->N:Z
+
+    const/4 v1, -0x1
+
+    iput v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->Q:I
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    const/4 v1, 0x0
+
+    iput v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->W:F
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f0:Z
+
+    iput v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g0:I
+
+    const-string v1, ""
+
+    iput-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0:Ljava/lang/String;
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j0:Z
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0:Z
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l0:Z
+
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v2, v2, Landroid/util/DisplayMetrics;->density:F
+
+    iput v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0:F
+
+    new-instance v2, Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;
+
+    const/4 v3, 0x0
+
+    invoke-direct {v2, v0, v3, v1}, Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;-><init>(ZLandroid/graphics/drawable/Drawable;Ljava/lang/String;)V
+
+    iput-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r0:Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;
+
+    new-instance v0, Lo0/b;
+
+    const/16 v1, 0x14
+
+    invoke-direct {v0, v1, p0}, Lo0/b;-><init>(ILjava/lang/Object;)V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s0:Lo0/b;
+
+    sget-object v0, Li5/a;->a:[I
+
+    invoke-virtual {p1, p2, v0, p3, p4}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;
+
+    move-result-object p2
+
+    :try_start_75
+    invoke-virtual {p0, p2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->x(Landroid/content/res/TypedArray;)V
+    :try_end_78
+    .catchall {:try_start_75 .. :try_end_78} :catchall_af
+
+    invoke-virtual {p2}, Landroid/content/res/TypedArray;->recycle()V
+
+    const-string p2, "com.samsung.android.app.dressroom"
+
+    invoke-static {p1}, La2/z;->k(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->n0:Z
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p2
+
+    invoke-static {p2}, Lba/h;->S0(Landroid/content/Context;)Z
+
+    move-result p2
+
+    iput-boolean p2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->p0:Z
+
+    iget-object p3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance p4, Ljava/lang/StringBuilder;
+
+    const-string v0, "AbsClockView mIsDressRoom : "
+
+    invoke-direct {p4, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p4, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string p1, ", mIsRoamingState : "
+
+    invoke-virtual {p4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p4, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    sget-object p2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {p3, p1, p2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-void
+
+    :catchall_af
+    move-exception p1
+
+    invoke-virtual {p2}, Landroid/content/res/TypedArray;->recycle()V
+
+    throw p1
+.end method
+
+.method public static varargs T(I[Landroid/widget/ImageView;)V
+    .registers 6
+
+    array-length v0, p1
+
+    const/4 v1, 0x0
+
+    :goto_2
+    if-ge v1, v0, :cond_1a
+
+    aget-object v2, p1, v1
+
+    if-eqz v2, :cond_17
+
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    iput p0, v3, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v3
+
+    iput p0, v3, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {v2}, Landroid/view/View;->requestLayout()V
+
+    :cond_17
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :cond_1a
+    return-void
+.end method
+
+.method public static varargs U(I[Landroid/widget/TextView;)V
+    .registers 8
+
+    array-length v0, p1
+
+    const/4 v1, 0x0
+
+    move v3, p0
+
+    move v2, v1
+
+    :goto_4
+    if-ge v2, v0, :cond_1f
+
+    aget-object v4, p1, v2
+
+    if-eqz v4, :cond_1c
+
+    instance-of v5, v4, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;
+
+    if-eqz v5, :cond_18
+
+    move-object v3, v4
+
+    check-cast v3, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;
+
+    invoke-virtual {v3}, Lea/h;->getScaleRatio()F
+
+    move-result v3
+
+    int-to-float v5, p0
+
+    div-float/2addr v5, v3
+
+    float-to-int v3, v5
+
+    :cond_18
+    int-to-float v5, v3
+
+    invoke-virtual {v4, v1, v5}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    :cond_1c
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_4
+
+    :cond_1f
+    return-void
+.end method
+
+.method public static varargs W(Landroid/graphics/Typeface;[Landroid/widget/TextView;)V
+    .registers 8
+
+    array-length v0, p1
+
+    const/4 v1, 0x0
+
+    :goto_2
+    if-ge v1, v0, :cond_4a
+
+    aget-object v2, p1, v1
+
+    if-eqz v2, :cond_47
+
+    instance-of v3, v2, Lcom/samsung/android/uniform/widget/ClockTextView;
+
+    const-string v4, "fixTypeface: "
+
+    if-eqz v3, :cond_29
+
+    check-cast v2, Lcom/samsung/android/uniform/widget/ClockTextView;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v4, Lba/b;->IMPORTANT:Lba/b;
+
+    const-string v5, "ClockTextView"
+
+    invoke-static {v5, v3, v4}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-object p0, v2, Lcom/samsung/android/uniform/widget/ClockTextView;->g:Landroid/graphics/Typeface;
+
+    invoke-virtual {v2}, Lcom/samsung/android/uniform/widget/ClockTextView;->c()V
+
+    goto :goto_47
+
+    :cond_29
+    instance-of v3, v2, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;
+
+    if-eqz v3, :cond_47
+
+    check-cast v2, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v4, Lba/b;->IMPORTANT:Lba/b;
+
+    const-string v5, "ClockNonePaddingTextView"
+
+    invoke-static {v5, v3, v4}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-object p0, v2, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;->x:Landroid/graphics/Typeface;
+
+    invoke-virtual {v2}, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;->e()V
+
+    :cond_47
+    :goto_47
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :cond_4a
+    return-void
+.end method
+
+.method public static varargs a0(I[Landroid/widget/TextView;)V
+    .registers 5
+
+    array-length v0, p1
+
+    const/4 v1, 0x0
+
+    :goto_2
+    if-ge v1, v0, :cond_e
+
+    aget-object v2, p1, v1
+
+    if-eqz v2, :cond_b
+
+    invoke-virtual {v2, p0}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :cond_b
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :cond_e
+    return-void
+.end method
+
+.method public static varargs b0(I[Landroid/widget/TextView;)V
+    .registers 8
+
+    array-length v0, p1
+
+    const/4 v1, 0x0
+
+    :goto_2
+    if-ge v1, v0, :cond_30
+
+    aget-object v2, p1, v1
+
+    if-eqz v2, :cond_2d
+
+    instance-of v3, v2, Lcom/samsung/android/uniform/widget/ClockTextView;
+
+    if-eqz v3, :cond_12
+
+    check-cast v2, Lcom/samsung/android/uniform/widget/ClockTextView;
+
+    invoke-virtual {v2, p0}, Lcom/samsung/android/uniform/widget/ClockTextView;->a(I)V
+
+    goto :goto_2d
+
+    :cond_12
+    instance-of v3, v2, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;
+
+    if-eqz v3, :cond_2d
+
+    check-cast v2, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;
+
+    const-string v3, "fixFontType: "
+
+    invoke-static {v3, p0}, Lh9/a;->f(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v4, Lba/b;->IMPORTANT:Lba/b;
+
+    const-string v5, "ClockNonePaddingTextView"
+
+    invoke-static {v5, v3, v4}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    const/4 v3, 0x0
+
+    iput-object v3, v2, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;->x:Landroid/graphics/Typeface;
+
+    iput p0, v2, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;->w:I
+
+    invoke-virtual {v2}, Lcom/samsung/android/uniform/widget/ClockNonePaddingTextView;->e()V
+
+    :cond_2d
+    :goto_2d
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :cond_30
+    return-void
+.end method
+
+.method public static c0(Landroid/view/View;I)V
+    .registers 2
+
+    if-eqz p0, :cond_5
+
+    invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_5
+    return-void
+.end method
+
+.method public static d0(I)Ljava/lang/String;
+    .registers 3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "#"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-static {p0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static varargs e0(F[Landroid/widget/TextView;)V
+    .registers 5
+
+    array-length v0, p1
+
+    const/4 v1, 0x0
+
+    :goto_2
+    if-ge v1, v0, :cond_e
+
+    aget-object v2, p1, v1
+
+    if-eqz v2, :cond_b
+
+    invoke-virtual {v2, p0}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_b
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :cond_e
+    return-void
+.end method
+
+.method private getAODColorThemeColor()I
+    .registers 4
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v1}, Lba/h;->h0(Lcom/samsung/android/clockpack/plugins/Category;)I
+
+    move-result v1
+
+    const-string v2, "wallpaper"
+
+    invoke-virtual {v0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/app/WallpaperManager;
+
+    invoke-static {}, Lq7/k;->A()Lq7/k;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1, v0}, Lq7/k;->B(ILandroid/app/WallpaperManager;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {}, Lq7/i;->A()Lq7/i;
+
+    move-result-object v1
+
+    const-string v2, "getSeedColors"
+
+    invoke-virtual {v1, v2, v0}, Lp7/a;->r(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-nez v0, :cond_28
+
+    const/4 v0, 0x0
+
+    goto :goto_2a
+
+    :cond_28
+    check-cast v0, [I
+
+    :goto_2a
+    if-nez v0, :cond_2e
+
+    const/4 v0, -0x1
+
+    goto :goto_31
+
+    :cond_2e
+    const/4 v1, 0x0
+
+    aget v0, v0, v1
+
+    :goto_31
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s(I)I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method private getDefaultColor()I
+    .registers 3
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0, v1}, Lba/h;->B(Landroid/content/Context;Lcom/samsung/android/clockpack/plugins/Category;)I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method private getPaletteItemOfAdaptiveShadow()Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+    .registers 7
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-nez v0, :cond_15
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lv9/b;->b(Landroid/content/Context;)Lv9/b;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getPaletteCode()Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lv9/b;->getDefaultPaletteItem(Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;)Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_15
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    sget-object v1, Lcom/samsung/android/clockpack/plugins/Category;->LOCK_SCREEN:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-ne v0, v1, :cond_37
+
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v3}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColor()I
+
+    move-result v3
+
+    invoke-static {v1}, Lba/h;->h0(Lcom/samsung/android/clockpack/plugins/Category;)I
+
+    move-result v1
+
+    invoke-static {v2}, Lcom/samsung/context/sdk/samsunganalytics/internal/sender/b;->H(Landroid/content/Context;)I
+
+    move-result v4
+
+    invoke-static {v2, v1, v4, v3}, Lba/h;->w(Landroid/content/Context;III)I
+
+    move-result v1
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    return-object v0
+
+    :cond_37
+    invoke-static {v0}, Ll9/e;->G(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5d
+
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getSubWallpaperAreaFlag()I
+
+    move-result v3
+
+    iget-object v4, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v4}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColor()I
+
+    move-result v4
+
+    sget-object v5, Lba/v;->a:Ljava/util/HashMap;
+
+    invoke-static {v2}, Lba/h;->h0(Lcom/samsung/android/clockpack/plugins/Category;)I
+
+    move-result v2
+
+    invoke-static {v1, v2, v3, v4}, Lba/h;->w(Landroid/content/Context;III)I
+
+    move-result v1
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    return-object v0
+
+    :cond_5d
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    return-object v0
+.end method
+
+.method private setColorThemeAdaptiveColorInternal(Z)V
+    .registers 6
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0(Landroid/content/Context;)V
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    sget-object v0, Lha/b;->Adaptive:Lha/b;
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->I(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2c
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f0()V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v1
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->W:F
+
+    invoke-static {v0, v1, v2}, Lba/h;->F(IIF)I
+
+    move-result v0
+
+    goto :goto_42
+
+    :cond_2c
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->J(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3a
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    if-eqz v0, :cond_3a
+
+    const/4 v0, 0x1
+
+    goto :goto_3b
+
+    :cond_3a
+    const/4 v0, 0x0
+
+    :goto_3b
+    if-eqz v0, :cond_40
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->Q:I
+
+    goto :goto_42
+
+    :cond_40
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->P:I
+
+    :goto_42
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "setColorThemeAdaptiveColorInternal : colorThemeColor = "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->P:I
+
+    invoke-static {v3}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d0(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, ", AODColorThemeColor = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->Q:I
+
+    invoke-static {v3}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d0(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, ", animation = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v3, ", dozing = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v3, ", dozeAmount = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->W:F
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v3, ", mIsWhiteWallpaper = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    sget-object v3, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v1, v2, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    new-instance v1, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-direct {v1, v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    iput-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L(I)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, v0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0()V
+
+    return-void
+.end method
+
+.method private setCustomColorInternal(Z)V
+    .registers 6
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0(Landroid/content/Context;)V
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    sget-object v0, Lha/b;->Custom:Lha/b;
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->I(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2c
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f0()V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v1
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->W:F
+
+    invoke-static {v0, v1, v2}, Lba/h;->F(IIF)I
+
+    move-result v0
+
+    goto :goto_46
+
+    :cond_2c
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->J(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3a
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    if-eqz v0, :cond_3a
+
+    const/4 v0, 0x1
+
+    goto :goto_3b
+
+    :cond_3a
+    const/4 v0, 0x0
+
+    :goto_3b
+    if-eqz v0, :cond_44
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s(I)I
+
+    move-result v0
+
+    goto :goto_46
+
+    :cond_44
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    :goto_46
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "setCustomColorInternal : color = "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    invoke-static {v3}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d0(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, " > "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d0(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, ", mIsWhiteWallpaper = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    sget-object v3, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v1, v2, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    new-instance v1, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-direct {v1, v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    iput-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G(I)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, v0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public A()Z
+    .registers 6
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->J(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_c
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    goto :goto_d
+
+    :cond_c
+    move v0, v1
+
+    :goto_d
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    const-string v3, "category"
+
+    invoke-static {v3, v2}, Lj9/a;->l(Ljava/lang/String;Ljava/lang/Object;)V
+
+    sget-object v3, Lcom/samsung/android/clockpack/plugins/Category;->LOCK_SCREEN:Lcom/samsung/android/clockpack/plugins/Category;
+
+    const/4 v4, 0x1
+
+    if-eq v2, v3, :cond_2a
+
+    sget-object v3, Lcom/samsung/android/clockpack/plugins/Category;->SUB_UI:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-eq v2, v3, :cond_2a
+
+    sget-object v3, Lcom/samsung/android/clockpack/plugins/Category;->CAMERA_COVER:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-eq v2, v3, :cond_2a
+
+    invoke-static {v2}, Ll9/e;->F(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_28
+
+    goto :goto_2a
+
+    :cond_28
+    move v2, v1
+
+    goto :goto_2b
+
+    :cond_2a
+    :goto_2a
+    move v2, v4
+
+    :goto_2b
+    if-eqz v2, :cond_44
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    sget-object v3, Lha/b;->Preset:Lha/b;
+
+    if-ne v2, v3, :cond_44
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    iget v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->K:I
+
+    if-ne v2, v3, :cond_44
+
+    if-nez v0, :cond_44
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->b0:Ljava/lang/Boolean;
+
+    if-nez v0, :cond_44
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l0:Z
+
+    if-nez v0, :cond_44
+
+    move v1, v4
+
+    :cond_44
+    return v1
+.end method
+
+.method public B()Z
+    .registers 2
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public C()Z
+    .registers 2
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public final D()Z
+    .registers 5
+
+    iget-wide v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-ltz v0, :cond_a
+
+    const/4 v0, 0x1
+
+    goto :goto_b
+
+    :cond_a
+    const/4 v0, 0x0
+
+    :goto_b
+    return v0
+.end method
+
+.method public E()Z
+    .registers 2
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->q0:Z
+
+    if-eqz v0, :cond_e
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r0:Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;->isEnabled()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e
+
+    const/4 v0, 0x1
+
+    goto :goto_f
+
+    :cond_e
+    const/4 v0, 0x0
+
+    :goto_f
+    return v0
+.end method
+
+.method public F(Landroid/content/Context;)Z
+    .registers 7
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j:Z
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_6
+
+    return v1
+
+    :cond_6
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->G(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_3a
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    if-nez v0, :cond_39
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getSubWallpaperAreaFlag()I
+
+    move-result v0
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    sget-object v4, Lba/v;->a:Ljava/util/HashMap;
+
+    invoke-static {v3}, Lba/h;->h0(Lcom/samsung/android/clockpack/plugins/Category;)I
+
+    move-result v3
+
+    invoke-static {p1, v3, v0}, Lba/h;->g0(Landroid/content/Context;II)Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {}, Lq7/j;->z()Lq7/j;
+
+    move-result-object v0
+
+    const-string v3, "getFontColor"
+
+    invoke-virtual {v0, v3, p1}, Lp7/a;->r(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lp7/a;->c(Ljava/lang/Object;)I
+
+    move-result p1
+
+    if-ne p1, v2, :cond_35
+
+    move p1, v2
+
+    goto :goto_36
+
+    :cond_35
+    move p1, v1
+
+    :goto_36
+    if-eqz p1, :cond_39
+
+    move v1, v2
+
+    :cond_39
+    return v1
+
+    :cond_3a
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getCategory()Lcom/samsung/android/clockpack/plugins/Category;
+
+    move-result-object v0
+
+    sget-object v3, Lcom/samsung/android/clockpack/plugins/Category;->LOCK_SCREEN:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-ne v0, v3, :cond_4d
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    if-nez v0, :cond_4d
+
+    invoke-static {p1}, Lcom/samsung/context/sdk/samsunganalytics/internal/sender/b;->O(Landroid/content/Context;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_4d
+
+    move v1, v2
+
+    :cond_4d
+    return v1
+.end method
+
+.method public abstract G(I)V
+.end method
+
+.method public H()V
+    .registers 4
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->J(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    return-void
+
+    :cond_9
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "onDozingChanged: "
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->I(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_33
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0(Landroid/content/Context;)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0()V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    sget-object v1, Lha/b;->Preset:Lha/b;
+
+    if-ne v0, v1, :cond_2f
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m0(I)V
+
+    :cond_2f
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f0()V
+
+    goto :goto_36
+
+    :cond_33
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->P()V
+
+    :goto_36
+    return-void
+.end method
+
+.method public I(Z)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "onSuspendStateChanged: to "
+
+    invoke-static {v1, p1}, La2/n;->m(Ljava/lang/String;Z)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j0:Z
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    if-eqz v1, :cond_17
+
+    invoke-virtual {v1, p0, p1, v0}, Lja/i;->g(Lja/g;ZZ)V
+
+    :cond_17
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->w:Lja/i;
+
+    if-eqz v1, :cond_1e
+
+    invoke-virtual {v1, p0, p1, v0}, Lja/i;->g(Lja/g;ZZ)V
+
+    :cond_1e
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->z:Lja/i;
+
+    if-eqz v1, :cond_25
+
+    invoke-virtual {v1, p0, p1, v0}, Lja/i;->g(Lja/g;ZZ)V
+
+    :cond_25
+    return-void
+.end method
+
+.method public J()V
+    .registers 1
+
+    return-void
+.end method
+
+.method public abstract K(Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;)V
+.end method
+
+.method public abstract L(I)V
+.end method
+
+.method public M(ILjava/lang/String;)V
+    .registers 3
+
+    return-void
+.end method
+
+.method public N()V
+    .registers 1
+
+    return-void
+.end method
+
+.method public O()V
+    .registers 4
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "onWhiteWallpaperChanged: "
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-void
+.end method
+
+.method public final P()V
+    .registers 4
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "refreshColor: "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    sget-object v0, Lha/a;->b:[I
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v1
+
+    aget v0, v0, v1
+
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :cond_3d
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_33
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v1}, Ll9/e;->F(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v1
+
+    invoke-virtual {p0, v0, v1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->Z(IZ)V
+
+    goto :goto_46
+
+    :cond_33
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->F(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    invoke-direct {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->setColorThemeAdaptiveColorInternal(Z)V
+
+    goto :goto_46
+
+    :cond_3d
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->F(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    invoke-direct {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->setCustomColorInternal(Z)V
+
+    :goto_46
+    return-void
+.end method
+
+.method public Q(Z)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-nez v0, :cond_5
+
+    return-void
+
+    :cond_5
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "refreshPaletteOnAnimation : paletteItem = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", animation = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lba/c;->h(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, v0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    return-void
+.end method
+
+.method public final R(ZLcom/samsung/android/clockpack/plugins/clock/WeatherInfo;)V
+    .registers 6
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "refreshWeatherInfo()"
+
+    invoke-static {v0, v1}, Lba/c;->h(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->q0:Z
+
+    const/4 v1, 0x1
+
+    if-eq v0, p1, :cond_10
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->q0:Z
+
+    move p1, v1
+
+    goto :goto_11
+
+    :cond_10
+    const/4 p1, 0x0
+
+    :goto_11
+    move v0, p1
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r0:Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;
+
+    if-eq v2, p2, :cond_24
+
+    invoke-virtual {v2}, Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;->isEnabled()Z
+
+    move-result p1
+
+    invoke-virtual {p2}, Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;->isEnabled()Z
+
+    move-result v2
+
+    if-eq p1, v2, :cond_21
+
+    move v0, v1
+
+    :cond_21
+    iput-object p2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r0:Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;
+
+    goto :goto_25
+
+    :cond_24
+    move v1, p1
+
+    :goto_25
+    if-eqz v1, :cond_2a
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->N()V
+
+    :cond_2a
+    if-eqz v0, :cond_72
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->E()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_35
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->T:Ljava/lang/CharSequence;
+
+    goto :goto_37
+
+    :cond_35
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->S:Ljava/lang/CharSequence;
+
+    :goto_37
+    if-nez p1, :cond_44
+
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    const p2, 0x7f130074
+
+    invoke-virtual {p1, p2}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    :cond_44
+    iget-object p2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "updateDateFormat(), formatDate = "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v1, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {p2, v0, v1}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-object p2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p2, Landroidx/appcompat/widget/u;->e:Ljava/lang/Object;
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    if-eqz p1, :cond_6f
+
+    invoke-virtual {p1}, Lja/i;->h()V
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    :cond_6f
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g0()V
+
+    :cond_72
+    return-void
+.end method
+
+.method public S()V
+    .registers 1
+
+    return-void
+.end method
+
+.method public V()V
+    .registers 1
+
+    return-void
+.end method
+
+.method public final varargs X(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;[Landroid/widget/TextView;)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    sget-object v1, Lha/b;->Adaptive:Lha/b;
+
+    if-ne v0, v1, :cond_c
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    goto :goto_12
+
+    :cond_c
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const/high16 v1, -0x3e100000  # -30.0f
+
+    :goto_12
+    invoke-static {v0, v1, p1, p2}, Lke/k;->Q(Landroid/content/Context;FLcom/samsung/android/clockpack/plugins/clock/PaletteItem;[Landroid/widget/TextView;)V
+
+    return-void
+.end method
+
+.method public Y()V
+    .registers 1
+
+    return-void
+.end method
+
+.method public final Z(IZ)V
+    .registers 8
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m0(I)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->I(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_66
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f0()V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->isSolidColor()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3a
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v1
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->W:F
+
+    invoke-static {v0, v1, v2}, Lba/h;->F(IIF)I
+
+    move-result v0
+
+    new-instance v1, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v2}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getDescription()I
+
+    move-result v2
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v3}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColorCode()I
+
+    move-result v3
+
+    invoke-direct {v1, v0, v2, v3}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(III)V
+
+    goto :goto_63
+
+    :cond_3a
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColors()[I
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColors()[I
+
+    move-result-object v1
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->W:F
+
+    invoke-static {v0, v1, v2}, Lba/h;->G([I[IF)[I
+
+    move-result-object v0
+
+    new-instance v1, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v2}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getPositions()[F
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v3}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getDescription()I
+
+    move-result v3
+
+    iget-object v4, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v4}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColorCode()I
+
+    move-result v4
+
+    invoke-direct {v1, v0, v2, v3, v4}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>([I[FII)V
+
+    :goto_63
+    iput-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    goto :goto_89
+
+    :cond_66
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->F(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_76
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->C(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_81
+
+    :cond_76
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    if-eqz v0, :cond_81
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;)Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object v0
+
+    goto :goto_87
+
+    :cond_81
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->clone()Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object v0
+
+    :goto_87
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    :goto_89
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "setPaletteIndex : index = "
+
+    const-string v2, ", mIsWhiteWallpaper = "
+
+    invoke-static {v1, p1, v2}, La2/n;->p(Ljava/lang/String;ILjava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    iget-boolean v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, ", PaletteItem = "
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    sget-object v1, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, p1, v1}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G(I)V
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, p1, p2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0()V
+
+    return-void
+.end method
+
+.method public final f0()V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_a
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    if-nez v0, :cond_39
+
+    :cond_a
+    sget-object v0, Lha/a;->b:[I
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    invoke-virtual {v3}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v3
+
+    aget v0, v0, v3
+
+    if-eq v0, v2, :cond_30
+
+    if-eq v0, v1, :cond_28
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-nez v0, :cond_21
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m0(I)V
+
+    :cond_21
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->clone()Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object v0
+
+    goto :goto_37
+
+    :cond_28
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    iget v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->P:I
+
+    invoke-direct {v0, v3}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    goto :goto_37
+
+    :cond_30
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    iget v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    invoke-direct {v0, v3}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    :goto_37
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    :cond_39
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-eqz v0, :cond_41
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    if-eqz v0, :cond_74
+
+    :cond_41
+    sget-object v0, Lha/a;->b:[I
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    invoke-virtual {v3}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v3
+
+    aget v0, v0, v3
+
+    if-eq v0, v2, :cond_67
+
+    if-eq v0, v1, :cond_5f
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-nez v0, :cond_58
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m0(I)V
+
+    :cond_58
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;)Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object v0
+
+    goto :goto_72
+
+    :cond_5f
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    iget v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->Q:I
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    goto :goto_72
+
+    :cond_67
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    iget v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    invoke-virtual {p0, v1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s(I)I
+
+    move-result v1
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    :goto_72
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    :cond_74
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "updateBaseTargetPaletteItem: base="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", target="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-void
+.end method
+
+.method public forceRefresh()V
+    .registers 3
+
+    .line 1
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    invoke-virtual {p0, v0, v1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->forceRefresh(J)V
+
+    return-void
+.end method
+
+.method public forceRefresh(J)V
+    .registers 9
+
+    new-instance v0, Ljava/util/Date;
+
+    invoke-direct {v0}, Ljava/util/Date;-><init>()V
+
+    invoke-virtual {v0, p1, p2}, Ljava/util/Date;->setTime(J)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D()Z
+
+    move-result v1
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->e:Ljava/text/SimpleDateFormat;
+
+    if-eqz v1, :cond_2a
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v1, "forceRefresh returned by fixed "
+
+    invoke-direct {p2, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v0}, Ljava/text/DateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    sget-object v0, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {p1, p2, v0}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-void
+
+    :cond_2a
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "forceRefresh : "
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v4, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    const/4 v5, 0x1
+
+    if-eqz v4, :cond_3a
+
+    move v4, v5
+
+    goto :goto_3b
+
+    :cond_3a
+    const/4 v4, 0x0
+
+    :goto_3b
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v4, " millis : "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v0}, Ljava/text/DateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v1, v0, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    if-eqz v0, :cond_67
+
+    new-instance v0, Lja/i;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    iget-object v4, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    invoke-direct {v0, v1, v2, v3, v4}, Lja/i;-><init>(Landroid/content/Context;Landroidx/appcompat/widget/u;Lja/h;Ljava/lang/String;)V
+
+    goto :goto_75
+
+    :cond_67
+    new-instance v0, Lja/i;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    const/4 v4, 0x0
+
+    .line 2
+    invoke-direct {v0, v1, v2, v3, v4}, Lja/i;-><init>(Landroid/content/Context;Landroidx/appcompat/widget/u;Lja/h;Ljava/lang/String;)V
+
+    .line 3
+    :goto_75
+    iput-boolean v5, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j0:Z
+
+    .line 4
+    iget-object v1, v0, Lja/i;->e:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Lja/i;->d(Ljava/lang/String;)V
+
+    iget-object v1, v0, Lja/i;->d:Ljava/util/Calendar;
+
+    invoke-virtual {v0, p1, p2}, Lja/i;->e(J)J
+
+    move-result-wide p1
+
+    invoke-virtual {v1, p1, p2}, Ljava/util/Calendar;->setTimeInMillis(J)V
+
+    iget-object p1, v0, Lja/i;->h:Lja/e;
+
+    iget-object p2, v0, Lja/i;->d:Ljava/util/Calendar;
+
+    invoke-virtual {p1, p2}, Lja/e;->b(Ljava/util/Calendar;)Lja/c;
+
+    move-result-object p1
+
+    invoke-interface {p0, p1}, Lja/g;->n(Lja/c;)V
+
+    return-void
+.end method
+
+.method public forceRefreshAndFixTime(J)V
+    .registers 6
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "forceRefreshAndFixTime: "
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    invoke-virtual {p0, p1, p2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->forceRefresh(J)V
+
+    iput-wide p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d:J
+
+    return-void
+.end method
+
+.method public final g0()V
+    .registers 6
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_49
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D()Z
+
+    move-result v0
+
+    if-nez v0, :cond_49
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    if-nez v0, :cond_3a
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    if-eqz v0, :cond_23
+
+    new-instance v0, Lja/i;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    iget-object v4, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    invoke-direct {v0, v1, v2, v3, v4}, Lja/i;-><init>(Landroid/content/Context;Landroidx/appcompat/widget/u;Lja/h;Ljava/lang/String;)V
+
+    goto :goto_30
+
+    :cond_23
+    new-instance v0, Lja/i;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    iget-object v4, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    invoke-direct {v0, v2, v3, v4, v1}, Lja/i;-><init>(Landroid/content/Context;Landroidx/appcompat/widget/u;Lja/h;Ljava/lang/String;)V
+
+    :goto_30
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    iget-boolean v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    iget-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    invoke-virtual {v0, p0, v1, v2}, Lja/i;->g(Lja/g;ZZ)V
+
+    goto :goto_52
+
+    :cond_3a
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    iget-boolean v2, v0, Lja/i;->i:Z
+
+    if-eqz v2, :cond_52
+
+    iput-object v1, v0, Lja/i;->e:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Lja/i;->d(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Lja/i;->f()V
+
+    goto :goto_52
+
+    :cond_49
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    if-eqz v0, :cond_52
+
+    invoke-virtual {v0}, Lja/i;->h()V
+
+    iput-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    :cond_52
+    :goto_52
+    return-void
+.end method
+
+.method public getBaseGrayLevel()I
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->F(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_18
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0:I
+
+    sget-object v1, Lba/n;->ROBOTO_LIGHT:Lba/n;
+
+    const/16 v1, 0x1fb
+
+    if-ne v0, v1, :cond_12
+
+    const/4 v0, 0x1
+
+    goto :goto_13
+
+    :cond_12
+    const/4 v0, 0x0
+
+    :goto_13
+    if-eqz v0, :cond_18
+
+    const/16 v0, 0x99
+
+    return v0
+
+    :cond_18
+    const/16 v0, 0xcc
+
+    return v0
+.end method
+
+.method public getCategory()Lcom/samsung/android/clockpack/plugins/Category;
+    .registers 2
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    return-object v0
+.end method
+
+.method public getClockPositionInfo()Ljava/util/ArrayList;
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/ArrayList<",
+            "Lcom/samsung/android/clockpack/plugins/clock/ClockPositionInfo;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    return-object v0
+.end method
+
+.method public getClockShadowStyle()Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+    .registers 2
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d0:Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    return-object v0
+.end method
+
+.method public getClockShadowStyleInternal()Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+    .registers 6
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c0:Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    if-eqz v0, :cond_10
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "getClockShadowStyle: use ShadowStyle from external"
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c0:Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    return-object v0
+
+    :cond_10
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->A()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_51
+
+    sget-object v0, Lha/a;->a:[I
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v1
+
+    aget v0, v0, v1
+
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :cond_40
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_2d
+
+    const/4 v1, 0x3
+
+    if-eq v0, v1, :cond_2d
+
+    const/4 v1, 0x4
+
+    if-eq v0, v1, :cond_2d
+
+    goto :goto_51
+
+    :cond_2d
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    iget-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getSubWallpaperAreaFlag()I
+
+    move-result v3
+
+    sget-object v4, Lba/v;->a:Ljava/util/HashMap;
+
+    invoke-static {v3, v0, v1, v2}, Lba/h;->m(ILandroid/content/Context;Lcom/samsung/android/clockpack/plugins/Category;Z)Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_40
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    iget-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-static {v0}, Lcom/samsung/context/sdk/samsunganalytics/internal/sender/b;->H(Landroid/content/Context;)I
+
+    move-result v3
+
+    invoke-static {v3, v0, v1, v2}, Lba/h;->m(ILandroid/content/Context;Lcom/samsung/android/clockpack/plugins/Category;Z)Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_51
+    :goto_51
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iget-boolean v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-static {v0, v1}, Lba/h;->Y(Landroid/content/Context;Z)Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getClockType()I
+    .registers 2
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g:I
+
+    return v0
+.end method
+
+.method public getCurrentWhiteWallpaperState()Z
+    .registers 2
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    return v0
+.end method
+
+.method public getDateColor()I
+    .registers 4
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-nez v0, :cond_20
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "getDateColor: not initialized"
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lv9/b;->b(Landroid/content/Context;)Lv9/b;
+
+    move-result-object v0
+
+    sget-object v1, Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;->PALETTE_LOCK:Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    invoke-virtual {v0, v1}, Lv9/b;->getDefaultPaletteItem(Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;)Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v0
+
+    return v0
+
+    :cond_20
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public getExtraData(Landroid/os/Bundle;)Landroid/os/Bundle;
+    .registers 2
+
+    return-object p1
+.end method
+
+.method public getHourDigitSize()I
+    .registers 2
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public getPaletteCode()Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+    .registers 7
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    iget-boolean v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    iget-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    const-string v3, "category"
+
+    invoke-static {v3, v0}, Lj9/a;->l(Ljava/lang/String;Ljava/lang/Object;)V
+
+    sget-object v3, Lcom/samsung/android/clockpack/plugins/Category;->SUB_UI:Lcom/samsung/android/clockpack/plugins/Category;
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x1
+
+    if-eq v0, v3, :cond_18
+
+    sget-object v3, Lcom/samsung/android/clockpack/plugins/Category;->CAMERA_COVER:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-ne v0, v3, :cond_16
+
+    goto :goto_18
+
+    :cond_16
+    move v3, v4
+
+    goto :goto_19
+
+    :cond_18
+    :goto_18
+    move v3, v5
+
+    :goto_19
+    if-eqz v3, :cond_20
+
+    iget-boolean v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l0:Z
+
+    if-eqz v3, :cond_20
+
+    move v4, v5
+
+    :cond_20
+    invoke-static {v0, v1, v2, v4}, Lba/h;->R(Lcom/samsung/android/clockpack/plugins/Category;ZZZ)Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getPaletteItem()Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+    .registers 2
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    return-object v0
+.end method
+
+.method public getPaletteStyle()Lha/b;
+    .registers 2
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    return-object v0
+.end method
+
+.method public getParentType()I
+    .registers 2
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g0:I
+
+    return v0
+.end method
+
+.method public getScale()F
+    .registers 2
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->q:F
+
+    return v0
+.end method
+
+.method public getSubWallpaperAreaFlag()I
+    .registers 2
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->R:Ljava/lang/String;
+
+    invoke-static {v0}, Lba/h;->d(Ljava/lang/String;)I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public getTTSHourMin()Ljava/lang/String;
+    .registers 2
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->u:Lja/c;
+
+    if-nez v0, :cond_7
+
+    const-string v0, ""
+
+    return-object v0
+
+    :cond_7
+    invoke-virtual {v0}, Lja/c;->a()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final h0(Z)V
+    .registers 6
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_c
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->z:Lja/i;
+
+    if-eqz v1, :cond_c
+
+    invoke-virtual {v1}, Lja/i;->h()V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->z:Lja/i;
+
+    :cond_c
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "updateDozeDateTime: notnull? "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->A:Ljava/lang/String;
+
+    if-eqz v3, :cond_1b
+
+    const/4 v3, 0x1
+
+    goto :goto_1c
+
+    :cond_1b
+    const/4 v3, 0x0
+
+    :goto_1c
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    sget-object v3, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v1, v2, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    if-nez p1, :cond_3d
+
+    iget-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    if-eqz p1, :cond_33
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->A:Ljava/lang/String;
+
+    if-eqz p1, :cond_33
+
+    goto :goto_3d
+
+    :cond_33
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->z:Lja/i;
+
+    if-eqz p1, :cond_6c
+
+    invoke-virtual {p1}, Lja/i;->h()V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->z:Lja/i;
+
+    goto :goto_6c
+
+    :cond_3d
+    :goto_3d
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->z:Lja/i;
+
+    if-nez p1, :cond_5e
+
+    new-instance p1, Lja/i;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->B:Landroidx/appcompat/widget/u;
+
+    if-nez v1, :cond_4d
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    :cond_4d
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->A:Ljava/lang/String;
+
+    invoke-direct {p1, v0, v1, v2, v3}, Lja/i;-><init>(Landroid/content/Context;Landroidx/appcompat/widget/u;Lja/h;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->z:Lja/i;
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    iget-boolean v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    invoke-virtual {p1, p0, v0, v1}, Lja/i;->g(Lja/g;ZZ)V
+
+    goto :goto_6c
+
+    :cond_5e
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->A:Ljava/lang/String;
+
+    iget-boolean v1, p1, Lja/i;->i:Z
+
+    if-eqz v1, :cond_6c
+
+    iput-object v0, p1, Lja/i;->e:Ljava/lang/String;
+
+    invoke-virtual {p1, v0}, Lja/i;->d(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Lja/i;->f()V
+
+    :cond_6c
+    :goto_6c
+    return-void
+.end method
+
+.method public final i0(Landroid/content/Context;)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->b0:Ljava/lang/Boolean;
+
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    goto :goto_d
+
+    :cond_9
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F(Landroid/content/Context;)Z
+
+    move-result p1
+
+    :goto_d
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    if-eq v0, p1, :cond_23
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "updateIsWhiteWallpaper: changed to "
+
+    invoke-static {v1, p1}, La2/n;->m(Ljava/lang/String;Z)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O()V
+
+    :cond_23
+    return-void
+.end method
+
+.method public final isAnimationAllowed()Z
+    .registers 2
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f0:Z
+
+    return v0
+.end method
+
+.method public isScalable()Z
+    .registers 2
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k:Z
+
+    return v0
+.end method
+
+.method public final isShowWeatherInformation()Z
+    .registers 2
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->q0:Z
+
+    return v0
+.end method
+
+.method public j0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;)V
+    .registers 5
+
+    if-nez p1, :cond_3
+
+    return-void
+
+    :cond_3
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "updatePaletteAndPrimaryColor : paletteItem = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    sget-object v0, Lha/b;->Custom:Lha/b;
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v0
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColors()[I
+
+    move-result-object p1
+
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    const/4 v1, 0x0
+
+    aget p1, p1, v1
+
+    invoke-direct {v0, p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    invoke-virtual {p0, v0, v1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L(I)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0()V
+
+    return-void
+.end method
+
+.method public final k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+    .registers 6
+
+    if-eqz p1, :cond_44
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->N:Z
+
+    if-nez v0, :cond_e
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string p2, "updatePaletteItemTransition : is not yet ready"
+
+    invoke-static {p1, p2}, Lba/c;->h(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_e
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "updatePaletteItemTransition : paletteItem = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", animation = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v2, ", dozeAmount = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->W:F
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->E:Lv9/d;
+
+    if-nez v0, :cond_41
+
+    new-instance p2, Lv9/d;
+
+    invoke-direct {p2, p1, p0}, Lv9/d;-><init>(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Lv9/c;)V
+
+    iput-object p2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->E:Lv9/d;
+
+    goto :goto_44
+
+    :cond_41
+    invoke-virtual {v0, p1, p2}, Lv9/d;->a(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    :cond_44
+    :goto_44
+    return-void
+.end method
+
+.method public l0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+    .registers 6
+
+    if-nez p1, :cond_3
+
+    return-void
+
+    :cond_3
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "updatePaletteOnAnimation : paletteItem = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", animation = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    sget-object v0, Lha/b;->Custom:Lha/b;
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result p1
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G(I)V
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, p1, p2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0()V
+
+    return-void
+.end method
+
+.method public final m0(I)V
+    .registers 6
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0(Landroid/content/Context;)V
+
+    iget v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    sget-object v2, Lha/b;->Preset:Lha/b;
+
+    iput-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->J:Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getPaletteCode()Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    move-result-object v3
+
+    iput-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->J:Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-eqz v3, :cond_44
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->A()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_44
+
+    iget p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->K:I
+
+    if-ne v1, p1, :cond_2f
+
+    iget-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    if-ne v0, p1, :cond_2f
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->J:Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    if-eq v2, p1, :cond_3f
+
+    :cond_2f
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lv9/b;->b(Landroid/content/Context;)Lv9/b;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->J:Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    invoke-virtual {p1, v0}, Lv9/b;->getDefaultPaletteItem(Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;)Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    :cond_3f
+    invoke-direct {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getPaletteItemOfAdaptiveShadow()Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object p1
+
+    goto :goto_54
+
+    :cond_44
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lv9/b;->b(Landroid/content/Context;)Lv9/b;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getPaletteCode()Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1, p1}, Lv9/b;->getPaletteItem(Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;I)Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object p1
+
+    :goto_54
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->G:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    return-void
+.end method
+
+.method public n(Lja/c;)V
+    .registers 6
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v0, "onTimeChanged: skip in fixed time "
+
+    sget-object v1, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {p1, v0, v1}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-void
+
+    :cond_10
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j0:Z
+
+    const-string v1, "onTimeChanged : "
+
+    const/4 v2, 0x0
+
+    if-nez v0, :cond_46
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0:Z
+
+    if-eqz v0, :cond_27
+
+    iget-object v0, p1, Lja/c;->k:Ljava/lang/String;
+
+    if-eqz v0, :cond_27
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_46
+
+    :cond_27
+    sget-object v0, Lcom/samsung/android/clockpack/plugins/Category;->AOD:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getCategory()Lcom/samsung/android/clockpack/plugins/Category;
+
+    move-result-object v3
+
+    if-ne v0, v3, :cond_34
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    if-eqz v0, :cond_34
+
+    goto :goto_46
+
+    :cond_34
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lba/c;->h(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_6d
+
+    :cond_46
+    :goto_46
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v3, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j0:Z
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0:Z
+
+    if-eqz v0, :cond_6d
+
+    iget-object v0, p1, Lja/c;->k:Ljava/lang/String;
+
+    if-eqz v0, :cond_6d
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6d
+
+    iput-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0:Z
+
+    :cond_6d
+    :goto_6d
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->u:Lja/c;
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->N:Z
+
+    iget p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M:I
+
+    if-nez p1, :cond_7b
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p0, p1, v2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    :cond_7b
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->B()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_84
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->S()V
+
+    :cond_84
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_8d
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V()V
+
+    :cond_8d
+    return-void
+.end method
+
+.method public abstract n0(ILe2/e;)V
+.end method
+
+.method public final o0()V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-nez v0, :cond_c
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "updateShadowStyle: category is null"
+
+    invoke-static {v0, v1}, Lba/c;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_c
+    sget-object v1, Lcom/samsung/android/clockpack/plugins/Category;->LOCK_SCREEN:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-eq v0, v1, :cond_21
+
+    sget-object v1, Lcom/samsung/android/clockpack/plugins/Category;->SUB_UI:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-eq v0, v1, :cond_21
+
+    sget-object v1, Lcom/samsung/android/clockpack/plugins/Category;->CAMERA_COVER:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-eq v0, v1, :cond_21
+
+    invoke-static {v0}, Ll9/e;->F(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1f
+
+    goto :goto_21
+
+    :cond_1f
+    const/4 v0, 0x0
+
+    goto :goto_22
+
+    :cond_21
+    :goto_21
+    const/4 v0, 0x1
+
+    :goto_22
+    if-nez v0, :cond_25
+
+    return-void
+
+    :cond_25
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getClockShadowStyleInternal()Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    move-result-object v0
+
+    iget v1, v0, Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;->shadowDx:F
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getScale()F
+
+    move-result v2
+
+    mul-float/2addr v2, v1
+
+    iput v2, v0, Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;->shadowDx:F
+
+    iget v1, v0, Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;->shadowDy:F
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getScale()F
+
+    move-result v2
+
+    mul-float/2addr v2, v1
+
+    iput v2, v0, Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;->shadowDy:F
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d0:Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->K(Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;)V
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "updateShadowStyle: shadow : "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v1, v0, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-void
+.end method
+
+.method public onAttachedToWindow()V
+    .registers 15
+
+    invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "onAttachedToWindow : mDateFormatter = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", mTimeFormatter = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", mTimeZone = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", mSubDateTimeZone = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->x:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", mSuspend = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    sget-object v0, Lcom/samsung/android/clockpack/plugins/Category;->AOD:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getCategory()Lcom/samsung/android/clockpack/plugins/Category;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    if-eq v0, v1, :cond_e2
+
+    sget-object v0, Lu9/m;->b:Lu9/m;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v1
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s0:Lo0/b;
+
+    sget-object v4, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t0:[Landroid/net/Uri;
+
+    if-nez v4, :cond_63
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    goto/16 :goto_e2
+
+    :cond_63
+    iget-object v5, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    monitor-enter v5
+
+    :try_start_66
+    new-instance v6, Ljava/util/ArrayList;
+
+    invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
+
+    iget-object v7, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v7}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_82
+
+    invoke-static {v4}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v4
+
+    invoke-virtual {v6, v4}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+
+    iget-object v4, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    new-instance v7, Lu9/l;
+
+    invoke-direct {v7, v0, v1, v6, v3}, Lu9/l;-><init>(Lu9/m;Landroid/content/ContentResolver;Ljava/util/ArrayList;Lo0/b;)V
+
+    goto :goto_da
+
+    :cond_82
+    array-length v7, v4
+
+    move v8, v2
+
+    :goto_84
+    if-ge v8, v7, :cond_cd
+
+    aget-object v9, v4, v8
+
+    iget-object v10, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v10}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v10
+
+    :goto_8e
+    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v11
+
+    if-eqz v11, :cond_ca
+
+    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v11
+
+    check-cast v11, Lu9/l;
+
+    iget-object v12, v11, Lu9/l;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v12, v9}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-eqz v12, :cond_c6
+
+    iget-object v12, v11, Lu9/l;->b:Ljava/util/ArrayList;
+
+    monitor-enter v12
+    :try_end_a5
+    .catchall {:try_start_66 .. :try_end_a5} :catchall_df
+
+    :try_start_a5
+    invoke-virtual {v11, v3}, Lu9/l;->a(Lo0/b;)Lu9/k;
+
+    move-result-object v13
+
+    if-eqz v13, :cond_b7
+
+    iget-object v11, v13, Lu9/k;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v11, v9}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+
+    move-result v13
+
+    if-nez v13, :cond_c1
+
+    invoke-virtual {v11, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_c1
+
+    :cond_b7
+    iget-object v11, v11, Lu9/l;->b:Ljava/util/ArrayList;
+
+    new-instance v13, Lu9/k;
+
+    invoke-direct {v13, v9, v3}, Lu9/k;-><init>(Landroid/net/Uri;Lo0/b;)V
+
+    invoke-virtual {v11, v13}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_c1
+    :goto_c1
+    monitor-exit v12
+
+    goto :goto_8e
+
+    :catchall_c3
+    move-exception v0
+
+    monitor-exit v12
+    :try_end_c5
+    .catchall {:try_start_a5 .. :try_end_c5} :catchall_c3
+
+    :try_start_c5
+    throw v0
+
+    :cond_c6
+    invoke-virtual {v6, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_8e
+
+    :cond_ca
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_84
+
+    :cond_cd
+    invoke-virtual {v6}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    if-lez v4, :cond_dd
+
+    iget-object v4, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    new-instance v7, Lu9/l;
+
+    invoke-direct {v7, v0, v1, v6, v3}, Lu9/l;-><init>(Lu9/m;Landroid/content/ContentResolver;Ljava/util/ArrayList;Lo0/b;)V
+
+    :goto_da
+    invoke-virtual {v4, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_dd
+    monitor-exit v5
+
+    goto :goto_e2
+
+    :catchall_df
+    move-exception v0
+
+    monitor-exit v5
+    :try_end_e1
+    .catchall {:try_start_c5 .. :try_end_e1} :catchall_df
+
+    throw v0
+
+    :cond_e2
+    :goto_e2
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_f2
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "onAttachedToWindow: don\'t refresh time"
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    goto :goto_fb
+
+    :cond_f2
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g0()V
+
+    invoke-virtual {p0, v2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->p0(Z)V
+
+    invoke-virtual {p0, v2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0(Z)V
+
+    :goto_fb
+    return-void
+.end method
+
+.method public onDetachedFromWindow()V
+    .registers 11
+
+    invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "onDetachedFromWindow"
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    sget-object v0, Lcom/samsung/android/clockpack/plugins/Category;->AOD:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getCategory()Lcom/samsung/android/clockpack/plugins/Category;
+
+    move-result-object v1
+
+    if-eq v0, v1, :cond_85
+
+    sget-object v0, Lu9/m;->b:Lu9/m;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s0:Lo0/b;
+
+    iget-object v3, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    monitor-enter v3
+
+    :try_start_23
+    iget-object v4, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2c
+
+    goto :goto_80
+
+    :cond_2c
+    new-instance v4, Ljava/util/ArrayList;
+
+    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+
+    iget-object v5, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v5}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    :cond_37
+    :goto_37
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_75
+
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Lu9/l;
+
+    iget-object v7, v6, Lu9/l;->b:Ljava/util/ArrayList;
+
+    monitor-enter v7
+    :try_end_46
+    .catchall {:try_start_23 .. :try_end_46} :catchall_82
+
+    :try_start_46
+    invoke-virtual {v6, v2}, Lu9/l;->a(Lo0/b;)Lu9/k;
+
+    move-result-object v8
+
+    if-eqz v8, :cond_5e
+
+    iget-object v9, v6, Lu9/l;->b:Ljava/util/ArrayList;
+
+    invoke-virtual {v9, v8}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+
+    iget-object v8, v6, Lu9/l;->b:Ljava/util/ArrayList;
+
+    invoke-virtual {v8}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_5e
+
+    iget-object v8, v6, Lu9/l;->c:Lcom/samsung/android/app/facewidget/manager/a;
+
+    invoke-virtual {v1, v8}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
+
+    :cond_5e
+    monitor-exit v7
+    :try_end_5f
+    .catchall {:try_start_46 .. :try_end_5f} :catchall_72
+
+    :try_start_5f
+    iget-object v7, v6, Lu9/l;->b:Ljava/util/ArrayList;
+
+    monitor-enter v7
+    :try_end_62
+    .catchall {:try_start_5f .. :try_end_62} :catchall_82
+
+    :try_start_62
+    iget-object v8, v6, Lu9/l;->b:Ljava/util/ArrayList;
+
+    invoke-virtual {v8}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v8
+
+    monitor-exit v7
+    :try_end_69
+    .catchall {:try_start_62 .. :try_end_69} :catchall_6f
+
+    if-eqz v8, :cond_37
+
+    :try_start_6b
+    invoke-virtual {v4, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_6e
+    .catchall {:try_start_6b .. :try_end_6e} :catchall_82
+
+    goto :goto_37
+
+    :catchall_6f
+    move-exception v0
+
+    :try_start_70
+    monitor-exit v7
+    :try_end_71
+    .catchall {:try_start_70 .. :try_end_71} :catchall_6f
+
+    :try_start_71
+    throw v0
+    :try_end_72
+    .catchall {:try_start_71 .. :try_end_72} :catchall_82
+
+    :catchall_72
+    move-exception v0
+
+    :try_start_73
+    monitor-exit v7
+    :try_end_74
+    .catchall {:try_start_73 .. :try_end_74} :catchall_72
+
+    :try_start_74
+    throw v0
+
+    :cond_75
+    invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_80
+
+    iget-object v0, v0, Lu9/m;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, v4}, Ljava/util/ArrayList;->removeAll(Ljava/util/Collection;)Z
+
+    :cond_80
+    :goto_80
+    monitor-exit v3
+
+    goto :goto_85
+
+    :catchall_82
+    move-exception v0
+
+    monitor-exit v3
+    :try_end_84
+    .catchall {:try_start_74 .. :try_end_84} :catchall_82
+
+    throw v0
+
+    :cond_85
+    :goto_85
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g0()V
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->p0(Z)V
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0(Z)V
+
+    return-void
+.end method
+
+.method public final onLayout(ZIIII)V
+    .registers 6
+
+    invoke-super/range {p0 .. p5}, Landroid/view/View;->onLayout(ZIIII)V
+
+    if-eqz p1, :cond_1b
+
+    iget p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M:I
+
+    if-nez p1, :cond_1b
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-eqz p1, :cond_1b
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getType()Lcom/samsung/android/clockpack/plugins/clock/PaletteItem$TYPE;
+
+    move-result-object p1
+
+    sget-object p2, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem$TYPE;->GRADIENT:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem$TYPE;
+
+    if-ne p1, p2, :cond_1b
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    const/4 p2, 0x0
+
+    invoke-virtual {p0, p1, p2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    :cond_1b
+    return-void
+.end method
+
+.method public final p0(Z)V
+    .registers 6
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_c
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->w:Lja/i;
+
+    if-eqz v1, :cond_c
+
+    invoke-virtual {v1}, Lja/i;->h()V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->w:Lja/i;
+
+    :cond_c
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "updateSubDateTime: notnull? "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->x:Ljava/lang/String;
+
+    if-eqz v3, :cond_1b
+
+    const/4 v3, 0x1
+
+    goto :goto_1c
+
+    :cond_1b
+    const/4 v3, 0x0
+
+    :goto_1c
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    sget-object v3, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v1, v2, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    if-nez p1, :cond_3d
+
+    iget-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    if-eqz p1, :cond_33
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->x:Ljava/lang/String;
+
+    if-eqz p1, :cond_33
+
+    goto :goto_3d
+
+    :cond_33
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->w:Lja/i;
+
+    if-eqz p1, :cond_6c
+
+    invoke-virtual {p1}, Lja/i;->h()V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->w:Lja/i;
+
+    goto :goto_6c
+
+    :cond_3d
+    :goto_3d
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->w:Lja/i;
+
+    if-nez p1, :cond_5e
+
+    new-instance p1, Lja/i;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->y:Landroidx/appcompat/widget/u;
+
+    if-nez v1, :cond_4d
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    :cond_4d
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->x:Ljava/lang/String;
+
+    invoke-direct {p1, v0, v1, v2, v3}, Lja/i;-><init>(Landroid/content/Context;Landroidx/appcompat/widget/u;Lja/h;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->w:Lja/i;
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    iget-boolean v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f:Z
+
+    invoke-virtual {p1, p0, v0, v1}, Lja/i;->g(Lja/g;ZZ)V
+
+    goto :goto_6c
+
+    :cond_5e
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->x:Ljava/lang/String;
+
+    iget-boolean v1, p1, Lja/i;->i:Z
+
+    if-eqz v1, :cond_6c
+
+    iput-object v0, p1, Lja/i;->e:Ljava/lang/String;
+
+    invoke-virtual {p1, v0}, Lja/i;->d(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Lja/i;->f()V
+
+    :cond_6c
+    :goto_6c
+    return-void
+.end method
+
+.method public r(Ljava/lang/Boolean;)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->b0:Ljava/lang/Boolean;
+
+    if-eq v0, p1, :cond_22
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "fixWhiteWallpaper: "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->b0:Ljava/lang/Boolean;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0(Landroid/content/Context;)V
+
+    :cond_22
+    return-void
+.end method
+
+.method public refresh()V
+    .registers 5
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "refresh : return in fixed time"
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-void
+
+    :cond_10
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "refresh : "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    const/4 v3, 0x1
+
+    if-eqz v2, :cond_20
+
+    move v2, v3
+
+    goto :goto_21
+
+    :cond_20
+    const/4 v2, 0x0
+
+    :goto_21
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r:Lja/i;
+
+    if-eqz v0, :cond_40
+
+    iput-boolean v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j0:Z
+
+    iget-boolean v1, v0, Lja/i;->i:Z
+
+    if-nez v1, :cond_38
+
+    goto :goto_40
+
+    :cond_38
+    iget-object v1, v0, Lja/i;->e:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Lja/i;->d(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Lja/i;->f()V
+
+    :cond_40
+    :goto_40
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->w:Lja/i;
+
+    if-eqz v0, :cond_53
+
+    iput-boolean v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0:Z
+
+    iget-boolean v1, v0, Lja/i;->i:Z
+
+    if-nez v1, :cond_4b
+
+    goto :goto_53
+
+    :cond_4b
+    iget-object v1, v0, Lja/i;->e:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Lja/i;->d(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Lja/i;->f()V
+
+    :cond_53
+    :goto_53
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->z:Lja/i;
+
+    if-eqz v0, :cond_64
+
+    iget-boolean v1, v0, Lja/i;->i:Z
+
+    if-nez v1, :cond_5c
+
+    goto :goto_64
+
+    :cond_5c
+    iget-object v1, v0, Lja/i;->e:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Lja/i;->d(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Lja/i;->f()V
+
+    :cond_64
+    :goto_64
+    return-void
+.end method
+
+.method public final s(I)I
+    .registers 3
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getBaseGrayLevel()I
+
+    move-result v0
+
+    invoke-static {p1, v0}, Lba/h;->n(II)I
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final setAdaptiveColors(IIII)V
+    .registers 5
+
+    const/4 p2, 0x0
+
+    invoke-virtual {p0, p1, p2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->setColorThemeAdaptiveColor(IZ)V
+
+    return-void
+.end method
+
+.method public setAnimationAllowed(Z)V
+    .registers 2
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->f0:Z
+
+    return-void
+.end method
+
+.method public setAntiScreenBurnIn(Z)V
+    .registers 2
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->e0:Z
+
+    return-void
+.end method
+
+.method public setCMFPalette(Z)V
+    .registers 6
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    const-string v1, "category"
+
+    invoke-static {v1, v0}, Lj9/a;->l(Ljava/lang/String;Ljava/lang/Object;)V
+
+    sget-object v1, Lcom/samsung/android/clockpack/plugins/Category;->SUB_UI:Lcom/samsung/android/clockpack/plugins/Category;
+
+    const/4 v2, 0x0
+
+    if-eq v0, v1, :cond_13
+
+    sget-object v1, Lcom/samsung/android/clockpack/plugins/Category;->CAMERA_COVER:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-ne v0, v1, :cond_11
+
+    goto :goto_13
+
+    :cond_11
+    move v0, v2
+
+    goto :goto_14
+
+    :cond_13
+    :goto_13
+    const/4 v0, 0x1
+
+    :goto_14
+    if-nez v0, :cond_17
+
+    return-void
+
+    :cond_17
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l0:Z
+
+    if-eq v0, p1, :cond_47
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "setCMFPalette: "
+
+    invoke-static {v1, p1}, La2/n;->m(Ljava/lang/String;Z)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v3, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l0:Z
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->D:Lha/b;
+
+    sget-object v0, Lha/b;->Preset:Lha/b;
+
+    if-eq p1, v0, :cond_38
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v0, "onCMFPaletteChanged: refresh color only in PaletteStyle.Preset"
+
+    invoke-static {p1, v0, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    goto :goto_47
+
+    :cond_38
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v0, "onCMFPaletteChanged"
+
+    invoke-static {p1, v0, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    iget p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    invoke-virtual {p0, p1, v2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->Z(IZ)V
+
+    :cond_47
+    :goto_47
+    return-void
+.end method
+
+.method public setCategory(Lcom/samsung/android/clockpack/plugins/Category;)V
+    .registers 4
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "_"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/Enum;->name()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g:I
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, "@"
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+
+    move-result p1
+
+    rem-int/lit16 p1, p1, 0x3e8
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lu9/j;->h(Landroid/content/Context;)Lu9/j;
+
+    move-result-object p1
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getClockType()I
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-virtual {p1, v0, v1}, Lu9/j;->c(ILcom/samsung/android/clockpack/plugins/Category;)Lcom/samsung/android/clockpack/plugins/clock/ClockInfo;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/ClockInfo;->hasWallpaper()Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->j:Z
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0(Landroid/content/Context;)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getPaletteCode()Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->J:Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lv9/b;->b(Landroid/content/Context;)Lv9/b;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->J:Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;
+
+    invoke-virtual {p1, v0}, Lv9/b;->getDefaultPaletteIndex(Lcom/samsung/android/clockpack/plugins/clock/PaletteCode;)I
+
+    move-result p1
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->K:I
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "setCategory: mIsWhiteWallpaper = "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-boolean v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v1, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {p1, v0, v1}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0()V
+
+    invoke-direct {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getDefaultColor()I
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L(I)V
+
+    return-void
+.end method
+
+.method public setClockGravity(I)V
+    .registers 2
+
+    return-void
+.end method
+
+.method public setClockMargin(III)V
+    .registers 4
+
+    return-void
+.end method
+
+.method public setClockMaxWidth(I)V
+    .registers 2
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m0:I
+
+    return-void
+.end method
+
+.method public setColorThemeAdaptiveColor(I)V
+    .registers 3
+
+    .line 1
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, p1, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->setColorThemeAdaptiveColor(IZ)V
+
+    return-void
+.end method
+
+.method public setColorThemeAdaptiveColor(IZ)V
+    .registers 3
+
+    .line 2
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->P:I
+
+    invoke-direct {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getAODColorThemeColor()I
+
+    move-result p1
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->Q:I
+
+    invoke-direct {p0, p2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->setColorThemeAdaptiveColorInternal(Z)V
+
+    return-void
+.end method
+
+.method public setCustomColor(I)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "setCustomColor : color = "
+
+    invoke-static {v1, p1}, Lh9/a;->f(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    const/4 p1, 0x0
+
+    invoke-direct {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->setCustomColorInternal(Z)V
+
+    return-void
+.end method
+
+.method public setDozeAmount(F)V
+    .registers 4
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->W:F
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->I(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6d
+
+    const/4 v0, 0x0
+
+    cmpl-float v0, p1, v0
+
+    if-eqz v0, :cond_6a
+
+    const/high16 v0, 0x3f800000  # 1.0f
+
+    cmpl-float v0, p1, v0
+
+    if-nez v0, :cond_16
+
+    goto :goto_6a
+
+    :cond_16
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-eqz v0, :cond_69
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    if-nez v1, :cond_1f
+
+    goto :goto_69
+
+    :cond_1f
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->isSolidColor()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3d
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getLastColor()I
+
+    move-result v1
+
+    invoke-static {v0, v1, p1}, Lba/h;->F(IIF)I
+
+    move-result p1
+
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-direct {v0, p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>(I)V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    goto :goto_5f
+
+    :cond_3d
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColors()[I
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColors()[I
+
+    move-result-object v1
+
+    invoke-static {v0, v1, p1}, Lba/h;->G([I[IF)[I
+
+    move-result-object p1
+
+    new-instance v0, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getPositions()[F
+
+    move-result-object v1
+
+    invoke-direct {v0, p1, v1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>([I[F)V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    array-length v0, p1
+
+    add-int/lit8 v0, v0, -0x1
+
+    aget p1, p1, v0
+
+    :goto_5f
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L(I)V
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, p1, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k0(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;Z)V
+
+    goto :goto_6d
+
+    :cond_69
+    :goto_69
+    return-void
+
+    :cond_6a
+    :goto_6a
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->P()V
+
+    :cond_6d
+    :goto_6d
+    return-void
+.end method
+
+.method public setDozeDateFormat(Ljava/lang/String;)V
+    .registers 5
+
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    return-void
+
+    :cond_7
+    new-instance v0, Landroidx/appcompat/widget/u;
+
+    invoke-direct {v0}, Landroidx/appcompat/widget/u;-><init>()V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->B:Landroidx/appcompat/widget/u;
+
+    iput-object p1, v0, Landroidx/appcompat/widget/u;->e:Ljava/lang/Object;
+
+    iput-object p1, v0, Landroidx/appcompat/widget/u;->g:Ljava/lang/Object;
+
+    invoke-static {}, Lja/a;->b()Lja/a;
+
+    move-result-object p1
+
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object v1
+
+    iget-object v2, v0, Landroidx/appcompat/widget/u;->g:Ljava/lang/Object;
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v2, v1}, Lja/a;->a(Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, v0, Landroidx/appcompat/widget/u;->h:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public setDozeDateTimeZone(Ljava/lang/String;)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "setDozeDateTimeZone : dozeDateTimeZone = "
+
+    invoke-static {v1, p1}, La2/n;->B(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->A:Ljava/lang/String;
+
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0(Z)V
+
+    return-void
+.end method
+
+.method public setDozing(Z)V
+    .registers 5
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    if-eq v0, p1, :cond_16
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "setDozing: "
+
+    invoke-static {v1, p1}, La2/n;->m(Ljava/lang/String;Z)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->V:Z
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->H()V
+
+    :cond_16
+    return-void
+.end method
+
+.method public setExtraData(Landroid/os/Bundle;)V
+    .registers 2
+
+    return-void
+.end method
+
+.method public setFontColorType(I)V
+    .registers 5
+
+    if-eqz p1, :cond_a
+
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_7
+
+    const/4 v0, 0x0
+
+    goto :goto_c
+
+    :cond_7
+    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    goto :goto_c
+
+    :cond_a
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    :goto_c
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v2, "setFontColorType: "
+
+    invoke-static {v2, p1}, Lh9/a;->f(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object p1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v1, p1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r(Ljava/lang/Boolean;)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->P()V
+
+    return-void
+.end method
+
+.method public setFontType(I)V
+    .registers 5
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 1
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0:I
+
+    if-ne v0, p1, :cond_8
+
+    const/16 v1, 0x2bc
+
+    if-ne v0, v1, :cond_3d
+
+    :cond_8
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "setFontType: fontType = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0:I
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, " -> "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0:I
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-nez v0, :cond_35
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v0, "updateTypeface: category is null"
+
+    invoke-static {p1, v0}, Lba/c;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_35
+    const-string v0, ""
+
+    invoke-virtual {p0, p1, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M(ILjava/lang/String;)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->refresh()V
+
+    :cond_3d
+    return-void
+.end method
+
+.method public setFontType(ILjava/lang/String;)V
+    .registers 8
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0:I
+
+    if-ne v0, p1, :cond_c
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0:Ljava/lang/String;
+
+    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_48
+
+    :cond_c
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "setFontType: fontType = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0:I
+
+    const-string v3, " -> "
+
+    const-string v4, " fontPath = "
+
+    .line 2
+    invoke-static {v1, v2, v3, p1, v4}, La2/n;->A(Ljava/lang/StringBuilder;ILjava/lang/String;ILjava/lang/String;)V
+
+    .line 3
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h0:I
+
+    iput-object p2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i0:Ljava/lang/String;
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    if-nez v0, :cond_42
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string p2, "updateTypeface: category is null"
+
+    invoke-static {p1, p2}, Lba/c;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_42
+    invoke-virtual {p0, p1, p2}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M(ILjava/lang/String;)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->refresh()V
+
+    :cond_48
+    return-void
+.end method
+
+.method public setHMSPositionType(Lha/m;)V
+    .registers 2
+
+    return-void
+.end method
+
+.method public setPaletteIndex(I)V
+    .registers 3
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, p1, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->Z(IZ)V
+
+    return-void
+.end method
+
+.method public setParentTransientState(Z)V
+    .registers 3
+
+    if-eqz p1, :cond_7
+
+    iget p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M:I
+
+    add-int/lit8 p1, p1, 0x1
+
+    goto :goto_b
+
+    :cond_7
+    iget p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M:I
+
+    add-int/lit8 p1, p1, -0x1
+
+    :goto_b
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M:I
+
+    if-gez p1, :cond_19
+
+    const/4 p1, 0x0
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->M:I
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v0, "setParentTransientState decremented below 0: unmatched pair of setParentTransientState calls"
+
+    invoke-static {p1, v0}, Lba/c;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_19
+    return-void
+.end method
+
+.method public setParentType(I)V
+    .registers 2
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g0:I
+
+    return-void
+.end method
+
+.method public setScale(F)V
+    .registers 2
+
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->q:F
+
+    return-void
+.end method
+
+.method public setScaleClock(FI)V
+    .registers 3
+
+    return-void
+.end method
+
+.method public setScaleMode(I)V
+    .registers 5
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k:Z
+
+    if-nez v0, :cond_5
+
+    return-void
+
+    :cond_5
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o:I
+
+    if-ne v0, p1, :cond_a
+
+    return-void
+
+    :cond_a
+    iput p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o:I
+
+    if-eqz p1, :cond_1b
+
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_18
+
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_15
+
+    goto :goto_1b
+
+    :cond_15
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->n:Le2/e;
+
+    goto :goto_1d
+
+    :cond_18
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m:Le2/e;
+
+    goto :goto_1d
+
+    :cond_1b
+    :goto_1b
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l:Le2/e;
+
+    :goto_1d
+    iget v1, v0, Le2/e;->b:F
+
+    const/4 v2, 0x0
+
+    cmpl-float v1, v1, v2
+
+    if-nez v1, :cond_26
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l:Le2/e;
+
+    :cond_26
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l:Le2/e;
+
+    if-ne v0, v1, :cond_2d
+
+    if-eqz p1, :cond_2d
+
+    return-void
+
+    :cond_2d
+    invoke-virtual {p0, p1, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->n0(ILe2/e;)V
+
+    return-void
+.end method
+
+.method public setShadowStyle(Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "setShadowStyle: "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c0:Lcom/samsung/android/clockpack/plugins/clock/ShadowStyle;
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->o0()V
+
+    return-void
+.end method
+
+.method public setShowWeatherInformation(Z)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "setShowWeatherInformation: isShowWeatherInformation = "
+
+    invoke-static {v1, p1}, La2/n;->m(Ljava/lang/String;Z)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->r0:Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;
+
+    invoke-virtual {p0, p1, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->R(ZLcom/samsung/android/clockpack/plugins/clock/WeatherInfo;)V
+
+    return-void
+.end method
+
+.method public setSubDateFormat(Ljava/lang/String;)V
+    .registers 5
+
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    return-void
+
+    :cond_7
+    new-instance v0, Landroidx/appcompat/widget/u;
+
+    invoke-direct {v0}, Landroidx/appcompat/widget/u;-><init>()V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->y:Landroidx/appcompat/widget/u;
+
+    iput-object p1, v0, Landroidx/appcompat/widget/u;->e:Ljava/lang/Object;
+
+    iput-object p1, v0, Landroidx/appcompat/widget/u;->g:Ljava/lang/Object;
+
+    invoke-static {}, Lja/a;->b()Lja/a;
+
+    move-result-object p1
+
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object v1
+
+    iget-object v2, v0, Landroidx/appcompat/widget/u;->g:Ljava/lang/Object;
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v2, v1}, Lja/a;->a(Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, v0, Landroidx/appcompat/widget/u;->h:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public setSubDateTimeZone(Ljava/lang/String;)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    const-string v1, "setSubDateTimeZone : subDateTimeZone = "
+
+    invoke-static {v1, p1}, La2/n;->B(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->x:Ljava/lang/String;
+
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->p0(Z)V
+
+    return-void
+.end method
+
+.method public final suspend(Z)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "suspend : mSuspend = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v2, ", enable = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, v1, v2}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    if-eq v0, p1, :cond_28
+
+    iput-boolean p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->I(Z)V
+
+    :cond_28
+    return-void
+.end method
+
+.method public final t(Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;)Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+    .registers 8
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->isSolidColor()Z
+
+    move-result v0
+
+    const-string v1, " -> "
+
+    if-eqz v0, :cond_18
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColor()I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s(I)I
+
+    move-result v0
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->clone()Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->setColor(I)V
+
+    goto :goto_6e
+
+    :cond_18
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->length()I
+
+    move-result v0
+
+    new-array v0, v0, [I
+
+    const/4 v2, 0x0
+
+    :goto_1f
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->length()I
+
+    move-result v3
+
+    if-ge v2, v3, :cond_5d
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColors()[I
+
+    move-result-object v3
+
+    aget v3, v3, v2
+
+    invoke-virtual {p0, v3}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s(I)I
+
+    move-result v3
+
+    aput v3, v0, v2
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v5, "getAdjustedAODColorItem: from "
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColors()[I
+
+    move-result-object v5
+
+    aget v5, v5, v2
+
+    invoke-static {v5}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d0(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    aget v5, v0, v2
+
+    invoke-static {v5}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->d0(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v3, v4}, Lba/c;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1f
+
+    :cond_5d
+    new-instance v2, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getPositions()[F
+
+    move-result-object v3
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getDescription()I
+
+    move-result v4
+
+    invoke-virtual {p1}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;->getColorCode()I
+
+    move-result v5
+
+    invoke-direct {v2, v0, v3, v4, v5}, Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;-><init>([I[FII)V
+
+    :goto_6e
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "getAdjustedAODColorItem: palette "
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    sget-object v1, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v0, p1, v1}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-object v2
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .registers 4
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-super {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, ", clockType="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g:I
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, ", isWhiteWallpaper="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-boolean v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->a0:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, ", isFixedWhiteWallpaper="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->b0:Ljava/lang/Boolean;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, ", paletteItem="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->F:Lcom/samsung/android/clockpack/plugins/clock/PaletteItem;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, ", paletteIndex="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->L:I
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, ", customColor="
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->O:I
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final u(Landroid/view/View;Landroid/graphics/Point;)Landroid/graphics/Point;
+    .registers 9
+
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_6b
+
+    instance-of v1, p1, Lcom/samsung/android/clockpack/plugins/clock/ClockView;
+
+    if-eqz v1, :cond_d
+
+    goto :goto_6b
+
+    :cond_d
+    iget-object v1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "getPositionInClockView: parent = "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v3, ", prevPosition = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    sget-object v3, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v1, v2, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    new-instance v1, Landroid/graphics/Point;
+
+    invoke-virtual {p1}, Landroid/view/View;->getX()F
+
+    move-result v2
+
+    float-to-int v2, v2
+
+    invoke-virtual {p1}, Landroid/view/View;->getY()F
+
+    move-result v4
+
+    float-to-int v4, v4
+
+    invoke-direct {v1, v2, v4}, Landroid/graphics/Point;-><init>(II)V
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v5, "getPositionInClockView: target = "
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v5, ", currentPosition = "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v2, v1, v3}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    new-instance v1, Landroid/graphics/Point;
+
+    invoke-direct {v1, p2}, Landroid/graphics/Point;-><init>(Landroid/graphics/Point;)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getX()F
+
+    move-result p2
+
+    float-to-int p2, p2
+
+    invoke-virtual {p1}, Landroid/view/View;->getY()F
+
+    move-result p1
+
+    float-to-int p1, p1
+
+    invoke-virtual {v1, p2, p1}, Landroid/graphics/Point;->offset(II)V
+
+    invoke-virtual {p0, v0, v1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->u(Landroid/view/View;Landroid/graphics/Point;)Landroid/graphics/Point;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_6b
+    :goto_6b
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "getPositionInClockView: finished position = "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v1, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {p1, v0, v1}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    return-object p2
+.end method
+
+.method public final updateWeatherInfo(Lcom/samsung/android/clockpack/plugins/clock/WeatherInfo;)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "updateWeatherInfo -> "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->q0:Z
+
+    invoke-virtual {p0, v0, p1}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->R(ZLcom/samsung/android/clockpack/plugins/clock/WeatherInfo;)V
+
+    return-void
+.end method
+
+.method public final v(I)I
+    .registers 3
+
+    int-to-float p1, p1
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getScale()F
+
+    move-result v0
+
+    mul-float/2addr v0, p1
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public w()Z
+    .registers 2
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public final x(Landroid/content/res/TypedArray;)V
+    .registers 14
+
+    const/16 v0, 0x15
+
+    const v1, 0x7f0b001e
+
+    invoke-virtual {p1, v0, v1}, Landroid/content/res/TypedArray;->getInt(II)I
+
+    move-result v0
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g:I
+
+    sget-object v0, Lcom/samsung/android/clockpack/plugins/Category;->AOD:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    invoke-virtual {p1, v1, v0}, Landroid/content/res/TypedArray;->getInt(II)I
+
+    move-result v0
+
+    invoke-static {v0}, Lcom/samsung/android/clockpack/plugins/Category;->getCategory(I)Lcom/samsung/android/clockpack/plugins/Category;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    const/4 v0, 0x7
+
+    invoke-virtual {p1, v0}, Landroid/content/res/TypedArray;->getText(I)Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->S:Ljava/lang/CharSequence;
+
+    const/16 v0, 0x8
+
+    invoke-virtual {p1, v0}, Landroid/content/res/TypedArray;->getText(I)Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->T:Ljava/lang/CharSequence;
+
+    const/4 v0, 0x3
+
+    const/4 v1, 0x1
+
+    invoke-virtual {p1, v0, v1}, Landroid/content/res/TypedArray;->getInt(II)I
+
+    move-result v0
+
+    iput v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->U:I
+
+    const/16 v0, 0x14
+
+    invoke-virtual {p1, v0}, Landroid/content/res/TypedArray;->getText(I)Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    const/16 v2, 0xa
+
+    const/4 v3, 0x0
+
+    invoke-virtual {p1, v2, v3}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+
+    move-result v2
+
+    iget v4, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g:I
+
+    const/16 v5, 0x2711
+
+    const/16 v6, 0x3e8
+
+    if-eq v4, v5, :cond_4a
+
+    move v4, v6
+
+    goto :goto_4c
+
+    :cond_4a
+    const/16 v4, 0x32
+
+    :goto_4c
+    const/4 v5, 0x6
+
+    invoke-virtual {p1, v5, v3}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+
+    move-result v5
+
+    const/16 v7, 0x12
+
+    invoke-virtual {p1, v7, v3}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+
+    move-result v7
+
+    iput-boolean v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    const/16 v7, 0x9
+
+    invoke-virtual {p1, v7, v3}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+
+    move-result v7
+
+    iput-boolean v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i:Z
+
+    invoke-virtual {p1, v1}, Landroid/content/res/TypedArray;->getText(I)Ljava/lang/CharSequence;
+
+    move-result-object v7
+
+    check-cast v7, Ljava/lang/String;
+
+    iput-object v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->R:Ljava/lang/String;
+
+    invoke-static {v7}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_73
+
+    const-string v7, "center"
+
+    iput-object v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->R:Ljava/lang/String;
+
+    :cond_73
+    const/16 v7, 0xb
+
+    invoke-virtual {p1, v7, v3}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+
+    move-result v7
+
+    iput-boolean v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k:Z
+
+    if-eqz v7, :cond_c3
+
+    const/4 v7, 0x4
+
+    invoke-virtual {p1, v7, v3}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result v7
+
+    const/4 v8, 0x5
+
+    invoke-virtual {p1, v8, v3}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result v8
+
+    new-instance v9, Le2/e;
+
+    const/high16 v10, 0x3f800000  # 1.0f
+
+    invoke-direct {v9, v7, v10, v8}, Le2/e;-><init>(IFI)V
+
+    iput-object v9, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l:Le2/e;
+
+    const/16 v7, 0xc
+
+    const/4 v8, 0x0
+
+    invoke-virtual {p1, v7, v8}, Landroid/content/res/TypedArray;->getFloat(IF)F
+
+    move-result v7
+
+    const/16 v9, 0xe
+
+    invoke-virtual {p1, v9, v3}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result v9
+
+    const/16 v10, 0x10
+
+    invoke-virtual {p1, v10, v3}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result v10
+
+    new-instance v11, Le2/e;
+
+    invoke-direct {v11, v9, v7, v10}, Le2/e;-><init>(IFI)V
+
+    iput-object v11, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m:Le2/e;
+
+    const/16 v7, 0xd
+
+    invoke-virtual {p1, v7, v8}, Landroid/content/res/TypedArray;->getFloat(IF)F
+
+    move-result v7
+
+    const/16 v8, 0xf
+
+    invoke-virtual {p1, v8, v3}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result v8
+
+    const/16 v9, 0x11
+
+    invoke-virtual {p1, v9, v3}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+
+    move-result p1
+
+    new-instance v3, Le2/e;
+
+    invoke-direct {v3, v8, v7, p1}, Le2/e;-><init>(IFI)V
+
+    iput-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->n:Le2/e;
+
+    :cond_c3
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v7, "initAbsClock : mClockType = "
+
+    invoke-direct {v3, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->g:I
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v7, ", formatDate = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->S:Ljava/lang/CharSequence;
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v7, ", dateType = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->U:I
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v7, ", timezone = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v7, ", hasSeconds = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v7, ", tickInterval = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v7, ", format2DigitHour = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v7, ", suspend = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->C:Z
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v7, ", mHasBatteryInfo = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->i:Z
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v7, ", mScalable = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->k:Z
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v7, ", mNoneScaleParam = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->l:Le2/e;
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v7, ", mMediumScaleParam = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m:Le2/e;
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v7, ", mSmallScaleParam = "
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v7, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->n:Le2/e;
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v7, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {p1, v3, v7}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    if-eqz v0, :cond_152
+
+    invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->v:Ljava/lang/String;
+
+    :cond_152
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->S:Ljava/lang/CharSequence;
+
+    if-nez p1, :cond_163
+
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    const v0, 0x7f130074
+
+    invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->S:Ljava/lang/CharSequence;
+
+    :cond_163
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    const v0, 0x7f130075
+
+    invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v0, Landroidx/appcompat/widget/u;
+
+    invoke-direct {v0}, Landroidx/appcompat/widget/u;-><init>()V
+
+    iput-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->S:Ljava/lang/CharSequence;
+
+    invoke-interface {v3}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    iput-object v3, v0, Landroidx/appcompat/widget/u;->e:Ljava/lang/Object;
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    iput-object p1, v0, Landroidx/appcompat/widget/u;->g:Ljava/lang/Object;
+
+    invoke-static {}, Lja/a;->b()Lja/a;
+
+    move-result-object p1
+
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object v3
+
+    iget-object v7, v0, Landroidx/appcompat/widget/u;->g:Ljava/lang/Object;
+
+    check-cast v7, Ljava/lang/String;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v7, v3}, Lja/a;->a(Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, v0, Landroidx/appcompat/widget/u;->h:Ljava/lang/Object;
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->s:Landroidx/appcompat/widget/u;
+
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->U:I
+
+    iput v0, p1, Landroidx/appcompat/widget/u;->d:I
+
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    if-nez p1, :cond_1ab
+
+    new-instance p1, Lja/h;
+
+    invoke-direct {p1}, Lja/h;-><init>()V
+
+    iput-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    :cond_1ab
+    iget-object p1, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->t:Lja/h;
+
+    iput-boolean v5, p1, Lja/h;->d:Z
+
+    if-eqz v2, :cond_1b9
+
+    iput-boolean v1, p1, Lja/h;->e:Z
+
+    if-lez v4, :cond_1b9
+
+    if-ge v4, v6, :cond_1b9
+
+    iput v4, p1, Lja/h;->f:I
+
+    :cond_1b9
+    return-void
+.end method
+
+.method public final y()Z
+    .registers 2
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->p0:Z
+
+    if-eqz v0, :cond_12
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->F(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_12
+
+    iget-boolean v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->n0:Z
+
+    if-nez v0, :cond_12
+
+    const/4 v0, 0x1
+
+    goto :goto_13
+
+    :cond_12
+    const/4 v0, 0x0
+
+    :goto_13
+    return v0
+.end method
+
+.method public final z()Z
+    .registers 3
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getClockType()I
+
+    move-result v0
+
+    div-int/lit16 v0, v0, 0x2710
+
+    const/16 v1, 0xa
+
+    if-ge v0, v1, :cond_c
+
+    const/4 v0, 0x1
+
+    goto :goto_d
+
+    :cond_c
+    const/4 v0, 0x0
+
+    :goto_d
+    return v0
+.end method

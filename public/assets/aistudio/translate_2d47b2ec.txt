@@ -1,0 +1,26 @@
+Cập nhật string, chứa ngôn ngữ tiếng Anh bạn cần thêm:
+"Chưa hoạt động" - "Not working"
+"Hãy thử cấp quyền root trong trình quản lý Root và bật module trong trình quản lý Xposed" >> "Hãy thử cấp quyền root trong trình quản lý Root và bật module này trong trình quản lý Xposed" - "Please try grant the root permission in the Root manager and enable this module in the Xposed manager"
+"Cần thiết lập" - "Setup needed"
+"<Tên trình quản lý root> <Phiên bản> (<Mã phiên bản>) ● Hãy thử bật module trong trình quản lý Xposed" >> "<Tên trình quản lý root> <Phiên bản> (<Mã phiên bản>) ● Hãy thử bật module này trình quản lý Xposed" - "<Tên trình quản lý root> <Phiên bản> ● Please try enable this module in the Xposed manager"
+"<Tên trình quản lý xposed> <Phiên bản> ● Hãy thử cấp quyền root trong trình quản lý Root" - "<Tên trình quản lý xposed> <Phiên bản> ● Please try grant the root manager in the Root manager"
+"Đang hoạt động" - "Working"
+"Khởi động lại SystemUI?" - "Restart SystemUI?"
+"Màn hình sẽ tạm tắt trong giây lát và và quay về màn hình khoá để áp dụng thay đổi" >> "Thiết bị sẽ khởi động lại SystemUI để áp dụng thay đổi" - "Device will restart SystemUI to apply changes'
+"Hủy" - "Cancel"
+"Khởi động lại" >> "OK" - "OK"
+"Đồng hồ màn hình khoá" - "Lock screen clock"
+"Độ trong suốt" - "Opacity"
+"Kiểu trình bày" >> "Phong cách" - "Style"
+"Giờ ở trên, ngày tháng ở dưới" >> "Mặc định" - "Default"
+"Ngày tháng ở trên, giờ ở dưới >> "iOS 16" - "iOS 16"
+"Built-in widget" - "Built-in widget"
+"Trình phát nhạc" - "Music player"
+"Thông báo" - "Nofitications"
+"Phím tắt trái, phải" - "Left, right shortcuts"
+
+**
+Chú thích:
+>> Cập nhật
+- Dịch sang
+"" String

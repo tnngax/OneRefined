@@ -1,0 +1,495 @@
+.class public Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalSmallClockView;
+.super Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;
+.source "SourceFile"
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    .registers 4
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, p1, p2, v0, v0}, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+
+    return-void
+.end method
+
+.method public static t0(Landroid/widget/TextView;F)F
+    .registers 4
+
+    if-nez p0, :cond_4
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_4
+    new-instance v0, Landroid/text/TextPaint;
+
+    invoke-direct {v0}, Landroid/text/TextPaint;-><init>()V
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/text/TextPaint;->set(Landroid/text/TextPaint;)V
+
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
+
+    move-result p0
+
+    return p0
+.end method
+
+
+# virtual methods
+.method public final S()V
+    .registers 14
+
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->h:Lcom/samsung/android/clockpack/plugins/Category;
+
+    invoke-static {v0}, Ll9/e;->H(Lcom/samsung/android/clockpack/plugins/Category;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    return-void
+
+    :cond_9
+    iget v0, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m0:I
+
+    if-eqz v0, :cond_197
+
+    iget-object v0, p0, Lha/l;->v0:Landroid/widget/TextView;
+
+    if-nez v0, :cond_13
+
+    goto/16 :goto_197
+
+    :cond_13
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->L0:Landroid/widget/TextView;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_39
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getTextSize()F
+
+    move-result v0
+
+    iget-object v2, p0, Lha/l;->v0:Landroid/widget/TextView;
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getTextSize()F
+
+    move-result v2
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->L0:Landroid/widget/TextView;
+
+    invoke-static {v3, v0}, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalSmallClockView;->t0(Landroid/widget/TextView;F)F
+
+    move-result v3
+
+    add-float/2addr v3, v1
+
+    iget-object v4, p0, Lha/l;->v0:Landroid/widget/TextView;
+
+    invoke-static {v4, v2}, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalSmallClockView;->t0(Landroid/widget/TextView;F)F
+
+    move-result v4
+
+    add-float/2addr v4, v3
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->L0:Landroid/widget/TextView;
+
+    invoke-static {v3}, Lba/h;->K(Landroid/view/View;)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    add-float/2addr v3, v1
+
+    goto :goto_85
+
+    :cond_39
+    iget-object v0, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->G0:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_197
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->H0:Landroid/widget/TextView;
+
+    if-eqz v2, :cond_197
+
+    iget-object v2, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->I0:Landroid/widget/TextView;
+
+    if-nez v2, :cond_47
+
+    goto/16 :goto_197
+
+    :cond_47
+    invoke-virtual {v0}, Landroid/widget/TextView;->getTextSize()F
+
+    move-result v0
+
+    iget-object v2, p0, Lha/l;->v0:Landroid/widget/TextView;
+
+    invoke-virtual {v2}, Landroid/widget/TextView;->getTextSize()F
+
+    move-result v2
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->G0:Landroid/widget/TextView;
+
+    invoke-static {v3, v0}, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalSmallClockView;->t0(Landroid/widget/TextView;F)F
+
+    move-result v3
+
+    add-float/2addr v3, v1
+
+    iget-object v4, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->H0:Landroid/widget/TextView;
+
+    invoke-static {v4, v0}, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalSmallClockView;->t0(Landroid/widget/TextView;F)F
+
+    move-result v4
+
+    add-float/2addr v4, v3
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->I0:Landroid/widget/TextView;
+
+    invoke-static {v3, v0}, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalSmallClockView;->t0(Landroid/widget/TextView;F)F
+
+    move-result v3
+
+    add-float/2addr v3, v4
+
+    iget-object v4, p0, Lha/l;->v0:Landroid/widget/TextView;
+
+    invoke-static {v4, v2}, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalSmallClockView;->t0(Landroid/widget/TextView;F)F
+
+    move-result v4
+
+    add-float/2addr v4, v3
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->G0:Landroid/widget/TextView;
+
+    invoke-static {v3}, Lba/h;->K(Landroid/view/View;)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    add-float/2addr v3, v1
+
+    iget-object v5, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->H0:Landroid/widget/TextView;
+
+    invoke-static {v5}, Lba/h;->K(Landroid/view/View;)I
+
+    move-result v5
+
+    int-to-float v5, v5
+
+    add-float/2addr v3, v5
+
+    iget-object v5, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->I0:Landroid/widget/TextView;
+
+    invoke-static {v5}, Lba/h;->K(Landroid/view/View;)I
+
+    move-result v5
+
+    int-to-float v5, v5
+
+    add-float/2addr v3, v5
+
+    :goto_85
+    iget-object v5, p0, Lha/l;->v0:Landroid/widget/TextView;
+
+    invoke-static {v5}, Lba/h;->K(Landroid/view/View;)I
+
+    move-result v5
+
+    int-to-float v5, v5
+
+    add-float/2addr v3, v5
+
+    invoke-virtual {p0}, Lha/l;->E()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_b7
+
+    iget-object v5, p0, Lha/l;->C0:Landroid/widget/ImageView;
+
+    invoke-virtual {v5}, Landroid/view/View;->getWidth()I
+
+    move-result v5
+
+    int-to-float v5, v5
+
+    cmpl-float v1, v5, v1
+
+    if-nez v1, :cond_9f
+
+    return-void
+
+    :cond_9f
+    iget-object v1, p0, Lha/l;->C0:Landroid/widget/ImageView;
+
+    invoke-virtual {v1}, Landroid/view/View;->getWidth()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    add-float/2addr v4, v1
+
+    iget-object v1, p0, Lha/l;->D0:Landroid/widget/TextView;
+
+    invoke-static {v1, v2}, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalSmallClockView;->t0(Landroid/widget/TextView;F)F
+
+    move-result v1
+
+    add-float/2addr v4, v1
+
+    iget-object v1, p0, Lha/l;->B0:Landroid/widget/LinearLayout;
+
+    invoke-static {v1}, Lba/h;->K(Landroid/view/View;)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    add-float/2addr v3, v1
+
+    move v1, v5
+
+    :cond_b7
+    iget v5, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m0:I
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getScale()F
+
+    move-result v6
+
+    mul-float/2addr v6, v3
+
+    float-to-double v6, v6
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v6
+
+    double-to-int v6, v6
+
+    sub-int/2addr v5, v6
+
+    int-to-float v5, v5
+
+    iget-object v6, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    const-string v8, "scaleDateView: measureWidth="
+
+    invoke-direct {v7, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v8, ", maxWidth="
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v8, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->m0:I
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v8, ", marginSize="
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v3, ", scale="
+
+    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->getScale()F
+
+    move-result v3
+
+    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v3, ", targetMaxWidth="
+
+    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    sget-object v7, Lba/b;->IMPORTANT:Lba/b;
+
+    invoke-static {v6, v3, v7}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    cmpl-float v3, v4, v5
+
+    if-lez v3, :cond_197
+
+    div-float/2addr v5, v4
+
+    float-to-int v3, v2
+
+    int-to-float v3, v3
+
+    mul-float/2addr v3, v5
+
+    float-to-int v3, v3
+
+    iget-object v4, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    const-string v8, "scaleDateView: dateTextSize="
+
+    invoke-direct {v6, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    const-string v2, "->"
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v4, v6, v7}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    const/4 v4, 0x3
+
+    new-array v6, v4, [Landroid/widget/TextView;
+
+    iget-object v8, p0, Lha/l;->v0:Landroid/widget/TextView;
+
+    const/4 v9, 0x0
+
+    aput-object v8, v6, v9
+
+    iget-object v8, p0, Lha/l;->w0:Landroid/widget/TextView;
+
+    const/4 v10, 0x1
+
+    aput-object v8, v6, v10
+
+    iget-object v8, p0, Lha/l;->D0:Landroid/widget/TextView;
+
+    const/4 v11, 0x2
+
+    aput-object v8, v6, v11
+
+    invoke-static {v3, v6}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->U(I[Landroid/widget/TextView;)V
+
+    float-to-int v3, v0
+
+    int-to-float v3, v3
+
+    mul-float/2addr v3, v5
+
+    float-to-int v3, v3
+
+    iget-object v6, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    const-string v12, "scaleDateView: timeTextSize="
+
+    invoke-direct {v8, v12}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v8, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v8, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v8, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v6, v0, v7}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    const/4 v0, 0x4
+
+    new-array v0, v0, [Landroid/widget/TextView;
+
+    iget-object v6, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->G0:Landroid/widget/TextView;
+
+    aput-object v6, v0, v9
+
+    iget-object v6, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->I0:Landroid/widget/TextView;
+
+    aput-object v6, v0, v10
+
+    iget-object v6, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->L0:Landroid/widget/TextView;
+
+    aput-object v6, v0, v11
+
+    iget-object v6, p0, Lcom/samsung/android/uniform/widget/clock/DigitalHorizontalClockView;->H0:Landroid/widget/TextView;
+
+    aput-object v6, v0, v4
+
+    invoke-static {v3, v0}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->U(I[Landroid/widget/TextView;)V
+
+    invoke-virtual {p0}, Lha/l;->E()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_197
+
+    mul-float/2addr v5, v1
+
+    float-to-int v0, v5
+
+    new-array v3, v10, [Landroid/widget/ImageView;
+
+    iget-object v4, p0, Lha/l;->C0:Landroid/widget/ImageView;
+
+    aput-object v4, v3, v9
+
+    invoke-static {v0, v3}, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->T(I[Landroid/widget/ImageView;)V
+
+    iget-object v3, p0, Lcom/samsung/android/uniform/widget/clock/AbsClockView;->c:Ljava/lang/String;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v5, "scaleDateView: imageSize="
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v3, v0, v7}, Lba/c;->i(Ljava/lang/String;Ljava/lang/String;Lba/b;)V
+
+    :cond_197
+    :goto_197
+    return-void
+.end method

@@ -1,0 +1,72 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Mist Slate & Cobalt fallback palette (used when Android 12+ dynamic color is unavailable)
+val MistPrimaryLight = Color(0xFF23528C)
+val MistOnPrimaryLight = Color(0xFFFFFFFF)
+val MistPrimaryContainerLight = Color(0xFFD6E4FF)
+val MistOnPrimaryContainerLight = Color(0xFF001B3E)
+
+val MistSecondaryLight = Color(0xFF535F70)
+val MistOnSecondaryLight = Color(0xFFFFFFFF)
+val MistSecondaryContainerLight = Color(0xFFD7E3F8)
+val MistOnSecondaryContainerLight = Color(0xFF101C2B)
+
+val MistTertiaryLight = Color(0xFF6B5778)
+val MistOnTertiaryLight = Color(0xFFFFFFFF)
+val MistTertiaryContainerLight = Color(0xFFF3DAFF)
+val MistOnTertiaryContainerLight = Color(0xFF251432)
+
+val MistErrorLight = Color(0xFF9C413C)
+val MistOnErrorLight = Color(0xFFFFFFFF)
+val MistErrorContainerLight = Color(0xFFFFDAD6)
+val MistOnErrorContainerLight = Color(0xFF410002)
+
+val MistBackgroundLight = Color(0xFFF7F9FC)
+val MistOnBackgroundLight = Color(0xFF181C22)
+val MistSurfaceLight = Color(0xFFF7F9FC)
+val MistOnSurfaceLight = Color(0xFF181C22)
+val MistSurfaceVariantLight = Color(0xFFDFE3EC)
+val MistOnSurfaceVariantLight = Color(0xFF434851)
+val MistOutlineLight = Color(0xFF737882)
+val MistOutlineVariantLight = Color(0xFFC3C7D0)
+val MistSurfaceContainerLowestLight = Color(0xFFFFFFFF)
+val MistSurfaceContainerLowLight = Color(0xFFF1F4F9)
+val MistSurfaceContainerLight = Color(0xFFEBEEF4)
+val MistSurfaceContainerHighLight = Color(0xFFE5E9F0)
+val MistSurfaceContainerHighestLight = Color(0xFFDFE3EA)
+
+val MistPrimaryDark = Color(0xFFA9C7FF)
+val MistOnPrimaryDark = Color(0xFF002F65)
+val MistPrimaryContainerDark = Color(0xFF00458D)
+val MistOnPrimaryContainerDark = Color(0xFFD6E4FF)
+
+val MistSecondaryDark = Color(0xFFBBC7DB)
+val MistOnSecondaryDark = Color(0xFF253140)
+val MistSecondaryContainerDark = Color(0xFF3C4858)
+val MistOnSecondaryContainerDark = Color(0xFFD7E3F8)
+
+val MistTertiaryDark = Color(0xFFD7BEE4)
+val MistOnTertiaryDark = Color(0xFF3B2948)
+val MistTertiaryContainerDark = Color(0xFF52405F)
+val MistOnTertiaryContainerDark = Color(0xFFF3DAFF)
+
+val MistErrorDark = Color(0xFFFFB4AB)
+val MistOnErrorDark = Color(0xFF690005)
+val MistErrorContainerDark = Color(0xFF7D2A26)
+val MistOnErrorContainerDark = Color(0xFFFFDAD6)
+
+val MistBackgroundDark = Color(0xFF101318)
+val MistOnBackgroundDark = Color(0xFFE1E2E9)
+val MistSurfaceDark = Color(0xFF101318)
+val MistOnSurfaceDark = Color(0xFFE1E2E9)
+val MistSurfaceVariantDark = Color(0xFF434851)
+val MistOnSurfaceVariantDark = Color(0xFFC3C7D0)
+val MistOutlineDark = Color(0xFF8D919A)
+val MistOutlineVariantDark = Color(0xFF434851)
+val MistSurfaceContainerLowestDark = Color(0xFF0B0E13)
+val MistSurfaceContainerLowDark = Color(0xFF181C22)
+val MistSurfaceContainerDark = Color(0xFF1C2026)
+val MistSurfaceContainerHighDark = Color(0xFF262A31)
+val MistSurfaceContainerHighestDark = Color(0xFF31353C)

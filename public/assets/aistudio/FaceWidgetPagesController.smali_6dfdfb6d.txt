@@ -1,0 +1,963 @@
+.class public final Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field public static final w:[Ljava/lang/String;
+
+.field public static final x:[I
+
+
+# instance fields
+.field public final a:Landroid/util/ArrayMap;
+
+.field public final b:Landroid/content/Context;
+
+.field public final c:Lcom/samsung/android/app/facewidget/FaceWidgetController;
+
+.field public final d:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardUpdateMonitor;
+
+.field public final e:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;
+
+.field public final f:Lcom/android/systemui/plugins/keyguardstatusview/PluginSystemUIWallpaperUtils;
+
+.field public final g:Lcom/samsung/android/app/facewidget/utils/FaceWidgetClockProvider;
+
+.field public final h:Lcom/samsung/android/app/facewidget/pages/calendar/FaceWidgetCalendarManager;
+
+.field public final i:Lcom/samsung/android/uniform/feature/RuneWrapper;
+
+.field public j:Lcom/samsung/android/app/facewidget/pages/d;
+
+.field public k:I
+
+.field public l:I
+
+.field public m:Z
+
+.field public final n:Ljava/util/HashSet;
+
+.field public o:Z
+
+.field public p:Ljava/lang/String;
+
+.field public final q:Ljava/text/SimpleDateFormat;
+
+.field public final r:Ljava/util/ArrayList;
+
+.field public final s:Lr5/a;
+
+.field public final t:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardUpdateMonitorCallback;
+
+.field public final u:Lcom/samsung/android/app/facewidget/manager/q;
+
+.field public final v:Lcom/android/systemui/plugins/keyguardstatusview/PluginSystemUIWidgetCallback;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 4
+
+    const-string v0, "servicebox_calendar"
+
+    const-string v1, "servicebox_alarm"
+
+    const-string v2, "servicebox_clock"
+
+    const-string v3, "servicebox_music"
+
+    filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->w:[Ljava/lang/String;
+
+    const/4 v0, 0x4
+
+    new-array v0, v0, [I
+
+    fill-array-data v0, :array_18
+
+    sput-object v0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->x:[I
+
+    return-void
+
+    nop
+
+    :array_18
+    .array-data 4
+        0x7f0d0105
+        0x7f0d0110
+        0x7f0d0121
+        0x7f0d00ff
+    .end array-data
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Lcom/samsung/android/app/facewidget/FaceWidgetController;Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardUpdateMonitor;Lcom/android/systemui/plugins/keyguardstatusview/PluginSystemUIWallpaperUtils;Lcom/samsung/android/app/facewidget/utils/FaceWidgetClockProvider;Lcom/samsung/android/app/facewidget/plugin/PluginLockStarManager;Lcom/samsung/android/app/facewidget/pages/calendar/FaceWidgetCalendarManager;Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;Lcom/samsung/android/uniform/feature/RuneWrapper;)V
+    .registers 13
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance p7, Landroid/util/ArrayMap;
+
+    invoke-direct {p7}, Landroid/util/ArrayMap;-><init>()V
+
+    iput-object p7, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    sget-object p7, Lcom/samsung/android/app/facewidget/pages/d;->EXPAND:Lcom/samsung/android/app/facewidget/pages/d;
+
+    iput-object p7, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->j:Lcom/samsung/android/app/facewidget/pages/d;
+
+    sget p7, Lcom/samsung/android/app/facewidget/common/b;->a:I
+
+    const/4 p7, 0x0
+
+    iput p7, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->l:I
+
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->n:Ljava/util/HashSet;
+
+    iput-boolean p7, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->o:Z
+
+    new-instance v0, Ljava/text/SimpleDateFormat;
+
+    const-string v1, "MM-dd HH:mm:ss.SSS"
+
+    invoke-direct {v0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->q:Ljava/text/SimpleDateFormat;
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->r:Ljava/util/ArrayList;
+
+    new-instance v0, Lr5/a;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1, p0}, Lr5/a;-><init>(ILjava/lang/Object;)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->s:Lr5/a;
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController$1;
+
+    invoke-direct {v0, p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController$1;-><init>(Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->t:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardUpdateMonitorCallback;
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/manager/q;
+
+    invoke-direct {v0, v1, p0}, Lcom/samsung/android/app/facewidget/manager/q;-><init>(ILjava/lang/Object;)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->u:Lcom/samsung/android/app/facewidget/manager/q;
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController$3;
+
+    invoke-direct {v0, p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController$3;-><init>(Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->v:Lcom/android/systemui/plugins/keyguardstatusview/PluginSystemUIWidgetCallback;
+
+    iput-object p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->b:Landroid/content/Context;
+
+    iput-object p2, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->c:Lcom/samsung/android/app/facewidget/FaceWidgetController;
+
+    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    iget p1, p1, Landroid/content/res/Configuration;->orientation:I
+
+    iput p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->k:I
+
+    iput-object p3, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->e:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;
+
+    iput-object p5, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->f:Lcom/android/systemui/plugins/keyguardstatusview/PluginSystemUIWallpaperUtils;
+
+    iput-object p6, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->g:Lcom/samsung/android/app/facewidget/utils/FaceWidgetClockProvider;
+
+    iput-object p8, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->h:Lcom/samsung/android/app/facewidget/pages/calendar/FaceWidgetCalendarManager;
+
+    iput-object p4, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->d:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardUpdateMonitor;
+
+    iput-object p10, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->i:Lcom/samsung/android/uniform/feature/RuneWrapper;
+
+    const-string p1, "top"
+
+    iput-object p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->p:Ljava/lang/String;
+
+    if-eqz p3, :cond_73
+
+    invoke-interface {p3, p1}, Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;->isWhiteKeyguardWallpaper(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_73
+
+    move p1, v1
+
+    goto :goto_74
+
+    :cond_73
+    move p1, p7
+
+    :goto_74
+    iput-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->m:Z
+
+    move p1, p7
+
+    :goto_77
+    const/4 p2, 0x4
+
+    if-ge p1, p2, :cond_91
+
+    sget-object p2, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->w:[Ljava/lang/String;
+
+    aget-object p2, p2, p1
+
+    new-instance p3, Lcom/samsung/android/app/facewidget/pages/b;
+
+    sget-object p4, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->x:[I
+
+    aget p4, p4, p1
+
+    iget-object p5, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->b:Landroid/content/Context;
+
+    invoke-direct {p3, p5, p2, p4}, Lcom/samsung/android/app/facewidget/pages/b;-><init>(Landroid/content/Context;Ljava/lang/String;I)V
+
+    iget-object p4, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {p4, p2, p3}, Landroid/util/ArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    add-int/lit8 p1, p1, 0x1
+
+    goto :goto_77
+
+    :cond_91
+    invoke-virtual {p9}, Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;->f()[Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string p3, "FaceWidgetPagesController"
+
+    const-string p4, "initExternalPages "
+
+    invoke-static {p3, p4}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    if-nez p1, :cond_9f
+
+    goto :goto_cc
+
+    :cond_9f
+    array-length p3, p1
+
+    move p4, p7
+
+    :goto_a1
+    if-ge p4, p3, :cond_cc
+
+    aget-object p5, p1, p4
+
+    iget-object p6, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {p6, p5}, Landroid/util/ArrayMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result p6
+
+    if-nez p6, :cond_c9
+
+    const-string p6, "#"
+
+    invoke-virtual {p5, p6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p8
+
+    if-eqz p8, :cond_c9
+
+    invoke-virtual {p5, p6}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p6
+
+    new-instance p8, Lcom/samsung/android/app/facewidget/pages/remoteview/d;
+
+    aget-object p9, p6, p7
+
+    aget-object p6, p6, v1
+
+    iget-object p10, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->b:Landroid/content/Context;
+
+    invoke-direct {p8, p10, p9, p6}, Lcom/samsung/android/app/facewidget/pages/remoteview/d;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object p6, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {p6, p5, p8}, Landroid/util/ArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_c9
+    add-int/lit8 p4, p4, 0x1
+
+    goto :goto_a1
+
+    :cond_cc
+    :goto_cc
+    const-string p1, "FaceWidgetPagesController.#initOrientation"
+
+    invoke-static {p1}, Landroid/os/Trace;->beginSection(Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {p1}, Landroid/util/ArrayMap;->values()Ljava/util/Collection;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Ljava/util/Collection;->stream()Ljava/util/stream/Stream;
+
+    move-result-object p1
+
+    new-instance p3, Lcom/samsung/android/app/facewidget/pages/e;
+
+    const/4 p4, 0x5
+
+    invoke-direct {p3, p4}, Lcom/samsung/android/app/facewidget/pages/e;-><init>(I)V
+
+    invoke-interface {p1, p3}, Ljava/util/stream/Stream;->flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+
+    move-result-object p1
+
+    new-instance p3, Lcom/samsung/android/app/facewidget/pages/g;
+
+    const/4 p4, 0x6
+
+    invoke-direct {p3, p4}, Lcom/samsung/android/app/facewidget/pages/g;-><init>(I)V
+
+    invoke-interface {p1, p3}, Ljava/util/stream/Stream;->filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+
+    move-result-object p1
+
+    new-instance p3, Ly5/l;
+
+    invoke-direct {p3, p2, p0}, Ly5/l;-><init>(ILjava/lang/Object;)V
+
+    invoke-interface {p1, p3}, Ljava/util/stream/Stream;->filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+
+    move-result-object p1
+
+    new-instance p2, Lcom/samsung/android/app/facewidget/pages/i;
+
+    invoke-direct {p2, p0, p7}, Lcom/samsung/android/app/facewidget/pages/i;-><init>(Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;I)V
+
+    invoke-interface {p1, p2}, Ljava/util/stream/Stream;->forEach(Ljava/util/function/Consumer;)V
+
+    invoke-static {}, Landroid/os/Trace;->endSection()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/lang/String;)V
+    .registers 6
+
+    const-string v0, "FaceWidgetPagesController"
+
+    invoke-static {v0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    new-instance v0, Ljava/util/Date;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-direct {v0, v1, v2}, Ljava/util/Date;-><init>(J)V
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->r:Ljava/util/ArrayList;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v3, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->q:Ljava/text/SimpleDateFormat;
+
+    invoke-virtual {v3, v0}, Ljava/text/DateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, " "
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result p1
+
+    const/16 v0, 0x12c
+
+    if-le p1, v0, :cond_39
+
+    const/4 p1, 0x0
+
+    invoke-virtual {v1, p1}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    :cond_39
+    return-void
+.end method
+
+.method public final b(Lcom/samsung/android/app/facewidget/pages/e;Ljava/util/function/Consumer;)V
+    .registers 5
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {v0}, Landroid/util/ArrayMap;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->stream()Ljava/util/stream/Stream;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/stream/Stream;->map(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+
+    move-result-object p1
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/g;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/app/facewidget/pages/g;-><init>(I)V
+
+    invoke-interface {p1, v0}, Ljava/util/stream/Stream;->filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+
+    move-result-object p1
+
+    invoke-interface {p1, p2}, Ljava/util/stream/Stream;->forEach(Ljava/util/function/Consumer;)V
+
+    return-void
+.end method
+
+.method public final c(Ljava/util/function/Consumer;)V
+    .registers 5
+
+    :try_start_0
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {v0}, Landroid/util/ArrayMap;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->stream()Ljava/util/stream/Stream;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/pages/e;
+
+    const/4 v2, 0x4
+
+    invoke-direct {v1, v2}, Lcom/samsung/android/app/facewidget/pages/e;-><init>(I)V
+
+    invoke-interface {v0, v1}, Ljava/util/stream/Stream;->flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/pages/g;
+
+    const/4 v2, 0x3
+
+    invoke-direct {v1, v2}, Lcom/samsung/android/app/facewidget/pages/g;-><init>(I)V
+
+    invoke-interface {v0, v1}, Ljava/util/stream/Stream;->filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/stream/Stream;->forEach(Ljava/util/function/Consumer;)V
+    :try_end_21
+    .catch Ljava/util/ConcurrentModificationException; {:try_start_0 .. :try_end_21} :catch_22
+
+    goto :goto_27
+
+    :catch_22
+    const-string p1, "ConcurrentModificationException()"
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a(Ljava/lang/String;)V
+
+    :goto_27
+    return-void
+.end method
+
+.method public final d(Lcom/samsung/android/app/facewidget/pages/c;Ljava/lang/String;)Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;
+    .registers 6
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {v0, p2}, Landroid/util/ArrayMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_a
+
+    return-object v2
+
+    :cond_a
+    invoke-virtual {v0, p2}, Landroid/util/ArrayMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Lcom/samsung/android/app/facewidget/pages/b;
+
+    if-eqz p2, :cond_20
+
+    invoke-virtual {p2}, Lcom/samsung/android/app/facewidget/pages/b;->f()Z
+
+    move-result v0
+
+    if-nez v0, :cond_19
+
+    goto :goto_20
+
+    :cond_19
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->j:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {p2, p1, v0}, Lcom/samsung/android/app/facewidget/pages/b;->d(Lcom/samsung/android/app/facewidget/pages/c;Lcom/samsung/android/app/facewidget/pages/d;)Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_20
+    :goto_20
+    return-object v2
+.end method
+
+.method public final e(Ljava/lang/String;)Landroid/graphics/Rect;
+    .registers 4
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {v0, p1}, Landroid/util/ArrayMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/samsung/android/app/facewidget/pages/b;
+
+    if-nez p1, :cond_c
+
+    const/4 p1, 0x0
+
+    return-object p1
+
+    :cond_c
+    sget-object v0, Lcom/samsung/android/app/facewidget/pages/c;->LOCKSCREEN:Lcom/samsung/android/app/facewidget/pages/c;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->j:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {p1, v0, v1}, Lcom/samsung/android/app/facewidget/pages/b;->d(Lcom/samsung/android/app/facewidget/pages/c;Lcom/samsung/android/app/facewidget/pages/d;)Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->getContentsViewPosition()Landroid/graphics/Rect;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final f(Z)V
+    .registers 4
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "onFolderStateChanged() isFolderOpened = "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a(Ljava/lang/String;)V
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "FaceWidgetPagesController.#onFolderStateChanged "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/os/Trace;->beginSection(Ljava/lang/String;)V
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/d;
+
+    const/4 v1, 0x4
+
+    invoke-direct {v0, v1, p1}, Lcom/samsung/android/app/facewidget/d;-><init>(IZ)V
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->c(Ljava/util/function/Consumer;)V
+
+    invoke-static {}, Landroid/os/Trace;->endSection()V
+
+    return-void
+.end method
+
+.method public final g(Lcom/samsung/android/app/facewidget/e;)V
+    .registers 4
+
+    const/4 v0, 0x0
+
+    new-array v1, v0, [Ljava/lang/Object;
+
+    invoke-virtual {p0, p1, v0, v1}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->h(Lcom/samsung/android/app/facewidget/e;Z[Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public final varargs h(Lcom/samsung/android/app/facewidget/e;Z[Ljava/lang/Object;)V
+    .registers 6
+
+    if-nez p2, :cond_31
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->j:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v1, Lcom/samsung/android/app/facewidget/pages/d;->LOCK_AMBIENT:Lcom/samsung/android/app/facewidget/pages/d;
+
+    if-ne v0, v1, :cond_d
+
+    const/4 v0, 0x1
+
+    goto :goto_e
+
+    :cond_d
+    const/4 v0, 0x0
+
+    :goto_e
+    if-nez v0, :cond_31
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->d:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardUpdateMonitor;
+
+    if-eqz v0, :cond_31
+
+    invoke-interface {v0}, Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardUpdateMonitor;->isKeyguardVisible()Z
+
+    move-result v0
+
+    if-nez v0, :cond_31
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string p3, "refreshViews() pending reason = "
+
+    invoke-direct {p2, p3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a(Ljava/lang/String;)V
+
+    iget-object p2, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->n:Ljava/util/HashSet;
+
+    invoke-virtual {p2, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    return-void
+
+    :cond_31
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "refreshViews() reason = "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", force = "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a(Ljava/lang/String;)V
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v0, "FaceWidgetPagesController.#refreshViews "
+
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p2}, Landroid/os/Trace;->beginSection(Ljava/lang/String;)V
+
+    new-instance p2, Ly5/y;
+
+    const/4 v0, 0x4
+
+    invoke-direct {p2, p1, v0, p3}, Ly5/y;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
+
+    invoke-virtual {p0, p2}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->c(Ljava/util/function/Consumer;)V
+
+    invoke-static {}, Landroid/os/Trace;->endSection()V
+
+    return-void
+.end method
+
+.method public final i(F)V
+    .registers 4
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "FaceWidgetPagesController.#setDarkAmount "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/os/Trace;->beginSection(Ljava/lang/String;)V
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/e;
+
+    const/4 v1, 0x2
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/app/facewidget/pages/e;-><init>(I)V
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/pages/f;
+
+    invoke-direct {v1, p1}, Lcom/samsung/android/app/facewidget/pages/f;-><init>(F)V
+
+    invoke-virtual {p0, v0, v1}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->b(Lcom/samsung/android/app/facewidget/pages/e;Ljava/util/function/Consumer;)V
+
+    invoke-static {}, Landroid/os/Trace;->endSection()V
+
+    return-void
+.end method
+
+.method public final j(Lcom/samsung/android/app/facewidget/pages/d;Lcom/samsung/android/app/facewidget/pages/c;ZLf5/g;)Z
+    .registers 8
+
+    sget-object v0, Lcom/samsung/android/app/facewidget/pages/c;->LOCKSCREEN:Lcom/samsung/android/app/facewidget/pages/c;
+
+    const-string v1, ", forceUpdate = "
+
+    if-ne p2, v0, :cond_2e
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v2, "setPageState() pageState = "
+
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->j:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, " -> "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a(Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->j:Lcom/samsung/android/app/facewidget/pages/d;
+
+    if-eq v0, p1, :cond_45
+
+    iput-object p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->j:Lcom/samsung/android/app/facewidget/pages/d;
+
+    goto :goto_45
+
+    :cond_2e
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v2, "setPageState() FULLSCREEN pageState = "
+
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a(Ljava/lang/String;)V
+
+    :cond_45
+    :goto_45
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "FaceWidgetPagesController.#setPageState "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/os/Trace;->beginSection(Ljava/lang/String;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->a:Landroid/util/ArrayMap;
+
+    invoke-virtual {v0}, Landroid/util/ArrayMap;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->stream()Ljava/util/stream/Stream;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/pages/h;
+
+    invoke-direct {v1, p0, p2}, Lcom/samsung/android/app/facewidget/pages/h;-><init>(Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;Lcom/samsung/android/app/facewidget/pages/c;)V
+
+    invoke-interface {v0, v1}, Ljava/util/stream/Stream;->map(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+
+    move-result-object p2
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/g;
+
+    const/4 v1, 0x4
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/app/facewidget/pages/g;-><init>(I)V
+
+    invoke-interface {p2, v0}, Ljava/util/stream/Stream;->filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+
+    move-result-object p2
+
+    invoke-static {p4}, Ljava/util/Optional;->ofNullable(Ljava/lang/Object;)Ljava/util/Optional;
+
+    move-result-object p4
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/g;
+
+    const/4 v1, 0x5
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/app/facewidget/pages/g;-><init>(I)V
+
+    invoke-virtual {p4, v0}, Ljava/util/Optional;->orElse(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p4
+
+    check-cast p4, Ljava/util/function/Predicate;
+
+    invoke-interface {p2, p4}, Ljava/util/stream/Stream;->filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+
+    move-result-object p2
+
+    invoke-static {}, Ljava/util/stream/Collectors;->toSet()Ljava/util/stream/Collector;
+
+    move-result-object p4
+
+    invoke-interface {p2, p4}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Ljava/util/Set;
+
+    new-instance p4, Lcom/samsung/watchface/view/transform/e;
+
+    const/4 v0, 0x2
+
+    invoke-direct {p4, p1, p3, v0}, Lcom/samsung/watchface/view/transform/e;-><init>(Ljava/lang/Object;ZI)V
+
+    invoke-interface {p2, p4}, Ljava/lang/Iterable;->forEach(Ljava/util/function/Consumer;)V
+
+    invoke-static {}, Landroid/os/Trace;->endSection()V
+
+    invoke-interface {p2}, Ljava/util/Set;->isEmpty()Z
+
+    move-result p1
+
+    xor-int/lit8 p1, p1, 0x1
+
+    return p1
+.end method
+
+.method public final k(Z)V
+    .registers 5
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "FaceWidgetPagesController.#setShouldControlScreenOff "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/os/Trace;->beginSection(Ljava/lang/String;)V
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/e;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lcom/samsung/android/app/facewidget/pages/e;-><init>(I)V
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/d;
+
+    const/4 v2, 0x1
+
+    invoke-direct {v1, v2, p1}, Lcom/samsung/android/app/facewidget/d;-><init>(IZ)V
+
+    invoke-virtual {p0, v0, v1}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPagesController;->b(Lcom/samsung/android/app/facewidget/pages/e;Ljava/util/function/Consumer;)V
+
+    invoke-static {}, Landroid/os/Trace;->endSection()V
+
+    return-void
+.end method

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneRefined</string>
+    <string name="xposed_description">One UI but refined like iOS</string>
+
+    <!-- Status card -->
+    <string name="status_checking_title">Checking…</string>
+    <string name="status_active_title">Working</string>
+    <string name="status_active_env_format">%1$s ● %2$s</string>
+    <string name="status_active_unknown">Unable to read root and Xposed info</string>
+    <string name="status_root_unknown">Root</string>
+    <string name="status_xposed_unknown">Unknown Xposed</string>
+    <string name="status_needs_setup_title">Setup needed</string>
+    <string name="status_needs_root_body">Please try to grant root permission in the Root manager</string>
+    <string name="status_needs_xposed_body">Please try to enable this module in the Xposed manager</string>
+    <string name="status_inactive_title">Not working</string>
+    <string name="status_inactive_body">Please try to grant root permission in the Root manager and enable this module in the Xposed manager</string>
+    <string name="status_recheck_button">Recheck</string>
+    <string name="status_recheck_active_toast">Module is working.</string>
+    <string name="status_recheck_needs_root_toast">Root permission not granted.</string>
+    <string name="status_recheck_needs_xposed_toast">Module is not enabled in the Xposed manager.</string>
+    <string name="status_recheck_inactive_toast">No root permission and module is not enabled in Xposed.</string>
+    <string name="cd_status_icon">Module status icon</string>
+
+    <!-- Control cards -->
+    <string name="section_active_hooks">Settings</string>
+    <string name="clock_title">Lock screen clock</string>
+    <string name="clock_toggle_cd">Toggle lock screen clock blur</string>
+    <string name="clock_opacity_label">Opacity</string>
+    <string name="clock_opacity_value">%1$d%%</string>
+    <string name="clock_opacity_slider_cd">Lock screen clock blur opacity slider</string>
+    <string name="cd_clock_icon">Clock icon</string>
+    <string name="clock_layout_label">Style</string>
+    <string name="clock_layout_time_top">Default</string>
+    <string name="clock_layout_date_top">iOS</string>
+
+    <string name="widget_title">Lock screen widgets</string>
+    <string name="widget_toggle_cd">Toggle lock screen widgets blur</string>
+    <string name="widget_opacity_slider_cd">Lock screen widgets blur opacity slider</string>
+    <string name="cd_widget_icon">Lock screen widgets icon</string>
+
+    <string name="music_title">Music player</string>
+    <string name="music_toggle_cd">Toggle music player blur</string>
+    <string name="music_opacity_slider_cd">Music player blur opacity slider</string>
+    <string name="cd_music_icon">Music player icon</string>
+
+    <string name="notification_title">Notifications</string>
+    <string name="notification_toggle_cd">Toggle notification blur</string>
+    <string name="notification_opacity_slider_cd">Notification blur opacity slider</string>
+    <string name="cd_notification_icon">Notifications icon</string>
+    <string name="lock_notif_stack_title">Notification stack</string>
+    <string name="lock_notif_stack_toggle_cd">Toggle lock screen notification stack</string>
+    <string name="cd_lock_notif_stack_icon">Notification stack icon</string>
+
+    <string name="shortcut_title">Left, right shortcuts</string>
+    <string name="shortcut_toggle_cd">Toggle left and right shortcuts blur</string>
+    <string name="shortcut_opacity_slider_cd">Shortcut blur opacity slider</string>
+    <string name="cd_shortcut_icon">Shortcuts icon</string>
+
+    <!-- Navigation tabs -->
+    <string name="tab_lock_screen">Lock screen</string>
+    <string name="tab_home_screen">Home screen</string>
+
+    <!-- Home screen control cards -->
+    <string name="section_home_hooks">Settings</string>
+    <string name="home_dock_title">Dock bar</string>
+    <string name="home_dock_toggle_cd">Toggle home dock blur</string>
+    <string name="home_dock_opacity_slider_cd">Home dock blur opacity slider</string>
+    <string name="cd_home_dock_icon">Dock bar icon</string>
+
+    <string name="home_widget_title">Home screen widgets</string>
+    <string name="home_widget_toggle_cd">Toggle home screen widget blur</string>
+    <string name="home_widget_opacity_slider_cd">Home screen widget blur opacity slider</string>
+    <string name="cd_home_widget_icon">Home screen widgets icon</string>
+    <string name="home_widget_unblur_title">Un-blur apps widgets</string>
+    <string name="home_widget_unblur_none">None excluded</string>
+    <string name="home_widget_unblur_count">%1$d app(s) excluded</string>
+    <string name="home_widget_unblur_sheet_title">Un-blur apps widgets</string>
+    <string name="home_widget_unblur_search_hint">Search apps…</string>
+    <string name="home_widget_unblur_empty">No widget apps found</string>
+    <string name="home_widget_unblur_clear">Clear</string>
+    <string name="action_done">Done</string>
+
+    <string name="home_search_pill_title">Search button</string>
+    <string name="home_search_pill_toggle_cd">Toggle search button page indicator</string>
+    <string name="home_search_pill_opacity_slider_cd">Search button blur opacity slider</string>
+    <string name="cd_home_search_pill_icon">Search button icon</string>
+
+    <string name="home_widget_labels_title">Show widget labels below</string>
+    <string name="home_widget_labels_toggle_cd">Toggle widget labels below</string>
+    <string name="cd_home_widget_labels_icon">Widget labels icon</string>
+
+    <string name="home_dark_icons_title">Icon</string>
+    <string name="home_icon_toggle_cd">Toggle app icon style</string>
+    <string name="home_icon_style_label">Style</string>
+    <string name="home_icon_style_light">Light</string>
+    <string name="home_icon_style_dark">Dark</string>
+    <string name="cd_home_dark_icons_icon">App icon style</string>
+
+    <string name="home_folder_blur_title">Folder</string>
+    <string name="home_folder_blur_toggle_cd">Toggle folder blur</string>
+    <string name="home_folder_opacity_slider_cd">Folder blur opacity slider</string>
+    <string name="cd_home_folder_blur_icon">Folder icon</string>
+
+    <string name="home_recents_stack_title">Recents stack</string>
+    <string name="home_recents_stack_toggle_cd">Toggle Recents stack</string>
+    <string name="cd_home_recents_stack_icon">Recents stack icon</string>
+
+    <!-- Pending changes apply queue -->
+    <string name="pending_changes_count">%1$d change(s)</string>
+    <string name="action_apply">Apply</string>
+    <string name="toolbar_restart_cd">Restart options</string>
+    <string name="action_restart_launcher">Restart launcher</string>
+    <string name="action_restart_systemui">Restart SystemUI</string>
+    <string name="restart_systemui_success">Restarting SystemUI…</string>
+    <string name="apply_home_success">Force-stopped One UI Home.</string>
+    <string name="apply_both_success">Force-stopped One UI Home and restarting SystemUI…</string>
+    <string name="apply_changes_failed">Unable to apply changes. Please check root permission.</string>
+</resources>

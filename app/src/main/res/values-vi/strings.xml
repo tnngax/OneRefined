@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneRefined</string>
+    <string name="xposed_description">One UI nhưng tinh tế như iOS</string>
+
+    <!-- Status card -->
+    <string name="status_checking_title">Đang kiểm tra…</string>
+    <string name="status_active_title">Đang hoạt động</string>
+    <string name="status_active_env_format">%1$s ● %2$s</string>
+    <string name="status_active_unknown">Không thể đọc thông tin root và Xposed</string>
+    <string name="status_root_unknown">Root</string>
+    <string name="status_xposed_unknown">Chưa rõ Xposed</string>
+    <string name="status_needs_setup_title">Cần thiết lập</string>
+    <string name="status_needs_root_body">Hãy thử cấp quyền root trong trình quản lý Root</string>
+    <string name="status_needs_xposed_body">Hãy thử bật module này trong trình quản lý Xposed</string>
+    <string name="status_inactive_title">Chưa hoạt động</string>
+    <string name="status_inactive_body">Hãy thử cấp quyền root trong trình quản lý Root và bật module này trong trình quản lý Xposed</string>
+    <string name="status_recheck_button">Kiểm tra lại</string>
+    <string name="status_recheck_active_toast">Module đang hoạt động.</string>
+    <string name="status_recheck_needs_root_toast">Chưa có quyền root.</string>
+    <string name="status_recheck_needs_xposed_toast">Chưa bật module trong trình quản lý Xposed.</string>
+    <string name="status_recheck_inactive_toast">Chưa có quyền root và chưa bật module Xposed.</string>
+    <string name="cd_status_icon">Biểu tượng trạng thái module</string>
+
+    <!-- Control cards -->
+    <string name="section_active_hooks">Cài đặt</string>
+    <string name="clock_title">Đồng hồ màn hình khóa</string>
+    <string name="clock_toggle_cd">Bật hoặc tắt nền mờ đồng hồ</string>
+    <string name="clock_opacity_label">Độ trong suốt</string>
+    <string name="clock_opacity_value">%1$d%%</string>
+    <string name="clock_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ đồng hồ</string>
+    <string name="cd_clock_icon">Biểu tượng đồng hồ</string>
+    <string name="clock_layout_label">Phong cách</string>
+    <string name="clock_layout_time_top">Mặc định</string>
+    <string name="clock_layout_date_top">iOS</string>
+
+    <string name="widget_title">Widget màn hình khoá</string>
+    <string name="widget_toggle_cd">Bật hoặc tắt nền mờ widget màn hình khoá</string>
+    <string name="widget_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ widget màn hình khoá</string>
+    <string name="cd_widget_icon">Biểu tượng widget màn hình khoá</string>
+
+    <string name="music_title">Trình phát nhạc</string>
+    <string name="music_toggle_cd">Bật hoặc tắt nền mờ trình phát nhạc</string>
+    <string name="music_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ trình phát nhạc</string>
+    <string name="cd_music_icon">Biểu tượng trình phát nhạc</string>
+
+    <string name="notification_title">Thông báo</string>
+    <string name="notification_toggle_cd">Bật hoặc tắt nền mờ thông báo</string>
+    <string name="notification_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ thông báo</string>
+    <string name="cd_notification_icon">Biểu tượng thông báo</string>
+    <string name="lock_notif_stack_title">Thông báo dạng Stack</string>
+    <string name="lock_notif_stack_toggle_cd">Bật hoặc tắt thông báo dạng Stack màn hình khoá</string>
+    <string name="cd_lock_notif_stack_icon">Biểu tượng thông báo dạng Stack</string>
+
+    <string name="shortcut_title">Phím tắt trái, phải</string>
+    <string name="shortcut_toggle_cd">Bật hoặc tắt nền mờ phím tắt trái và phải</string>
+    <string name="shortcut_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ phím tắt</string>
+    <string name="cd_shortcut_icon">Biểu tượng phím tắt</string>
+
+    <!-- Navigation tabs -->
+    <string name="tab_lock_screen">Màn hình khoá</string>
+    <string name="tab_home_screen">Màn hình chờ</string>
+
+    <!-- Home screen control cards -->
+    <string name="section_home_hooks">Cài đặt</string>
+    <string name="home_dock_title">Thanh dock</string>
+    <string name="home_dock_toggle_cd">Bật hoặc tắt nền mờ thanh dock</string>
+    <string name="home_dock_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ thanh dock</string>
+    <string name="cd_home_dock_icon">Biểu tượng thanh dock</string>
+
+    <string name="home_widget_title">Widget màn hình chính</string>
+    <string name="home_widget_toggle_cd">Bật hoặc tắt nền mờ widget màn hình chính</string>
+    <string name="home_widget_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ widget màn hình chính</string>
+    <string name="cd_home_widget_icon">Biểu tượng widget màn hình chính</string>
+    <string name="home_widget_unblur_title">Widget ứng dụng không làm mờ</string>
+    <string name="home_widget_unblur_none">Chưa chọn ứng dụng nào</string>
+    <string name="home_widget_unblur_count">Đã loại trừ %1$d ứng dụng</string>
+    <string name="home_widget_unblur_sheet_title">Widget ứng dụng không làm mờ</string>
+    <string name="home_widget_unblur_search_hint">Tìm ứng dụng…</string>
+    <string name="home_widget_unblur_empty">Không tìm thấy ứng dụng có widget</string>
+    <string name="home_widget_unblur_clear">Xoá</string>
+    <string name="action_done">Xong</string>
+
+    <string name="home_search_pill_title">Nút tìm kiếm</string>
+    <string name="home_search_pill_toggle_cd">Bật hoặc tắt nút tìm kiếm kiêm chỉ báo trang</string>
+    <string name="home_search_pill_opacity_slider_cd">Thanh chỉnh độ trong suốt nút tìm kiếm</string>
+    <string name="cd_home_search_pill_icon">Biểu tượng nút tìm kiếm</string>
+
+    <string name="home_widget_labels_title">Hiện tên widget ở phía dưới</string>
+    <string name="home_widget_labels_toggle_cd">Bật hoặc tắt hiện tên widget ở phía dưới</string>
+    <string name="cd_home_widget_labels_icon">Biểu tượng tên widget</string>
+
+    <string name="home_dark_icons_title">Icon</string>
+    <string name="home_icon_toggle_cd">Bật hoặc tắt kiểu icon ứng dụng</string>
+    <string name="home_icon_style_label">Phong cách</string>
+    <string name="home_icon_style_light">Sáng</string>
+    <string name="home_icon_style_dark">Tối</string>
+    <string name="cd_home_dark_icons_icon">Kiểu icon ứng dụng</string>
+
+    <string name="home_folder_blur_title">Thư mục</string>
+    <string name="home_folder_blur_toggle_cd">Bật hoặc tắt nền mờ thư mục</string>
+    <string name="home_folder_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ thư mục</string>
+    <string name="cd_home_folder_blur_icon">Biểu tượng thư mục</string>
+
+    <string name="home_recents_stack_title">Gần đây dạng Stack</string>
+    <string name="home_recents_stack_toggle_cd">Bật hoặc tắt gần đây dạng Stack</string>
+    <string name="cd_home_recents_stack_icon">Biểu tượng gần đây dạng Stack</string>
+
+    <!-- Pending changes apply queue -->
+    <string name="pending_changes_count">%1$d thay đổi</string>
+    <string name="action_apply">Áp dụng</string>
+    <string name="toolbar_restart_cd">Tuỳ chọn khởi động lại</string>
+    <string name="action_restart_launcher">Khởi động lại launcher</string>
+    <string name="action_restart_systemui">Khởi động lại SystemUI</string>
+    <string name="restart_systemui_success">Đang khởi động lại SystemUI…</string>
+    <string name="apply_home_success">Đã buộc dừng One UI Home.</string>
+    <string name="apply_both_success">Đã buộc dừng One UI Home và đang khởi động lại SystemUI…</string>
+    <string name="apply_changes_failed">Không thể áp dụng thay đổi. Hãy kiểm tra quyền root.</string>
+</resources>

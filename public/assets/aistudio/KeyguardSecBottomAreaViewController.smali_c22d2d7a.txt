@@ -1,0 +1,3312 @@
+# classes2.dex
+
+.class public final Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;
+.super Lcom/android/systemui/statusbar/phone/KeyguardBottomAreaViewController;
+.source "qb/113247750 575931bea4bd6cc4af888c0196ae7774f8983bc2e39060f27240decb77249288"
+
+
+# static fields
+.field public static final APPEAR_ANIM_DURATION:J
+
+.field public static final KEY_HELP_TEXT_BOTTOM:Ljava/lang/String;
+
+.field public static final KEY_HELP_TEXT_HEIGHT:Ljava/lang/String;
+
+.field public static final KEY_HELP_TEXT_VISIBILITY:Ljava/lang/String;
+
+
+# instance fields
+.field public final activityStarter:Lcom/android/systemui/plugins/ActivityStarter;
+
+.field public final bottomDozeArea$delegate:Lkotlin/Lazy;
+
+.field public final broadcastDispatcher:Lcom/android/systemui/broadcast/BroadcastDispatcher;
+
+.field public final cameraLauncher:Lcom/android/systemui/shade/CameraLauncher;
+
+.field public final centralSurfaces:Lcom/android/systemui/statusbar/phone/CentralSurfaces;
+
+.field public helpTextAnimSet:Landroid/animation/AnimatorSet;
+
+.field public final indicationArea$delegate:Lkotlin/Lazy;
+
+.field public final indicationText$delegate:Lkotlin/Lazy;
+
+.field public isAllShortcutDisabled:Z
+
+.field public isDozing:Z
+
+.field public isIndicationUpdatable:Z
+
+.field public isSecure:Z
+
+.field public isUserSetupComplete:Z
+
+.field public isUserUnlocked:Z
+
+.field public final isUsimTextAreaShowing:Z
+
+.field public final keyguardInteractor:Lcom/android/systemui/keyguard/domain/interactor/KeyguardInteractor;
+
+.field public final keyguardStateController:Lcom/android/systemui/statusbar/policy/KeyguardStateController;
+
+.field public final keyguardUpdateMonitor:Lcom/android/keyguard/KeyguardUpdateMonitor;
+
+.field public final keyguardUpdateMonitorCallbackForShortcuts:Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
+
+.field public final leftShortcutArea$delegate:Lkotlin/Lazy;
+
+.field public final leftView$delegate:Lkotlin/Lazy;
+
+.field public final mDevicePolicyReceiver:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mDevicePolicyReceiver$1;
+
+.field public mEasyMode:Z
+
+.field public final mInterpolator:Landroid/view/animation/PathInterpolator;
+
+.field public mPermDisableState:Z
+
+.field public mSavingMode:Z
+
+.field public final mShortcutCallback:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mShortcutCallback$1;
+
+.field public final mWakefulnessObserver:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mWakefulnessObserver$1;
+
+.field public final quickAffordanceInteractor:Lcom/android/systemui/keyguard/domain/interactor/KeyguardQuickAffordanceInteractor;
+
+.field public final quickSettingsController:Lcom/android/systemui/shade/QuickSettingsController;
+
+.field public final rightShortcutArea$delegate:Lkotlin/Lazy;
+
+.field public final rightView$delegate:Lkotlin/Lazy;
+
+.field public final settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+
+.field public final shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+.field public final shortcutManagerCallback:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$shortcutManagerCallback$1;
+
+.field public final wakefulnessLifecycle:Lcom/android/systemui/keyguard/WakefulnessLifecycle;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 2
+
+    .line 1
+    new-instance v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$Companion;
+
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-direct {v0, v1}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    .line 7
+    const-wide/16 v0, 0x3e8
+
+    .line 9
+    sput-wide v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->APPEAR_ANIM_DURATION:J
+
+    .line 11
+    const-string v0, "help_text_visibility"
+
+    .line 13
+    sput-object v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->KEY_HELP_TEXT_VISIBILITY:Ljava/lang/String;
+
+    .line 15
+    const-string v0, "help_text_height"
+
+    .line 17
+    sput-object v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->KEY_HELP_TEXT_HEIGHT:Ljava/lang/String;
+
+    .line 19
+    const-string v0, "help_text_margin"
+
+    .line 21
+    sput-object v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->KEY_HELP_TEXT_BOTTOM:Ljava/lang/String;
+
+    .line 23
+    return-void
+.end method
+
+.method public constructor <init>(Lcom/android/systemui/plugins/ActivityStarter;Lcom/android/systemui/statusbar/phone/CentralSurfaces;Lcom/android/systemui/shade/CameraLauncher;Lcom/android/systemui/keyguard/domain/interactor/KeyguardInteractor;Lcom/android/systemui/statusbar/policy/KeyguardStateController;Lcom/android/keyguard/KeyguardUpdateMonitor;Lcom/android/systemui/keyguard/domain/interactor/KeyguardQuickAffordanceInteractor;Lcom/android/systemui/shade/QuickSettingsController;Lcom/android/systemui/util/SettingsHelper;Lcom/android/systemui/statusbar/KeyguardShortcutManager;Lcom/android/systemui/keyguard/WakefulnessLifecycle;Lcom/android/systemui/broadcast/BroadcastDispatcher;Lcom/android/systemui/statusbar/phone/KeyguardBottomAreaView;)V
+    .registers 14
+
+    .line 1
+    check-cast p13, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 3
+    invoke-direct {p0, p13}, Lcom/android/systemui/statusbar/phone/KeyguardBottomAreaViewController;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardBottomAreaView;)V
+
+    .line 6
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->activityStarter:Lcom/android/systemui/plugins/ActivityStarter;
+
+    .line 8
+    iput-object p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->centralSurfaces:Lcom/android/systemui/statusbar/phone/CentralSurfaces;
+
+    .line 10
+    iput-object p3, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->cameraLauncher:Lcom/android/systemui/shade/CameraLauncher;
+
+    .line 12
+    iput-object p4, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardInteractor:Lcom/android/systemui/keyguard/domain/interactor/KeyguardInteractor;
+
+    .line 14
+    iput-object p5, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardStateController:Lcom/android/systemui/statusbar/policy/KeyguardStateController;
+
+    .line 16
+    iput-object p6, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitor:Lcom/android/keyguard/KeyguardUpdateMonitor;
+
+    .line 18
+    iput-object p7, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->quickAffordanceInteractor:Lcom/android/systemui/keyguard/domain/interactor/KeyguardQuickAffordanceInteractor;
+
+    .line 20
+    iput-object p8, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->quickSettingsController:Lcom/android/systemui/shade/QuickSettingsController;
+
+    .line 22
+    iput-object p9, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+
+    .line 24
+    iput-object p10, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 26
+    iput-object p11, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->wakefulnessLifecycle:Lcom/android/systemui/keyguard/WakefulnessLifecycle;
+
+    .line 28
+    iput-object p12, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->broadcastDispatcher:Lcom/android/systemui/broadcast/BroadcastDispatcher;
+
+    .line 30
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$leftView$2;
+
+    .line 32
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$leftView$2;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 35
+    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    .line 38
+    move-result-object p1
+
+    .line 39
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->leftView$delegate:Lkotlin/Lazy;
+
+    .line 41
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$rightView$2;
+
+    .line 43
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$rightView$2;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 46
+    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    .line 49
+    move-result-object p1
+
+    .line 50
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->rightView$delegate:Lkotlin/Lazy;
+
+    .line 52
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$leftShortcutArea$2;
+
+    .line 54
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$leftShortcutArea$2;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 57
+    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    .line 60
+    move-result-object p1
+
+    .line 61
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->leftShortcutArea$delegate:Lkotlin/Lazy;
+
+    .line 63
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$rightShortcutArea$2;
+
+    .line 65
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$rightShortcutArea$2;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 68
+    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    .line 71
+    move-result-object p1
+
+    .line 72
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->rightShortcutArea$delegate:Lkotlin/Lazy;
+
+    .line 74
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$indicationArea$2;
+
+    .line 76
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$indicationArea$2;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 79
+    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    .line 82
+    move-result-object p1
+
+    .line 83
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->indicationArea$delegate:Lkotlin/Lazy;
+
+    .line 85
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$indicationText$2;
+
+    .line 87
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$indicationText$2;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 90
+    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    .line 93
+    move-result-object p1
+
+    .line 94
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->indicationText$delegate:Lkotlin/Lazy;
+
+    .line 96
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$bottomDozeArea$2;
+
+    .line 98
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$bottomDozeArea$2;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 101
+    invoke-static {p1}, Lkotlin/LazyKt__LazyJVMKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    .line 104
+    move-result-object p1
+
+    .line 105
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->bottomDozeArea$delegate:Lkotlin/Lazy;
+
+    .line 107
+    const/4 p1, 0x1
+
+    .line 108
+    iput-boolean p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isUsimTextAreaShowing:Z
+
+    .line 110
+    new-instance p2, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mDevicePolicyReceiver$1;
+
+    .line 112
+    invoke-direct {p2, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mDevicePolicyReceiver$1;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 115
+    iput-object p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mDevicePolicyReceiver:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mDevicePolicyReceiver$1;
+
+    .line 117
+    sget-boolean p2, Lcom/android/systemui/LsRune;->KEYGUARD_FBE:Z
+
+    .line 119
+    if-eqz p2, :cond_7d
+
+    .line 121
+    invoke-interface {p6}, Lcom/android/keyguard/KeyguardSecUpdateMonitor;->isUserUnlocked()Z
+
+    .line 124
+    move-result p2
+
+    .line 125
+    goto :goto_7e
+
+    .line 126
+    :cond_7d
+    move p2, p1
+
+    .line 127
+    :goto_7e
+    iput-boolean p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isUserUnlocked:Z
+
+    .line 129
+    invoke-virtual {p9}, Lcom/android/systemui/util/SettingsHelper;->isUltraPowerSavingMode()Z
+
+    .line 132
+    move-result p2
+
+    .line 133
+    const/4 p3, 0x0
+
+    .line 134
+    if-nez p2, :cond_90
+
+    .line 136
+    invoke-virtual {p9}, Lcom/android/systemui/util/SettingsHelper;->isEmergencyMode()Z
+
+    .line 139
+    move-result p2
+
+    .line 140
+    if-eqz p2, :cond_8e
+
+    .line 142
+    goto :goto_90
+
+    .line 143
+    :cond_8e
+    move p2, p3
+
+    .line 144
+    goto :goto_91
+
+    .line 145
+    :cond_90
+    :goto_90
+    move p2, p1
+
+    .line 146
+    :goto_91
+    iput-boolean p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mSavingMode:Z
+
+    .line 148
+    invoke-virtual {p9}, Lcom/android/systemui/util/SettingsHelper;->isEasyModeOn()Z
+
+    .line 151
+    move-result p2
+
+    .line 152
+    iput-boolean p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mEasyMode:Z
+
+    .line 154
+    sget-boolean p2, Lcom/android/systemui/LsRune;->SECURITY_SIM_PERM_DISABLED:Z
+
+    .line 156
+    if-eqz p2, :cond_a5
+
+    .line 158
+    invoke-interface {p6}, Lcom/android/keyguard/KeyguardSecUpdateMonitor;->isIccBlockedPermanently()Z
+
+    .line 161
+    move-result p2
+
+    .line 162
+    if-eqz p2, :cond_a5
+
+    .line 164
+    move p2, p1
+
+    .line 165
+    goto :goto_a6
+
+    .line 166
+    :cond_a5
+    move p2, p3
+
+    .line 167
+    :goto_a6
+    iput-boolean p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mPermDisableState:Z
+
+    .line 169
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 172
+    move-result-object p2
+
+    .line 173
+    invoke-virtual {p2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    .line 176
+    move-result-object p2
+
+    .line 177
+    const-string/jumbo p4, "user_setup_complete"
+
+    .line 180
+    invoke-static {p2, p4, p3}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    .line 183
+    move-result p2
+
+    .line 184
+    if-ne p2, p1, :cond_bb
+
+    .line 186
+    move p2, p1
+
+    .line 187
+    goto :goto_bc
+
+    .line 188
+    :cond_bb
+    move p2, p3
+
+    .line 189
+    :goto_bc
+    iput-boolean p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isUserSetupComplete:Z
+
+    .line 191
+    new-instance p2, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mShortcutCallback$1;
+
+    .line 193
+    invoke-direct {p2, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mShortcutCallback$1;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 196
+    iput-object p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mShortcutCallback:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mShortcutCallback$1;
+
+    .line 198
+    new-instance p2, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$keyguardUpdateMonitorCallbackForShortcuts$1;
+
+    .line 200
+    invoke-direct {p2, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$keyguardUpdateMonitorCallbackForShortcuts$1;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 203
+    iput-object p2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitorCallbackForShortcuts:Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
+
+    .line 205
+    iput-boolean p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isIndicationUpdatable:Z
+
+    .line 207
+    invoke-virtual {p10, p3}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->hasShortcut(I)Z
+
+    .line 210
+    move-result p2
+
+    .line 211
+    if-nez p2, :cond_db
+
+    .line 213
+    invoke-virtual {p10, p1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->hasShortcut(I)Z
+
+    .line 216
+    move-result p2
+
+    .line 217
+    if-nez p2, :cond_db
+
+    .line 219
+    goto :goto_dc
+
+    .line 220
+    :cond_db
+    move p1, p3
+
+    .line 221
+    :goto_dc
+    iput-boolean p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isAllShortcutDisabled:Z
+
+    .line 223
+    new-instance p1, Landroid/view/animation/PathInterpolator;
+
+    .line 225
+    const/high16 p2, 0x3f800000  # 1.0f
+
+    .line 227
+    const/high16 p3, 0x3e800000  # 0.25f
+
+    .line 229
+    const/4 p4, 0x0
+
+    .line 230
+    invoke-direct {p1, p3, p3, p4, p2}, Landroid/view/animation/PathInterpolator;-><init>(FFFF)V
+
+    .line 233
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mInterpolator:Landroid/view/animation/PathInterpolator;
+
+    .line 235
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mWakefulnessObserver$1;
+
+    .line 237
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mWakefulnessObserver$1;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 240
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mWakefulnessObserver:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mWakefulnessObserver$1;
+
+    .line 242
+    new-instance p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$shortcutManagerCallback$1;
+
+    .line 244
+    invoke-direct {p1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$shortcutManagerCallback$1;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 247
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManagerCallback:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$shortcutManagerCallback$1;
+
+    .line 249
+    return-void
+.end method
+
+.method public static final access$setIndicationUpdatable(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;Z)V
+    .registers 4
+
+    .line 1
+    iget-boolean v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isIndicationUpdatable:Z
+
+    .line 3
+    if-ne v0, p1, :cond_5
+
+    .line 5
+    goto :goto_e
+
+    .line 6
+    :cond_5
+    const-string v0, "mCanIndicationAreaUpdate set to "
+
+    .line 8
+    const-string v1, "KeyguardSecBottomAreaViewController"
+
+    .line 10
+    invoke-static {v0, p1, v1}, Lcom/android/keyguard/KeyguardCarrierPasswordViewController$$ExternalSyntheticOutline0;->m(Ljava/lang/String;ZLjava/lang/String;)V
+
+    .line 13
+    iput-boolean p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isIndicationUpdatable:Z
+
+    .line 15
+    :goto_e
+    return-void
+.end method
+
+.method public static final access$showShortcutsIfPossible(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+    .registers 2
+
+    .line 1
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shouldDisableShortcut()Z
+
+    .line 4
+    move-result v0
+
+    .line 5
+    if-eqz v0, :cond_7
+
+    .line 7
+    goto :goto_1d
+
+    .line 8
+    :cond_7
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 10
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 12
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateRightAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 15
+    move-result-object v0
+
+    .line 16
+    invoke-interface {v0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 19
+    iget-object p0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 21
+    check-cast p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 23
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateLeftAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 26
+    move-result-object p0
+
+    .line 27
+    invoke-interface {p0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 30
+    :goto_1d
+    return-void
+.end method
+
+
+# virtual methods
+.method public final cancelIndicationAreaAnim()V
+    .registers 2
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->helpTextAnimSet:Landroid/animation/AnimatorSet;
+
+    .line 3
+    if-eqz v0, :cond_15
+
+    .line 5
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 8
+    invoke-virtual {v0}, Landroid/animation/AnimatorSet;->isRunning()Z
+
+    .line 11
+    move-result v0
+
+    .line 12
+    if-eqz v0, :cond_15
+
+    .line 14
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->helpTextAnimSet:Landroid/animation/AnimatorSet;
+
+    .line 16
+    invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 19
+    invoke-virtual {p0}, Landroid/animation/AnimatorSet;->cancel()V
+
+    .line 22
+    :cond_15
+    return-void
+.end method
+
+.method public final dump(Ljava/io/PrintWriter;[Ljava/lang/String;)V
+    .registers 3
+
+    .line 1
+    return-void
+.end method
+
+.method public final getIndicationArea()Landroid/view/ViewGroup;
+    .registers 1
+
+    .line 1
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->indicationArea$delegate:Lkotlin/Lazy;
+
+    .line 3
+    invoke-interface {p0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 6
+    move-result-object p0
+
+    .line 7
+    check-cast p0, Landroid/view/ViewGroup;
+
+    .line 9
+    return-object p0
+.end method
+
+.method public final getLeftView()Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+    .registers 1
+
+    .line 1
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->leftView$delegate:Lkotlin/Lazy;
+
+    .line 3
+    invoke-interface {p0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 6
+    move-result-object p0
+
+    .line 7
+    check-cast p0, Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+
+    .line 9
+    return-object p0
+.end method
+
+.method public final getRightView()Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+    .registers 1
+
+    .line 1
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->rightView$delegate:Lkotlin/Lazy;
+
+    .line 3
+    invoke-interface {p0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 6
+    move-result-object p0
+
+    .line 7
+    check-cast p0, Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+
+    .line 9
+    return-object p0
+.end method
+
+.method public final isNoUnlockNeed(Ljava/lang/String;)Z
+    .registers 6
+
+    .line 1
+    iget-boolean v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isSecure:Z
+
+    .line 3
+    const-string v1, "isNoUnlockNeed mIsSecure: "
+
+    .line 5
+    invoke-static {v1, v0}, Lcom/android/keyguard/logging/KeyguardUpdateMonitorLogger$logAssistantVisible$2$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Z)Ljava/lang/String;
+
+    .line 8
+    move-result-object v0
+
+    .line 9
+    const/4 v1, 0x0
+
+    .line 10
+    new-array v2, v1, [Ljava/lang/Object;
+
+    .line 12
+    const-string v3, "KeyguardSecBottomAreaViewController"
+
+    .line 14
+    invoke-static {v3, v0, v2}, Lcom/android/systemui/util/LogUtil;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    .line 17
+    const/4 v0, 0x1
+
+    .line 18
+    if-eqz p1, :cond_1c
+
+    .line 20
+    invoke-interface {p1}, Ljava/lang/CharSequence;->length()I
+
+    .line 23
+    move-result v2
+
+    .line 24
+    if-nez v2, :cond_1a
+
+    .line 26
+    goto :goto_1c
+
+    .line 27
+    :cond_1a
+    move v2, v1
+
+    .line 28
+    goto :goto_1d
+
+    .line 29
+    :cond_1c
+    :goto_1c
+    move v2, v0
+
+    .line 30
+    :goto_1d
+    if-eqz v2, :cond_20
+
+    .line 32
+    goto :goto_4b
+
+    .line 33
+    :cond_20
+    iget-boolean v2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isSecure:Z
+
+    .line 35
+    if-eqz v2, :cond_4b
+
+    .line 37
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 39
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 42
+    if-eqz p1, :cond_34
+
+    .line 44
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    .line 47
+    move-result v2
+
+    .line 48
+    if-nez v2, :cond_32
+
+    .line 50
+    goto :goto_34
+
+    .line 51
+    :cond_32
+    move v2, v1
+
+    .line 52
+    goto :goto_35
+
+    .line 53
+    :cond_34
+    :goto_34
+    move v2, v0
+
+    .line 54
+    :goto_35
+    if-nez v2, :cond_47
+
+    .line 56
+    const-string v2, "com.sec.android.app.camera"
+
+    .line 58
+    invoke-static {p1, v2}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 61
+    move-result v2
+
+    .line 62
+    if-nez v2, :cond_45
+
+    .line 64
+    invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->isShortcutPermission(Ljava/lang/String;)Z
+
+    .line 67
+    move-result p0
+
+    .line 68
+    if-eqz p0, :cond_47
+
+    .line 70
+    :cond_45
+    move p0, v0
+
+    .line 71
+    goto :goto_48
+
+    .line 72
+    :cond_47
+    move p0, v1
+
+    .line 73
+    :goto_48
+    if-eqz p0, :cond_4b
+
+    .line 75
+    move v1, v0
+
+    .line 76
+    :cond_4b
+    :goto_4b
+    return v1
+.end method
+
+.method public final launchAffordance(Z)V
+    .registers 7
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 3
+    invoke-virtual {v0, p1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->isShortcutForCamera(I)Z
+
+    .line 6
+    move-result v0
+
+    .line 7
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardInteractor:Lcom/android/systemui/keyguard/domain/interactor/KeyguardInteractor;
+
+    .line 9
+    iget-object v2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->cameraLauncher:Lcom/android/systemui/shade/CameraLauncher;
+
+    .line 11
+    if-eqz v0, :cond_1b
+
+    .line 13
+    sget-object p0, Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;->QUICK_AFFORDANCE:Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;
+
+    .line 15
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 18
+    invoke-static {p0}, Lcom/android/systemui/keyguard/domain/interactor/KeyguardInteractor;->cameraLaunchSourceModelToInt(Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;)I
+
+    .line 21
+    move-result p0
+
+    .line 22
+    const/4 p1, 0x1
+
+    .line 23
+    invoke-virtual {v2, p0, p1}, Lcom/android/systemui/shade/CameraLauncher;->launchCamera(IZ)V
+
+    .line 26
+    goto/16 :goto_a2
+
+    .line 28
+    :cond_1b
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 30
+    iget-object v0, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->mShortcuts:[Lcom/android/systemui/statusbar/KeyguardShortcutManager$ShortcutData;
+
+    .line 32
+    aget-object v0, v0, p1
+
+    .line 34
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 37
+    iget-object v0, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager$ShortcutData;->mComponentName:Landroid/content/ComponentName;
+
+    .line 39
+    const/4 v3, 0x0
+
+    .line 40
+    if-nez v0, :cond_2b
+
+    .line 42
+    move v0, v3
+
+    .line 43
+    goto :goto_35
+
+    .line 44
+    :cond_2b
+    const-string v4, "com.samsung.android.app.galaxyraw"
+
+    .line 46
+    invoke-virtual {v0}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    .line 49
+    move-result-object v0
+
+    .line 50
+    invoke-static {v4, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 53
+    move-result v0
+
+    .line 54
+    :goto_35
+    if-eqz v0, :cond_4c
+
+    .line 56
+    sget-object v0, Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;->QUICK_AFFORDANCE:Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;
+
+    .line 58
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 61
+    invoke-static {v0}, Lcom/android/systemui/keyguard/domain/interactor/KeyguardInteractor;->cameraLaunchSourceModelToInt(Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;)I
+
+    .line 64
+    move-result v0
+
+    .line 65
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 67
+    invoke-virtual {p0, p1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->getIntent(I)Landroid/content/Intent;
+
+    .line 70
+    move-result-object p0
+
+    .line 71
+    iget-object p1, v2, Lcom/android/systemui/shade/CameraLauncher;->mCameraGestureHelper:Lcom/android/systemui/camera/CameraGestureHelper;
+
+    .line 73
+    invoke-virtual {p1, v0, p0}, Lcom/android/systemui/camera/CameraGestureHelper;->launchCamera(ILandroid/content/Intent;)V
+
+    .line 76
+    goto :goto_a2
+
+    .line 77
+    :cond_4c
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 79
+    invoke-virtual {v0, p1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->isShortcutForPhone(I)Z
+
+    .line 82
+    move-result v0
+
+    .line 83
+    if-eqz v0, :cond_78
+
+    .line 85
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 88
+    move-result-object p1
+
+    .line 89
+    invoke-static {p1}, Landroid/telecom/TelecomManager;->from(Landroid/content/Context;)Landroid/telecom/TelecomManager;
+
+    .line 92
+    move-result-object p1
+
+    .line 93
+    invoke-virtual {p1}, Landroid/telecom/TelecomManager;->isInCall()Z
+
+    .line 96
+    move-result v0
+
+    .line 97
+    if-eqz v0, :cond_6b
+
+    .line 99
+    new-instance p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$launchPhone$1;
+
+    .line 101
+    invoke-direct {p0, p1}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$launchPhone$1;-><init>(Landroid/telecom/TelecomManager;)V
+
+    .line 104
+    invoke-static {p0}, Landroid/os/AsyncTask;->execute(Ljava/lang/Runnable;)V
+
+    .line 107
+    goto :goto_a2
+
+    .line 108
+    :cond_6b
+    sget-object p1, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->Companion:Lcom/android/systemui/statusbar/KeyguardShortcutManager$Companion;
+
+    .line 110
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 113
+    sget-object p1, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->PHONE_INTENT:Landroid/content/Intent;
+
+    .line 115
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->activityStarter:Lcom/android/systemui/plugins/ActivityStarter;
+
+    .line 117
+    invoke-interface {p0, p1, v3}, Lcom/android/systemui/plugins/ActivityStarter;->startActivity(Landroid/content/Intent;Z)V
+
+    .line 120
+    goto :goto_a2
+
+    .line 121
+    :cond_78
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 123
+    if-eqz p1, :cond_7f
+
+    .line 125
+    sget-object v1, Lcom/android/systemui/keyguard/shared/quickaffordance/KeyguardQuickAffordancePosition;->BOTTOM_END:Lcom/android/systemui/keyguard/shared/quickaffordance/KeyguardQuickAffordancePosition;
+
+    .line 127
+    goto :goto_81
+
+    .line 128
+    :cond_7f
+    sget-object v1, Lcom/android/systemui/keyguard/shared/quickaffordance/KeyguardQuickAffordancePosition;->BOTTOM_START:Lcom/android/systemui/keyguard/shared/quickaffordance/KeyguardQuickAffordancePosition;
+
+    .line 130
+    :goto_81
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->getQuickAffordanceConfigList()Ljava/util/List;
+
+    .line 133
+    move-result-object v0
+
+    .line 134
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    .line 137
+    move-result v1
+
+    .line 138
+    check-cast v0, Ljava/util/ArrayList;
+
+    .line 140
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 143
+    move-result-object v0
+
+    .line 144
+    check-cast v0, Lcom/android/systemui/keyguard/data/quickaffordance/KeyguardQuickAffordanceConfig;
+
+    .line 146
+    invoke-interface {v0}, Lcom/android/systemui/keyguard/data/quickaffordance/KeyguardQuickAffordanceConfig;->getKey()Ljava/lang/String;
+
+    .line 149
+    move-result-object v0
+
+    .line 150
+    if-eqz p1, :cond_9a
+
+    .line 152
+    const-string p1, "bottom_end"
+
+    .line 154
+    goto :goto_9c
+
+    .line 155
+    :cond_9a
+    const-string p1, "bottom_start"
+
+    .line 157
+    :goto_9c
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->quickAffordanceInteractor:Lcom/android/systemui/keyguard/domain/interactor/KeyguardQuickAffordanceInteractor;
+
+    .line 159
+    const/4 v1, 0x0
+
+    .line 160
+    invoke-virtual {p0, v0, v1, p1}, Lcom/android/systemui/keyguard/domain/interactor/KeyguardQuickAffordanceInteractor;->onQuickAffordanceTriggered(Ljava/lang/String;Lcom/android/systemui/animation/Expandable;Ljava/lang/String;)V
+
+    .line 163
+    :goto_a2
+    return-void
+.end method
+
+.method public final launchApp(Landroid/content/ComponentName;)V
+    .registers 6
+
+    .line 1
+    invoke-virtual {p1}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    .line 4
+    move-result-object v0
+
+    .line 5
+    const-string v1, "launchApp pkg: "
+
+    .line 7
+    invoke-static {v1, v0}, Landroidx/constraintlayout/motion/widget/KeyAttributes$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    .line 10
+    move-result-object v0
+
+    .line 11
+    const/4 v1, 0x0
+
+    .line 12
+    new-array v1, v1, [Ljava/lang/Object;
+
+    .line 14
+    const-string v2, "KeyguardSecBottomAreaViewController"
+
+    .line 16
+    invoke-static {v2, v0, v1}, Lcom/android/systemui/util/LogUtil;->d(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    .line 19
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 21
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 24
+    invoke-static {p1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->isSamsungCameraPackage(Landroid/content/ComponentName;)Z
+
+    .line 27
+    move-result v0
+
+    .line 28
+    const/4 v1, 0x1
+
+    .line 29
+    if-eqz v0, :cond_2f
+
+    .line 31
+    sget-object p1, Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;->QUICK_AFFORDANCE:Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;
+
+    .line 33
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardInteractor:Lcom/android/systemui/keyguard/domain/interactor/KeyguardInteractor;
+
+    .line 35
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 38
+    invoke-static {p1}, Lcom/android/systemui/keyguard/domain/interactor/KeyguardInteractor;->cameraLaunchSourceModelToInt(Lcom/android/systemui/keyguard/shared/model/CameraLaunchSourceModel;)I
+
+    .line 41
+    move-result p1
+
+    .line 42
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->cameraLauncher:Lcom/android/systemui/shade/CameraLauncher;
+
+    .line 44
+    invoke-virtual {p0, p1, v1}, Lcom/android/systemui/shade/CameraLauncher;->launchCamera(IZ)V
+
+    .line 47
+    goto :goto_51
+
+    .line 48
+    :cond_2f
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 50
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 53
+    new-instance v2, Landroid/content/Intent;
+
+    .line 55
+    const-string v3, "android.intent.action.MAIN"
+
+    .line 57
+    invoke-direct {v2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    .line 60
+    invoke-virtual {v2, p1}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
+
+    .line 63
+    const-string p1, "isSecure"
+
+    .line 65
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->isSecure()Z
+
+    .line 68
+    move-result v0
+
+    .line 69
+    invoke-virtual {v2, p1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    .line 72
+    const/high16 p1, 0x10010000
+
+    .line 74
+    invoke-virtual {v2, p1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    .line 77
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->quickAffordanceInteractor:Lcom/android/systemui/keyguard/domain/interactor/KeyguardQuickAffordanceInteractor;
+
+    .line 79
+    invoke-virtual {p0, v2, v1}, Lcom/android/systemui/keyguard/domain/interactor/KeyguardQuickAffordanceInteractor;->launchQuickAffordance(Landroid/content/Intent;Z)V
+
+    .line 82
+    :goto_51
+    return-void
+.end method
+
+.method public final onDensityOrFontScaleChanged()V
+    .registers 2
+
+    const/4 v0, 0x0
+
+    .line 10
+    invoke-virtual {p0, v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->onDensityOrFontScaleChanged(Z)V
+
+    return-void
+.end method
+
+.method public final onDensityOrFontScaleChanged(Z)V
+    .registers 5
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->updateLayout()V
+
+    if-eqz p1, :cond_2e
+
+    .line 2
+    iget-boolean p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mSavingMode:Z
+
+    if-nez p1, :cond_11
+
+    iget-boolean p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mEasyMode:Z
+
+    if-eqz p1, :cond_2e
+
+    .line 3
+    :cond_11
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getLeftView()Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->hasShortcut(I)Z
+
+    move-result v0
+
+    invoke-virtual {p0, p1, v1, v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->updateCustomShortcutIcon(Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;IZ)V
+
+    .line 4
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getRightView()Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->hasShortcut(I)Z
+
+    move-result v0
+
+    invoke-virtual {p0, p1, v1, v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->updateCustomShortcutIcon(Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;IZ)V
+
+    goto :goto_4a
+
+    .line 5
+    :cond_2e
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getLeftView()Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+
+    move-result-object p1
+
+    .line 6
+    invoke-virtual {p1}, Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;->updateDisplayParameters()V
+
+    .line 7
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getRightView()Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+
+    move-result-object p1
+
+    .line 8
+    invoke-virtual {p1}, Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;->updateDisplayParameters()V
+
+    .line 9
+    iget-object p1, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    check-cast p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    new-instance v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onDensityOrFontScaleChanged$1;
+
+    invoke-direct {v0, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onDensityOrFontScaleChanged$1;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    const-wide/16 v1, 0x7d0
+
+    invoke-virtual {p1, v0, v1, v2}, Landroid/widget/FrameLayout;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :goto_4a
+    return-void
+.end method
+
+.method public final onInit()V
+    .registers 8
+
+    .line 1
+    const-string/jumbo v0, "ultra_powersaving_mode"
+
+    .line 4
+    invoke-static {v0}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    .line 7
+    move-result-object v1
+
+    .line 8
+    const-string v0, "minimal_battery_use"
+
+    .line 10
+    invoke-static {v0}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    .line 13
+    move-result-object v2
+
+    .line 14
+    const-string v0, "emergency_mode"
+
+    .line 16
+    invoke-static {v0}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    .line 19
+    move-result-object v3
+
+    .line 20
+    const-string v0, "easy_mode_switch"
+
+    .line 22
+    invoke-static {v0}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    .line 25
+    move-result-object v4
+
+    .line 26
+    const-string v0, "lock_shortcut_type"
+
+    .line 28
+    invoke-static {v0}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    .line 31
+    move-result-object v5
+
+    .line 32
+    const-string v0, "display_cutout_hide_notch"
+
+    .line 34
+    invoke-static {v0}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    .line 37
+    move-result-object v6
+
+    .line 38
+    filled-new-array/range {v1 .. v6}, [Landroid/net/Uri;
+
+    .line 41
+    move-result-object v0
+
+    .line 42
+    const/4 v1, 0x6
+
+    .line 43
+    invoke-static {v0, v1}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+
+    .line 46
+    move-result-object v0
+
+    .line 47
+    check-cast v0, [Landroid/net/Uri;
+
+    .line 49
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+
+    .line 51
+    iget-object v2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mShortcutCallback:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mShortcutCallback$1;
+
+    .line 53
+    invoke-virtual {v1, v2, v0}, Lcom/android/systemui/util/SettingsHelper;->registerCallback(Lcom/android/systemui/util/SettingsHelper$OnChangedCallback;[Landroid/net/Uri;)V
+
+    .line 56
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 58
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 60
+    new-instance v1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onInit$1;
+
+    .line 62
+    invoke-direct {v1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onInit$1;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 65
+    iput-object v1, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->showShortcutsIfPossible:Lkotlin/jvm/functions/Function0;
+
+    .line 67
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 69
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 71
+    new-instance v1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onInit$2;
+
+    .line 73
+    invoke-direct {v1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onInit$2;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 76
+    iput-object v1, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->updateLeftAffordanceIcon:Lkotlin/jvm/functions/Function0;
+
+    .line 78
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 80
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 82
+    new-instance v1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onInit$3;
+
+    .line 84
+    invoke-direct {v1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onInit$3;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 87
+    iput-object v1, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->updateRightAffordanceIcon:Lkotlin/jvm/functions/Function0;
+
+    .line 89
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 91
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 93
+    new-instance v1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onInit$4;
+
+    .line 95
+    invoke-direct {v1, p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$onInit$4;-><init>(Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;)V
+
+    .line 98
+    iput-object v1, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->setUsimTextAreaVisibility:Lkotlin/jvm/functions/Function0;
+
+    .line 100
+    return-void
+.end method
+
+.method public final onUiInfoRequested(Z)Landroid/os/Bundle;
+    .registers 6
+
+    .line 1
+    new-instance v0, Landroid/os/Bundle;
+
+    .line 3
+    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+
+    .line 6
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 9
+    move-result-object v1
+
+    .line 10
+    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    .line 13
+    move-result-object v1
+
+    .line 14
+    const-string v2, "lockscreen_show_shortcut"
+
+    .line 16
+    const/4 v3, 0x1
+
+    .line 17
+    invoke-static {v1, v2, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    .line 20
+    move-result v1
+
+    .line 21
+    const/4 v2, 0x0
+
+    .line 22
+    if-ne v1, v3, :cond_19
+
+    .line 24
+    move v1, v2
+
+    .line 25
+    goto :goto_1a
+
+    .line 26
+    :cond_19
+    const/4 v1, 0x4
+
+    .line 27
+    :goto_1a
+    const-string/jumbo v3, "shortcut_enable"
+
+    .line 30
+    invoke-virtual {v0, v3, v1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 33
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 36
+    move-result-object v1
+
+    .line 37
+    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    .line 40
+    move-result-object v1
+
+    .line 41
+    const-string v3, "lock_application_shortcut"
+
+    .line 43
+    invoke-static {v1, v3}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+
+    .line 46
+    move-result-object v1
+
+    .line 47
+    const-string/jumbo v3, "shortcut_info"
+
+    .line 50
+    invoke-virtual {v0, v3, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 53
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getResources()Landroid/content/res/Resources;
+
+    .line 56
+    move-result-object v1
+
+    .line 57
+    sget-object v3, Lcom/android/systemui/util/DeviceState;->sDisplaySize:Landroid/graphics/Point;
+
+    .line 59
+    invoke-static {}, Lcom/android/systemui/util/DeviceType;->isTablet()Z
+
+    .line 62
+    move-result v3
+
+    .line 63
+    if-eqz v3, :cond_4e
+
+    .line 65
+    if-eqz p1, :cond_46
+
+    .line 67
+    const v3, 0x7f07118c
+
+    .line 70
+    goto :goto_49
+
+    .line 71
+    :cond_46
+    const v3, 0x7f07118e
+
+    .line 74
+    :goto_49
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 77
+    move-result v1
+
+    .line 78
+    goto :goto_5b
+
+    .line 79
+    :cond_4e
+    if-eqz p1, :cond_54
+
+    .line 81
+    const v3, 0x7f07118b
+
+    .line 84
+    goto :goto_57
+
+    .line 85
+    :cond_54
+    const v3, 0x7f07118d
+
+    .line 88
+    :goto_57
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 91
+    move-result v1
+
+    .line 92
+    :goto_5b
+    const-string/jumbo v3, "shortcut_bottom"
+
+    .line 95
+    invoke-virtual {v0, v3, v1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 98
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getResources()Landroid/content/res/Resources;
+
+    .line 101
+    move-result-object v1
+
+    .line 102
+    invoke-static {}, Lcom/android/systemui/util/DeviceType;->isTablet()Z
+
+    .line 105
+    move-result v3
+
+    .line 106
+    if-eqz v3, :cond_7d
+
+    .line 108
+    if-eqz p1, :cond_75
+
+    .line 110
+    const v3, 0x7f070481
+
+    .line 113
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 116
+    move-result v1
+
+    .line 117
+    goto :goto_8e
+
+    .line 118
+    :cond_75
+    const v3, 0x7f070482
+
+    .line 121
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 124
+    move-result v1
+
+    .line 125
+    goto :goto_8e
+
+    .line 126
+    :cond_7d
+    if-eqz p1, :cond_87
+
+    .line 128
+    const v3, 0x7f070480
+
+    .line 131
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 134
+    move-result v1
+
+    .line 135
+    goto :goto_8e
+
+    .line 136
+    :cond_87
+    const v3, 0x7f07047f
+
+    .line 139
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 142
+    move-result v1
+
+    .line 143
+    :goto_8e
+    const-string/jumbo v3, "shortcut_side"
+
+    .line 146
+    invoke-virtual {v0, v3, v1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 149
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getResources()Landroid/content/res/Resources;
+
+    .line 152
+    move-result-object v1
+
+    .line 153
+    invoke-static {}, Lcom/android/systemui/util/DeviceType;->isTablet()Z
+
+    .line 156
+    move-result v3
+
+    .line 157
+    if-eqz v3, :cond_a6
+
+    .line 159
+    const v3, 0x7f07047e
+
+    .line 162
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 165
+    move-result v1
+
+    .line 166
+    goto :goto_ad
+
+    .line 167
+    :cond_a6
+    const v3, 0x7f07047d
+
+    .line 170
+    invoke-virtual {v1, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 173
+    move-result v1
+
+    .line 174
+    :goto_ad
+    const-string/jumbo v3, "shortcut_size"
+
+    .line 177
+    invoke-virtual {v0, v3, v1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 180
+    sget-object v1, Lcom/android/systemui/LsRune;->VALUE_CONFIG_CARRIER_TEXT_POLICY:Ljava/lang/String;
+
+    .line 182
+    sget-object v1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->KEY_HELP_TEXT_VISIBILITY:Ljava/lang/String;
+
+    .line 184
+    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 187
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getResources()Landroid/content/res/Resources;
+
+    .line 190
+    move-result-object v1
+
+    .line 191
+    const v2, 0x7f070457
+
+    .line 194
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 197
+    move-result v1
+
+    .line 198
+    mul-int/lit8 v1, v1, 0x3
+
+    .line 200
+    sget-object v2, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->KEY_HELP_TEXT_HEIGHT:Ljava/lang/String;
+
+    .line 202
+    invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 205
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getIndicationArea()Landroid/view/ViewGroup;
+
+    .line 208
+    move-result-object v1
+
+    .line 209
+    if-nez v1, :cond_d4
+
+    .line 211
+    const/4 p0, -0x1
+
+    .line 212
+    goto :goto_e9
+
+    .line 213
+    :cond_d4
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getResources()Landroid/content/res/Resources;
+
+    .line 216
+    move-result-object p0
+
+    .line 217
+    if-eqz p1, :cond_e2
+
+    .line 219
+    const p1, 0x7f070433
+
+    .line 222
+    invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 225
+    move-result p0
+
+    .line 226
+    goto :goto_e9
+
+    .line 227
+    :cond_e2
+    const p1, 0x7f070432
+
+    .line 230
+    invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 233
+    move-result p0
+
+    .line 234
+    :goto_e9
+    sget-object p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->KEY_HELP_TEXT_BOTTOM:Ljava/lang/String;
+
+    .line 236
+    invoke-virtual {v0, p1, p0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 239
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    .line 241
+    const-string/jumbo p1, "onUiInfoRequested() : "
+
+    .line 244
+    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 247
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 250
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 253
+    move-result-object p0
+
+    .line 254
+    const-string p1, "KeyguardSecBottomAreaViewController"
+
+    .line 256
+    invoke-static {p1, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 259
+    return-object v0
+.end method
+
+.method public final onUnlockedChanged()V
+    .registers 3
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 3
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 5
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateRightAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 8
+    move-result-object v0
+
+    .line 9
+    invoke-interface {v0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 12
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 14
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 16
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateLeftAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 19
+    move-result-object v0
+
+    .line 20
+    invoke-interface {v0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 23
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardStateController:Lcom/android/systemui/statusbar/policy/KeyguardStateController;
+
+    .line 25
+    check-cast v0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;
+
+    .line 27
+    iget-boolean v1, v0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->mTrusted:Z
+
+    .line 29
+    iget-boolean v0, v0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->mSecure:Z
+
+    .line 31
+    iput-boolean v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isSecure:Z
+
+    .line 33
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->setUsimTextAreaVisibility()V
+
+    .line 36
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitor:Lcom/android/keyguard/KeyguardUpdateMonitor;
+
+    .line 38
+    invoke-interface {v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitor;->isKeyguardUnlocking()Z
+
+    .line 41
+    move-result v0
+
+    .line 42
+    if-nez v0, :cond_35
+
+    .line 44
+    iget-object p0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 46
+    check-cast p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 48
+    iget-boolean p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->isKeyguardVisible:Z
+
+    .line 50
+    if-nez p0, :cond_34
+
+    .line 52
+    goto :goto_35
+
+    .line 53
+    :cond_34
+    return-void
+
+    .line 54
+    :cond_35
+    :goto_35
+    const-string p0, "KeyguardSecBottomAreaViewController"
+
+    .line 56
+    const-string/jumbo v0, "onUnlockMethodStateChanged not keyguardShowing status return!"
+
+    .line 59
+    invoke-static {p0, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 62
+    return-void
+.end method
+
+.method public final onViewAttached()V
+    .registers 10
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitor:Lcom/android/keyguard/KeyguardUpdateMonitor;
+
+    .line 3
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitorCallbackForShortcuts:Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
+
+    .line 5
+    invoke-virtual {v0, v1}, Lcom/android/keyguard/KeyguardUpdateMonitor;->registerCallback(Lcom/android/keyguard/KeyguardUpdateMonitorCallback;)V
+
+    .line 8
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 10
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManagerCallback:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$shortcutManagerCallback$1;
+
+    .line 12
+    monitor-enter v0
+
+    .line 13
+    :try_start_c
+    iget-object v2, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->mCallbacks:Ljava/util/ArrayList;
+
+    .line 15
+    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+
+    .line 18
+    move-result v2
+
+    .line 19
+    const/4 v3, 0x0
+
+    .line 20
+    move v4, v3
+
+    .line 21
+    :goto_14
+    if-ge v4, v2, :cond_40
+
+    .line 23
+    iget-object v5, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->mCallbacks:Ljava/util/ArrayList;
+
+    .line 25
+    invoke-virtual {v5, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 28
+    move-result-object v5
+
+    .line 29
+    check-cast v5, Ljava/lang/ref/WeakReference;
+
+    .line 31
+    invoke-virtual {v5}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    .line 34
+    move-result-object v5
+
+    .line 35
+    if-ne v5, v1, :cond_3d
+
+    .line 37
+    const-string v2, "KeyguardShortcutManager"
+
+    .line 39
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    .line 41
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 44
+    const-string/jumbo v4, "registerCallback already registered: "
+
+    .line 47
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 50
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 53
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 56
+    move-result-object v1
+
+    .line 57
+    invoke-static {v2, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_3b
+    .catchall {:try_start_c .. :try_end_3b} :catchall_9e
+
+    .line 60
+    monitor-exit v0
+
+    .line 61
+    goto :goto_69
+
+    .line 62
+    :cond_3d
+    add-int/lit8 v4, v4, 0x1
+
+    .line 64
+    goto :goto_14
+
+    .line 65
+    :cond_40
+    :try_start_40
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 68
+    iget-object v2, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->mCallbacks:Ljava/util/ArrayList;
+
+    .line 70
+    new-instance v4, Ljava/lang/ref/WeakReference;
+
+    .line 72
+    invoke-direct {v4, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    .line 75
+    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 78
+    iget-object v2, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->mContext:Landroid/content/Context;
+
+    .line 80
+    invoke-static {v2}, Landroid/os/UserManager;->get(Landroid/content/Context;)Landroid/os/UserManager;
+
+    .line 83
+    move-result-object v2
+
+    .line 84
+    invoke-static {}, Lcom/android/keyguard/KeyguardUpdateMonitor;->getCurrentUser()I
+
+    .line 87
+    move-result v4
+
+    .line 88
+    invoke-virtual {v2, v4}, Landroid/os/UserManager;->isUserUnlocked(I)Z
+
+    .line 91
+    move-result v2
+
+    .line 92
+    if-eqz v2, :cond_66
+
+    .line 94
+    :goto_5d
+    const/4 v2, 0x2
+
+    .line 95
+    if-ge v3, v2, :cond_66
+
+    .line 97
+    invoke-virtual {v1, v3}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$shortcutManagerCallback$1;->updateShortcutView(I)V
+
+    .line 100
+    add-int/lit8 v3, v3, 0x1
+
+    .line 102
+    goto :goto_5d
+
+    .line 103
+    :cond_66
+    sget-object v1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    :try_end_68
+    .catchall {:try_start_40 .. :try_end_68} :catchall_9e
+
+    .line 105
+    monitor-exit v0
+
+    .line 106
+    :goto_69
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardStateController:Lcom/android/systemui/statusbar/policy/KeyguardStateController;
+
+    .line 108
+    check-cast v0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;
+
+    .line 110
+    invoke-virtual {v0, p0}, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->addCallback(Ljava/lang/Object;)V
+
+    .line 113
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->broadcastDispatcher:Lcom/android/systemui/broadcast/BroadcastDispatcher;
+
+    .line 115
+    iget-object v2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mDevicePolicyReceiver:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mDevicePolicyReceiver$1;
+
+    .line 117
+    new-instance v3, Landroid/content/IntentFilter;
+
+    .line 119
+    const-string v0, "android.app.action.DEVICE_POLICY_MANAGER_STATE_CHANGED"
+
+    .line 121
+    invoke-direct {v3, v0}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
+
+    .line 124
+    const/4 v4, 0x0
+
+    .line 125
+    sget-object v5, Landroid/os/UserHandle;->ALL:Landroid/os/UserHandle;
+
+    .line 127
+    const/4 v6, 0x0
+
+    .line 128
+    const/4 v7, 0x0
+
+    .line 129
+    const/16 v8, 0x30
+
+    .line 131
+    invoke-static/range {v1 .. v8}, Lcom/android/systemui/broadcast/BroadcastDispatcher;->registerReceiver$default(Lcom/android/systemui/broadcast/BroadcastDispatcher;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/util/concurrent/Executor;Landroid/os/UserHandle;ILjava/lang/String;I)V
+
+    .line 134
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->wakefulnessLifecycle:Lcom/android/systemui/keyguard/WakefulnessLifecycle;
+
+    .line 136
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mWakefulnessObserver:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mWakefulnessObserver$1;
+
+    .line 138
+    invoke-virtual {v0, v1}, Lcom/android/systemui/keyguard/SecLifecycle;->addObserver(Ljava/lang/Object;)V
+
+    .line 141
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardStateController:Lcom/android/systemui/statusbar/policy/KeyguardStateController;
+
+    .line 143
+    check-cast v0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;
+
+    .line 145
+    iget-boolean v1, v0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->mTrusted:Z
+
+    .line 147
+    iget-boolean v0, v0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->mSecure:Z
+
+    .line 149
+    iput-boolean v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isSecure:Z
+
+    .line 151
+    sget-boolean v0, Lcom/android/systemui/LsRune;->LOCKUI_BOTTOM_USIM_TEXT:Z
+
+    .line 153
+    if-eqz v0, :cond_9d
+
+    .line 155
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->setUsimTextAreaVisibility()V
+
+    .line 158
+    :cond_9d
+    return-void
+
+    .line 159
+    :catchall_9e
+    move-exception p0
+
+    .line 160
+    monitor-exit v0
+
+    .line 161
+    throw p0
+.end method
+
+.method public final onViewDetached()V
+    .registers 6
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitor:Lcom/android/keyguard/KeyguardUpdateMonitor;
+
+    .line 3
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitorCallbackForShortcuts:Lcom/android/keyguard/KeyguardUpdateMonitorCallback;
+
+    .line 5
+    invoke-virtual {v0, v1}, Lcom/android/keyguard/KeyguardUpdateMonitor;->removeCallback(Lcom/android/keyguard/KeyguardUpdateMonitorCallback;)V
+
+    .line 8
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 10
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManagerCallback:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$shortcutManagerCallback$1;
+
+    .line 12
+    const-string v2, "Callback removed successfully , callback was : "
+
+    .line 14
+    monitor-enter v0
+
+    .line 15
+    :try_start_e
+    iget-object v3, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->mCallbacks:Ljava/util/ArrayList;
+
+    .line 17
+    new-instance v4, Lcom/android/systemui/statusbar/KeyguardShortcutManager$unregisterCallback$1$1;
+
+    .line 19
+    invoke-direct {v4, v1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager$unregisterCallback$1$1;-><init>(Lcom/android/systemui/statusbar/KeyguardShortcutManager$ShortcutCallback;)V
+
+    .line 22
+    invoke-virtual {v3, v4}, Ljava/util/ArrayList;->removeIf(Ljava/util/function/Predicate;)Z
+
+    .line 25
+    move-result v3
+
+    .line 26
+    if-eqz v3, :cond_2c
+
+    .line 28
+    const-string v3, "KeyguardShortcutManager"
+
+    .line 30
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    .line 32
+    invoke-direct {v4, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 35
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 38
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 41
+    move-result-object v1
+
+    .line 42
+    invoke-static {v3, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 45
+    :cond_2c
+    sget-object v1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    :try_end_2e
+    .catchall {:try_start_e .. :try_end_2e} :catchall_56
+
+    .line 47
+    monitor-exit v0
+
+    .line 48
+    const/4 v1, 0x0
+
+    .line 49
+    :goto_30
+    const/4 v2, 0x2
+
+    .line 50
+    if-ge v1, v2, :cond_40
+
+    .line 52
+    invoke-virtual {v0, v1}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->isTaskType(I)Z
+
+    .line 55
+    move-result v2
+
+    .line 56
+    if-eqz v2, :cond_3d
+
+    .line 58
+    iget-object v2, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->mKeyguardBottomAreaShortcutTask:[Lcom/android/systemui/keyguard/data/quickaffordance/KeyguardQuickAffordanceConfig;
+
+    .line 60
+    aget-object v2, v2, v1
+
+    .line 62
+    :cond_3d
+    add-int/lit8 v1, v1, 0x1
+
+    .line 64
+    goto :goto_30
+
+    .line 65
+    :cond_40
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->broadcastDispatcher:Lcom/android/systemui/broadcast/BroadcastDispatcher;
+
+    .line 67
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mDevicePolicyReceiver:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mDevicePolicyReceiver$1;
+
+    .line 69
+    invoke-virtual {v0, v1}, Lcom/android/systemui/broadcast/BroadcastDispatcher;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+
+    .line 72
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardStateController:Lcom/android/systemui/statusbar/policy/KeyguardStateController;
+
+    .line 74
+    check-cast v0, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;
+
+    .line 76
+    invoke-virtual {v0, p0}, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->removeCallback(Ljava/lang/Object;)V
+
+    .line 79
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->wakefulnessLifecycle:Lcom/android/systemui/keyguard/WakefulnessLifecycle;
+
+    .line 81
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mWakefulnessObserver:Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController$mWakefulnessObserver$1;
+
+    .line 83
+    invoke-virtual {v0, p0}, Lcom/android/systemui/keyguard/SecLifecycle;->removeObserver(Ljava/lang/Object;)V
+
+    .line 86
+    return-void
+
+    .line 87
+    :catchall_56
+    move-exception p0
+
+    .line 88
+    monitor-exit v0
+
+    .line 89
+    throw p0
+.end method
+
+.method public final onViewModeChanged(I)V
+    .registers 4
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 3
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 5
+    const/4 v1, 0x1
+
+    .line 6
+    if-ne p1, v1, :cond_8
+
+    .line 8
+    goto :goto_9
+
+    .line 9
+    :cond_8
+    const/4 v1, 0x0
+
+    .line 10
+    :goto_9
+    iput-boolean v1, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->isPluginLockOverlayView:Z
+
+    .line 12
+    const-string/jumbo p1, "onViewModeChanged() ShortcutInvisible: "
+
+    .line 15
+    const-string v0, "KeyguardSecBottomAreaViewController"
+
+    .line 17
+    invoke-static {p1, v1, v0}, Lcom/android/keyguard/KeyguardCarrierPasswordViewController$$ExternalSyntheticOutline0;->m(Ljava/lang/String;ZLjava/lang/String;)V
+
+    .line 20
+    iget-object p0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 22
+    check-cast p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 24
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->updateLayout()V
+
+    .line 27
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateLeftAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 30
+    move-result-object p1
+
+    .line 31
+    invoke-interface {p1}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 34
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateRightAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 37
+    move-result-object p0
+
+    .line 38
+    invoke-interface {p0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 41
+    return-void
+.end method
+
+.method public final setAffordanceAlpha(F)V
+    .registers 3
+
+    .line 1
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getLeftView()Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+
+    .line 4
+    move-result-object v0
+
+    .line 5
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setAlpha(F)V
+
+    .line 8
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getRightView()Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;
+
+    .line 11
+    move-result-object v0
+
+    .line 12
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setAlpha(F)V
+
+    .line 15
+    iget-boolean v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isIndicationUpdatable:Z
+
+    .line 17
+    if-eqz v0, :cond_19
+
+    .line 19
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getIndicationArea()Landroid/view/ViewGroup;
+
+    .line 22
+    move-result-object v0
+
+    .line 23
+    invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->setAlpha(F)V
+
+    .line 26
+    :cond_19
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 28
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 30
+    iget-object v0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->upperFPIndication$delegate:Lkotlin/Lazy;
+
+    .line 32
+    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 35
+    move-result-object v0
+
+    .line 36
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardIndicationTextView;
+
+    .line 38
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 40
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 42
+    iget-object v0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->upperFPIndication$delegate:Lkotlin/Lazy;
+
+    .line 44
+    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 47
+    move-result-object v0
+
+    .line 48
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardIndicationTextView;
+
+    .line 50
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setAlpha(F)V
+
+    .line 53
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 55
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 57
+    iget-object v0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->usimTextArea:Landroid/widget/LinearLayout;
+
+    .line 59
+    if-eqz v0, :cond_42
+
+    .line 61
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 64
+    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setAlpha(F)V
+
+    .line 67
+    :cond_42
+    sget-boolean v0, Lcom/android/systemui/LsRune;->LOCKUI_BOTTOM_USIM_TEXT:Z
+
+    .line 69
+    if-eqz v0, :cond_54
+
+    .line 71
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 73
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 75
+    iget-object v0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->emergencyButton:Lcom/android/keyguard/EmergencyButton;
+
+    .line 77
+    if-eqz v0, :cond_54
+
+    .line 79
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 82
+    invoke-virtual {v0, p1}, Landroid/widget/Button;->setAlpha(F)V
+
+    .line 85
+    :cond_54
+    iget-object p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->quickSettingsController:Lcom/android/systemui/shade/QuickSettingsController;
+
+    .line 87
+    iget-boolean p1, p1, Lcom/android/systemui/shade/QuickSettingsController;->mExpanded:Z
+
+    .line 89
+    if-eqz p1, :cond_5d
+
+    .line 91
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->cancelIndicationAreaAnim()V
+
+    .line 94
+    :cond_5d
+    return-void
+.end method
+
+.method public final setDozing(Z)V
+    .registers 7
+
+    .line 1
+    iput-boolean p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isDozing:Z
+
+    .line 3
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 5
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 7
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateRightAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 10
+    move-result-object v0
+
+    .line 11
+    invoke-interface {v0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 14
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 16
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 18
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateLeftAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 21
+    move-result-object v0
+
+    .line 22
+    invoke-interface {v0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 25
+    sget-boolean v0, Lcom/android/systemui/LsRune;->LOCKUI_BOTTOM_USIM_TEXT:Z
+
+    .line 27
+    if-eqz v0, :cond_1f
+
+    .line 29
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->setUsimTextAreaVisibility()V
+
+    .line 32
+    :cond_1f
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->leftShortcutArea$delegate:Lkotlin/Lazy;
+
+    .line 34
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->rightShortcutArea$delegate:Lkotlin/Lazy;
+
+    .line 36
+    iget-object v2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->bottomDozeArea$delegate:Lkotlin/Lazy;
+
+    .line 38
+    const/4 v3, 0x0
+
+    .line 39
+    const/4 v4, 0x4
+
+    .line 40
+    if-eqz p1, :cond_4c
+
+    .line 42
+    invoke-interface {v2}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 45
+    move-result-object p1
+
+    .line 46
+    check-cast p1, Landroid/widget/FrameLayout;
+
+    .line 48
+    invoke-virtual {p1, v3}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    .line 51
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getIndicationArea()Landroid/view/ViewGroup;
+
+    .line 54
+    move-result-object p0
+
+    .line 55
+    invoke-virtual {p0, v4}, Landroid/view/ViewGroup;->setVisibility(I)V
+
+    .line 58
+    invoke-interface {v1}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 61
+    move-result-object p0
+
+    .line 62
+    check-cast p0, Landroid/view/View;
+
+    .line 64
+    invoke-virtual {p0, v4}, Landroid/view/View;->setVisibility(I)V
+
+    .line 67
+    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 70
+    move-result-object p0
+
+    .line 71
+    check-cast p0, Landroid/view/View;
+
+    .line 73
+    invoke-virtual {p0, v4}, Landroid/view/View;->setVisibility(I)V
+
+    .line 76
+    goto :goto_77
+
+    .line 77
+    :cond_4c
+    invoke-interface {v2}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 80
+    move-result-object p1
+
+    .line 81
+    check-cast p1, Landroid/widget/FrameLayout;
+
+    .line 83
+    invoke-virtual {p1}, Landroid/widget/FrameLayout;->removeAllViews()V
+
+    .line 86
+    invoke-interface {v2}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 89
+    move-result-object p1
+
+    .line 90
+    check-cast p1, Landroid/widget/FrameLayout;
+
+    .line 92
+    invoke-virtual {p1, v4}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    .line 95
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->getIndicationArea()Landroid/view/ViewGroup;
+
+    .line 98
+    move-result-object p0
+
+    .line 99
+    invoke-virtual {p0, v3}, Landroid/view/ViewGroup;->setVisibility(I)V
+
+    .line 102
+    invoke-interface {v1}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 105
+    move-result-object p0
+
+    .line 106
+    check-cast p0, Landroid/view/View;
+
+    .line 108
+    invoke-virtual {p0, v3}, Landroid/view/View;->setVisibility(I)V
+
+    .line 111
+    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    .line 114
+    move-result-object p0
+
+    .line 115
+    check-cast p0, Landroid/view/View;
+
+    .line 117
+    invoke-virtual {p0, v3}, Landroid/view/View;->setVisibility(I)V
+
+    .line 120
+    :goto_77
+    return-void
+.end method
+
+.method public final setUserSetupComplete(Z)V
+    .registers 2
+
+    .line 1
+    iput-boolean p1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isUserSetupComplete:Z
+
+    .line 3
+    iget-object p1, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 5
+    check-cast p1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 7
+    invoke-virtual {p1}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateRightAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 10
+    move-result-object p1
+
+    .line 11
+    invoke-interface {p1}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 14
+    iget-object p0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 16
+    check-cast p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 18
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getUpdateLeftAffordanceIcon()Lkotlin/jvm/functions/Function0;
+
+    .line 21
+    move-result-object p0
+
+    .line 22
+    invoke-interface {p0}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+
+    .line 25
+    return-void
+.end method
+
+.method public final setUsimTextAreaVisibility()V
+    .registers 6
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 3
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 5
+    iget-object v1, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->usimTextArea:Landroid/widget/LinearLayout;
+
+    .line 7
+    if-nez v1, :cond_9
+
+    .line 9
+    return-void
+
+    .line 10
+    :cond_9
+    sget-boolean v2, Lcom/android/systemui/LsRune;->LOCKUI_BOTTOM_USIM_TEXT:Z
+
+    .line 12
+    if-eqz v2, :cond_52
+
+    .line 14
+    iget-boolean v2, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isDozing:Z
+
+    .line 16
+    const/16 v3, 0x8
+
+    .line 18
+    if-eqz v2, :cond_1a
+
+    .line 20
+    invoke-static {v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 23
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 26
+    goto :goto_58
+
+    .line 27
+    :cond_1a
+    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitor:Lcom/android/keyguard/KeyguardUpdateMonitor;
+
+    .line 29
+    invoke-interface {v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitor;->isIccBlockedPermanently()Z
+
+    .line 32
+    move-result v1
+
+    .line 33
+    const/4 v2, 0x0
+
+    .line 34
+    iget-boolean v4, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isUsimTextAreaShowing:Z
+
+    .line 36
+    if-eqz v1, :cond_31
+
+    .line 38
+    iget-object p0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->usimTextArea:Landroid/widget/LinearLayout;
+
+    .line 40
+    invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 43
+    if-eqz v4, :cond_2d
+
+    .line 45
+    move v3, v2
+
+    .line 46
+    :cond_2d
+    invoke-virtual {p0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 49
+    goto :goto_58
+
+    .line 50
+    :cond_31
+    iget-boolean p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isSecure:Z
+
+    .line 52
+    if-nez p0, :cond_49
+
+    .line 54
+    if-eqz v4, :cond_40
+
+    .line 56
+    iget-object p0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->usimTextArea:Landroid/widget/LinearLayout;
+
+    .line 58
+    invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 61
+    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 64
+    goto :goto_58
+
+    .line 65
+    :cond_40
+    iget-object p0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->usimTextArea:Landroid/widget/LinearLayout;
+
+    .line 67
+    invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 70
+    invoke-virtual {p0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 73
+    goto :goto_58
+
+    .line 74
+    :cond_49
+    iget-object p0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->usimTextArea:Landroid/widget/LinearLayout;
+
+    .line 76
+    invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    .line 79
+    invoke-virtual {p0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 82
+    goto :goto_58
+
+    .line 83
+    :cond_52
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
+
+    .line 86
+    const/4 p0, 0x0
+
+    .line 87
+    iput-object p0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->usimTextArea:Landroid/widget/LinearLayout;
+
+    .line 89
+    :goto_58
+    return-void
+.end method
+
+.method public final shouldDisableShortcut()Z
+    .registers 3
+
+    .line 1
+    iget-boolean v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mPermDisableState:Z
+
+    .line 3
+    const/4 v1, 0x1
+
+    .line 4
+    if-nez v0, :cond_2e
+
+    .line 6
+    iget-boolean v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->mSavingMode:Z
+
+    .line 8
+    if-nez v0, :cond_2e
+
+    .line 10
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 12
+    iget-boolean v0, v0, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->mShortcutVisibleForMDM:Z
+
+    .line 14
+    xor-int/2addr v0, v1
+
+    .line 15
+    if-nez v0, :cond_2e
+
+    .line 17
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->keyguardUpdateMonitor:Lcom/android/keyguard/KeyguardUpdateMonitor;
+
+    .line 19
+    invoke-interface {v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitor;->isKidsModeRunning()Z
+
+    .line 22
+    move-result v0
+
+    .line 23
+    if-nez v0, :cond_2e
+
+    .line 25
+    sget-boolean v0, Lcom/android/systemui/LsRune;->KEYGUARD_FBE:Z
+
+    .line 27
+    if-eqz v0, :cond_20
+
+    .line 29
+    iget-boolean v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isUserUnlocked:Z
+
+    .line 31
+    if-eqz v0, :cond_2e
+
+    .line 33
+    :cond_20
+    iget-object v0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 35
+    check-cast v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 37
+    iget-boolean v0, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->isPluginLockOverlayView:Z
+
+    .line 39
+    if-nez v0, :cond_2e
+
+    .line 41
+    iget-boolean p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isDozing:Z
+
+    .line 43
+    if-eqz p0, :cond_2d
+
+    .line 45
+    goto :goto_2e
+
+    .line 46
+    :cond_2d
+    const/4 v1, 0x0
+
+    .line 47
+    :cond_2e
+    :goto_2e
+    return v1
+.end method
+
+.method public final updateBottomView()V
+    .registers 3
+
+    .line 1
+    const-string v0, "KeyguardSecBottomAreaViewController"
+
+    .line 3
+    const-string/jumbo v1, "updateBottomView"
+
+    .line 6
+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 9
+    iget-object p0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 11
+    check-cast p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;
+
+    .line 13
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->getBinding()Lcom/android/systemui/keyguard/ui/binder/KeyguardBottomAreaViewBinder$Binding;
+
+    .line 16
+    move-result-object p0
+
+    .line 17
+    check-cast p0, Lcom/android/systemui/keyguard/ui/binder/KeyguardSecBottomAreaViewBinder$bind$1;
+
+    .line 19
+    invoke-virtual {p0}, Lcom/android/systemui/keyguard/ui/binder/KeyguardSecBottomAreaViewBinder$bind$1;->updateIndicationPosition()V
+
+    .line 22
+    return-void
+.end method
+
+.method public final updateCustomShortcutIcon(Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;IZ)V
+    .registers 11
+
+    .line 1
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shouldDisableShortcut()Z
+
+    .line 4
+    move-result v0
+
+    .line 5
+    const/4 v1, 0x1
+
+    .line 6
+    const/4 v2, 0x0
+
+    .line 7
+    if-nez v0, :cond_c
+
+    .line 9
+    if-eqz p3, :cond_c
+
+    .line 11
+    move p3, v1
+
+    .line 12
+    goto :goto_d
+
+    .line 13
+    :cond_c
+    move p3, v2
+
+    .line 14
+    :goto_d
+    if-nez p1, :cond_10
+
+    .line 16
+    return-void
+
+    .line 17
+    :cond_10
+    const-class v0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;
+
+    .line 19
+    invoke-static {v0}, Lcom/android/systemui/Dependency;->get(Ljava/lang/Class;)Ljava/lang/Object;
+
+    .line 22
+    move-result-object v0
+
+    .line 23
+    check-cast v0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;
+
+    .line 25
+    invoke-virtual {v0}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->isFastWakeAndUnlockMode()Z
+
+    .line 28
+    move-result v0
+
+    .line 29
+    if-eqz v0, :cond_1f
+
+    .line 31
+    return-void
+
+    .line 32
+    :cond_1f
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 34
+    invoke-virtual {v0, p2}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->hasShortcut(I)Z
+
+    .line 37
+    move-result v0
+
+    .line 38
+    if-eqz v0, :cond_68
+
+    .line 40
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 42
+    invoke-virtual {v0, p2}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->isShortcutForCamera(I)Z
+
+    .line 45
+    move-result v0
+
+    .line 46
+    if-eqz v0, :cond_68
+
+    .line 48
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shouldDisableShortcut()Z
+
+    .line 51
+    move-result v0
+
+    .line 52
+    if-nez v0, :cond_68
+
+    .line 54
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->centralSurfaces:Lcom/android/systemui/statusbar/phone/CentralSurfaces;
+
+    .line 56
+    if-eqz v0, :cond_43
+
+    .line 58
+    check-cast v0, Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl;
+
+    .line 60
+    invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl;->isCameraAllowedByAdmin()Z
+
+    .line 63
+    move-result v0
+
+    .line 64
+    if-nez v0, :cond_43
+
+    .line 66
+    move v0, v1
+
+    .line 67
+    goto :goto_44
+
+    .line 68
+    :cond_43
+    move v0, v2
+
+    .line 69
+    :goto_44
+    if-nez v0, :cond_56
+
+    .line 71
+    iget-object v3, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 73
+    const-string v4, "com.sec.android.app.camera"
+
+    .line 75
+    invoke-virtual {v3, v4}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->isLockTaskPermitted(Ljava/lang/String;)Z
+
+    .line 78
+    move-result v3
+
+    .line 79
+    if-eqz v3, :cond_56
+
+    .line 81
+    iget-boolean v3, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isUserSetupComplete:Z
+
+    .line 83
+    if-eqz v3, :cond_56
+
+    .line 85
+    move v3, v1
+
+    .line 86
+    goto :goto_57
+
+    .line 87
+    :cond_56
+    move v3, v2
+
+    .line 88
+    :goto_57
+    const-string/jumbo v4, "updateCameraVisibility isCameraDisabled:"
+
+    .line 91
+    const-string v5, " visible:"
+
+    .line 93
+    const-string v6, "KeyguardSecBottomAreaViewController"
+
+    .line 95
+    invoke-static {v4, v0, v5, v3, v6}, Lcom/android/keyguard/EmergencyButtonController$$ExternalSyntheticOutline0;->m(Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;)V
+
+    .line 98
+    if-eqz p3, :cond_66
+
+    .line 100
+    if-eqz v3, :cond_66
+
+    .line 102
+    goto :goto_67
+
+    .line 103
+    :cond_66
+    move v1, v2
+
+    .line 104
+    :goto_67
+    move p3, v1
+
+    .line 105
+    :cond_68
+    const/16 v0, 0x8
+
+    .line 107
+    if-eqz p3, :cond_88
+
+    .line 109
+    iget-boolean p3, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->isUserSetupComplete:Z
+
+    .line 111
+    if-eqz p3, :cond_71
+
+    .line 113
+    goto :goto_72
+
+    .line 114
+    :cond_71
+    move v2, v0
+
+    .line 115
+    :goto_72
+    invoke-virtual {p1, v2}, Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;->setVisibility(I)V
+
+    .line 118
+    iget-object p3, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 120
+    invoke-virtual {p3, p2}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->getShortcutDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    .line 123
+    move-result-object p3
+
+    .line 124
+    invoke-virtual {p1, p3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 127
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaViewController;->shortcutManager:Lcom/android/systemui/statusbar/KeyguardShortcutManager;
+
+    .line 129
+    invoke-virtual {p0, p2}, Lcom/android/systemui/statusbar/KeyguardShortcutManager;->getShortcutContentDescription(I)Ljava/lang/CharSequence;
+
+    .line 132
+    move-result-object p0
+
+    .line 133
+    invoke-virtual {p1, p0}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 136
+    goto :goto_8b
+
+    .line 137
+    :cond_88
+    invoke-virtual {p1, v0}, Lcom/android/systemui/statusbar/KeyguardSecAffordanceView;->setVisibility(I)V
+
+    .line 140
+    :goto_8b
+    return-void
+.end method

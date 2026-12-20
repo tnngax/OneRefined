@@ -1,0 +1,63 @@
+$ sleep 5 && dumpsys activity service com.android.systemui/.SystemUIService | grep -n -A 60 "keyguard_music_container"
+5104:              android.widget.LinearLayout{b950f7e V.E...... ........ 0,0-720,180 #7f0a033a app:id/keyguard_music_container}
+5105-                 [ page state :EXPAND, orientation : 1] com.samsung.android.app.facewidget.pages.music.FaceWidgetMusicPage{dc71dd8 VFE...C.. ........ 20,0-700,180}
+5106-                  android.widget.FrameLayout{2a42cdf V.E...... ........ 0,0-680,180}
+5107-                    android.widget.FrameLayout{90d3d2c V.E...... ........ 0,0-680,180 #7f0a02bc app:id/facewidget_music_page_holder}
+5108-                      androidx.viewpager2.widget.ViewPager2{f4ea3f5 V.E...... ........ 0,0-680,180 #7f0a02ce app:id/facewidget_music_page_view_pager}
+5109-                        e2.p{eeea58a VFED..... ........ 0,0-680,180 #25}
+5110-                          android.widget.FrameLayout{20373a0 V.E...... ........ 0,0-680,180 #7f0a02b7 app:id/facewidget_music_page_container}
+5111-                            android.widget.LinearLayout{4c8b7fb GFE...C.. ......I. 0,0-0,0 #7f0a02ac app:id/facewidget_music_container_single}
+5112-                              android.widget.ImageView{8a70018 V.ED..... ......ID 0,0-0,0 #7f0a02be app:id/facewidget_music_page_icon_single}
+5113-                              com.samsung.android.app.facewidget.common.SystemUITextView{5d30c45 V.ED..... ......I. 0,0-0,0 #7f0a02b8 app:id/facewidget_music_page_content}
+5114-                            android.widget.ImageView{bb28a71 V.ED..... ........ 0,0-680,150 #7f0a02aa app:id/facewidget_music_background}
+5115-                            android.widget.ImageView{5999056 V.ED..... ........ 0,0-680,150 #7f0a0289 app:id/facewidget_album_art_background}
+5116-                            android.widget.ImageView{4e0d8d7 G.ED..... ......ID 0,0-0,0 #7f0a028a app:id/facewidget_aod_music_album_art_mask}
+5117-                            android.widget.LinearLayout{31805c4 V.E...... ........ 0,0-680,150 #7f0a02ad app:id/facewidget_music_container_small_expand}
+5118-                              android.widget.LinearLayout{c945cad G.E...... ......I. 0,0-0,0 #7f0a02c3 app:id/facewidget_music_page_no_content_container}
+5119-                              android.widget.LinearLayout{a365be2 V.E...... ........ 8,0-680,296 #7f0a02b9 app:id/facewidget_music_page_content_container}
+5120-                                android.widget.LinearLayout{bf02b73 V.E...... ........ 0,15-672,124 #7f0a02ae app:id/facewidget_music_content_small_controller_container}
+5121-                                  android.widget.RelativeLayout{71ba30 V.E...... ........ 19,0-653,109}
+5122-                                    android.widget.ImageView{84716a9 VFED..C.. ........ 0,11-98,109 #7f0a02b5 app:id/facewidget_music_page_album}
+5123-                                    android.widget.LinearLayout{ee2542e V.E...... ........ 119,0-409,105 #7f0a02b3 app:id/facewidget_music_icon_device_title_artist_container}
+5124-                                      android.widget.LinearLayout{5980bcf VFE...C.. ........ 0,8-152,31 #7f0a02b2 app:id/facewidget_music_icon_device_container}
+5125-                                        android.widget.ImageView{670495c V.ED..... ........ 0,0-23,23 #7f0a02bd app:id/facewidget_music_page_icon}
+5126-                                        android.widget.TextView{d517465 V.ED..... ........ 31,0-152,23 #7f0a02ba app:id/facewidget_music_page_device}
+5127-                                      android.widget.LinearLayout{843853a V.E...... ........ 0,31-290,105 #7f0a02d8 app:id/facewidget_music_title_artist_container}
+5128-                                        android.widget.TextView{c3395eb VFED..C.. ........ 0,11-282,44 #7f0a02cd app:id/facewidget_music_page_title}
+5129-                                        android.widget.TextView{8669f48 VFED..C.. ........ 0,48-100,74 #7f0a02b6 app:id/facewidget_music_page_artist}
+5130-                                    android.widget.FrameLayout{1e9f1e1 V.E...... ........ 0,0-634,105}
+5131-                                      android.widget.RelativeLayout{d54bb06 V.E...... ........ 0,0-634,46}
+5132-                                        androidx.appcompat.widget.AppCompatButton{ab3a5c7 GFED..C.. ......ID 451,11-579,45 #7f0a02bf app:id/facewidget_music_page_media_output_btn}
+5133-                                        android.widget.ImageView{9ea67f4 VFED..C.. ........ 592,8-630,46 #7f0a02bb app:id/facewidget_music_page_expansion_toggle}
+5134-                                      android.widget.RelativeLayout{f32cb1d V.E...... ........ 0,0-634,105}
+5135-                                        android.widget.LinearLayout{7f18192 V.E...... ........ 398,45-634,105 #7f0a02b0 app:id/facewidget_music_controller_container_small}
+5136-                                          android.widget.LinearLayout{3ad763 V.E...... ........ 0,0-79,60 #7f0a02a5 app:id/facewidget_media_action_small_0_container}
+5137-                                            android.widget.ImageView{400f60 VFED..C.. ........ 9,0-69,60 #7f0a02a4 app:id/facewidget_media_action_small_0}
+5138-                                          android.widget.LinearLayout{435fc19 V.E...... ........ 79,0-158,60 #7f0a02a7 app:id/facewidget_media_action_small_1_container}
+5139-                                            android.widget.ImageView{22224de VFED..C.. ........ 9,0-69,60 #7f0a02a6 app:id/facewidget_media_action_small_1}
+5140-                                          android.widget.LinearLayout{17986bf V.E...... ........ 158,0-237,60 #7f0a02a9 app:id/facewidget_media_action_small_2_container}
+5141-                                            android.widget.ImageView{e86c18c VFED..C.. ........ 9,0-69,60 #7f0a02a8 app:id/facewidget_media_action_small_2}
+5142-                                          android.widget.LinearLayout{ca140d5 G.E...... ......I. 0,0-0,0 #7f0a02c9 app:id/facewidget_music_page_play_btn_container_small}
+5143-                                            android.widget.ImageView{c27b0ea V.ED..... ......I. 0,0-0,0 #7f0a02ca app:id/facewidget_music_page_play_btn_small}
+5144-                                android.widget.LinearLayout{3c9cfdb G.E...... ......ID 0,124-657,203 #7f0a02d0 app:id/facewidget_music_progress_container}
+5145-                                  android.widget.SeekBar{8a46a78 VFED..C.. ......ID 43,17-621,56 #7f0a02cf app:id/facewidget_music_progress_bar}
+5146-                                  android.widget.FrameLayout{7421551 V.E...... ......ID 43,56-621,79 #7f0a02dc app:id/facewidget_notification_music_progress_time}
+5147-                                    android.widget.TextView{747f1b6 V.ED..... ......ID 0,0-578,23 #7f0a02b1 app:id/facewidget_music_elapsed_time}
+5148-                                    android.widget.TextView{e0b8eb7 V.ED..... ......ID 0,0-578,23 #7f0a02d9 app:id/facewidget_music_total_time}
+5149-                                android.widget.LinearLayout{8f1b624 G.E...... ......ID 178,205-494,288 #7f0a02af app:id/facewidget_music_controller_container}
+5150-                                  android.widget.LinearLayout{841b58d V.E...... ......ID 11,0-109,83 #7f0a029b app:id/facewidget_media_action_0_container}
+5151-                                    android.widget.ImageView{1597342 VFED..C.. ......ID 19,11-79,71 #7f0a029a app:id/facewidget_media_action_0}
+5152-                                  android.widget.LinearLayout{b405f53 V.E...... ......ID 109,0-207,83 #7f0a029d app:id/facewidget_media_action_1_container}
+5153-                                    android.widget.ImageView{4a61090 VFED..C.. ......ID 19,11-79,71 #7f0a029c app:id/facewidget_media_action_1}
+5154-                                  android.widget.LinearLayout{3211d89 V.E...... ......ID 207,0-305,83 #7f0a029f app:id/facewidget_media_action_2_container}
+5155-                                    android.widget.ImageView{d0f818e VFED..C.. ......ID 19,11-79,71 #7f0a029e app:id/facewidget_media_action_2}
+5156-                                  android.widget.LinearLayout{ae79daf G.E...... ......I. 0,0-0,0 #7f0a02a1 app:id/facewidget_media_action_3_container}
+5157-                                    android.widget.ImageView{b03a5bc V.ED..... ......I. 0,0-0,0 #7f0a02a0 app:id/facewidget_media_action_3}
+5158-                                  android.widget.LinearLayout{8750945 G.E...... ......I. 0,0-0,0 #7f0a02a3 app:id/facewidget_media_action_4_container}
+5159-                                    android.widget.ImageView{306289a V.ED..... ......I. 0,0-0,0 #7f0a02a2 app:id/facewidget_media_action_4}
+5160-                                  android.widget.LinearLayout{b1a65cb G.E...... ......I. 0,0-0,0 #7f0a02cc app:id/facewidget_music_page_prev_btn_container}
+5161-                                    android.widget.ImageView{b4361a8 V.ED..... ......I. 0,0-0,0 #7f0a02cb app:id/facewidget_music_page_prev_btn}
+5162-                                  android.widget.LinearLayout{361f4c1 G.E...... ......I. 0,0-0,0 #7f0a02c8 app:id/facewidget_music_page_play_btn_container}
+5163-                                    android.widget.ImageView{78e3466 V.ED..... ......I. 0,0-0,0 #7f0a02c7 app:id/facewidget_music_page_play_btn}
+5164-                                  android.widget.LinearLayout{86793a7 G.E...... ......I. 0,0-0,0 #7f0a02c1 app:id/facewidget_music_page_next_btn_container}
+

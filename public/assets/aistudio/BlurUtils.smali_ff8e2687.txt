@@ -1,0 +1,508 @@
+# classes2.dex
+
+.class public final Lcom/android/systemui/statusbar/BlurUtils;
+.super Ljava/lang/Object;
+.source "qb/113247750 575931bea4bd6cc4af888c0196ae7774f8983bc2e39060f27240decb77249288"
+
+# interfaces
+.implements Lcom/android/systemui/Dumpable;
+
+
+# instance fields
+.field public final crossWindowBlurListeners:Landroid/view/CrossWindowBlurListeners;
+
+.field public earlyWakeupEnabled:Z
+
+.field public lastAppliedBlur:I
+
+.field public final maxBlurRadius:I
+
+.field public final minBlurRadius:I
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 2
+
+    .line 1
+    new-instance v0, Lcom/android/systemui/statusbar/BlurUtils$Companion;
+
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-direct {v0, v1}, Lcom/android/systemui/statusbar/BlurUtils$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    .line 7
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/res/Resources;Landroid/view/CrossWindowBlurListeners;Lcom/android/systemui/dump/DumpManager;)V
+    .registers 4
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    iput-object p2, p0, Lcom/android/systemui/statusbar/BlurUtils;->crossWindowBlurListeners:Landroid/view/CrossWindowBlurListeners;
+
+    .line 6
+    const p2, 0x7f07085b
+
+    .line 9
+    invoke-virtual {p1, p2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 12
+    move-result p2
+
+    .line 13
+    iput p2, p0, Lcom/android/systemui/statusbar/BlurUtils;->minBlurRadius:I
+
+    .line 15
+    const p2, 0x7f07080c
+
+    .line 18
+    invoke-virtual {p1, p2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 21
+    move-result p1
+
+    .line 22
+    iput p1, p0, Lcom/android/systemui/statusbar/BlurUtils;->maxBlurRadius:I
+
+    .line 24
+    const-class p1, Lcom/android/systemui/statusbar/BlurUtils;
+
+    .line 26
+    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    .line 29
+    move-result-object p1
+
+    .line 30
+    invoke-static {p3, p1, p0}, Lcom/android/systemui/dump/DumpManager;->registerDumpable$default(Lcom/android/systemui/dump/DumpManager;Ljava/lang/String;Lcom/android/systemui/Dumpable;)V
+
+    .line 33
+    return-void
+.end method
+
+
+# virtual methods
+.method public final applyBlur(Landroid/view/ViewRootImpl;IZ)V
+    .registers 10
+
+    .line 1
+    if-eqz p1, :cond_68
+
+    .line 3
+    invoke-virtual {p1}, Landroid/view/ViewRootImpl;->getSurfaceControl()Landroid/view/SurfaceControl;
+
+    .line 6
+    move-result-object v0
+
+    .line 7
+    invoke-virtual {v0}, Landroid/view/SurfaceControl;->isValid()Z
+
+    .line 10
+    move-result v0
+
+    .line 11
+    if-eqz v0, :cond_68
+
+    .line 13
+    sget-boolean v0, Lcom/android/systemui/QpRune;->QUICK_PANEL_BLUR:Z
+
+    .line 15
+    if-eqz v0, :cond_11
+
+    .line 17
+    goto :goto_68
+
+    .line 18
+    :cond_11
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/BlurUtils;->createTransaction()Landroid/view/SurfaceControl$Transaction;
+
+    .line 21
+    move-result-object v0
+
+    .line 22
+    :try_start_15
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/BlurUtils;->supportsBlursOnWindows()Z
+
+    .line 25
+    move-result v1
+
+    .line 26
+    if-eqz v1, :cond_50
+
+    .line 28
+    invoke-virtual {p1}, Landroid/view/ViewRootImpl;->getSurfaceControl()Landroid/view/SurfaceControl;
+
+    .line 31
+    move-result-object v1
+
+    .line 32
+    invoke-virtual {v0, v1, p2}, Landroid/view/SurfaceControl$Transaction;->setBackgroundBlurRadius(Landroid/view/SurfaceControl;I)Landroid/view/SurfaceControl$Transaction;
+
+    .line 35
+    iget-boolean v1, p0, Lcom/android/systemui/statusbar/BlurUtils;->earlyWakeupEnabled:Z
+    :try_end_24
+    .catchall {:try_start_15 .. :try_end_24} :catchall_61
+
+    .line 37
+    const-string v2, "BlurUtils"
+
+    .line 39
+    const-wide/16 v3, 0x1000
+
+    .line 41
+    const/4 v5, 0x0
+
+    .line 42
+    if-nez v1, :cond_3c
+
+    .line 44
+    :try_start_2b
+    iget v1, p0, Lcom/android/systemui/statusbar/BlurUtils;->lastAppliedBlur:I
+
+    .line 46
+    if-nez v1, :cond_3c
+
+    .line 48
+    if-eqz p2, :cond_3c
+
+    .line 50
+    const-string v1, "eEarlyWakeup (applyBlur)"
+
+    .line 52
+    invoke-static {v3, v4, v2, v1, v5}, Landroid/os/Trace;->asyncTraceForTrackBegin(JLjava/lang/String;Ljava/lang/String;I)V
+
+    .line 55
+    invoke-virtual {v0}, Landroid/view/SurfaceControl$Transaction;->setEarlyWakeupStart()Landroid/view/SurfaceControl$Transaction;
+
+    .line 58
+    const/4 v1, 0x1
+
+    .line 59
+    iput-boolean v1, p0, Lcom/android/systemui/statusbar/BlurUtils;->earlyWakeupEnabled:Z
+
+    .line 61
+    :cond_3c
+    iget-boolean v1, p0, Lcom/android/systemui/statusbar/BlurUtils;->earlyWakeupEnabled:Z
+
+    .line 63
+    if-eqz v1, :cond_4e
+
+    .line 65
+    iget v1, p0, Lcom/android/systemui/statusbar/BlurUtils;->lastAppliedBlur:I
+
+    .line 67
+    if-eqz v1, :cond_4e
+
+    .line 69
+    if-nez p2, :cond_4e
+
+    .line 71
+    invoke-virtual {v0}, Landroid/view/SurfaceControl$Transaction;->setEarlyWakeupEnd()Landroid/view/SurfaceControl$Transaction;
+
+    .line 74
+    invoke-static {v3, v4, v2, v5}, Landroid/os/Trace;->asyncTraceForTrackEnd(JLjava/lang/String;I)V
+
+    .line 77
+    iput-boolean v5, p0, Lcom/android/systemui/statusbar/BlurUtils;->earlyWakeupEnabled:Z
+
+    .line 79
+    :cond_4e
+    iput p2, p0, Lcom/android/systemui/statusbar/BlurUtils;->lastAppliedBlur:I
+
+    .line 81
+    :cond_50
+    invoke-virtual {p1}, Landroid/view/ViewRootImpl;->getSurfaceControl()Landroid/view/SurfaceControl;
+
+    .line 84
+    move-result-object p0
+
+    .line 85
+    invoke-virtual {v0, p0, p3}, Landroid/view/SurfaceControl$Transaction;->setOpaque(Landroid/view/SurfaceControl;Z)Landroid/view/SurfaceControl$Transaction;
+
+    .line 88
+    invoke-virtual {v0}, Landroid/view/SurfaceControl$Transaction;->apply()V
+
+    .line 91
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    :try_end_5c
+    .catchall {:try_start_2b .. :try_end_5c} :catchall_61
+
+    .line 93
+    const/4 p0, 0x0
+
+    .line 94
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    .line 97
+    return-void
+
+    .line 98
+    :catchall_61
+    move-exception p0
+
+    .line 99
+    :try_start_62
+    throw p0
+    :try_end_63
+    .catchall {:try_start_62 .. :try_end_63} :catchall_63
+
+    .line 100
+    :catchall_63
+    move-exception p1
+
+    .line 101
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    .line 104
+    throw p1
+
+    .line 105
+    :cond_68
+    :goto_68
+    return-void
+.end method
+
+.method public final blurRadiusOfRatio(F)F
+    .registers 4
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    cmpg-float v1, p1, v0
+
+    .line 4
+    if-nez v1, :cond_7
+
+    .line 6
+    const/4 v1, 0x1
+
+    .line 7
+    goto :goto_8
+
+    .line 8
+    :cond_7
+    const/4 v1, 0x0
+
+    .line 9
+    :goto_8
+    if-eqz v1, :cond_b
+
+    .line 11
+    return v0
+
+    .line 12
+    :cond_b
+    iget v0, p0, Lcom/android/systemui/statusbar/BlurUtils;->minBlurRadius:I
+
+    .line 14
+    int-to-float v0, v0
+
+    .line 15
+    iget p0, p0, Lcom/android/systemui/statusbar/BlurUtils;->maxBlurRadius:I
+
+    .line 17
+    int-to-float p0, p0
+
+    .line 18
+    invoke-static {v0, p0, p1}, Landroid/util/MathUtils;->lerp(FFF)F
+
+    .line 21
+    move-result p0
+
+    .line 22
+    return p0
+.end method
+
+.method public createTransaction()Landroid/view/SurfaceControl$Transaction;
+    .registers 1
+
+    .line 1
+    new-instance p0, Landroid/view/SurfaceControl$Transaction;
+
+    .line 3
+    invoke-direct {p0}, Landroid/view/SurfaceControl$Transaction;-><init>()V
+
+    .line 6
+    return-object p0
+.end method
+
+.method public final dump(Ljava/io/PrintWriter;[Ljava/lang/String;)V
+    .registers 4
+
+    .line 1
+    new-instance p2, Landroid/util/IndentingPrintWriter;
+
+    .line 3
+    const-string v0, "  "
+
+    .line 5
+    invoke-direct {p2, p1, v0}, Landroid/util/IndentingPrintWriter;-><init>(Ljava/io/Writer;Ljava/lang/String;)V
+
+    .line 8
+    const-string p1, "BlurUtils:"
+
+    .line 10
+    invoke-virtual {p2, p1}, Landroid/util/IndentingPrintWriter;->println(Ljava/lang/String;)V
+
+    .line 13
+    invoke-virtual {p2}, Landroid/util/IndentingPrintWriter;->increaseIndent()Landroid/util/IndentingPrintWriter;
+
+    .line 16
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    .line 18
+    const-string v0, "minBlurRadius: "
+
+    .line 20
+    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 23
+    iget v0, p0, Lcom/android/systemui/statusbar/BlurUtils;->minBlurRadius:I
+
+    .line 25
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    .line 28
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 31
+    move-result-object p1
+
+    .line 32
+    invoke-virtual {p2, p1}, Landroid/util/IndentingPrintWriter;->println(Ljava/lang/String;)V
+
+    .line 35
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    .line 37
+    const-string v0, "maxBlurRadius: "
+
+    .line 39
+    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 42
+    iget v0, p0, Lcom/android/systemui/statusbar/BlurUtils;->maxBlurRadius:I
+
+    .line 44
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    .line 47
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 50
+    move-result-object p1
+
+    .line 51
+    invoke-virtual {p2, p1}, Landroid/util/IndentingPrintWriter;->println(Ljava/lang/String;)V
+
+    .line 54
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/BlurUtils;->supportsBlursOnWindows()Z
+
+    .line 57
+    move-result p0
+
+    .line 58
+    const-string/jumbo p1, "supportsBlursOnWindows: "
+
+    .line 61
+    invoke-static {p1, p0, p2}, Lcom/android/systemui/DisplayCutoutBaseView$$ExternalSyntheticOutline0;->m(Ljava/lang/String;ZLandroid/util/IndentingPrintWriter;)V
+
+    .line 64
+    sget-boolean p0, Landroid/view/CrossWindowBlurListeners;->CROSS_WINDOW_BLUR_SUPPORTED:Z
+
+    .line 66
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    .line 68
+    const-string v0, "CROSS_WINDOW_BLUR_SUPPORTED: "
+
+    .line 70
+    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 73
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    .line 76
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 79
+    move-result-object p0
+
+    .line 80
+    invoke-virtual {p2, p0}, Landroid/util/IndentingPrintWriter;->println(Ljava/lang/String;)V
+
+    .line 83
+    invoke-static {}, Landroid/app/ActivityManager;->isHighEndGfx()Z
+
+    .line 86
+    move-result p0
+
+    .line 87
+    const-string p1, "isHighEndGfx: "
+
+    .line 89
+    invoke-static {p1, p0, p2}, Lcom/android/systemui/DisplayCutoutBaseView$$ExternalSyntheticOutline0;->m(Ljava/lang/String;ZLandroid/util/IndentingPrintWriter;)V
+
+    .line 92
+    return-void
+.end method
+
+.method public final supportsBlursOnWindows()Z
+    .registers 3
+
+    .line 1
+    sget-boolean v0, Landroid/view/CrossWindowBlurListeners;->CROSS_WINDOW_BLUR_SUPPORTED:Z
+
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    if-eqz v0, :cond_1d
+
+    .line 6
+    invoke-static {}, Landroid/app/ActivityManager;->isHighEndGfx()Z
+
+    .line 9
+    move-result v0
+
+    .line 10
+    if-eqz v0, :cond_1d
+
+    .line 12
+    iget-object p0, p0, Lcom/android/systemui/statusbar/BlurUtils;->crossWindowBlurListeners:Landroid/view/CrossWindowBlurListeners;
+
+    .line 14
+    invoke-virtual {p0}, Landroid/view/CrossWindowBlurListeners;->isCrossWindowBlurEnabled()Z
+
+    .line 17
+    move-result p0
+
+    .line 18
+    if-eqz p0, :cond_1d
+
+    .line 20
+    const-string/jumbo p0, "persist.sysui.disableBlur"
+
+    .line 23
+    invoke-static {p0, v1}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+
+    .line 26
+    move-result p0
+
+    .line 27
+    if-nez p0, :cond_1d
+
+    .line 29
+    const/4 v1, 0x1
+
+    .line 30
+    :cond_1d
+    return v1
+.end method

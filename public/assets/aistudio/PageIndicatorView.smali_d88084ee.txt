@@ -1,0 +1,4063 @@
+# classes2.dex
+
+.class public final Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;
+.super Landroid/widget/FrameLayout;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/honeyspace/common/log/LogTag;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$Companion;,
+        Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;
+    }
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$Companion;
+
+.field private static final FLEXIBLE_GAP_THRESHOLD:I = 0xf
+
+.field private static final MAXIMUM_VISIBLE_SIZE:I
+
+.field private static final MAXIMUM_VISIBLE_SIZE_FOR_PHONE:I = 0x18
+
+.field private static final MAXIMUM_VISIBLE_SIZE_FOR_TABLET:I = 0x1c
+
+.field private static final PANEL_ANIMATION_TIME_MS:J = 0x258L
+
+.field private static final STACKED_WIDGET_REDUCE_SIZE_RATIO:F = 0.59f
+
+.field public static final STATE_ADD_WIDGET:I = 0x5
+
+.field public static final STATE_APPS:I = 0x2
+
+.field public static final STATE_APPS_EDGE_FOLDER:I = 0x9
+
+.field public static final STATE_EDIT_STACKED_WIDGET:I = 0x7
+
+.field public static final STATE_FOLDER:I = 0x3
+
+.field public static final STATE_HOME:I = 0x0
+
+.field public static final STATE_HOME_DRAG:I = 0xb
+
+.field public static final STATE_HOME_EDIT:I = 0x1
+
+.field public static final STATE_INVALID:I = -0x1
+
+.field public static final STATE_OVERLAY_APPS:I = 0x8
+
+.field public static final STATE_POPUP_FOLDER:I = 0xa
+
+.field public static final STATE_STACKED_WIDGET:I = 0x6
+
+.field public static final STATE_WIDGET:I = 0x4
+
+.field public static final TYPE_DEFAULT:I = 0x0
+
+.field public static final TYPE_HOME:I = 0x1
+
+.field public static final TYPE_MINUS_ONE:I = 0x3
+
+.field public static final TYPE_PLUS:I = 0x2
+
+.field private static final VISIBLE_PAGE_SIZE_FOR_MIRRORING:I = 0x2
+
+
+# instance fields
+.field private final coverSyncHelper$delegate:Lmm/d;
+
+.field private currentIndex:I
+
+.field private existMinusOnePage:Z
+
+.field private existPlusPage:Z
+
+.field private groupingArray:Ljava/util/ArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/ArrayList<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private homeIndex:I
+
+.field private final layoutInflater:Landroid/view/LayoutInflater;
+
+.field private loading:Z
+
+.field private final markerClickListener$delegate:Lmm/d;
+
+.field private markerClicked:Z
+
+.field private markerCount:I
+
+.field private final markerGap:I
+
+.field private markerIconSize:I
+
+.field private final markersWithoutCustom:Ljava/util/ArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/ArrayList<",
+            "Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private minusOnePageEnable:Z
+
+.field private final minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+.field private pageIndicatorBorderView:Landroid/widget/ImageView;
+
+.field private pageIndicatorView:Landroid/widget/LinearLayout;
+
+.field private final plusPageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+.field private final settingsDataSource$delegate:Lmm/d;
+
+.field private state:I
+
+.field private final tag:Ljava/lang/String;
+
+.field public viewModel:Lcom/honeyspace/ui/common/FastRecyclerViewModel;
+
+.field private final whiteBgColorUpdater$delegate:Lmm/d;
+
+.field private final windowBounds$delegate:Lmm/d;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 2
+
+    new-instance v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$Companion;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$Companion;-><init>(Lkotlin/jvm/internal/f;)V
+
+    sput-object v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->Companion:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$Companion;
+
+    sget-object v0, Lcom/honeyspace/ui/common/ModelFeature;->Companion:Lcom/honeyspace/ui/common/ModelFeature$Companion;
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/ModelFeature$Companion;->isTabletModel()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_13
+
+    const/16 v0, 0x1c
+
+    goto :goto_15
+
+    :cond_13
+    const/16 v0, 0x18
+
+    :goto_15
+    sput v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->MAXIMUM_VISIBLE_SIZE:I
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    .registers 6
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0, p1, p2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+
+    const-string p2, "PageIndicatorView"
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->tag:Ljava/lang/String;
+
+    new-instance p2, Ljava/util/ArrayList;
+
+    invoke-direct {p2}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    const/4 p2, -0x1
+
+    iput p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->loading:Z
+
+    iput p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->currentIndex:I
+
+    const/16 p2, 0x32
+
+    iput p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerIconSize:I
+
+    new-instance p2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$coverSyncHelper$2;
+
+    invoke-direct {p2, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$coverSyncHelper$2;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p2}, Lt5/f;->U(Lvm/a;)Lmm/j;
+
+    move-result-object p2
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->coverSyncHelper$delegate:Lmm/d;
+
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p2
+
+    invoke-static {p2}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+
+    move-result-object p2
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->layoutInflater:Landroid/view/LayoutInflater;
+
+    sget v1, Lcom/honeyspace/ui/common/R$layout;->page_indicator_linear_layout:I
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p2, v1, p0, v2}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+
+    move-result-object p2
+
+    const-string v1, "null cannot be cast to non-null type android.widget.LinearLayout"
+
+    invoke-static {p2, v1}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p2, Landroid/widget/LinearLayout;
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    const/4 p2, 0x3
+
+    invoke-direct {p0, p2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->generateMarker(I)Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    move-result-object p2
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    const/4 p2, 0x2
+
+    invoke-direct {p0, p2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->generateMarker(I)Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    move-result-object p2
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->plusPageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    new-instance p2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$markerClickListener$2;
+
+    invoke-direct {p2, p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$markerClickListener$2;-><init>(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+
+    invoke-static {p2}, Lt5/f;->U(Lvm/a;)Lmm/j;
+
+    move-result-object p2
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerClickListener$delegate:Lmm/d;
+
+    new-instance p2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$windowBounds$2;
+
+    invoke-direct {p2, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$windowBounds$2;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p2}, Lt5/f;->U(Lvm/a;)Lmm/j;
+
+    move-result-object p2
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->windowBounds$delegate:Lmm/d;
+
+    new-instance p2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$settingsDataSource$2;
+
+    invoke-direct {p2, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$settingsDataSource$2;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p2}, Lt5/f;->U(Lvm/a;)Lmm/j;
+
+    move-result-object p2
+
+    iput-object p2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->settingsDataSource$delegate:Lmm/d;
+
+    new-instance p2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$whiteBgColorUpdater$2;
+
+    invoke-direct {p2, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$whiteBgColorUpdater$2;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p2}, Lt5/f;->U(Lvm/a;)Lmm/j;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->whiteBgColorUpdater$delegate:Lmm/d;
+
+    new-instance p1, Ljava/util/ArrayList;
+
+    sget p2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->MAXIMUM_VISIBLE_SIZE:I
+
+    add-int/2addr p2, v0
+
+    invoke-direct {p1, p2}, Ljava/util/ArrayList;-><init>(I)V
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->calculatorMarkerSize()I
+
+    move-result p1
+
+    iput p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerIconSize:I
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->addPageIndicatorView()V
+
+    return-void
+.end method
+
+.method public static synthetic a(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;Landroid/view/View;)V
+    .registers 2
+
+    invoke-static {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->generateMarker$lambda$0(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method public static final synthetic access$drawLayoutWithMarkers(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+    .registers 1
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->drawLayoutWithMarkers()V
+
+    return-void
+.end method
+
+.method public static final synthetic access$getCurrentIndex$p(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)I
+    .registers 1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->currentIndex:I
+
+    return p0
+.end method
+
+.method public static final synthetic access$getHomeIndex$p(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)I
+    .registers 1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->homeIndex:I
+
+    return p0
+.end method
+
+.method public static final synthetic access$getSupportPageIndicatorBorder(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)Z
+    .registers 1
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getSupportPageIndicatorBorder()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static final synthetic access$onWhiteBgChanged(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+    .registers 1
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->onWhiteBgChanged()V
+
+    return-void
+.end method
+
+.method public static final synthetic access$setActiveMarkerForMirroring(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;IZ)V
+    .registers 3
+
+    invoke-direct {p0, p1, p2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setActiveMarkerForMirroring(IZ)V
+
+    return-void
+.end method
+
+.method public static final synthetic access$setMarkerClicked$p(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;Z)V
+    .registers 2
+
+    iput-boolean p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerClicked:Z
+
+    return-void
+.end method
+
+.method public static final synthetic access$setMinusOnePageEnable$p(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;Z)V
+    .registers 2
+
+    iput-boolean p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageEnable:Z
+
+    return-void
+.end method
+
+.method private final addMarkerView(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;II)V
+    .registers 13
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_e
+
+    if-eq v0, v1, :cond_e
+
+    const/16 v2, 0xb
+
+    if-ne v0, v2, :cond_c
+
+    goto :goto_e
+
+    :cond_c
+    move v0, p3
+
+    goto :goto_4c
+
+    :cond_e
+    :goto_e
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getViewModel()Lcom/honeyspace/ui/common/FastRecyclerViewModel;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/FastRecyclerViewModel;->getPageCount()Lkotlinx/coroutines/flow/StateFlow;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Lkotlinx/coroutines/flow/StateFlow;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+
+    move-result v0
+
+    iget-boolean v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existPlusPage:Z
+
+    if-eqz v2, :cond_28
+
+    add-int/lit8 p3, p3, -0x1
+
+    add-int/lit8 v0, v0, -0x1
+
+    :cond_28
+    iget-boolean v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz v2, :cond_46
+
+    const-string v2, "index : "
+
+    const-string v3, ", pageCount : "
+
+    const-string v4, ", markerSize : "
+
+    invoke-static {v2, p2, v3, v0, v4}, Landroid/support/v4/media/e;->t(Ljava/lang/String;ILjava/lang/String;ILjava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {p0, v2}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    add-int/lit8 p2, p2, -0x1
+
+    add-int/lit8 v0, v0, -0x1
+
+    add-int/lit8 p3, p3, -0x1
+
+    :cond_46
+    move v8, v0
+
+    move v0, p3
+
+    move p3, v8
+
+    move v8, v0
+
+    move v0, p3
+
+    move p3, v8
+
+    :goto_4c
+    iget v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    invoke-virtual {p1, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->changeColorForBg(I)V
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isGrouping()Z
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_7b
+
+    iget-object v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    move v4, v3
+
+    move v5, v4
+
+    :goto_60
+    if-ge v4, v2, :cond_7b
+
+    iget-object v6, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    invoke-virtual {v6, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    const-string v7, "groupingArray[idx]"
+
+    invoke-static {v6, v7}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v6, Ljava/lang/Number;
+
+    invoke-virtual {v6}, Ljava/lang/Number;->intValue()I
+
+    move-result v6
+
+    if-ne v4, p2, :cond_77
+
+    move p2, v5
+
+    goto :goto_7b
+
+    :cond_77
+    add-int/2addr v5, v6
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_60
+
+    :cond_7b
+    :goto_7b
+    add-int/2addr p2, v1
+
+    invoke-virtual {p1, p2, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->updateContentDescription(II)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p2
+
+    const-string v0, "null cannot be cast to non-null type android.widget.LinearLayout.LayoutParams"
+
+    invoke-static {p2, v0}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p2, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerIconSize()I
+
+    move-result v0
+
+    iput v0, p2, Landroid/widget/LinearLayout$LayoutParams;->height:I
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerIconSize()I
+
+    move-result v0
+
+    invoke-direct {p0, p3}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getFlexibleGap(I)I
+
+    move-result p3
+
+    add-int/2addr v0, p3
+
+    iput v0, p2, Landroid/widget/LinearLayout$LayoutParams;->width:I
+
+    invoke-virtual {p1, p2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerIconSize()I
+
+    move-result p2
+
+    invoke-virtual {p1, p2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->setMarkerSize(I)V
+
+    invoke-virtual {p1, v3}, Landroid/view/View;->setSoundEffectsEnabled(Z)V
+
+    invoke-static {p1}, Lcom/honeyspace/common/utils/ViewExtensionKt;->removeFromParent(Landroid/view/View;)V
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private final addPageIndicatorBorderView()V
+    .registers 3
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorBorderView:Landroid/widget/ImageView;
+
+    if-eqz v0, :cond_5
+
+    return-void
+
+    :cond_5
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+
+    move-result-object v0
+
+    const-string v1, "layoutInflater"
+
+    invoke-static {v0, v1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->inflatePageIndicatorBorderView(Landroid/view/LayoutInflater;)Landroid/widget/ImageView;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorBorderView:Landroid/widget/ImageView;
+
+    if-nez v0, :cond_1f
+
+    goto :goto_24
+
+    :cond_1f
+    const/16 v1, 0x11
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setForegroundGravity(I)V
+
+    :goto_24
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorBorderView:Landroid/widget/ImageView;
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setPageIndicatorBorderVisibility(I)V
+
+    return-void
+.end method
+
+.method private final addPageIndicatorView()V
+    .registers 3
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method public static synthetic b(ILcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+    .registers 2
+
+    invoke-static {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->updateState$lambda$6(ILcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+
+    return-void
+.end method
+
+.method private final calculatorMarkerSize()I
+    .registers 4
+
+    sget-object v0, Lcom/honeyspace/ui/common/ModelFeature;->Companion:Lcom/honeyspace/ui/common/ModelFeature$Companion;
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/ModelFeature$Companion;->isTabletModel()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_b
+
+    sget v0, Lcom/honeyspace/ui/common/R$fraction;->page_indicator_dot_size_sw_ratio_tablet:I
+
+    goto :goto_25
+
+    :cond_b
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/ModelFeature$Companion;->isFoldModel()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_23
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const-string v1, "context"
+
+    invoke-static {v0, v1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lcom/honeyspace/common/utils/ContextExtensionKt;->isMainDisplay(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_23
+
+    sget v0, Lcom/honeyspace/ui/common/R$fraction;->page_indicator_dot_size_sw_ratio_fold:I
+
+    goto :goto_25
+
+    :cond_23
+    sget v0, Lcom/honeyspace/ui/common/R$fraction;->page_indicator_dot_size_sw_ratio:I
+
+    :goto_25
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getWindowBounds()Lcom/honeyspace/common/ui/window/WindowBounds;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lcom/honeyspace/common/ui/window/WindowBounds;->getWidth()I
+
+    move-result p0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v0, p0, v2}, Landroid/content/res/Resources;->getFraction(III)F
+
+    move-result p0
+
+    float-to-int p0, p0
+
+    return p0
+.end method
+
+.method private final disableLayoutTransitions()V
+    .registers 3
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getLayoutTransition()Landroid/animation/LayoutTransition;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_9
+
+    goto :goto_e
+
+    :cond_9
+    new-instance v0, Landroid/animation/LayoutTransition;
+
+    invoke-direct {v0}, Landroid/animation/LayoutTransition;-><init>()V
+
+    :goto_e
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v1, 0x3
+
+    invoke-virtual {v0, v1}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
+
+    return-void
+.end method
+
+.method private final drawLayoutWithMarkers()V
+    .registers 6
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    sub-int/2addr v0, v1
+
+    :goto_8
+    const/4 v2, -0x1
+
+    if-ge v2, v0, :cond_2a
+
+    iget-object v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v2, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    instance-of v2, v2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    if-eqz v2, :cond_27
+
+    iget-object v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v2, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    const-string v3, "null cannot be cast to non-null type com.honeyspace.ui.common.pageindicator.PageIndicatorMarker"
+
+    invoke-static {v2, v3}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    iget-object v3, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    :cond_27
+    add-int/lit8 v0, v0, -0x1
+
+    goto :goto_8
+
+    :cond_2a
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkers()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->needFakeMinusOnePageMarker()Z
+
+    move-result v3
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    if-eqz v3, :cond_3a
+
+    add-int/lit8 v4, v4, 0x1
+
+    :cond_3a
+    if-gt v4, v1, :cond_40
+
+    invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
+
+    return-void
+
+    :cond_40
+    const/4 v1, 0x0
+
+    if-eqz v3, :cond_56
+
+    iget-object v3, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {v3, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    const-string v3, "add minusOnePageMarker"
+
+    invoke-static {p0, v3}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iget-object v3, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    invoke-direct {p0, v3, v2, v4}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->addMarkerView(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;II)V
+
+    :cond_56
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    :goto_5a
+    if-ge v1, v2, :cond_71
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    const-string v4, "markers[idx]"
+
+    invoke-static {v3, v4}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v3, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    invoke-direct {p0, v3, v1, v4}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->addMarkerView(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;II)V
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_5a
+
+    :cond_71
+    invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
+
+    return-void
+.end method
+
+.method private final enableLayoutTransitions()V
+    .registers 4
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getLayoutTransition()Landroid/animation/LayoutTransition;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_c
+
+    sget-object v2, Lmm/n;->a:Lmm/n;
+
+    goto :goto_e
+
+    :cond_c
+    move-object v0, v1
+
+    move-object v2, v0
+
+    :goto_e
+    if-nez v2, :cond_15
+
+    new-instance v0, Landroid/animation/LayoutTransition;
+
+    invoke-direct {v0}, Landroid/animation/LayoutTransition;-><init>()V
+
+    :cond_15
+    if-eqz v0, :cond_2b
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Landroid/animation/LayoutTransition;->enableTransitionType(I)V
+
+    const/4 v1, 0x3
+
+    invoke-virtual {v0, v1}, Landroid/animation/LayoutTransition;->enableTransitionType(I)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/animation/LayoutTransition;->enableTransitionType(I)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/animation/LayoutTransition;->enableTransitionType(I)V
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
+
+    return-void
+
+    :cond_2b
+    const-string p0, "transition"
+
+    invoke-static {p0}, Lih/a;->X0(Ljava/lang/String;)V
+
+    throw v1
+.end method
+
+.method private final generateMarker(I)Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+    .registers 6
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+
+    move-result-object v0
+
+    sget v1, Lcom/honeyspace/ui/common/R$layout;->page_indicator_marker:I
+
+    iget-object v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type com.honeyspace.ui.common.pageindicator.PageIndicatorMarker"
+
+    invoke-static {v0, v1}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {v0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->setType(I)V
+
+    new-instance p1, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$generateMarker$1;
+
+    invoke-direct {p1, p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$generateMarker$1;-><init>(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+
+    invoke-virtual {v0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->setRefreshPageIndicatorBorderCallback(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker$PageIndicatorBorderUpdater;)V
+
+    new-instance p1, Le2/a;
+
+    const/16 v1, 0xd
+
+    invoke-direct {p1, v1, p0}, Le2/a;-><init>(ILjava/lang/Object;)V
+
+    invoke-virtual {v0, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    return-object v0
+.end method
+
+.method private static final generateMarker$lambda$0(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;Landroid/view/View;)V
+    .registers 8
+
+    const-string v0, "this$0"
+
+    invoke-static {p0, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "view"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getAlpha()F
+
+    move-result v0
+
+    const/high16 v1, 0x3f800000  # 1.0f
+
+    cmpg-float v0, v0, v1
+
+    if-gez v0, :cond_15
+
+    return-void
+
+    :cond_15
+    sget-object v0, Lcom/honeyspace/sdk/quickoption/QuickOptionUtil;->Companion:Lcom/honeyspace/sdk/quickoption/QuickOptionUtil$Companion;
+
+    invoke-virtual {v0}, Lcom/honeyspace/sdk/quickoption/QuickOptionUtil$Companion;->isShowQuickOption()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e
+
+    return-void
+
+    :cond_1e
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkers()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    iget v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/4 v2, -0x1
+
+    if-nez v1, :cond_3e
+
+    invoke-static {v0, p1}, Lnm/n;->z1(Ljava/util/ArrayList;Ljava/lang/Object;)I
+
+    move-result v1
+
+    if-ne v1, v2, :cond_3e
+
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-static {p1, v1}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3e
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerClickListener()Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;
+
+    move-result-object p0
+
+    invoke-interface {p0, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;->onMarkerClick(I)V
+
+    goto/16 :goto_e5
+
+    :cond_3e
+    iget v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/16 v3, 0xb
+
+    if-ne v1, v3, :cond_53
+
+    invoke-static {v0, p1}, Lnm/n;->z1(Ljava/util/ArrayList;Ljava/lang/Object;)I
+
+    move-result v1
+
+    if-ne v1, v2, :cond_53
+
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-static {p1, v1}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_53
+
+    return-void
+
+    :cond_53
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-static {p1, v1}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_65
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerClickListener()Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;
+
+    move-result-object p0
+
+    invoke-interface {p0, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;->onMarkerClick(I)V
+
+    goto/16 :goto_e5
+
+    :cond_65
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->plusPageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-static {p1, v1}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    const/4 v3, 0x1
+
+    if-eqz v1, :cond_7a
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerClickListener()Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;
+
+    move-result-object p1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerCount:I
+
+    add-int/2addr p0, v3
+
+    invoke-interface {p1, p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;->onMarkerClick(I)V
+
+    goto/16 :goto_e5
+
+    :cond_7a
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isGrouping()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_bd
+
+    invoke-static {v0, p1}, Lnm/n;->z1(Ljava/util/ArrayList;Ljava/lang/Object;)I
+
+    move-result p1
+
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getClickedIndexForMirroring(I)I
+
+    move-result p1
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    move v1, v2
+
+    :goto_8f
+    if-ge v2, v0, :cond_b5
+
+    iget-object v4, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    invoke-virtual {v4, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    const-string v5, "groupingArray[idx]"
+
+    invoke-static {v4, v5}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v4, Ljava/lang/Number;
+
+    invoke-virtual {v4}, Ljava/lang/Number;->intValue()I
+
+    move-result v4
+
+    if-ne v2, p1, :cond_b1
+
+    iget p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    if-ne p1, v3, :cond_aa
+
+    move p1, v1
+
+    goto :goto_ac
+
+    :cond_aa
+    add-int/lit8 p1, v1, 0x1
+
+    :goto_ac
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->showPageNumber(I)V
+
+    move p1, v1
+
+    goto :goto_b5
+
+    :cond_b1
+    add-int/2addr v1, v4
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_8f
+
+    :cond_b5
+    :goto_b5
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerClickListener()Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;
+
+    move-result-object p0
+
+    invoke-interface {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;->onMarkerClick(I)V
+
+    goto :goto_e5
+
+    :cond_bd
+    invoke-static {v0, p1}, Lnm/n;->z1(Ljava/util/ArrayList;Ljava/lang/Object;)I
+
+    move-result p1
+
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getClickedIndexForMirroring(I)I
+
+    move-result p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "click event index : "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, ", "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerClickListener()Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;
+
+    move-result-object p0
+
+    invoke-interface {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;->onMarkerClick(I)V
+
+    :goto_e5
+    return-void
+.end method
+
+.method private final getClickedIndexForMirroring(I)I
+    .registers 3
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getSupportPageIndicatorBorder()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_14
+
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isEvenPageInMinusOnePage(I)Z
+
+    move-result v0
+
+    if-nez v0, :cond_12
+
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isOddPageInNotMinusOnePage(I)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_14
+
+    :cond_12
+    add-int/lit8 p1, p1, -0x1
+
+    :cond_14
+    return p1
+.end method
+
+.method private final getCloseJob(Lx6/o;)Lkotlinx/coroutines/Job;
+    .registers 8
+
+    invoke-static {p0}, Lcom/honeyspace/common/utils/ViewExtensionKt;->getViewScope(Landroid/view/View;)Lkotlinx/coroutines/CoroutineScope;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    new-instance v3, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$getCloseJob$1;
+
+    const/4 p0, 0x0
+
+    invoke-direct {v3, p1, p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$getCloseJob$1;-><init>(Lx6/o;Lkotlin/coroutines/Continuation;)V
+
+    const/4 v4, 0x3
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v5}, Lkotlinx/coroutines/BuildersKt;->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lvm/e;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private final getCoverSyncHelper()Lcom/honeyspace/common/utils/CoverSyncHelper;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->coverSyncHelper$delegate:Lmm/d;
+
+    invoke-interface {p0}, Lmm/d;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/honeyspace/common/utils/CoverSyncHelper;
+
+    return-object p0
+.end method
+
+.method private final getFlexibleGap(I)I
+    .registers 4
+
+    const/16 v0, 0xf
+
+    if-le p1, v0, :cond_14
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerGap:I
+
+    mul-int/lit8 v0, v0, 0xe
+
+    add-int/lit8 v1, p1, -0xf
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerIconSize()I
+
+    move-result p0
+
+    mul-int/2addr v1, p0
+
+    sub-int/2addr v0, v1
+
+    add-int/lit8 p1, p1, -0x1
+
+    div-int/2addr v0, p1
+
+    goto :goto_16
+
+    :cond_14
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerGap:I
+
+    :goto_16
+    return v0
+.end method
+
+.method private final getGroupSizeForMirroring(II)I
+    .registers 4
+
+    rem-int/lit8 v0, p1, 0x2
+
+    if-nez v0, :cond_16
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz p0, :cond_d
+
+    add-int/lit8 p1, p1, -0x2
+
+    goto :goto_f
+
+    :cond_d
+    add-int/lit8 p1, p1, 0x1
+
+    :goto_f
+    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Integer;
+
+    goto :goto_25
+
+    :cond_16
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz p0, :cond_1d
+
+    goto :goto_1f
+
+    :cond_1d
+    add-int/lit8 p1, p1, -0x1
+
+    :goto_1f
+    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Integer;
+
+    :goto_25
+    const-string p1, "if (idx % VISIBLE_PAGE_S…x else idx - 1]\n        }"
+
+    invoke-static {p0, p1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/lang/Number;->intValue()I
+
+    move-result p0
+
+    add-int/2addr p0, p2
+
+    return p0
+.end method
+
+.method private final getIsPreview()Z
+    .registers 1
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getViewModel()Lcom/honeyspace/ui/common/FastRecyclerViewModel;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/FastRecyclerViewModel;->isPreview()Lkotlinx/coroutines/flow/StateFlow;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Lkotlinx/coroutines/flow/StateFlow;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Boolean;
+
+    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method private final getMarginStart(IZI)I
+    .registers 4
+
+    if-eqz p2, :cond_3
+
+    goto :goto_4
+
+    :cond_3
+    const/4 p3, 0x0
+
+    :goto_4
+    sub-int/2addr p1, p3
+
+    return p1
+.end method
+
+.method private final getMarkerClickListener()Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerClickListener$delegate:Lmm/d;
+
+    invoke-interface {p0}, Lmm/d;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$MarkerClickListener;
+
+    return-object p0
+.end method
+
+.method private final getMarkerIconSize()I
+    .registers 4
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    if-eqz v0, :cond_17
+
+    const/4 v1, 0x6
+
+    if-eq v0, v1, :cond_e
+
+    const/16 v1, 0xb
+
+    if-eq v0, v1, :cond_17
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerIconSize:I
+
+    goto :goto_39
+
+    :cond_e
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerIconSize:I
+
+    int-to-float p0, p0
+
+    const v0, 0x3f170a3d  # 0.59f
+
+    mul-float/2addr p0, v0
+
+    :goto_15
+    float-to-int p0, p0
+
+    goto :goto_39
+
+    :cond_17
+    sget-object v0, Lcom/honeyspace/ui/common/ModelFeature;->Companion:Lcom/honeyspace/ui/common/ModelFeature$Companion;
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/ModelFeature$Companion;->isTabletModel()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_37
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    sget v1, Lcom/honeyspace/ui/common/R$fraction;->page_indicator_dot_size_sw_ratio_tablet_home:I
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getWindowBounds()Lcom/honeyspace/common/ui/window/WindowBounds;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lcom/honeyspace/common/ui/window/WindowBounds;->getWidth()I
+
+    move-result p0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v1, p0, v2}, Landroid/content/res/Resources;->getFraction(III)F
+
+    move-result p0
+
+    goto :goto_15
+
+    :cond_37
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerIconSize:I
+
+    :goto_39
+    return p0
+.end method
+
+.method private final getMarkerIndexForMirroring(III)I
+    .registers 5
+
+    invoke-direct {p0, p2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isEvenPageInMinusOnePage(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8
+
+    :goto_6
+    add-int/2addr p1, p3
+
+    goto :goto_f
+
+    :cond_8
+    invoke-direct {p0, p2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isOddPageInNotMinusOnePage(I)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_f
+
+    goto :goto_6
+
+    :cond_f
+    :goto_f
+    return p1
+.end method
+
+.method private final getMarkers()Ljava/util/ArrayList;
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/ArrayList<",
+            "Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iget-boolean v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz v1, :cond_13
+
+    const-string v1, "getMarkers existMinusOnePage"
+
+    invoke-static {p0, v1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_13
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+
+    iget-boolean v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existPlusPage:Z
+
+    if-eqz v1, :cond_26
+
+    const-string v1, "add plus page marker"
+
+    invoke-static {p0, v1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->plusPageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_26
+    return-object v0
+.end method
+
+.method private final getNeedHomeMarker()Z
+    .registers 3
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/4 v0, 0x1
+
+    if-eqz p0, :cond_d
+
+    if-eq p0, v0, :cond_d
+
+    const/16 v1, 0xb
+
+    if-ne p0, v1, :cond_c
+
+    goto :goto_d
+
+    :cond_c
+    const/4 v0, 0x0
+
+    :cond_d
+    :goto_d
+    return v0
+.end method
+
+.method private final getNextMarker(Ljava/util/ArrayList;I)Lmm/g;
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/ArrayList<",
+            "Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;",
+            ">;I)",
+            "Lmm/g;"
+        }
+    .end annotation
+
+    add-int/lit8 p0, p2, 0x1
+
+    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-ge p0, v0, :cond_14
+
+    new-instance p2, Lmm/g;
+
+    invoke-virtual {p1, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    sget-object p1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-direct {p2, p0, p1}, Lmm/g;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object p2
+
+    :cond_14
+    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
+
+    move-result p0
+
+    add-int/lit8 p0, p0, -0x1
+
+    if-ne p2, p0, :cond_2c
+
+    add-int/lit8 p2, p2, -0x1
+
+    if-ltz p2, :cond_2c
+
+    new-instance p0, Lmm/g;
+
+    invoke-virtual {p1, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    sget-object p2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-direct {p0, p1, p2}, Lmm/g;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    goto :goto_34
+
+    :cond_2c
+    new-instance p0, Lmm/g;
+
+    const/4 p1, 0x0
+
+    sget-object p2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-direct {p0, p1, p2}, Lmm/g;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    :goto_34
+    return-object p0
+.end method
+
+.method private final getNextMarkerIndex(Ljava/util/ArrayList;I)I
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/ArrayList<",
+            "Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;",
+            ">;I)I"
+        }
+    .end annotation
+
+    add-int/lit8 p0, p2, 0x1
+
+    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-ge p0, v0, :cond_9
+
+    return p0
+
+    :cond_9
+    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
+
+    move-result p0
+
+    add-int/lit8 p0, p0, -0x1
+
+    if-ne p2, p0, :cond_16
+
+    add-int/lit8 p2, p2, -0x1
+
+    if-ltz p2, :cond_16
+
+    goto :goto_17
+
+    :cond_16
+    const/4 p2, -0x1
+
+    :goto_17
+    return p2
+.end method
+
+.method private final getNextMarkerWidth(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;I)I
+    .registers 3
+
+    if-nez p1, :cond_4
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_4
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result p0
+
+    if-gtz p0, :cond_b
+
+    goto :goto_f
+
+    :cond_b
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result p2
+
+    :goto_f
+    return p2
+.end method
+
+.method private final getSettingsDataSource()Lcom/honeyspace/sdk/source/CommonSettingsDataSource;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->settingsDataSource$delegate:Lmm/d;
+
+    invoke-interface {p0}, Lmm/d;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/honeyspace/sdk/source/CommonSettingsDataSource;
+
+    return-object p0
+.end method
+
+.method private final getSupportPageIndicatorBorder()Z
+    .registers 4
+
+    sget-object v0, Lcom/honeyspace/ui/common/ModelFeature;->Companion:Lcom/honeyspace/ui/common/ModelFeature$Companion;
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/ModelFeature$Companion;->isFoldModel()Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_3a
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getCoverSyncHelper()Lcom/honeyspace/common/utils/CoverSyncHelper;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/honeyspace/common/utils/CoverSyncHelper;->isCoverMainSyncEnabled()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3a
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    const-string v2, "context"
+
+    invoke-static {v0, v2}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lcom/honeyspace/common/utils/ContextExtensionKt;->isMainDisplay(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3a
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/4 v0, 0x1
+
+    if-eqz p0, :cond_36
+
+    if-eq p0, v0, :cond_36
+
+    const/4 v2, 0x2
+
+    if-eq p0, v2, :cond_36
+
+    const/16 v2, 0x8
+
+    if-eq p0, v2, :cond_36
+
+    const/16 v2, 0xb
+
+    if-eq p0, v2, :cond_36
+
+    move p0, v1
+
+    goto :goto_37
+
+    :cond_36
+    move p0, v0
+
+    :goto_37
+    if-eqz p0, :cond_3a
+
+    move v1, v0
+
+    :cond_3a
+    return v1
+.end method
+
+.method private final getWhiteBgColorUpdater()Lcom/honeyspace/common/utils/whitebg/WhiteBgColorUpdater;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->whiteBgColorUpdater$delegate:Lmm/d;
+
+    invoke-interface {p0}, Lmm/d;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/honeyspace/common/utils/whitebg/WhiteBgColorUpdater;
+
+    return-object p0
+.end method
+
+.method private final getWindowBounds()Lcom/honeyspace/common/ui/window/WindowBounds;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->windowBounds$delegate:Lmm/d;
+
+    invoke-interface {p0}, Lmm/d;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/honeyspace/common/ui/window/WindowBounds;
+
+    return-object p0
+.end method
+
+.method private final inflatePageIndicatorBorderView(Landroid/view/LayoutInflater;)Landroid/widget/ImageView;
+    .registers 4
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/16 v1, 0x8
+
+    if-eq v0, v1, :cond_9
+
+    sget v0, Lcom/honeyspace/ui/common/R$layout;->page_indicator_border:I
+
+    goto :goto_b
+
+    :cond_9
+    sget v0, Lcom/honeyspace/ui/common/R$layout;->page_indicator_border_for_overlay_apps:I
+
+    :goto_b
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v0, p0, v1}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+
+    move-result-object p0
+
+    const-string p1, "null cannot be cast to non-null type android.widget.ImageView"
+
+    invoke-static {p0, p1}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Landroid/widget/ImageView;
+
+    return-object p0
+.end method
+
+.method private final isEvenPageInMinusOnePage(I)Z
+    .registers 2
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz p0, :cond_a
+
+    rem-int/lit8 p1, p1, 0x2
+
+    if-nez p1, :cond_a
+
+    const/4 p0, 0x1
+
+    goto :goto_b
+
+    :cond_a
+    const/4 p0, 0x0
+
+    :goto_b
+    return p0
+.end method
+
+.method private final isFolderState()Z
+    .registers 2
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/16 v0, 0xa
+
+    if-eq p0, v0, :cond_c
+
+    const/4 v0, 0x3
+
+    if-ne p0, v0, :cond_a
+
+    goto :goto_c
+
+    :cond_a
+    const/4 p0, 0x0
+
+    goto :goto_d
+
+    :cond_c
+    :goto_c
+    const/4 p0, 0x1
+
+    :goto_d
+    return p0
+.end method
+
+.method private final isGrouping()Z
+    .registers 2
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+
+    move-result p0
+
+    sget v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->MAXIMUM_VISIBLE_SIZE:I
+
+    if-lt p0, v0, :cond_c
+
+    const/4 p0, 0x1
+
+    goto :goto_d
+
+    :cond_c
+    const/4 p0, 0x0
+
+    :goto_d
+    return p0
+.end method
+
+.method private final isOddPageInNotMinusOnePage(I)Z
+    .registers 2
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-nez p0, :cond_a
+
+    rem-int/lit8 p1, p1, 0x2
+
+    const/4 p0, 0x1
+
+    if-ne p1, p0, :cond_a
+
+    goto :goto_b
+
+    :cond_a
+    const/4 p0, 0x0
+
+    :goto_b
+    return p0
+.end method
+
+.method private final needArabicDigits(Ljava/util/Locale;)Z
+    .registers 2
+
+    invoke-virtual {p1}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string p1, "ar"
+
+    invoke-static {p0, p1}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_17
+
+    const-string p1, "fa"
+
+    invoke-static {p0, p1}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_15
+
+    goto :goto_17
+
+    :cond_15
+    const/4 p0, 0x0
+
+    goto :goto_18
+
+    :cond_17
+    :goto_17
+    const/4 p0, 0x1
+
+    :goto_18
+    return p0
+.end method
+
+.method private final needFakeMinusOnePageMarker()Z
+    .registers 5
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    iget-boolean v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageEnable:Z
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "needFakeZeroPageMarker state : "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, ", minusOnePageEnable : "
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageEnable:Z
+
+    if-eqz v0, :cond_2b
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    if-eqz p0, :cond_29
+
+    const/16 v0, 0xb
+
+    if-ne p0, v0, :cond_2b
+
+    :cond_29
+    const/4 p0, 0x1
+
+    goto :goto_2c
+
+    :cond_2b
+    const/4 p0, 0x0
+
+    :goto_2c
+    return p0
+.end method
+
+.method private final onWhiteBgChanged()V
+    .registers 4
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkers()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    if-eqz v1, :cond_15
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_15
+
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    iget v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    invoke-virtual {v1, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->changeColorForBg(I)V
+
+    :cond_15
+    invoke-interface {v0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_19
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2b
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    iget v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    invoke-virtual {v1, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->changeColorForBg(I)V
+
+    goto :goto_19
+
+    :cond_2b
+    return-void
+.end method
+
+.method private final setActiveMarkerForMirroring(IZ)V
+    .registers 7
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkers()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isGrouping()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_f
+
+    invoke-direct {p0, p1, p2, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->updateActiveStatusInGrouping(IZLjava/util/ArrayList;)I
+
+    move-result v1
+
+    goto :goto_13
+
+    :cond_f
+    invoke-direct {p0, p1, p2, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->updateActiveStatus(IZLjava/util/ArrayList;)I
+
+    move-result v1
+
+    :goto_13
+    const/4 v2, -0x1
+
+    if-ne v1, v2, :cond_1c
+
+    :try_start_16
+    const-string p1, "setActiveMarkerForMirroring() idx is invalid"
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_1c
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    const-string v3, "markers[idx]"
+
+    invoke-static {v2, v3}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v2, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-direct {p0, v0, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getNextMarker(Ljava/util/ArrayList;I)Lmm/g;
+
+    move-result-object v0
+
+    if-eqz p2, :cond_32
+
+    invoke-virtual {p0}, Landroid/view/View;->invalidate()V
+
+    iput p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->currentIndex:I
+
+    :cond_32
+    invoke-direct {p0, v2, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->updatePageIndicatorBorder(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;Lmm/g;)V
+    :try_end_35
+    .catch Ljava/lang/IndexOutOfBoundsException; {:try_start_16 .. :try_end_35} :catch_36
+
+    goto :goto_3b
+
+    :catch_36
+    const-string p1, "setActiveMarkerForMirroring() IndexOutOfBoundsException is occur"
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    :goto_3b
+    return-void
+.end method
+
+.method private final setMarkersCount(IZ)V
+    .registers 10
+
+    .line 2
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existPlusPage:Z
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "setMarkersCount : "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ", isAnimated : "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v2, ", existPlusPage : "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 3
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    .line 4
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz v0, :cond_29
+
+    add-int/lit8 p1, p1, -0x1
+
+    .line 5
+    :cond_29
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existPlusPage:Z
+
+    if-eqz v0, :cond_2f
+
+    add-int/lit8 p1, p1, -0x1
+
+    :cond_2f
+    if-gez p1, :cond_32
+
+    return-void
+
+    .line 6
+    :cond_32
+    :goto_32
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-le p1, v0, :cond_68
+
+    .line 7
+    sget v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->MAXIMUM_VISIBLE_SIZE:I
+
+    iget-object v3, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
+
+    move-result v3
+
+    if-le v0, v3, :cond_68
+
+    .line 8
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    if-nez v0, :cond_5e
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    iget v3, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->homeIndex:I
+
+    if-ne v0, v3, :cond_5e
+
+    .line 9
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-direct {p0, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->generateMarker(I)Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_32
+
+    .line 10
+    :cond_5e
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-direct {p0, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->generateMarker(I)Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_32
+
+    .line 11
+    :cond_68
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-le v0, p1, :cond_7d
+
+    .line 12
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v3
+
+    invoke-virtual {v0, p1, v3}, Ljava/util/ArrayList;->subList(II)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->clear()V
+
+    .line 13
+    :cond_7d
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
+
+    .line 14
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isGrouping()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_bf
+
+    .line 15
+    sget v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->MAXIMUM_VISIBLE_SIZE:I
+
+    add-int/2addr v0, v2
+
+    move v3, v1
+
+    :goto_8c
+    if-ge v3, v0, :cond_9a
+
+    .line 16
+    iget-object v4, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_8c
+
+    :cond_9a
+    move v0, v1
+
+    :goto_9b
+    if-ge v0, p1, :cond_bf
+
+    .line 17
+    iget-object v3, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    sget v4, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->MAXIMUM_VISIBLE_SIZE:I
+
+    rem-int v5, v0, v4
+
+    sub-int v5, v4, v5
+
+    sub-int/2addr v5, v2
+
+    .line 18
+    rem-int v6, v0, v4
+
+    sub-int/2addr v4, v6
+
+    sub-int/2addr v4, v2
+
+    invoke-virtual {v3, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/Number;
+
+    invoke-virtual {v4}, Ljava/lang/Number;->intValue()I
+
+    move-result v4
+
+    add-int/2addr v4, v2
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    .line 19
+    invoke-virtual {v3, v5, v4}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_9b
+
+    :cond_bf
+    if-eqz p2, :cond_cb
+
+    .line 20
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->enableLayoutTransitions()V
+
+    .line 21
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->drawLayoutWithMarkers()V
+
+    .line 22
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->disableLayoutTransitions()V
+
+    goto :goto_ce
+
+    .line 23
+    :cond_cb
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->drawLayoutWithMarkers()V
+
+    .line 24
+    :goto_ce
+    iput p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerCount:I
+
+    .line 25
+    sget-object p1, Lcom/honeyspace/ui/common/ModelFeature;->Companion:Lcom/honeyspace/ui/common/ModelFeature$Companion;
+
+    invoke-virtual {p1}, Lcom/honeyspace/ui/common/ModelFeature$Companion;->isFoldModel()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_113
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getCoverSyncHelper()Lcom/honeyspace/common/utils/CoverSyncHelper;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/honeyspace/common/utils/CoverSyncHelper;->isCoverMainSyncEnabled()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_113
+
+    .line 26
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    const-string p2, "context"
+
+    invoke-static {p1, p2}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p1}, Lcom/honeyspace/common/utils/ContextExtensionKt;->isCoverDisplay(Landroid/content/Context;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_10f
+
+    .line 27
+    iget p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerCount:I
+
+    const/4 p2, 0x2
+
+    if-ge p1, p2, :cond_fc
+
+    iget p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/16 v0, 0x8
+
+    if-eq p1, v0, :cond_10f
+
+    .line 28
+    :cond_fc
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->needFakeMinusOnePageMarker()Z
+
+    move-result p1
+
+    if-nez p1, :cond_10b
+
+    iget p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerCount:I
+
+    if-ge p1, p2, :cond_10b
+
+    iget p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    if-nez p1, :cond_10b
+
+    goto :goto_10f
+
+    .line 29
+    :cond_10b
+    invoke-direct {p0, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setPageIndicatorBorderVisibility(I)V
+
+    goto :goto_113
+
+    :cond_10f
+    :goto_10f
+    const/4 p1, 0x4
+
+    .line 30
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setPageIndicatorBorderVisibility(I)V
+
+    :cond_113
+    :goto_113
+    return-void
+.end method
+
+.method private final setPageIndicatorBorderVisibility(I)V
+    .registers 3
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorBorderView:Landroid/widget/ImageView;
+
+    if-nez v0, :cond_a
+
+    const-string p1, "pageIndicatorBorderView is null"
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_a
+    if-nez v0, :cond_d
+
+    goto :goto_10
+
+    :cond_d
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    :goto_10
+    return-void
+.end method
+
+.method private final showPageNumber(I)V
+    .registers 5
+
+    invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
+
+    move-result-object v1
+
+    const-string v2, "context.resources.configuration.locales.get(0)"
+
+    invoke-static {v1, v2}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->needArabicDigits(Ljava/util/Locale;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_39
+
+    invoke-static {v1}, Landroid/icu/number/NumberFormatter;->withLocale(Ljava/util/Locale;)Landroid/icu/number/LocalizedNumberFormatter;
+
+    move-result-object v0
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/icu/number/LocalizedNumberFormatter;->format(Ljava/lang/Number;)Landroid/icu/number/FormattedNumber;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/icu/number/FormattedNumber;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string p1, "withLocale(locale).format(number).toString()"
+
+    invoke-static {v0, p1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    :cond_39
+    iget p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/16 v1, 0x8
+
+    if-ne p1, v1, :cond_4b
+
+    new-instance p1, Lj/f;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    sget v2, Lcom/honeyspace/ui/common/R$style;->Theme_AppCompat_DayNight:I
+
+    invoke-direct {p1, v1, v2}, Lj/f;-><init>(Landroid/content/Context;I)V
+
+    goto :goto_4f
+
+    :cond_4b
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    :goto_4f
+    iget-object v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    invoke-static {p1, v1, v0}, Lx6/o;->g(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;)Lx6/o;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorView:Landroid/widget/LinearLayout;
+
+    iget-object v1, p1, Lx6/m;->f:Lx6/i;
+
+    if-eqz v1, :cond_5e
+
+    invoke-virtual {v1}, Lx6/i;->a()V
+
+    :cond_5e
+    if-nez v0, :cond_62
+
+    const/4 v0, 0x0
+
+    goto :goto_7a
+
+    :cond_62
+    new-instance v1, Lx6/i;
+
+    invoke-direct {v1, p1, v0}, Lx6/i;-><init>(Lx6/o;Landroid/widget/LinearLayout;)V
+
+    sget-object v2, Ly0/y0;->a:Ljava/util/WeakHashMap;
+
+    invoke-static {v0}, Ly0/n0;->b(Landroid/view/View;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_76
+
+    invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    :cond_76
+    invoke-virtual {v0, v1}, Landroid/view/View;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
+
+    move-object v0, v1
+
+    :goto_7a
+    iput-object v0, p1, Lx6/m;->f:Lx6/i;
+
+    iget-object v0, p1, Lx6/m;->c:Lx6/l;
+
+    const-string v1, "pageNumPopup.view"
+
+    invoke-static {v0, v1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    const-string v2, "null cannot be cast to non-null type android.widget.FrameLayout.LayoutParams"
+
+    invoke-static {v1, v2}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/16 v2, 0x51
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    invoke-virtual {v0, v1}, Lx6/l;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {p1}, Lx6/o;->h()V
+
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getCloseJob(Lx6/o;)Lkotlinx/coroutines/Job;
+
+    return-void
+.end method
+
+.method private final updateActiveStatus(IZLjava/util/ArrayList;)I
+    .registers 9
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(IZ",
+            "Ljava/util/ArrayList<",
+            "Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;",
+            ">;)I"
+        }
+    .end annotation
+
+    invoke-virtual {p3}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    invoke-direct {p0, p3, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getNextMarkerIndex(Ljava/util/ArrayList;I)I
+
+    move-result p0
+
+    const/4 v1, -0x1
+
+    const/4 v2, 0x0
+
+    :goto_a
+    if-ge v2, v0, :cond_31
+
+    invoke-virtual {p3, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    const-string v4, "markers[idx]"
+
+    invoke-static {v3, v4}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v3, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    const/4 v4, 0x1
+
+    if-ne v2, p1, :cond_21
+
+    if-eqz p2, :cond_1f
+
+    invoke-virtual {v3, v4}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    :cond_1f
+    move v1, v2
+
+    goto :goto_2e
+
+    :cond_21
+    if-ne v2, p0, :cond_29
+
+    if-eqz p2, :cond_2e
+
+    invoke-virtual {v3, v4}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    goto :goto_2e
+
+    :cond_29
+    if-eqz p2, :cond_2e
+
+    invoke-virtual {v3, v4}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    :cond_2e
+    :goto_2e
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_a
+
+    :cond_31
+    return v1
+.end method
+
+.method private final updateActiveStatusInGrouping(IZLjava/util/ArrayList;)I
+    .registers 13
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(IZ",
+            "Ljava/util/ArrayList<",
+            "Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;",
+            ">;)I"
+        }
+    .end annotation
+
+    invoke-virtual {p3}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/4 v1, -0x1
+
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    move v4, v3
+
+    :goto_8
+    if-ge v2, v0, :cond_7d
+
+    invoke-virtual {p3, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    const-string v6, "markers[idx]"
+
+    invoke-static {v5, v6}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v5, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    iget-object v6, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-static {v5, v6}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v6
+
+    const/4 v7, 0x1
+
+    if-eqz v6, :cond_2e
+
+    if-nez p1, :cond_28
+
+    if-eqz p2, :cond_25
+
+    invoke-virtual {v5, v7}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    :cond_25
+    :goto_25
+    move v1, v2
+
+    move v3, v7
+
+    goto :goto_7a
+
+    :cond_28
+    if-eqz p2, :cond_7a
+
+    invoke-virtual {v5, v7}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    goto :goto_7a
+
+    :cond_2e
+    iget-object v6, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->plusPageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-static {v5, v6}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_46
+
+    iget v6, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerCount:I
+
+    if-ne p1, v6, :cond_40
+
+    if-eqz p2, :cond_25
+
+    invoke-virtual {v5, v7}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    goto :goto_25
+
+    :cond_40
+    if-eqz p2, :cond_7a
+
+    invoke-virtual {v5, v7}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    goto :goto_7a
+
+    :cond_46
+    iget-object v6, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    iget-boolean v8, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz v8, :cond_4f
+
+    add-int/lit8 v8, v2, -0x1
+
+    goto :goto_50
+
+    :cond_4f
+    move v8, v2
+
+    :goto_50
+    invoke-virtual {v6, v8}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    const-string v8, "groupingArray[if (existM…nePage) idx - 1 else idx]"
+
+    invoke-static {v6, v8}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v6, Ljava/lang/Number;
+
+    invoke-virtual {v6}, Ljava/lang/Number;->intValue()I
+
+    move-result v6
+
+    invoke-direct {p0, v2, v6}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getGroupSizeForMirroring(II)I
+
+    move-result v6
+
+    if-nez v3, :cond_71
+
+    sub-int v8, p1, v4
+
+    if-ge v8, v6, :cond_71
+
+    if-eqz p2, :cond_6e
+
+    invoke-virtual {v5, v7}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    :cond_6e
+    move v1, v2
+
+    move v3, v7
+
+    goto :goto_76
+
+    :cond_71
+    if-eqz p2, :cond_76
+
+    invoke-virtual {v5, v7}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    :cond_76
+    :goto_76
+    invoke-direct {p0, v4, v2, v6}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkerIndexForMirroring(III)I
+
+    move-result v4
+
+    :cond_7a
+    :goto_7a
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_8
+
+    :cond_7d
+    return v1
+.end method
+
+.method private final updateBorder(IIIIZ)V
+    .registers 10
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorBorderView:Landroid/widget/ImageView;
+
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    goto :goto_a
+
+    :cond_9
+    const/4 v0, 0x0
+
+    :goto_a
+    const-string v1, "null cannot be cast to non-null type android.widget.FrameLayout.LayoutParams"
+
+    invoke-static {v0, v1}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Configuration;->getLayoutDirection()I
+
+    move-result v2
+
+    const/4 v3, 0x1
+
+    if-ne v2, v3, :cond_2d
+
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    sub-int/2addr v2, p1
+
+    sub-int p1, v2, p2
+
+    :cond_2d
+    add-int/2addr p2, p4
+
+    invoke-direct {p0, p1, p5, p4}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarginStart(IZI)I
+
+    move-result p1
+
+    iget p4, v0, Landroid/widget/FrameLayout$LayoutParams;->width:I
+
+    if-ne p4, p2, :cond_41
+
+    iget p4, v0, Landroid/widget/FrameLayout$LayoutParams;->height:I
+
+    if-ne p4, p3, :cond_41
+
+    invoke-virtual {v0}, Landroid/view/ViewGroup$MarginLayoutParams;->getMarginStart()I
+
+    move-result p4
+
+    if-ne p4, p1, :cond_41
+
+    return-void
+
+    :cond_41
+    invoke-virtual {v0, p1}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginStart(I)V
+
+    iput p2, v0, Landroid/widget/FrameLayout$LayoutParams;->width:I
+
+    iput p3, v0, Landroid/widget/FrameLayout$LayoutParams;->height:I
+
+    sub-int/2addr v1, p3
+
+    div-int/lit8 v1, v1, 0x2
+
+    iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorBorderView:Landroid/widget/ImageView;
+
+    if-nez p0, :cond_52
+
+    goto :goto_55
+
+    :cond_52
+    invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :goto_55
+    return-void
+.end method
+
+.method private final updateBorderPositionAndArea(IIIIZ)V
+    .registers 6
+
+    if-lez p1, :cond_a
+
+    if-lez p2, :cond_a
+
+    if-gtz p3, :cond_7
+
+    goto :goto_a
+
+    :cond_7
+    invoke-direct/range {p0 .. p5}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->updateBorder(IIIIZ)V
+
+    :cond_a
+    :goto_a
+    return-void
+.end method
+
+.method private final updatePageIndicatorBorder(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;Lmm/g;)V
+    .registers 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;",
+            "Lmm/g;",
+            ")V"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->pageIndicatorBorderView:Landroid/widget/ImageView;
+
+    if-nez v0, :cond_5
+
+    return-void
+
+    :cond_5
+    if-nez p1, :cond_8
+
+    return-void
+
+    :cond_8
+    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+
+    move-result v3
+
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v4
+
+    iget-object v0, p2, Lmm/g;->e:Ljava/lang/Object;
+
+    check-cast v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-direct {p0, v0, v3}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getNextMarkerWidth(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;I)I
+
+    move-result v5
+
+    invoke-virtual {p1}, Landroid/view/View;->getLeft()I
+
+    move-result v2
+
+    iget-object p1, p2, Lmm/g;->g:Ljava/lang/Object;
+
+    check-cast p1, Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v6
+
+    move-object v1, p0
+
+    invoke-direct/range {v1 .. v6}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->updateBorderPositionAndArea(IIIIZ)V
+
+    return-void
+.end method
+
+.method private static final updateState$lambda$6(ILcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+    .registers 4
+
+    const-string v0, "this$0"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    sget-object v0, Lcom/honeyspace/ui/common/trace/TraceUtils;->INSTANCE:Lcom/honeyspace/ui/common/trace/TraceUtils;
+
+    const-string v1, "PageIndicator updateState "
+
+    invoke-static {v1, p0}, Landroid/support/v4/media/e;->m(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object p0
+
+    new-instance v1, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$updateState$1$1;
+
+    invoke-direct {v1, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$updateState$1$1;-><init>(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+
+    invoke-virtual {v0, p0, v1}, Lcom/honeyspace/ui/common/trace/TraceUtils;->setTag(Ljava/lang/String;Lvm/a;)Ljava/lang/Object;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final addPageIndicatorBorder()V
+    .registers 2
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getSupportPageIndicatorBorder()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_f
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getIsPreview()Z
+
+    move-result v0
+
+    if-nez v0, :cond_f
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->addPageIndicatorBorderView()V
+
+    :cond_f
+    return-void
+.end method
+
+.method public final changeMarkerColor(Z)V
+    .registers 3
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkers()Ljava/util/ArrayList;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_8
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_18
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {v0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->changeColor(Z)V
+
+    goto :goto_8
+
+    :cond_18
+    return-void
+.end method
+
+.method public final getCurrentPageValue()I
+    .registers 1
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getViewModel()Lcom/honeyspace/ui/common/FastRecyclerViewModel;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/FastRecyclerViewModel;->getCurrentPage()Lkotlinx/coroutines/flow/StateFlow;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Lkotlinx/coroutines/flow/StateFlow;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Number;
+
+    invoke-virtual {p0}, Ljava/lang/Number;->intValue()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final getLoading()Z
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->loading:Z
+
+    return p0
+.end method
+
+.method public final getState()I
+    .registers 1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    return p0
+.end method
+
+.method public getTag()Ljava/lang/String;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->tag:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public final getViewModel()Lcom/honeyspace/ui/common/FastRecyclerViewModel;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->viewModel:Lcom/honeyspace/ui/common/FastRecyclerViewModel;
+
+    if-eqz p0, :cond_5
+
+    return-object p0
+
+    :cond_5
+    const-string p0, "viewModel"
+
+    invoke-static {p0}, Lih/a;->X0(Ljava/lang/String;)V
+
+    const/4 p0, 0x0
+
+    throw p0
+.end method
+
+.method public final hideCustomMarker(I)V
+    .registers 4
+
+    const/4 v0, 0x2
+
+    const/4 v1, 0x0
+
+    if-eq p1, v0, :cond_b
+
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_8
+
+    goto :goto_d
+
+    :cond_8
+    iput-boolean v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    goto :goto_d
+
+    :cond_b
+    iput-boolean v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existPlusPage:Z
+
+    :goto_d
+    return-void
+.end method
+
+.method public onAttachedToWindow()V
+    .registers 4
+
+    invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x0
+
+    if-eq v0, v1, :cond_2f
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isFolderState()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2f
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getSettingsDataSource()Lcom/honeyspace/sdk/source/CommonSettingsDataSource;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Lcom/honeyspace/sdk/source/CommonSettingsDataSource;->getMediaPage()Lkotlinx/coroutines/flow/StateFlow;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$onAttachedToWindow$1;
+
+    invoke-direct {v1, p0, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$onAttachedToWindow$1;-><init>(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;Lkotlin/coroutines/Continuation;)V
+
+    invoke-static {v0, v1}, Lkotlinx/coroutines/flow/FlowKt;->onEach(Lkotlinx/coroutines/flow/Flow;Lvm/e;)Lkotlinx/coroutines/flow/Flow;
+
+    move-result-object v0
+
+    invoke-static {p0}, Lcom/honeyspace/common/di/ViewDispatcherProviderKt;->getDefaultDispatcher(Landroid/view/View;)Lkotlinx/coroutines/CoroutineDispatcher;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lkotlinx/coroutines/flow/FlowKt;->flowOn(Lkotlinx/coroutines/flow/Flow;Lkotlin/coroutines/CoroutineContext;)Lkotlinx/coroutines/flow/Flow;
+
+    move-result-object v0
+
+    invoke-static {p0}, Lcom/honeyspace/common/utils/ViewExtensionKt;->getViewScope(Landroid/view/View;)Lkotlinx/coroutines/CoroutineScope;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lkotlinx/coroutines/flow/FlowKt;->launchIn(Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/CoroutineScope;)Lkotlinx/coroutines/Job;
+
+    :cond_2f
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getWhiteBgColorUpdater()Lcom/honeyspace/common/utils/whitebg/WhiteBgColorUpdater;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/honeyspace/common/utils/whitebg/WhiteBgColorUpdater;->getDarkFont()Lkotlinx/coroutines/flow/StateFlow;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$onAttachedToWindow$2;
+
+    invoke-direct {v1, p0, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView$onAttachedToWindow$2;-><init>(Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;Lkotlin/coroutines/Continuation;)V
+
+    invoke-static {v0, v1}, Lkotlinx/coroutines/flow/FlowKt;->onEach(Lkotlinx/coroutines/flow/Flow;Lvm/e;)Lkotlinx/coroutines/flow/Flow;
+
+    move-result-object v0
+
+    invoke-static {p0}, Lcom/honeyspace/common/utils/ViewExtensionKt;->getViewScope(Landroid/view/View;)Lkotlinx/coroutines/CoroutineScope;
+
+    move-result-object p0
+
+    invoke-static {v0, p0}, Lkotlinx/coroutines/flow/FlowKt;->launchIn(Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/CoroutineScope;)Lkotlinx/coroutines/Job;
+
+    return-void
+.end method
+
+.method public final setActiveMarker(I)V
+    .registers 12
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "setActiveMarker : "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getSupportPageIndicatorBorder()Z
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_1c
+
+    invoke-direct {p0, p1, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setActiveMarkerForMirroring(IZ)V
+
+    return-void
+
+    :cond_1c
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getMarkers()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "markers.size = "
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {p0, v2}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iget-boolean v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->loading:Z
+
+    const/4 v3, 0x0
+
+    if-nez v2, :cond_42
+
+    iget v2, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->currentIndex:I
+
+    if-ltz v2, :cond_42
+
+    if-ltz p1, :cond_42
+
+    move v2, v1
+
+    goto :goto_43
+
+    :cond_42
+    move v2, v3
+
+    :goto_43
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isGrouping()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_b7
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v4
+
+    move v5, v3
+
+    move v6, v5
+
+    :goto_4f
+    if-ge v3, v4, :cond_e2
+
+    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    const-string v8, "markers[idx]"
+
+    invoke-static {v7, v8}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v7, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    iget-object v8, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-static {v7, v8}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_6f
+
+    if-nez p1, :cond_6b
+
+    invoke-virtual {v7, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    :goto_69
+    move v5, v1
+
+    goto :goto_b4
+
+    :cond_6b
+    invoke-virtual {v7, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    goto :goto_b4
+
+    :cond_6f
+    iget-object v8, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->plusPageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-static {v7, v8}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_84
+
+    iget v8, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerCount:I
+
+    add-int/2addr v8, v1
+
+    if-ne p1, v8, :cond_80
+
+    invoke-virtual {v7, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    goto :goto_69
+
+    :cond_80
+    invoke-virtual {v7, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    goto :goto_b4
+
+    :cond_84
+    iget-object v8, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    iget-boolean v9, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz v9, :cond_8d
+
+    add-int/lit8 v9, v3, -0x1
+
+    goto :goto_8e
+
+    :cond_8d
+    move v9, v3
+
+    :goto_8e
+    invoke-virtual {v8, v9}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v8
+
+    const-string v9, "groupingArray[if (existM…nePage) idx - 1 else idx]"
+
+    invoke-static {v8, v9}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v8, Ljava/lang/Number;
+
+    invoke-virtual {v8}, Ljava/lang/Number;->intValue()I
+
+    move-result v8
+
+    if-nez v5, :cond_b0
+
+    iget-boolean v9, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    if-eqz v9, :cond_a7
+
+    sub-int v9, p1, v6
+
+    if-le v9, v8, :cond_ab
+
+    :cond_a7
+    sub-int v9, p1, v6
+
+    if-ge v9, v8, :cond_b0
+
+    :cond_ab
+    invoke-virtual {v7, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    move v5, v1
+
+    goto :goto_b3
+
+    :cond_b0
+    invoke-virtual {v7, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    :goto_b3
+    add-int/2addr v6, v8
+
+    :goto_b4
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_4f
+
+    :cond_b7
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    move v4, v3
+
+    :goto_bc
+    if-ge v4, v1, :cond_e2
+
+    invoke-virtual {v0, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    const-string v6, "markers[index]"
+
+    invoke-static {v5, v6}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v5, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    if-ne v4, p1, :cond_dc
+
+    invoke-virtual {v5, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->activate(Z)V
+
+    iget-boolean v6, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerClicked:Z
+
+    if-eqz v6, :cond_df
+
+    invoke-virtual {v5}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
+
+    move-result-object v5
+
+    invoke-virtual {p0, v5}, Landroid/view/View;->announceForAccessibility(Ljava/lang/CharSequence;)V
+
+    iput-boolean v3, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerClicked:Z
+
+    goto :goto_df
+
+    :cond_dc
+    invoke-virtual {v5, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->inactivate(Z)V
+
+    :cond_df
+    :goto_df
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_bc
+
+    :cond_e2
+    iput p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->currentIndex:I
+
+    invoke-virtual {p0}, Landroid/view/View;->invalidate()V
+
+    return-void
+.end method
+
+.method public final setHomeMarker(I)V
+    .registers 11
+
+    iput p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->homeIndex:I
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->getNeedHomeMarker()Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    return-void
+
+    :cond_9
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "setHomeMarker index : "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isGrouping()Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_63
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    move v3, v1
+
+    move v4, v3
+
+    move v5, v4
+
+    :goto_2b
+    if-ge v3, v0, :cond_a6
+
+    iget-object v6, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v6, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    const-string v7, "markersWithoutCustom[idx]"
+
+    invoke-static {v6, v7}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v6, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    iget-object v7, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->groupingArray:Ljava/util/ArrayList;
+
+    invoke-virtual {v7, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    const-string v8, "groupingArray[idx]"
+
+    invoke-static {v7, v8}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v7, Ljava/lang/Number;
+
+    invoke-virtual {v7}, Ljava/lang/Number;->intValue()I
+
+    move-result v7
+
+    if-nez v4, :cond_56
+
+    sub-int v8, p1, v5
+
+    if-ge v8, v7, :cond_56
+
+    invoke-virtual {v6, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->setType(I)V
+
+    move v4, v2
+
+    goto :goto_5f
+
+    :cond_56
+    invoke-virtual {v6}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->getType()I
+
+    move-result v8
+
+    if-ne v8, v2, :cond_5f
+
+    invoke-virtual {v6, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->setType(I)V
+
+    :cond_5f
+    :goto_5f
+    add-int/2addr v5, v7
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_2b
+
+    :cond_63
+    if-ltz p1, :cond_a6
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-lt p1, v0, :cond_6e
+
+    goto :goto_a6
+
+    :cond_6e
+    iget-object v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_74
+    :goto_74
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_8a
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {v3}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->getType()I
+
+    move-result v4
+
+    if-ne v4, v2, :cond_74
+
+    invoke-virtual {v3, v1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->setType(I)V
+
+    goto :goto_74
+
+    :cond_8a
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "setHomeMarker homeIndex : "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markersWithoutCustom:Ljava/util/ArrayList;
+
+    invoke-virtual {p0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    invoke-virtual {p0, v2}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;->setType(I)V
+
+    :cond_a6
+    :goto_a6
+    return-void
+.end method
+
+.method public final setLoading(Z)V
+    .registers 2
+
+    iput-boolean p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->loading:Z
+
+    return-void
+.end method
+
+.method public final setMarkersCount(I)V
+    .registers 3
+
+    .line 1
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->loading:Z
+
+    xor-int/lit8 v0, v0, 0x1
+
+    invoke-direct {p0, p1, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setMarkersCount(IZ)V
+
+    return-void
+.end method
+
+.method public final setState(I)V
+    .registers 2
+
+    iput p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    return-void
+.end method
+
+.method public final setViewModel(Lcom/honeyspace/ui/common/FastRecyclerViewModel;)V
+    .registers 3
+
+    const-string v0, "<set-?>"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->viewModel:Lcom/honeyspace/ui/common/FastRecyclerViewModel;
+
+    return-void
+.end method
+
+.method public final showCustomMarker(I)V
+    .registers 4
+
+    const/4 v0, 0x2
+
+    const/4 v1, 0x1
+
+    if-eq p1, v0, :cond_1e
+
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_8
+
+    goto :goto_33
+
+    :cond_8
+    iput-boolean v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existMinusOnePage:Z
+
+    iget-object p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->minusOnePageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "minusOnePageMarker : "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    goto :goto_33
+
+    :cond_1e
+    iput-boolean v1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->existPlusPage:Z
+
+    iget-object p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->plusPageMarker:Lcom/honeyspace/ui/common/pageindicator/PageIndicatorMarker;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "plusPageMarker : "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    :goto_33
+    return-void
+.end method
+
+.method public final updateActiveMarker(I)V
+    .registers 2
+
+    if-eqz p1, :cond_7
+
+    iget p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->currentIndex:I
+
+    invoke-virtual {p0, p1}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setActiveMarker(I)V
+
+    :cond_7
+    return-void
+.end method
+
+.method public final updatePlusPageView()V
+    .registers 2
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerCount:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    invoke-virtual {p0, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setMarkersCount(I)V
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->markerCount:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    invoke-virtual {p0, v0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->setActiveMarker(I)V
+
+    return-void
+.end method
+
+.method public final updateState(I)V
+    .registers 5
+
+    iget v0, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "this.state : "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, ", state : "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iput p1, p0, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->state:I
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/pageindicator/PageIndicatorView;->isFolderState()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2f
+
+    const/4 v0, -0x1
+
+    if-ne p1, v0, :cond_27
+
+    goto :goto_2f
+
+    :cond_27
+    new-instance v0, Lq0/n;
+
+    invoke-direct {v0, p1, p0}, Lq0/n;-><init>(ILcom/honeyspace/ui/common/pageindicator/PageIndicatorView;)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+
+    :cond_2f
+    :goto_2f
+    return-void
+.end method

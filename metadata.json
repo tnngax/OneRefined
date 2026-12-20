@@ -1,0 +1,6 @@
+{
+  "name": "OneRefined",
+  "description": "Module LSPosed Material You làm mờ nền đồng hồ, built-in widget, trình phát nhạc và phím tắt trái/phải màn hình khóa One UI 6.1 bằng RenderEffect chuẩn Android, kèm báo cáo tệp Smali còn thiếu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

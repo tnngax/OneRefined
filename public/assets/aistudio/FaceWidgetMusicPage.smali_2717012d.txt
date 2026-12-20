@@ -1,0 +1,3025 @@
+.class public Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;
+.super Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;
+.source "SourceFile"
+
+# interfaces
+.implements Landroidx/lifecycle/Observer;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;",
+        "Landroidx/lifecycle/Observer;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final synthetic o0:I
+
+
+# instance fields
+.field public D:Landroid/widget/FrameLayout;
+
+.field public E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+.field public F:Lcom/android/systemui/plugins/keyguardstatusview/PluginDisplayLifeCycle;
+
+.field public G:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;
+
+.field public H:Lcom/samsung/android/app/facewidget/KeyguardSidePadding;
+
+.field public I:Lcom/samsung/android/app/facewidget/common/DisplayValues;
+
+.field public J:Lcom/android/systemui/plugins/keyguardstatusview/PluginFaceWidgetColorSchemeController;
+
+.field public K:Ljava/util/Locale;
+
+.field public L:Landroidx/viewpager2/widget/ViewPager2;
+
+.field public final M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+.field public N:Ljava/util/ArrayList;
+
+.field public O:Z
+
+.field public P:Landroid/widget/LinearLayout;
+
+.field public Q:Landroid/widget/TextView;
+
+.field public R:Landroidx/appcompat/widget/AppCompatButton;
+
+.field public S:Lcom/google/android/material/tabs/TabLayout;
+
+.field public T:Z
+
+.field public U:Z
+
+.field public V:Lb4/u;
+
+.field public W:Le2/c;
+
+.field public a0:Le2/b;
+
+.field public b0:Ln4/k;
+
+.field public final c0:Landroid/os/Handler;
+
+.field public final d0:Landroid/os/Handler;
+
+.field public e0:Z
+
+.field public f0:Z
+
+.field public g0:Z
+
+.field public h0:Lcom/samsung/android/app/facewidget/pages/d;
+
+.field public i0:Z
+
+.field public final j0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+.field public final k0:Lf5/q;
+
+.field public final l0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+.field public final m0:Lcom/samsung/android/app/facewidget/pages/music/g;
+
+.field public final n0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    .registers 19
+
+    move-object/from16 v14, p0
+
+    invoke-direct/range {p0 .. p2}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-direct {v0}, Landroid/os/Handler;-><init>()V
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->c0:Landroid/os/Handler;
+
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-direct {v0}, Landroid/os/Handler;-><init>()V
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->d0:Landroid/os/Handler;
+
+    sget-object v0, Lcom/samsung/android/app/facewidget/pages/d;->NONE:Lcom/samsung/android/app/facewidget/pages/d;
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->h0:Lcom/samsung/android/app/facewidget/pages/d;
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v14, v1}, Lcom/samsung/android/app/facewidget/pages/music/h;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;I)V
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->j0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    new-instance v0, Lf5/q;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1, v14}, Lf5/q;-><init>(ILjava/lang/Object;)V
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->k0:Lf5/q;
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    invoke-direct {v0, v14, v1}, Lcom/samsung/android/app/facewidget/pages/music/h;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;I)V
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->l0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/music/g;
+
+    invoke-direct {v0, v14, v1}, Lcom/samsung/android/app/facewidget/pages/music/g;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;I)V
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->m0:Lcom/samsung/android/app/facewidget/pages/music/g;
+
+    new-instance v0, Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    const/4 v2, 0x2
+
+    invoke-direct {v0, v14, v2}, Lcom/samsung/android/app/facewidget/pages/music/h;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;I)V
+
+    iput-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->n0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    sget-object v0, Lc7/a;->b:Lc7/a;
+
+    new-instance v2, Lt6/c;
+
+    const/4 v3, 0x7
+
+    invoke-direct {v2, v3, v14}, Lt6/c;-><init>(ILjava/lang/Object;)V
+
+    invoke-virtual {v0, v2}, Ll5/b;->a(Lt6/c;)V
+
+    iput-boolean v1, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    iget-object v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->G:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;
+
+    if-eqz v0, :cond_5b
+
+    invoke-interface {v0}, Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;->getMediaPlayerLastExpandedFromPrefs()Z
+
+    move-result v0
+
+    iput-boolean v0, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    :cond_5b
+    new-instance v15, Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    iget-object v1, v14, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    iget-object v3, v14, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual/range {p0 .. p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->T()Z
+
+    move-result v4
+
+    iget-object v5, v14, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->n:Lcom/samsung/android/app/facewidget/utils/FaceWidgetAnalytics;
+
+    iget-object v6, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v7, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->F:Lcom/android/systemui/plugins/keyguardstatusview/PluginDisplayLifeCycle;
+
+    iget-object v8, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->G:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;
+
+    iget-object v9, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->H:Lcom/samsung/android/app/facewidget/KeyguardSidePadding;
+
+    iget-object v10, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->I:Lcom/samsung/android/app/facewidget/common/DisplayValues;
+
+    iget-object v11, v14, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->k:Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;
+
+    iget-object v12, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->J:Lcom/android/systemui/plugins/keyguardstatusview/PluginFaceWidgetColorSchemeController;
+
+    iget-object v13, v14, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->p:Lcom/samsung/android/app/facewidget/FaceWidgetController;
+
+    move-object v0, v15
+
+    move-object/from16 v2, p0
+
+    invoke-direct/range {v0 .. v13}, Lcom/samsung/android/app/facewidget/pages/music/m;-><init>(Landroid/content/Context;Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;Lcom/samsung/android/app/facewidget/pages/d;ZLcom/samsung/android/app/facewidget/utils/FaceWidgetAnalytics;Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;Lcom/android/systemui/plugins/keyguardstatusview/PluginDisplayLifeCycle;Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;Lcom/samsung/android/app/facewidget/KeyguardSidePadding;Lcom/samsung/android/app/facewidget/common/DisplayValues;Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;Lcom/android/systemui/plugins/keyguardstatusview/PluginFaceWidgetColorSchemeController;Lcom/samsung/android/app/facewidget/FaceWidgetController;)V
+
+    iput-object v15, v14, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    return-void
+.end method
+
+.method public static synthetic F(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;)V
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p0, v1}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->l(Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;Lcom/samsung/android/app/facewidget/pages/music/c;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->n:Lcom/samsung/android/app/facewidget/utils/FaceWidgetAnalytics;
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getScreenId()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v1, "1074"
+
+    invoke-virtual {v0, p0, v1}, Lcom/samsung/android/app/facewidget/utils/FaceWidgetAnalytics;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public static synthetic G(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;Ljava/lang/Boolean;)V
+    .registers 4
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    goto :goto_25
+
+    :cond_7
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    iget-boolean v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    if-ne v0, v1, :cond_19
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string p1, "mExpandPrefObserver, same state"
+
+    invoke-static {p0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :goto_25
+
+    :cond_19
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    const/4 v0, 0x1
+
+    invoke-super {p0, p1, v0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->A(Lcom/samsung/android/app/facewidget/pages/d;Z)V
+
+    :goto_25
+    return-void
+.end method
+
+.method public static H(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;Lcom/samsung/android/app/facewidget/pages/music/q;)V
+    .registers 6
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "mMusicPageTransparencyDataObserver = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_23
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->R()V
+
+    goto :goto_31
+
+    :cond_23
+    const/4 v0, 0x1
+
+    iget v2, p1, Lcom/samsung/android/app/facewidget/pages/music/q;->b:I
+
+    if-eq v2, v0, :cond_2f
+
+    const/4 v3, 0x2
+
+    if-eq v2, v3, :cond_2c
+
+    goto :goto_31
+
+    :cond_2c
+    iput-boolean v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->T:Z
+
+    goto :goto_31
+
+    :cond_2f
+    iput-boolean v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->T:Z
+
+    :goto_31
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    if-eqz v0, :cond_5e
+
+    invoke-virtual {v0}, Lcom/google/android/material/tabs/TabLayout;->getTabCount()I
+
+    move-result v0
+
+    if-lez v0, :cond_5e
+
+    :goto_3b
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {v0}, Lcom/google/android/material/tabs/TabLayout;->getTabCount()I
+
+    move-result v0
+
+    if-ge v1, v0, :cond_5e
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {v0, v1}, Lcom/google/android/material/tabs/TabLayout;->k(I)Ln4/h;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object v0, v0, Ln4/h;->g:Ln4/j;
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getIndicatorDrawableId()I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_3b
+
+    :cond_5e
+    iget-object p0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    if-eqz p0, :cond_67
+
+    iput-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/m;->o:Lcom/samsung/android/app/facewidget/pages/music/q;
+
+    invoke-virtual {p0}, Landroidx/recyclerview/widget/v0;->g()V
+
+    :cond_67
+    return-void
+.end method
+
+.method public static bridge synthetic I(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;)I
+    .registers 1
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getExpandMusicPageHeightWithBottomPadding()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static bridge synthetic J(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;)I
+    .registers 1
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getSmallMusicPageHeightWithBottomPadding()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method private getExpandMusicPageHeightWithBottomPadding()I
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const v1, 0x7f07060b
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v0
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getMusicPageBottomPadding()I
+
+    move-result v1
+
+    add-int/2addr v0, v1
+
+    return v0
+.end method
+
+.method private getIndicatorDrawableId()I
+    .registers 2
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a
+
+    const v0, 0x7f08016c
+
+    goto :goto_1a
+
+    :cond_a
+    iget-boolean v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    if-nez v0, :cond_17
+
+    iget-boolean v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->T:Z
+
+    if-eqz v0, :cond_13
+
+    goto :goto_17
+
+    :cond_13
+    const v0, 0x7f08016d
+
+    goto :goto_1a
+
+    :cond_17
+    :goto_17
+    const v0, 0x7f08016f
+
+    :goto_1a
+    return v0
+.end method
+
+.method private getMarginPageTransformer()Le2/c;
+    .registers 4
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->W:Le2/c;
+
+    if-nez v0, :cond_18
+
+    new-instance v0, Le2/c;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const v2, 0x7f070664
+
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v1
+
+    invoke-direct {v0, v1}, Le2/c;-><init>(I)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->W:Le2/c;
+
+    :cond_18
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->W:Le2/c;
+
+    return-object v0
+.end method
+
+.method private getMusicPageBottomPadding()I
+    .registers 5
+
+    sget-boolean v0, Lcom/samsung/android/uniform/feature/c;->v:Z
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    if-eqz v0, :cond_e
+
+    const v3, 0x7f0705ef
+
+    goto :goto_11
+
+    :cond_e
+    const v3, 0x7f0705ee
+
+    :goto_11
+    invoke-virtual {v2, v3}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v2
+
+    iget-object v3, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->k:Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;
+
+    invoke-virtual {v3}, Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;->s()Z
+
+    move-result v3
+
+    if-nez v3, :cond_33
+
+    if-eqz v0, :cond_27
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const v1, 0x7f0705ed
+
+    goto :goto_2e
+
+    :cond_27
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const v1, 0x7f0705ec
+
+    :goto_2e
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v0
+
+    move v2, v0
+
+    :cond_33
+    return v2
+.end method
+
+.method private getNoMusicButtonClickListener()Landroid/view/View$OnClickListener;
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->V:Lb4/u;
+
+    if-nez v0, :cond_d
+
+    new-instance v0, Lb4/u;
+
+    const/16 v1, 0x13
+
+    invoke-direct {v0, v1, p0}, Lb4/u;-><init>(ILjava/lang/Object;)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->V:Lb4/u;
+
+    :cond_d
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->V:Lb4/u;
+
+    return-object v0
+.end method
+
+.method private getPageChangeCallback()Le2/l;
+    .registers 2
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->a0:Le2/b;
+
+    if-nez v0, :cond_b
+
+    new-instance v0, Le2/b;
+
+    invoke-direct {v0, p0}, Le2/b;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->a0:Le2/b;
+
+    :cond_b
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->a0:Le2/b;
+
+    return-object v0
+.end method
+
+.method private getScreenId()Ljava/lang/String;
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    sget-object v1, Lcom/samsung/android/app/facewidget/pages/d;->DASHBOARD_AOD:Lcom/samsung/android/app/facewidget/pages/d;
+
+    if-ne v0, v1, :cond_9
+
+    const-string v0, "304"
+
+    goto :goto_12
+
+    :cond_9
+    sget-object v1, Lcom/samsung/android/app/facewidget/pages/d;->DASHBOARD:Lcom/samsung/android/app/facewidget/pages/d;
+
+    if-ne v0, v1, :cond_10
+
+    const-string v0, "107"
+
+    goto :goto_12
+
+    :cond_10
+    const-string v0, "106"
+
+    :goto_12
+    return-object v0
+.end method
+
+.method private getSmallMusicPageHeightWithBottomPadding()I
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    const v1, 0x7f07060d
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v0
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getMusicPageBottomPadding()I
+
+    move-result v1
+
+    add-int/2addr v0, v1
+
+    return v0
+.end method
+
+.method private getTabSelectedListener()Ln4/f;
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->b0:Ln4/k;
+
+    if-nez v0, :cond_c
+
+    new-instance v0, Ln4/k;
+
+    const/4 v1, 0x2
+
+    invoke-direct {v0, v1, p0}, Ln4/k;-><init>(ILandroid/view/ViewGroup;)V
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->b0:Ln4/k;
+
+    :cond_c
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->b0:Ln4/k;
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final declared-synchronized A(Lcom/samsung/android/app/facewidget/pages/d;Z)V
+    .registers 4
+
+    monitor-enter p0
+
+    :try_start_1
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->h0:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-super {p0, p1, p2}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->A(Lcom/samsung/android/app/facewidget/pages/d;Z)V
+    :try_end_8
+    .catchall {:try_start_1 .. :try_end_8} :catchall_a
+
+    monitor-exit p0
+
+    return-void
+
+    :catchall_a
+    move-exception p1
+
+    monitor-exit p0
+
+    throw p1
+.end method
+
+.method public final K(Z)V
+    .registers 4
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->e0:Z
+
+    iput-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-super {p0, v1, v0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->A(Lcom/samsung/android/app/facewidget/pages/d;Z)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->G:Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;
+
+    if-eqz v0, :cond_11
+
+    invoke-interface {v0, p1}, Lcom/android/systemui/plugins/keyguardstatusview/PluginKeyguardStatusView$Callback;->putMediaPlayerLastExpandedToPrefs(Z)V
+
+    :cond_11
+    return-void
+.end method
+
+.method public final L(Z)V
+    .registers 4
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    if-nez v0, :cond_5
+
+    return-void
+
+    :cond_5
+    :try_start_5
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d
+
+    const/4 v1, 0x0
+
+    goto :goto_e
+
+    :cond_d
+    const/4 v1, 0x1
+
+    :goto_e
+    invoke-virtual {v0, v1, p1}, Landroidx/viewpager2/widget/ViewPager2;->b(IZ)V
+    :try_end_11
+    .catch Ljava/lang/IllegalStateException; {:try_start_5 .. :try_end_11} :catch_12
+
+    goto :goto_16
+
+    :catch_12
+    move-exception p1
+
+    invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
+
+    :goto_16
+    return-void
+.end method
+
+.method public final M()V
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    if-eqz v0, :cond_21
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    invoke-virtual {v0, v1}, Landroidx/viewpager2/widget/ViewPager2;->setAdapter(Landroidx/recyclerview/widget/v0;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getMarginPageTransformer()Le2/c;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroidx/viewpager2/widget/ViewPager2;->setPageTransformer(Le2/n;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getPageChangeCallback()Le2/l;
+
+    move-result-object v1
+
+    iget-object v0, v0, Landroidx/viewpager2/widget/ViewPager2;->e:Le2/b;
+
+    iget-object v0, v0, Le2/b;->b:Ljava/lang/Object;
+
+    check-cast v0, Ljava/util/List;
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_21
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    if-eqz v0, :cond_2c
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTabSelectedListener()Ln4/f;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/google/android/material/tabs/TabLayout;->c(Ln4/e;)V
+
+    :cond_2c
+    return-void
+.end method
+
+.method public final N()V
+    .registers 4
+
+    const v0, 0x7f0a02bc
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/FrameLayout;
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    const v0, 0x7f0a02ce
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/viewpager2/widget/ViewPager2;
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    const v0, 0x7f0a02b4
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/google/android/material/tabs/TabLayout;
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    const v0, 0x7f0a02c4
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/TextView;
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->Q:Landroid/widget/TextView;
+
+    const v0, 0x7f0a02c5
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->P:Landroid/widget/LinearLayout;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const v2, 0x7f070555
+
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimension(I)F
+
+    move-result v1
+
+    float-to-int v1, v1
+
+    invoke-static {v0, v1}, Lh6/c;->x(Landroid/view/View;I)V
+
+    const v0, 0x7f0a02c2
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/appcompat/widget/AppCompatButton;
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->R:Landroidx/appcompat/widget/AppCompatButton;
+
+    if-eqz v0, :cond_5c
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getNoMusicButtonClickListener()Landroid/view/View$OnClickListener;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    :cond_5c
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ll9/e;->s(Landroid/content/Context;)Ljava/util/Locale;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->K:Ljava/util/Locale;
+
+    return-void
+.end method
+
+.method public final O()V
+    .registers 7
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    if-eqz v0, :cond_60
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_60
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-le v0, v1, :cond_60
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    if-eqz v0, :cond_60
+
+    const/4 v0, 0x0
+
+    :goto_18
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    if-ge v0, v2, :cond_43
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {v2}, Lcom/google/android/material/tabs/TabLayout;->l()Ln4/h;
+
+    move-result-object v2
+
+    iget-object v3, v2, Ln4/h;->g:Ln4/j;
+
+    iget-object v4, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getIndicatorDrawableId()I
+
+    move-result v5
+
+    invoke-virtual {v4, v5}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    iget-object v3, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    iget-object v4, v3, Lcom/google/android/material/tabs/TabLayout;->f:Ljava/util/ArrayList;
+
+    invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v4
+
+    invoke-virtual {v3, v2, v4}, Lcom/google/android/material/tabs/TabLayout;->d(Ln4/h;Z)V
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_18
+
+    :cond_43
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_52
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    invoke-virtual {v2}, Landroidx/viewpager2/widget/ViewPager2;->getCurrentItem()I
+
+    move-result v2
+
+    goto :goto_59
+
+    :cond_52
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    invoke-virtual {v2}, Landroidx/viewpager2/widget/ViewPager2;->getCurrentItem()I
+
+    move-result v2
+
+    sub-int/2addr v2, v1
+
+    :goto_59
+    invoke-virtual {v0, v2}, Lcom/google/android/material/tabs/TabLayout;->k(I)Ln4/h;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2, v1}, Lcom/google/android/material/tabs/TabLayout;->o(Ln4/h;Z)V
+
+    :cond_60
+    return-void
+.end method
+
+.method public final P(Z)V
+    .registers 4
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->T()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    const/16 v0, 0x8
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    goto :goto_62
+
+    :cond_e
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2f
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/widget/FrameLayout$LayoutParams;
+
+    iput v1, p1, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {v0, p1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :goto_29
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {p1}, Landroid/view/View;->requestLayout()V
+
+    goto :goto_62
+
+    :cond_2f
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    if-eqz p1, :cond_45
+
+    sget-boolean p1, Lcom/samsung/android/uniform/feature/c;->v:Z
+
+    if-eqz p1, :cond_41
+
+    const p1, 0x7f0705ef
+
+    goto :goto_50
+
+    :cond_41
+    const p1, 0x7f0705ee
+
+    goto :goto_50
+
+    :cond_45
+    sget-boolean p1, Lcom/samsung/android/uniform/feature/c;->v:Z
+
+    if-eqz p1, :cond_4d
+
+    const p1, 0x7f0705ed
+
+    goto :goto_50
+
+    :cond_4d
+    const p1, 0x7f0705ec
+
+    :goto_50
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result p1
+
+    iput p1, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_29
+
+    :goto_62
+    return-void
+.end method
+
+.method public final Q()V
+    .registers 9
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_2c
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    if-eqz v0, :cond_10
+
+    invoke-virtual {v0, v2}, Landroidx/viewpager2/widget/ViewPager2;->setUserInputEnabled(Z)V
+
+    :cond_10
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_dc
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const v2, 0x7f0705f3
+
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v0}, Landroid/view/View;->requestLayout()V
+
+    goto/16 :goto_dc
+
+    :cond_2c
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->T()Z
+
+    move-result v0
+
+    const/4 v3, 0x0
+
+    if-eqz v0, :cond_4f
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    if-eqz v0, :cond_3a
+
+    invoke-virtual {v0, v3}, Landroidx/viewpager2/widget/ViewPager2;->setUserInputEnabled(Z)V
+
+    :cond_3a
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_da
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const v2, 0x7f07060c
+
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v1
+
+    goto/16 :goto_d3
+
+    :cond_4f
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    if-eqz v0, :cond_56
+
+    invoke-virtual {v0, v2}, Landroidx/viewpager2/widget/ViewPager2;->setUserInputEnabled(Z)V
+
+    :cond_56
+    iget-boolean v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->e0:Z
+
+    if-eqz v0, :cond_b5
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_da
+
+    const/4 v0, 0x2
+
+    new-array v1, v0, [F
+
+    fill-array-data v1, :array_de
+
+    invoke-static {v1}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
+
+    move-result-object v1
+
+    new-instance v4, Lcom/samsung/android/app/facewidget/pages/music/i;
+
+    invoke-direct {v4, p0, v3}, Lcom/samsung/android/app/facewidget/pages/music/i;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;I)V
+
+    invoke-virtual {v1, v4}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
+
+    const-wide/16 v4, 0x12c
+
+    invoke-virtual {v1, v4, v5}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
+
+    move-result-object v6
+
+    new-instance v7, Lcom/samsung/android/app/facewidget/pages/music/j;
+
+    invoke-direct {v7, p0, v2}, Lcom/samsung/android/app/facewidget/pages/music/j;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;I)V
+
+    invoke-virtual {v6, v7}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+
+    invoke-virtual {v1}, Landroid/animation/ValueAnimator;->start()V
+
+    iget-boolean v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    if-eqz v1, :cond_8a
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getSmallMusicPageHeightWithBottomPadding()I
+
+    move-result v1
+
+    goto :goto_8e
+
+    :cond_8a
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getExpandMusicPageHeightWithBottomPadding()I
+
+    move-result v1
+
+    :goto_8e
+    iget-boolean v6, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    if-eqz v6, :cond_97
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getExpandMusicPageHeightWithBottomPadding()I
+
+    move-result v6
+
+    goto :goto_9b
+
+    :cond_97
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getSmallMusicPageHeightWithBottomPadding()I
+
+    move-result v6
+
+    :goto_9b
+    new-array v0, v0, [I
+
+    aput v1, v0, v3
+
+    aput v6, v0, v2
+
+    invoke-static {v0}, Landroid/animation/ValueAnimator;->ofInt([I)Landroid/animation/ValueAnimator;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/pages/music/i;
+
+    invoke-direct {v1, p0, v2}, Lcom/samsung/android/app/facewidget/pages/music/i;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;I)V
+
+    invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
+
+    invoke-virtual {v0, v4, v5}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
+
+    goto :goto_da
+
+    :cond_b5
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    if-eqz v0, :cond_da
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    iget-boolean v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    if-eqz v1, :cond_cf
+
+    iget-boolean v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->i0:Z
+
+    if-eqz v1, :cond_ca
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    :cond_ca
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getExpandMusicPageHeightWithBottomPadding()I
+
+    move-result v1
+
+    goto :goto_d3
+
+    :cond_cf
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getSmallMusicPageHeightWithBottomPadding()I
+
+    move-result v1
+
+    :goto_d3
+    iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v0}, Landroid/view/View;->requestLayout()V
+
+    :cond_da
+    :goto_da
+    iput-boolean v3, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->e0:Z
+
+    :cond_dc
+    :goto_dc
+    return-void
+
+    nop
+
+    :array_de
+    .array-data 4
+        0x0
+        0x3f800000  # 1.0f
+    .end array-data
+.end method
+
+.method public final R()V
+    .registers 7
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_76
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    sget-object v1, Lcom/samsung/android/app/facewidget/pages/d;->DASHBOARD_AOD:Lcom/samsung/android/app/facewidget/pages/d;
+
+    if-ne v0, v1, :cond_e
+
+    const/4 v0, 0x1
+
+    goto :goto_f
+
+    :cond_e
+    const/4 v0, 0x0
+
+    :goto_f
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v2
+
+    iget v2, v2, Landroid/content/res/Configuration;->uiMode:I
+
+    invoke-static {v2}, Lba/h;->t0(I)Z
+
+    move-result v2
+
+    if-eqz v0, :cond_25
+
+    const v3, 0x7f0600b9
+
+    goto :goto_2e
+
+    :cond_25
+    if-eqz v2, :cond_2b
+
+    const v3, 0x7f0600c6
+
+    goto :goto_2e
+
+    :cond_2b
+    const v3, 0x7f0600c5
+
+    :goto_2e
+    iget-object v4, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->P:Landroid/widget/LinearLayout;
+
+    if-eqz v4, :cond_42
+
+    if-eqz v0, :cond_38
+
+    const v5, 0x7f08011d
+
+    goto :goto_3b
+
+    :cond_38
+    const v5, 0x7f08011e
+
+    :goto_3b
+    invoke-virtual {v1, v5}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    :cond_42
+    iget-object v4, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->Q:Landroid/widget/TextView;
+
+    if-eqz v4, :cond_4d
+
+    invoke-virtual {v1, v3}, Landroid/content/Context;->getColor(I)I
+
+    move-result v5
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
+
+    :cond_4d
+    iget-object v4, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->R:Landroidx/appcompat/widget/AppCompatButton;
+
+    if-eqz v4, :cond_76
+
+    invoke-virtual {v1, v3}, Landroid/content/Context;->getColor(I)I
+
+    move-result v3
+
+    invoke-virtual {v4, v3}, Landroid/widget/TextView;->setTextColor(I)V
+
+    if-eqz v0, :cond_5e
+
+    const v0, 0x7f0600c2
+
+    goto :goto_67
+
+    :cond_5e
+    if-eqz v2, :cond_64
+
+    const v0, 0x7f0600f0
+
+    goto :goto_67
+
+    :cond_64
+    const v0, 0x7f0600ef
+
+    :goto_67
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->R:Landroidx/appcompat/widget/AppCompatButton;
+
+    invoke-virtual {v2}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v0}, Landroid/content/Context;->getColor(I)I
+
+    move-result v0
+
+    sget-object v1, Landroid/graphics/PorterDuff$Mode;->OVERLAY:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-virtual {v2, v0, v1}, Landroid/graphics/drawable/Drawable;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
+
+    :cond_76
+    return-void
+.end method
+
+.method public final S()V
+    .registers 7
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    if-eqz v0, :cond_1e
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v1
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->T()Z
+
+    move-result v2
+
+    iget-boolean v3, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->e0:Z
+
+    iget-boolean v4, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    iget-object v5, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    iput-object v0, v5, Lcom/samsung/android/app/facewidget/pages/music/m;->g:Lcom/samsung/android/app/facewidget/pages/d;
+
+    iput-boolean v1, v5, Lcom/samsung/android/app/facewidget/pages/music/m;->n:Z
+
+    iput-boolean v2, v5, Lcom/samsung/android/app/facewidget/pages/music/m;->h:Z
+
+    iput-boolean v3, v5, Lcom/samsung/android/app/facewidget/pages/music/m;->v:Z
+
+    iput-boolean v4, v5, Lcom/samsung/android/app/facewidget/pages/music/m;->w:Z
+
+    :cond_1e
+    return-void
+.end method
+
+.method public final T()Z
+    .registers 3
+
+    sget-boolean v0, Lcom/samsung/android/uniform/feature/c;->v:Z
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_6
+
+    return v1
+
+    :cond_6
+    sget-boolean v0, Lcom/samsung/android/uniform/feature/c;->G:Z
+
+    if-eqz v0, :cond_17
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->F:Lcom/android/systemui/plugins/keyguardstatusview/PluginDisplayLifeCycle;
+
+    invoke-interface {v0}, Lcom/android/systemui/plugins/keyguardstatusview/PluginDisplayLifeCycle;->isFolderOpened()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_17
+
+    iget-boolean v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->i0:Z
+
+    if-nez v0, :cond_17
+
+    return v1
+
+    :cond_17
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->j()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_24
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-nez v0, :cond_24
+
+    const/4 v1, 0x1
+
+    :cond_24
+    return v1
+.end method
+
+.method public final c(Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V
+    .registers 6
+
+    invoke-super {p0, p1, p2, p3}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->c(Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    if-eqz p1, :cond_3a
+
+    invoke-virtual {p1}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result p1
+
+    if-nez p1, :cond_3a
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :goto_13
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_3a
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Lcom/samsung/android/app/facewidget/pages/music/c;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "        media data = "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    if-eqz p3, :cond_2d
+
+    invoke-virtual {p3}, Lcom/samsung/android/app/facewidget/pages/music/c;->g()Ljava/lang/String;
+
+    move-result-object p3
+
+    goto :goto_2f
+
+    :cond_2d
+    const-string p3, "null"
+
+    :goto_2f
+    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p3
+
+    invoke-virtual {p2, p3}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    goto :goto_13
+
+    :cond_3a
+    return-void
+.end method
+
+.method public final d(Lcom/samsung/android/app/facewidget/pages/d;)Landroid/view/View;
+    .registers 2
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    return-object p1
+.end method
+
+.method public final g(Landroid/view/View;)V
+    .registers 16
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "initViews, mPageState = "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, " isFullMode = "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, " mIsExpandMode = "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g0:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S()V
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->k:Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;
+
+    invoke-virtual {p1}, Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;->s()Z
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->P(Z)V
+
+    iget-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->e0:Z
+
+    if-nez p1, :cond_f2
+
+    sget-boolean p1, Lcom/samsung/android/uniform/feature/c;->X:Z
+
+    const/high16 v0, 0x3f800000  # 1.0f
+
+    if-eqz p1, :cond_45
+
+    move v1, v0
+
+    goto :goto_48
+
+    :cond_45
+    const v1, 0x3f56c8b4  # 0.839f
+
+    :goto_48
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    iget-object v3, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {v3}, Lcom/samsung/android/app/facewidget/pages/d;->b()Z
+
+    move-result v3
+
+    const-string v4, "scaleX"
+
+    const-string v5, "scaleY"
+
+    const/high16 v6, 0x3f000000  # 0.5f
+
+    const/4 v7, 0x0
+
+    const-wide/16 v8, 0x12c
+
+    const/4 v10, 0x1
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x2
+
+    if-eqz v3, :cond_a3
+
+    iget-object v3, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->h0:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {v3}, Lcom/samsung/android/app/facewidget/pages/d;->b()Z
+
+    move-result v3
+
+    if-nez v3, :cond_9d
+
+    if-nez p1, :cond_9d
+
+    invoke-virtual {v2, v7}, Landroid/view/View;->setPivotY(F)V
+
+    invoke-virtual {v2}, Landroid/view/View;->getWidth()I
+
+    move-result p1
+
+    int-to-float p1, p1
+
+    mul-float/2addr p1, v6
+
+    invoke-virtual {v2, p1}, Landroid/view/View;->setPivotX(F)V
+
+    new-array p1, v12, [F
+
+    aput v0, p1, v11
+
+    aput v1, p1, v10
+
+    invoke-static {v2, v5, p1}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Ljava/lang/String;[F)Landroid/animation/ObjectAnimator;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v8, v9}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
+
+    new-array v3, v12, [F
+
+    aput v0, v3, v11
+
+    aput v1, v3, v10
+
+    invoke-static {v2, v4, v3}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Ljava/lang/String;[F)Landroid/animation/ObjectAnimator;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v8, v9}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
+
+    new-instance v13, Lcom/samsung/android/app/facewidget/pages/music/l;
+
+    invoke-direct {v13, v2, v1}, Lcom/samsung/android/app/facewidget/pages/music/l;-><init>(Landroid/widget/FrameLayout;F)V
+
+    invoke-virtual {v3, v13}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+
+    invoke-virtual {v3}, Landroid/animation/ObjectAnimator;->start()V
+
+    invoke-virtual {p1}, Landroid/animation/ObjectAnimator;->start()V
+
+    goto :goto_a3
+
+    :cond_9d
+    invoke-virtual {v2, v1}, Landroid/view/View;->setScaleY(F)V
+
+    invoke-virtual {v2, v1}, Landroid/view/View;->setScaleX(F)V
+
+    :cond_a3
+    :goto_a3
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->u:Lcom/samsung/android/app/facewidget/pages/d;
+
+    sget-object v3, Lcom/samsung/android/app/facewidget/pages/d;->SMALL:Lcom/samsung/android/app/facewidget/pages/d;
+
+    if-eq p1, v3, :cond_b5
+
+    sget-object v3, Lcom/samsung/android/app/facewidget/pages/d;->EXPAND:Lcom/samsung/android/app/facewidget/pages/d;
+
+    if-ne p1, v3, :cond_ae
+
+    goto :goto_b5
+
+    :cond_ae
+    invoke-virtual {v2, v0}, Landroid/view/View;->setScaleY(F)V
+
+    invoke-virtual {v2, v0}, Landroid/view/View;->setScaleX(F)V
+
+    goto :goto_f2
+
+    :cond_b5
+    :goto_b5
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->h0:Lcom/samsung/android/app/facewidget/pages/d;
+
+    invoke-virtual {p1}, Lcom/samsung/android/app/facewidget/pages/d;->b()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_f2
+
+    invoke-virtual {v2, v7}, Landroid/view/View;->setPivotY(F)V
+
+    invoke-virtual {v2}, Landroid/view/View;->getWidth()I
+
+    move-result p1
+
+    int-to-float p1, p1
+
+    mul-float/2addr p1, v6
+
+    invoke-virtual {v2, p1}, Landroid/view/View;->setPivotX(F)V
+
+    new-array p1, v12, [F
+
+    aput v1, p1, v11
+
+    aput v0, p1, v10
+
+    invoke-static {v2, v5, p1}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Ljava/lang/String;[F)Landroid/animation/ObjectAnimator;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v8, v9}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
+
+    new-array v3, v12, [F
+
+    aput v1, v3, v11
+
+    aput v0, v3, v10
+
+    invoke-static {v2, v4, v3}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Ljava/lang/String;[F)Landroid/animation/ObjectAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v8, v9}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
+
+    new-instance v1, La2/p;
+
+    const/4 v3, 0x3
+
+    invoke-direct {v1, p0, v3, v2}, La2/p;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
+
+    invoke-virtual {v0, v1}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+
+    invoke-virtual {v0}, Landroid/animation/ObjectAnimator;->start()V
+
+    invoke-virtual {p1}, Landroid/animation/ObjectAnimator;->start()V
+
+    :cond_f2
+    :goto_f2
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->Q()V
+
+    return-void
+.end method
+
+.method public getHolder()Landroid/view/ViewGroup;
+    .registers 2
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    return-object v0
+.end method
+
+.method public getPackageName()Ljava/lang/String;
+    .registers 2
+
+    const-string v0, "servicebox_music"
+
+    return-object v0
+.end method
+
+.method public bridge synthetic getTag()Ljava/lang/Object;
+    .registers 2
+
+    .line 1
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getTag()Ljava/lang/String;
+    .registers 3
+
+    .line 2
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    const-string v0, "_Full"
+
+    goto :goto_b
+
+    :cond_9
+    const-string v0, ""
+
+    :goto_b
+    const-string v1, "FaceWidgetMusicPage"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getTouchableRect()Landroid/graphics/Rect;
+    .registers 2
+
+    new-instance v0, Landroid/graphics/Rect;
+
+    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->getGlobalVisibleRect(Landroid/graphics/Rect;)Z
+
+    return-object v0
+.end method
+
+.method public getTspEventAction()Lcom/samsung/android/uniform/solution/tsp/a;
+    .registers 2
+
+    sget-object v0, Lcom/samsung/android/uniform/solution/tsp/a;->ACTION_PERFORM_CLICK:Lcom/samsung/android/uniform/solution/tsp/a;
+
+    return-object v0
+.end method
+
+.method public final k()Z
+    .registers 2
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public final l()V
+    .registers 4
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_1e
+
+    invoke-virtual {v0, v1}, Landroidx/viewpager2/widget/ViewPager2;->setAdapter(Landroidx/recyclerview/widget/v0;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    invoke-virtual {v0, v1}, Landroidx/viewpager2/widget/ViewPager2;->setPageTransformer(Le2/n;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getPageChangeCallback()Le2/l;
+
+    move-result-object v2
+
+    iget-object v0, v0, Landroidx/viewpager2/widget/ViewPager2;->e:Le2/b;
+
+    iget-object v0, v0, Le2/b;->b:Ljava/lang/Object;
+
+    check-cast v0, Ljava/util/List;
+
+    invoke-interface {v0, v2}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+
+    iput-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    :cond_1e
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    if-eqz v0, :cond_2d
+
+    invoke-direct {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTabSelectedListener()Ln4/f;
+
+    move-result-object v2
+
+    iget-object v0, v0, Lcom/google/android/material/tabs/TabLayout;->H:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+
+    iput-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    :cond_2d
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-nez v0, :cond_40
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->p:Lcom/samsung/android/app/facewidget/FaceWidgetController;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/FaceWidgetController;->c:Lcom/samsung/android/app/facewidget/manager/FaceWidgetDashBoardManager;
+
+    if-eqz v0, :cond_40
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/manager/FaceWidgetDashBoardManager;->h:Lcom/samsung/android/app/facewidget/dash/c;
+
+    if-eqz v0, :cond_40
+
+    invoke-virtual {v0, v1}, Lcom/samsung/android/app/facewidget/dash/c;->setCloseDashBoardRunnable(Ljava/lang/Runnable;)V
+
+    :cond_40
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->removeAllViews()V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->h:Landroid/content/Context;
+
+    invoke-static {v0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+
+    move-result-object v0
+
+    const v1, 0x7f0d0111
+
+    invoke-virtual {v0, v1, p0}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N()V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M()V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    invoke-virtual {v0, v1}, Landroidx/viewpager2/widget/ViewPager2;->setAdapter(Landroidx/recyclerview/widget/v0;)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S()V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    if-eqz v0, :cond_69
+
+    invoke-virtual {v0}, Lcom/google/android/material/tabs/TabLayout;->n()V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->O()V
+
+    :cond_69
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->k:Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;
+
+    invoke-virtual {v0}, Lcom/samsung/android/app/aodservice/common/utils/settings/SettingsHelper;->s()Z
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->P(Z)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->Q()V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-nez v0, :cond_8b
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->p:Lcom/samsung/android/app/facewidget/FaceWidgetController;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/FaceWidgetController;->c:Lcom/samsung/android/app/facewidget/manager/FaceWidgetDashBoardManager;
+
+    if-eqz v0, :cond_8f
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/manager/FaceWidgetDashBoardManager;->h:Lcom/samsung/android/app/facewidget/dash/c;
+
+    if-eqz v0, :cond_8f
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->m0:Lcom/samsung/android/app/facewidget/pages/music/g;
+
+    invoke-virtual {v0, v1}, Lcom/samsung/android/app/facewidget/dash/c;->setCloseDashBoardRunnable(Ljava/lang/Runnable;)V
+
+    goto :goto_8f
+
+    :cond_8b
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L(Z)V
+
+    :cond_8f
+    :goto_8f
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->m(Z)V
+
+    return-void
+.end method
+
+.method public final n(Z)V
+    .registers 3
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    if-eqz v0, :cond_7
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/v0;->g()V
+
+    :cond_7
+    invoke-super {p0, p1}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->n(Z)V
+
+    return-void
+.end method
+
+.method public final onAttachedToWindow()V
+    .registers 4
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "onAttachedToWindow = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->w:Landroidx/lifecycle/MutableLiveData;
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/common/c;
+
+    invoke-direct {v1, p0}, Lcom/samsung/android/app/facewidget/common/c;-><init>(Landroid/view/View;)V
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    invoke-virtual {v0, v1, v2}, Landroidx/lifecycle/MutableLiveData;->e(Landroidx/lifecycle/s;Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->w:Landroidx/lifecycle/MutableLiveData;
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/common/c;
+
+    invoke-direct {v1, p0}, Lcom/samsung/android/app/facewidget/common/c;-><init>(Landroid/view/View;)V
+
+    invoke-virtual {v0, v1, p0}, Landroidx/lifecycle/MutableLiveData;->e(Landroidx/lifecycle/s;Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->y:Landroidx/lifecycle/MutableLiveData;
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/common/c;
+
+    invoke-direct {v1, p0}, Lcom/samsung/android/app/facewidget/common/c;-><init>(Landroid/view/View;)V
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->j0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    invoke-virtual {v0, v1, v2}, Landroidx/lifecycle/MutableLiveData;->e(Landroidx/lifecycle/s;Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->z:Landroidx/lifecycle/MutableLiveData;
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/common/c;
+
+    invoke-direct {v1, p0}, Lcom/samsung/android/app/facewidget/common/c;-><init>(Landroid/view/View;)V
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->l0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    invoke-virtual {v0, v1, v2}, Landroidx/lifecycle/MutableLiveData;->e(Landroidx/lifecycle/s;Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->A:Landroidx/lifecycle/MutableLiveData;
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/common/c;
+
+    invoke-direct {v1, p0}, Lcom/samsung/android/app/facewidget/common/c;-><init>(Landroid/view/View;)V
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->n0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    invoke-virtual {v0, v1, v2}, Landroidx/lifecycle/MutableLiveData;->e(Landroidx/lifecycle/s;Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->p:Lcom/samsung/android/app/facewidget/FaceWidgetController;
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/common/c;
+
+    invoke-direct {v1, p0}, Lcom/samsung/android/app/facewidget/common/c;-><init>(Landroid/view/View;)V
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/FaceWidgetController;->a:Lcom/samsung/android/app/facewidget/FaceWidgetViewModel;
+
+    if-eqz v0, :cond_70
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/FaceWidgetViewModel;->D:Lcom/samsung/android/app/facewidget/manager/d;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/manager/d;->c:Landroidx/lifecycle/MutableLiveData;
+
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->k0:Lf5/q;
+
+    invoke-virtual {v0, v1, v2}, Landroidx/lifecycle/MutableLiveData;->e(Landroidx/lifecycle/s;Landroidx/lifecycle/Observer;)V
+
+    :cond_70
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-nez v0, :cond_86
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->p:Lcom/samsung/android/app/facewidget/FaceWidgetController;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/FaceWidgetController;->c:Lcom/samsung/android/app/facewidget/manager/FaceWidgetDashBoardManager;
+
+    if-eqz v0, :cond_99
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/manager/FaceWidgetDashBoardManager;->h:Lcom/samsung/android/app/facewidget/dash/c;
+
+    if-eqz v0, :cond_99
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->m0:Lcom/samsung/android/app/facewidget/pages/music/g;
+
+    invoke-virtual {v0, v1}, Lcom/samsung/android/app/facewidget/dash/c;->setCloseDashBoardRunnable(Ljava/lang/Runnable;)V
+
+    goto :goto_99
+
+    :cond_86
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Configuration;->getLayoutDirection()I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutDirection(I)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L(Z)V
+
+    :cond_99
+    :goto_99
+    return-void
+.end method
+
+.method public final onConfigurationChanged(Landroid/content/res/Configuration;)V
+    .registers 10
+
+    invoke-super {p0, p1}, Landroid/view/View;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 v1, 0x0
+
+    new-array v2, v1, [Ljava/lang/Object;
+
+    const-string v3, "FaceWidgetMusicViewModel"
+
+    const-string v4, "onConfigurationChanged"
+
+    invoke-static {v3, v4, v2}, Lcom/samsung/android/app/facewidget/utils/x;->a(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    iget-object v2, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->w:Landroidx/lifecycle/MutableLiveData;
+
+    invoke-virtual {v2}, Landroidx/lifecycle/MutableLiveData;->d()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/util/List;
+
+    invoke-virtual {p1}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
+
+    move-result-object v4
+
+    iget-object v5, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->G:Landroid/os/LocaleList;
+
+    invoke-virtual {v4, v5}, Landroid/os/LocaleList;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_76
+
+    invoke-virtual {p1}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
+
+    move-result-object v4
+
+    iput-object v4, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->G:Landroid/os/LocaleList;
+
+    if-eqz v4, :cond_76
+
+    invoke-virtual {v4}, Landroid/os/LocaleList;->size()I
+
+    move-result v4
+
+    if-lez v4, :cond_76
+
+    if-eqz v3, :cond_76
+
+    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_76
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :cond_40
+    :goto_40
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_73
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lcom/samsung/android/app/facewidget/pages/music/c;
+
+    invoke-virtual {v5}, Lcom/samsung/android/app/facewidget/pages/music/c;->l()Z
+
+    move-result v6
+
+    if-nez v6, :cond_40
+
+    iget-object v6, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->i:Lcom/samsung/android/app/facewidget/pages/music/k0;
+
+    invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const-string v6, "PluginFaceWidgetMediaDataFactory"
+
+    const-string v7, "clear AppLabel cache"
+
+    invoke-static {v6, v7}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    sget-object v6, Lcom/samsung/android/app/facewidget/pages/music/k0;->b:Ljava/util/HashMap;
+
+    invoke-virtual {v6}, Ljava/util/HashMap;->clear()V
+
+    iget-object v6, v5, Lcom/samsung/android/app/facewidget/pages/music/c;->b:Lcom/android/systemui/plugins/keyguardstatusview/PluginFaceWidgetMediaData;
+
+    iget-object v7, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->i:Lcom/samsung/android/app/facewidget/pages/music/k0;
+
+    invoke-virtual {v5}, Lcom/samsung/android/app/facewidget/pages/music/c;->i()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v7, v5}, Lcom/samsung/android/app/facewidget/pages/music/k0;->a(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v6, v5}, Lcom/android/systemui/plugins/keyguardstatusview/PluginFaceWidgetMediaData;->setApp(Ljava/lang/String;)V
+
+    goto :goto_40
+
+    :cond_73
+    invoke-virtual {v2, v3}, Landroidx/lifecycle/MutableLiveData;->g(Ljava/lang/Object;)V
+
+    :cond_76
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->K:Ljava/util/Locale;
+
+    invoke-virtual {p1}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/util/Locale;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9c
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v2, "LocaleList is changed"
+
+    invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-virtual {p1}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v1}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->K:Ljava/util/Locale;
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->E()V
+
+    :cond_9c
+    return-void
+.end method
+
+.method public final onDetachedFromWindow()V
+    .registers 4
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "onDetachedFromWindow = "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-super {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->onDetachedFromWindow()V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->w:Landroidx/lifecycle/MutableLiveData;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    invoke-virtual {v0, v1}, Landroidx/lifecycle/MutableLiveData;->h(Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->w:Landroidx/lifecycle/MutableLiveData;
+
+    invoke-virtual {v0, p0}, Landroidx/lifecycle/MutableLiveData;->h(Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->y:Landroidx/lifecycle/MutableLiveData;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->j0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    invoke-virtual {v0, v1}, Landroidx/lifecycle/MutableLiveData;->h(Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->z:Landroidx/lifecycle/MutableLiveData;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->l0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    invoke-virtual {v0, v1}, Landroidx/lifecycle/MutableLiveData;->h(Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->A:Landroidx/lifecycle/MutableLiveData;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->n0:Lcom/samsung/android/app/facewidget/pages/music/h;
+
+    invoke-virtual {v0, v1}, Landroidx/lifecycle/MutableLiveData;->h(Landroidx/lifecycle/Observer;)V
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->p:Lcom/samsung/android/app/facewidget/FaceWidgetController;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/FaceWidgetController;->a:Lcom/samsung/android/app/facewidget/FaceWidgetViewModel;
+
+    if-eqz v0, :cond_52
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/FaceWidgetViewModel;->D:Lcom/samsung/android/app/facewidget/manager/d;
+
+    iget-object v0, v0, Lcom/samsung/android/app/facewidget/manager/d;->c:Landroidx/lifecycle/MutableLiveData;
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->k0:Lf5/q;
+
+    invoke-virtual {v0, v1}, Landroidx/lifecycle/MutableLiveData;->h(Landroidx/lifecycle/Observer;)V
+
+    :cond_52
+    return-void
+.end method
+
+.method public final onFinishInflate()V
+    .registers 2
+
+    invoke-super {p0}, Landroid/view/View;->onFinishInflate()V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N()V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M()V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v0
+
+    if-nez v0, :cond_13
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setClickable(Z)V
+
+    :cond_13
+    return-void
+.end method
+
+.method public setDozing(Z)V
+    .registers 3
+
+    iput-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->i0:Z
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    if-eqz v0, :cond_b
+
+    iput-boolean p1, v0, Lcom/samsung/android/app/facewidget/pages/music/m;->x:Z
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/v0;->g()V
+
+    :cond_b
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->Q()V
+
+    iget-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->i0:Z
+
+    if-nez p1, :cond_15
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S()V
+
+    :cond_15
+    return-void
+.end method
+
+.method public setOrientation(I)V
+    .registers 6
+
+    iget v0, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->d:I
+
+    if-eq v0, p1, :cond_59
+
+    iput p1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->d:I
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "setOrientation() mOrientation = "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v1, p0, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->d:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->O:Z
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->O:Z
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->g(Landroid/view/View;)V
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->M:Lcom/samsung/android/app/facewidget/pages/music/m;
+
+    if-eqz v1, :cond_2d
+
+    invoke-virtual {v1}, Landroidx/recyclerview/widget/v0;->g()V
+
+    :cond_2d
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->m(Z)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v1
+
+    if-nez v1, :cond_4d
+
+    iget-object v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    if-eqz v1, :cond_4d
+
+    iget-object v1, v1, Landroidx/viewpager2/widget/ViewPager2;->l:Le2/p;
+
+    if-eqz v1, :cond_4d
+
+    invoke-virtual {v1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v2
+
+    new-instance v3, Lcom/samsung/android/app/facewidget/pages/music/k;
+
+    invoke-direct {v3, p0, v1, p1}, Lcom/samsung/android/app/facewidget/pages/music/k;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;Le2/p;Z)V
+
+    invoke-virtual {v2, v3}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    :cond_4d
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->c0:Landroid/os/Handler;
+
+    new-instance v1, Lcom/samsung/android/app/facewidget/pages/music/g;
+
+    invoke-direct {v1, p0, v0}, Lcom/samsung/android/app/facewidget/pages/music/g;-><init>(Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;I)V
+
+    const-wide/16 v2, 0x190
+
+    invoke-virtual {p1, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :cond_59
+    return-void
+.end method
+
+.method public final t(Ljava/lang/Object;)V
+    .registers 9
+
+    check-cast p1, Ljava/util/List;
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_17
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_17
+
+    iget-object v0, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/samsung/android/app/facewidget/pages/music/c;
+
+    goto :goto_18
+
+    :cond_17
+    move-object v0, v2
+
+    :goto_18
+    iget-object v3, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    if-nez v3, :cond_23
+
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v3, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    :cond_23
+    iget-object v3, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {v3}, Ljava/util/ArrayList;->clear()V
+
+    iget-object v3, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {v3, p1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->S:Lcom/google/android/material/tabs/TabLayout;
+
+    if-eqz p1, :cond_34
+
+    invoke-virtual {p1}, Lcom/google/android/material/tabs/TabLayout;->n()V
+
+    :cond_34
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    const/16 v3, 0x8
+
+    if-eqz p1, :cond_110
+
+    invoke-virtual {p1}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result p1
+
+    if-nez p1, :cond_110
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v5, "onChanged, mediaData, mediaData size = "
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v5, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {v5}, Ljava/util/ArrayList;->size()I
+
+    move-result v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {p1, v4}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->P:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p1, v3}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->O()V
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {p1, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/samsung/android/app/facewidget/pages/music/c;
+
+    if-eqz p1, :cond_7e
+
+    invoke-virtual {p1}, Lcom/samsung/android/app/facewidget/pages/music/c;->n()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_7e
+
+    iget-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->f0:Z
+
+    if-eqz p1, :cond_7e
+
+    iput-boolean v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->f0:Z
+
+    :cond_7e
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {p1, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/samsung/android/app/facewidget/pages/music/c;
+
+    if-eqz v0, :cond_8c
+
+    invoke-virtual {v0}, Lcom/samsung/android/app/facewidget/pages/music/c;->e()Ljava/lang/String;
+
+    move-result-object v2
+
+    :cond_8c
+    const/4 v0, 0x1
+
+    if-eqz p1, :cond_d9
+
+    invoke-virtual {p1}, Lcom/samsung/android/app/facewidget/pages/music/c;->m()Z
+
+    move-result v3
+
+    if-nez v3, :cond_9d
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result v4
+
+    if-nez v4, :cond_9d
+
+    move v4, v0
+
+    goto :goto_9e
+
+    :cond_9d
+    move v4, v1
+
+    :goto_9e
+    iput-boolean v4, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->O:Z
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    const-string v6, "shouldMoveFirstPageIfPlaying, curIsPlaying = "
+
+    invoke-direct {v5, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v6, " prevAppName = "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v6, "currentMediaData.getAppName() = "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Lcom/samsung/android/app/facewidget/pages/music/c;->e()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v4, v5}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    if-eqz v3, :cond_d9
+
+    if-eqz v2, :cond_d7
+
+    invoke-virtual {p1}, Lcom/samsung/android/app/facewidget/pages/music/c;->e()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_d9
+
+    :cond_d7
+    move p1, v0
+
+    goto :goto_da
+
+    :cond_d9
+    move p1, v1
+
+    :goto_da
+    iget-object v2, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L:Landroidx/viewpager2/widget/ViewPager2;
+
+    invoke-virtual {v2}, Landroidx/viewpager2/widget/ViewPager2;->getCurrentItem()I
+
+    move-result v2
+
+    if-nez p1, :cond_f7
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result p1
+
+    if-nez p1, :cond_129
+
+    iget-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->f0:Z
+
+    if-nez p1, :cond_129
+
+    if-eqz v2, :cond_f7
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->N:Ljava/util/ArrayList;
+
+    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
+
+    move-result p1
+
+    add-int/2addr p1, v0
+
+    if-lt v2, p1, :cond_129
+
+    :cond_f7
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->getTag()Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v3, "onChanged, move first page, curPosition = "
+
+    invoke-direct {v0, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-virtual {p0, v1}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->L(Z)V
+
+    goto :goto_129
+
+    :cond_110
+    iget-boolean p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->f0:Z
+
+    if-eqz p1, :cond_116
+
+    iput-boolean v1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->f0:Z
+
+    :cond_116
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->D:Landroid/widget/FrameLayout;
+
+    invoke-virtual {p1, v3}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/FaceWidgetPage;->i()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_129
+
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->P:Landroid/widget/LinearLayout;
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {p0}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->R()V
+
+    :cond_129
+    :goto_129
+    return-void
+.end method
+
+.method public final varargs z(Lcom/samsung/android/app/facewidget/e;[Ljava/lang/Object;)V
+    .registers 3
+
+    sget-object p2, Lcom/samsung/android/app/facewidget/e;->ON_TIME_TICK:Lcom/samsung/android/app/facewidget/e;
+
+    invoke-virtual {p2, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_9
+
+    return-void
+
+    :cond_9
+    iget-object p1, p0, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicPage;->E:Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;
+
+    const/4 p2, 0x1
+
+    invoke-virtual {p1, p2}, Lcom/samsung/android/app/facewidget/pages/music/FaceWidgetMusicViewModel;->m(Z)V
+
+    return-void
+.end method

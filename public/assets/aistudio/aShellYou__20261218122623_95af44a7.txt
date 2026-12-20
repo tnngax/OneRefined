@@ -1,0 +1,33 @@
+$ sleep 5 && dumpsys activity service com.android.systemui/.SystemUIService | grep -n -A 30 "keyguard_bottom_shortcut_area"
+6256:            com.android.systemui.statusbar.phone.KeyguardSecBottomAreaView{f986255 G.E...... ......ID 0,0-720,1600 #7f0a04f5 app:id/keyguard_bottom_shortcut_area}
+6257-              com.android.systemui.statusbar.phone.KeyguardIndicationTextView{d5f30c2 G.ED..... ......ID 0,0-0,0 #7f0a0544 app:id/keyguard_upper_fingerprint_indication}
+6258-              android.widget.LinearLayout{495f46a I.E...... ......ID 48,1408-672,1472 #7f0a0510 app:id/keyguard_indication_area}
+6259-                com.android.systemui.statusbar.phone.KeyguardIndicationTextView{1ffca10 G.ED..... ......ID 0,0-624,32 #7f0a0512 app:id/keyguard_indication_text_bottom}
+6260-                android.widget.LinearLayout{84d8d5b G.E...... ......I. 0,0-0,0 #7f0a0c41 app:id/usim_text_area}
+6261-                  com.android.keyguard.EmergencyButton{6bae720 VFED..CL. ......I. 0,0-0,0 #7f0a0397 app:id/emergency_call_button}
+6262-                  android.view.ViewStub{97919f8 G.E...... ......I. 0,0-0,0 #7f0a0a93 app:id/stub_keyguard_usim_text}
+6263-                android.widget.LinearLayout{c49ced1 G.E...... ......I. 0,0-0,0 #7f0a05ab app:id/life_style_view_area}
+6264-                  com.android.systemui.widget.SystemUIImageView{2c058d9 V.ED..... ......I. 0,0-0,0 #7f0a051a app:id/keyguard_life_style_image}
+6265-                  com.android.systemui.statusbar.phone.KeyguardIndicationTextView{2b571d4 V.ED..... ......ID 0,0-0,0 #7f0a051b app:id/keyguard_life_style_text}
+6266-                com.android.systemui.statusbar.phone.KeyguardIndicationTextView{ae1d740 V.ED..... ......ID 0,32-624,64 #7f0a0511 app:id/keyguard_indication_text}
+6267-              android.widget.FrameLayout{f16ed36 I.E...... ......ID 0,0-720,1600 #7f0a04f4 app:id/keyguard_bottom_doze_area}
+6268-              android.widget.LinearLayout{6cda437 V.E...... .......D 601,1491-672,1562 #7f0a08ab app:id/right_shortcut_area}
+6269-                com.android.systemui.statusbar.KeyguardSecAffordanceView{3fe22e VFED..C.. ......ID 0,0-71,71 #7f0a03a6 app:id/end_button}
+6270-              android.widget.LinearLayout{721dda4 V.E...... .......D 48,1491-119,1562 #7f0a0598 app:id/left_shortcut_area}
+6271-                com.android.systemui.statusbar.KeyguardSecAffordanceView{18a1ca9 VFED..C.. ......ID 0,0-71,71 #7f0a0a71 app:id/start_button}
+6272-            com.android.keyguard.punchhole.KeyguardPunchHoleVIView{bcb870d V.E...... ........ 0,0-720,1600 #7f0a0527 app:id/keyguard_punch_hole_vi_view}
+6273-              com.airbnb.lottie.LottieAnimationView{9dca6c2 I.ED..... ........ 0,0-180,110 #7f0a0526 app:id/keyguard_punch_hole_vi_animation_view}
+6274-              android.widget.FrameLayout{9ce4cd3 V.E...... ........ 0,0-180,110 #7f0a05c0 app:id/lock_star_punch_hole_vi_animation_view}
+6275-          android.widget.FrameLayout{6713010 IFE...... ......ID 360,800-360,800 #7f0a01aa app:id/brightness_mirror_container}
+6276-            com.android.systemui.settings.brightness.BrightnessSliderView{7368709 V.E...... ......ID 0,0-0,0 #7f0a01ad app:id/brightness_slider}
+6277-              android.widget.LinearLayout{9526d0e V.E...... ......ID 0,0-0,0 #7f0a01a2 app:id/brightness_bar_container}
+6278-                android.widget.RelativeLayout{c26e32f V.E...... ......ID 0,0-0,0 #7f0a0a1d app:id/slider_container}
+6279-                  android.view.View{b213d3c G.ED..... ......I. 0,0-0,0 #7f0a0a1c app:id/slider_background}
+6280-                  com.android.systemui.settings.brightness.ToggleSeekBar{585117f VFED..... ......ID 0,0-0,0 #7f0a0a1b app:id/slider}
+6281-                  com.airbnb.lottie.LottieAnimationView{6378ac5 V.ED..... ......ID 13,0-58,0 #7f0a01a6 app:id/brightness_icon}
+6282-                  android.widget.RelativeLayout{b4c4c1a V.E...... ......ID -58,0--13,0 #7f0a01a5 app:id/brightness_detail_container}
+6283-                    android.widget.ImageView{4c8834b VFED..... ......ID 0,0-45,0 #7f0a01a4 app:id/brightness_detail}
+6284-                android.widget.LinearLayout{862f128 G.E...... ......I. 0,0-0,0 #7f0a01ae app:id/brightness_tile_layout}
+6285-          com.android.systemui.scrim.ScrimView{48b0e41 VFED..... ........ 0,0-720,1600 #7f0a0916 app:id/scrim_in_front}
+6286-          android.widget.LinearLayout{4d30fe6 V.E...... ........ 0,48-720,1600 #7f0a051f app:id/keyguard_message_area_container}
+

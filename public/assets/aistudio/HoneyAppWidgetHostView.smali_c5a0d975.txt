@@ -1,0 +1,3397 @@
+# classes2.dex
+
+.class public Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;
+.super Landroid/appwidget/AppWidgetHostView;
+.source "SourceFile"
+
+# interfaces
+.implements Landroid/view/View$OnLongClickListener;
+.implements Lcom/honeyspace/ui/common/widget/WidgetDropAcceptable;
+.implements Lcom/honeyspace/ui/common/widget/SpannableView;
+.implements Lcom/honeyspace/sdk/transition/AnimatableWidgetView;
+.implements Lcom/honeyspace/ui/common/drag/OutlineBitmapProvider;
+.implements Lcom/honeyspace/ui/common/universalswitch/UniversalSwitchOperable;
+.implements Lcom/honeyspace/common/log/LogTag;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$Companion;
+    }
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$Companion;
+
+.field private static final POOL_SIZE:I
+
+.field private static final THREAD_POOL_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;
+
+.field private static final UPDATE_LOCK_TIMEOUT_MILLIS:I = 0x3e8
+
+
+# instance fields
+.field private cachedImageView:Landroid/widget/ImageView;
+
+.field private childrenFocused:Z
+
+.field private final containerId:I
+
+.field private containerItemId:I
+
+.field private final cornerRadiusEnforcementOutline:Landroid/view/ViewOutlineProvider;
+
+.field private deferredRemoteViews:Landroid/widget/RemoteViews;
+
+.field private deferringUpdatesTimeLimit:J
+
+.field private final dropTargetType:I
+
+.field private enableExecutor:Z
+
+.field private enforcedCornerRadius:F
+
+.field private final enforcedRectangle:Landroid/graphics/Rect;
+
+.field private initialWidgetView:Landroid/view/View;
+
+.field private isForWallPaperPreview:Z
+
+.field private isScrollable:Z
+
+.field private isScrolling:Z
+
+.field private final isStackedWidget:Z
+
+.field private itemId:I
+
+.field private final layoutInflater:Landroid/view/LayoutInflater;
+
+.field private longPressHelper:Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;
+
+.field private moveToOther:Z
+
+.field private resizeResult:Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+.field private restored:Z
+
+.field private final tag:Ljava/lang/String;
+
+.field private final touchDownCoordinate:Landroid/graphics/PointF;
+
+.field private universalSwitchInfo:Lcom/honeyspace/ui/common/universalswitch/UniversalSwitchInfo;
+
+.field private final view:Landroid/view/View;
+
+.field private final widgetLoggingHelper:Lcom/honeyspace/ui/common/widget/WidgetLoggingHelper;
+
+
+# direct methods
+.method public static constructor <clinit>()V
+    .registers 9
+
+    new-instance v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$Companion;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$Companion;-><init>(Lkotlin/jvm/internal/f;)V
+
+    sput-object v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->Companion:Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$Companion;
+
+    invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Runtime;->availableProcessors()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v4
+
+    sput v4, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->POOL_SIZE:I
+
+    new-instance v0, Ljava/util/concurrent/ThreadPoolExecutor;
+
+    const-wide/16 v5, 0x1
+
+    sget-object v7, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    new-instance v8, Ljava/util/concurrent/LinkedBlockingQueue;
+
+    invoke-direct {v8}, Ljava/util/concurrent/LinkedBlockingQueue;-><init>()V
+
+    move-object v2, v0
+
+    move v3, v4
+
+    invoke-direct/range {v2 .. v8}, Ljava/util/concurrent/ThreadPoolExecutor;-><init>(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
+
+    sput-object v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->THREAD_POOL_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;)V
+    .registers 4
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 1
+    invoke-direct {p0, p1}, Landroid/appwidget/AppWidgetHostView;-><init>(Landroid/content/Context;)V
+
+    const-string v0, "HoneyAppWidgetHostView"
+
+    .line 2
+    iput-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->tag:Ljava/lang/String;
+
+    .line 3
+    iput-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->view:Landroid/view/View;
+
+    const/4 v0, -0x1
+
+    .line 4
+    iput v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->containerId:I
+
+    .line 5
+    iput v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->containerItemId:I
+
+    .line 6
+    iput v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->itemId:I
+
+    .line 7
+    invoke-static {p1}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->layoutInflater:Landroid/view/LayoutInflater;
+
+    .line 8
+    new-instance v0, Landroid/graphics/Rect;
+
+    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
+
+    iput-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enforcedRectangle:Landroid/graphics/Rect;
+
+    .line 9
+    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    sget v1, Lcom/honeyspace/ui/common/R$dimen;->enforced_rounded_corner_max_radius:I
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimension(I)F
+
+    move-result v0
+
+    iput v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enforcedCornerRadius:F
+
+    .line 10
+    new-instance v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$cornerRadiusEnforcementOutline$1;
+
+    invoke-direct {v0, p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$cornerRadiusEnforcementOutline$1;-><init>(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;)V
+
+    iput-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->cornerRadiusEnforcementOutline:Landroid/view/ViewOutlineProvider;
+
+    .line 11
+    new-instance v0, Lcom/honeyspace/ui/common/widget/WidgetLoggingHelper;
+
+    invoke-static {p1}, Lcom/honeyspace/common/utils/ContextExtensionKt;->getHomeAppContext(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Lcom/honeyspace/ui/common/widget/WidgetLoggingHelper;-><init>(Landroid/content/Context;)V
+
+    iput-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->widgetLoggingHelper:Lcom/honeyspace/ui/common/widget/WidgetLoggingHelper;
+
+    .line 12
+    new-instance p1, Landroid/graphics/PointF;
+
+    invoke-direct {p1}, Landroid/graphics/PointF;-><init>()V
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->touchDownCoordinate:Landroid/graphics/PointF;
+
+    .line 13
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->makeLongPressHelper()V
+
+    .line 14
+    sget-object p1, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->THREAD_POOL_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    invoke-virtual {p0, p1}, Landroid/appwidget/AppWidgetHostView;->setExecutor(Ljava/util/concurrent/Executor;)V
+
+    const/4 p1, 0x1
+
+    .line 15
+    invoke-virtual {p0, p1}, Landroid/view/View;->setFocusable(I)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Z)V
+    .registers 5
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 16
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;-><init>(Landroid/content/Context;)V
+
+    .line 17
+    iput-boolean p2, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->restored:Z
+
+    .line 18
+    new-instance p1, Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result p2
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v0
+
+    const/high16 v1, 0x3f800000  # 1.0f
+
+    invoke-direct {p1, p2, v0, v1}, Lcom/honeyspace/ui/common/widget/ResizeResult;-><init>(IIF)V
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resizeResult:Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+    return-void
+.end method
+
+.method public static synthetic a(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .registers 3
+
+    invoke-static {p0, p1, p2}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->addView$lambda$4$lambda$3(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;Landroid/view/View;Landroid/view/MotionEvent;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static final synthetic access$getCachedImageView$p(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;)Landroid/widget/ImageView;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->cachedImageView:Landroid/widget/ImageView;
+
+    return-object p0
+.end method
+
+.method public static final synthetic access$getEnforcedRectangle$p(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;)Landroid/graphics/Rect;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enforcedRectangle:Landroid/graphics/Rect;
+
+    return-object p0
+.end method
+
+.method public static final synthetic access$getInitialWidgetView$p(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;)Landroid/view/View;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->initialWidgetView:Landroid/view/View;
+
+    return-object p0
+.end method
+
+.method public static final synthetic access$getTHREAD_POOL_EXECUTOR$cp()Ljava/util/concurrent/ThreadPoolExecutor;
+    .registers 1
+
+    sget-object v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->THREAD_POOL_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    return-object v0
+.end method
+
+.method public static final synthetic access$setAppWidget$s2086896434(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;ILandroid/appwidget/AppWidgetProviderInfo;)V
+    .registers 3
+
+    invoke-super {p0, p1, p2}, Landroid/appwidget/AppWidgetHostView;->setAppWidget(ILandroid/appwidget/AppWidgetProviderInfo;)V
+
+    return-void
+.end method
+
+.method public static final synthetic access$setCachedImageView$p(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;Landroid/widget/ImageView;)V
+    .registers 2
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->cachedImageView:Landroid/widget/ImageView;
+
+    return-void
+.end method
+
+.method private static final addView$lambda$4$lambda$3(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .registers 9
+
+    const-string p1, "this$0"
+
+    invoke-static {p0, p1}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
+
+    move-result p1
+
+    if-nez p1, :cond_31
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result p1
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v0, "User\'s ACTION_DOWN while isCachedImageApplied. "
+
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-static {p0}, Lcom/honeyspace/common/utils/ViewExtensionKt;->getViewScope(Landroid/view/View;)Lkotlinx/coroutines/CoroutineScope;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    new-instance v3, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$addView$1$1$1;
+
+    const/4 p1, 0x0
+
+    invoke-direct {v3, p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$addView$1$1$1;-><init>(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;Lkotlin/coroutines/Continuation;)V
+
+    const/4 v4, 0x3
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v5}, Lkotlinx/coroutines/BuildersKt;->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lvm/e;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+
+    :cond_31
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method private final checkChildrenViews(Landroid/view/ViewGroup;)Z
+    .registers 7
+
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_6
+    if-ge v2, v0, :cond_1d
+
+    invoke-virtual {p1, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    instance-of v4, v3, Landroid/view/ViewGroup;
+
+    if-eqz v4, :cond_1a
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    invoke-direct {p0, v3}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->checkScrollableRecursively(Landroid/view/ViewGroup;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1a
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_1a
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_6
+
+    :cond_1d
+    return v1
+.end method
+
+.method private final checkScrollableRecursively(Landroid/view/ViewGroup;)Z
+    .registers 4
+
+    instance-of v0, p1, Landroid/widget/StackView;
+
+    const/4 v1, 0x1
+
+    if-nez v0, :cond_1e
+
+    instance-of v0, p1, Landroid/widget/AdapterView;
+
+    if-eqz v0, :cond_16
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->canScrollVertically(I)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1e
+
+    const/4 v0, -0x1
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->canScrollVertically(I)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1e
+
+    :cond_16
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->checkChildrenViews(Landroid/view/ViewGroup;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1d
+
+    goto :goto_1e
+
+    :cond_1d
+    const/4 v1, 0x0
+
+    :cond_1e
+    :goto_1e
+    return v1
+.end method
+
+.method private final checkSkipRoundedCorners()Z
+    .registers 5
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object p0
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_30
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetProviderInfo;->getProfile()Landroid/os/UserHandle;
+
+    move-result-object v1
+
+    if-nez v1, :cond_e
+
+    goto :goto_30
+
+    :cond_e
+    sget-object v1, Lcom/honeyspace/ui/common/DualAppUtils;->INSTANCE:Lcom/honeyspace/ui/common/DualAppUtils;
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetProviderInfo;->getProfile()Landroid/os/UserHandle;
+
+    move-result-object v2
+
+    const-string v3, "info.profile"
+
+    invoke-static {v2, v3}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v1, v2}, Lcom/honeyspace/ui/common/DualAppUtils;->isDualAppId(Landroid/os/UserHandle;)Z
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_21
+
+    return v2
+
+    :cond_21
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetProviderInfo;->getProfile()Landroid/os/UserHandle;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/os/UserHandle;->semGetIdentifier()I
+
+    move-result p0
+
+    invoke-static {p0}, Lcom/samsung/android/knox/SemPersonaManager;->isKnoxId(I)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_30
+
+    return v2
+
+    :cond_30
+    :goto_30
+    return v0
+.end method
+
+.method private final clipRoundedView(Landroid/graphics/Canvas;)V
+    .registers 8
+
+    new-instance v0, Landroid/graphics/RectF;
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    sub-float/2addr v3, v4
+
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
+
+    move-result v5
+
+    int-to-float v5, v5
+
+    sub-float/2addr v4, v5
+
+    invoke-direct {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    new-instance v1, Landroid/graphics/Path;
+
+    invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getEnforcedCornerRadius()F
+
+    move-result v2
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getEnforcedCornerRadius()F
+
+    move-result p0
+
+    sget-object v3, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+
+    invoke-virtual {v1, v0, v2, p0, v3}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+
+    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+
+    return-void
+.end method
+
+.method private final dispatchChildFocus(Z)V
+    .registers 2
+
+    invoke-virtual {p0, p1}, Landroid/view/View;->setSelected(Z)V
+
+    return-void
+.end method
+
+.method private final enforceRoundedCorners()V
+    .registers 4
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->checkSkipRoundedCorners()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    return-void
+
+    :cond_7
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getEnforcedCornerRadius()F
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    cmpg-float v0, v0, v1
+
+    if-gtz v0, :cond_14
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resetRoundedCorners()V
+
+    return-void
+
+    :cond_14
+    sget-object v0, Lcom/honeyspace/ui/common/widget/RoundedCornerEnforcement;->Companion:Lcom/honeyspace/ui/common/widget/RoundedCornerEnforcement$Companion;
+
+    invoke-virtual {v0, p0}, Lcom/honeyspace/ui/common/widget/RoundedCornerEnforcement$Companion;->findBackground(Landroid/view/View;)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_35
+
+    invoke-virtual {v0, v1}, Lcom/honeyspace/ui/common/widget/RoundedCornerEnforcement$Companion;->hasAppWidgetOptedOut(Landroid/view/View;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_23
+
+    goto :goto_35
+
+    :cond_23
+    iget-object v2, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enforcedRectangle:Landroid/graphics/Rect;
+
+    invoke-virtual {v0, p0, v1, v2}, Lcom/honeyspace/ui/common/widget/RoundedCornerEnforcement$Companion;->computeRoundedRectangle(Landroid/view/View;Landroid/view/View;Landroid/graphics/Rect;)V
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->cornerRadiusEnforcementOutline:Landroid/view/ViewOutlineProvider;
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setOutlineProvider(Landroid/view/ViewOutlineProvider;)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setClipToOutline(Z)V
+
+    invoke-virtual {p0}, Landroid/view/View;->invalidateOutline()V
+
+    return-void
+
+    :cond_35
+    :goto_35
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resetRoundedCorners()V
+
+    return-void
+.end method
+
+.method private final findParentRecursively(Landroid/view/ViewGroup;)Landroid/view/ViewGroup;
+    .registers 3
+
+    const/4 p0, 0x0
+
+    :goto_1
+    const/16 v0, 0xa
+
+    if-ge p0, v0, :cond_20
+
+    instance-of v0, p1, Lcom/honeyspace/ui/common/widget/ScrollableTouchCatchableView;
+
+    if-eqz v0, :cond_a
+
+    return-object p1
+
+    :cond_a
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_20
+
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object p1
+
+    const-string v0, "null cannot be cast to non-null type android.view.ViewGroup"
+
+    invoke-static {p1, v0}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p1, Landroid/view/ViewGroup;
+
+    add-int/lit8 p0, p0, 0x1
+
+    goto :goto_1
+
+    :cond_20
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method private final getCachedFileName(I)Ljava/lang/String;
+    .registers 2
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, "_thumb"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private final getCurrentHoneyState(Landroid/view/ViewGroup;)Lcom/honeyspace/sdk/HoneyState;
+    .registers 3
+
+    const/4 p0, 0x0
+
+    :goto_1
+    const/16 v0, 0xa
+
+    if-ge p0, v0, :cond_26
+
+    instance-of v0, p1, Lcom/honeyspace/ui/common/widget/ScrollableTouchCatchableView;
+
+    if-eqz v0, :cond_10
+
+    check-cast p1, Lcom/honeyspace/ui/common/widget/ScrollableTouchCatchableView;
+
+    invoke-interface {p1}, Lcom/honeyspace/ui/common/widget/ScrollableTouchCatchableView;->getChangedHoneyState()Lcom/honeyspace/sdk/HoneyState;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_10
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    instance-of v0, v0, Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_26
+
+    invoke-virtual {p1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object p1
+
+    const-string v0, "null cannot be cast to non-null type android.view.ViewGroup"
+
+    invoke-static {p1, v0}, Lih/a;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p1, Landroid/view/ViewGroup;
+
+    add-int/lit8 p0, p0, 0x1
+
+    goto :goto_1
+
+    :cond_26
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method private final getDefaultSpanValue()I
+    .registers 4
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "appWidgetInfo for "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, " is null"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method private final isCachedImageApplied()Z
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->cachedImageView:Landroid/widget/ImageView;
+
+    if-eqz p0, :cond_6
+
+    const/4 p0, 0x1
+
+    goto :goto_7
+
+    :cond_6
+    const/4 p0, 0x0
+
+    :goto_7
+    return p0
+.end method
+
+.method private final isDeferringUpdates()Z
+    .registers 5
+
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    iget-wide v2, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->deferringUpdatesTimeLimit:J
+
+    cmp-long p0, v0, v2
+
+    if-gez p0, :cond_c
+
+    const/4 p0, 0x1
+
+    goto :goto_d
+
+    :cond_c
+    const/4 p0, 0x0
+
+    :goto_d
+    return p0
+.end method
+
+.method private final isScrollableSkipCondition()Z
+    .registers 3
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_19
+
+    iget-object p0, p0, Landroid/appwidget/AppWidgetProviderInfo;->provider:Landroid/content/ComponentName;
+
+    if-eqz p0, :cond_19
+
+    invoke-virtual {p0}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_19
+
+    sget-object v0, Lcom/honeyspace/sdk/ComponentConstants;->INSTANCE:Lcom/honeyspace/sdk/ComponentConstants;
+
+    const-string v1, "Y29tLnNlYy5hbmRyb2lkLndpZGdldGFwcC5lYXN5bW9kZWNvbnRhY3Rzd2lkZ2V0"
+
+    invoke-virtual {v0, v1, p0}, Lcom/honeyspace/sdk/ComponentConstants;->isEquals(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result p0
+
+    goto :goto_1a
+
+    :cond_19
+    const/4 p0, 0x0
+
+    :goto_1a
+    return p0
+.end method
+
+.method private final isVerticalScroll(F)Z
+    .registers 3
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->touchDownCoordinate:Landroid/graphics/PointF;
+
+    iget v0, v0, Landroid/graphics/PointF;->y:F
+
+    sub-float/2addr v0, p1
+
+    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
+
+    move-result p1
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    invoke-static {p0}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
+
+    move-result p0
+
+    int-to-float p0, p0
+
+    cmpl-float p0, p1, p0
+
+    if-lez p0, :cond_1c
+
+    const/4 p0, 0x1
+
+    goto :goto_1d
+
+    :cond_1c
+    const/4 p0, 0x0
+
+    :goto_1d
+    return p0
+.end method
+
+.method private final isViewModeContent()Z
+    .registers 2
+
+    sget-object v0, Lcom/honeyspace/ui/common/reflection/AppWidgetHostViewReflection;->INSTANCE:Lcom/honeyspace/ui/common/reflection/AppWidgetHostViewReflection;
+
+    invoke-virtual {v0, p0}, Lcom/honeyspace/ui/common/reflection/AppWidgetHostViewReflection;->getRemoteViewMode(Landroid/appwidget/AppWidgetHostView;)I
+
+    move-result p0
+
+    const/4 v0, 0x1
+
+    if-ne p0, v0, :cond_a
+
+    goto :goto_b
+
+    :cond_a
+    const/4 v0, 0x0
+
+    :goto_b
+    return v0
+.end method
+
+.method private final isViewModeDefault()Z
+    .registers 2
+
+    sget-object v0, Lcom/honeyspace/ui/common/reflection/AppWidgetHostViewReflection;->INSTANCE:Lcom/honeyspace/ui/common/reflection/AppWidgetHostViewReflection;
+
+    invoke-virtual {v0, p0}, Lcom/honeyspace/ui/common/reflection/AppWidgetHostViewReflection;->getRemoteViewMode(Landroid/appwidget/AppWidgetHostView;)I
+
+    move-result p0
+
+    const/4 v0, 0x3
+
+    if-ne p0, v0, :cond_b
+
+    const/4 p0, 0x1
+
+    goto :goto_c
+
+    :cond_b
+    const/4 p0, 0x0
+
+    :goto_c
+    return p0
+.end method
+
+.method private final resetRoundedCorners()V
+    .registers 2
+
+    sget-object v0, Landroid/view/ViewOutlineProvider;->BACKGROUND:Landroid/view/ViewOutlineProvider;
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setOutlineProvider(Landroid/view/ViewOutlineProvider;)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setClipToOutline(Z)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public addView(Landroid/view/View;)V
+    .registers 9
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isCachedImageApplied()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8a
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isViewModeDefault()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5a
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "This widget is isCachedImageApplied and isViewModeDefault. "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->initialWidgetView:Landroid/view/View;
+
+    if-nez p1, :cond_26
+
+    goto :goto_2a
+
+    :cond_26
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
+
+    :goto_2a
+    invoke-super {p0, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_89
+
+    iget-object p1, p1, Landroid/appwidget/AppWidgetProviderInfo;->configure:Landroid/content/ComponentName;
+
+    if-eqz p1, :cond_89
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "The configure of this widget is not null. "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iget-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->cachedImageView:Landroid/widget/ImageView;
+
+    if-eqz p1, :cond_89
+
+    new-instance v0, Landroidx/picker/features/composable/widget/b;
+
+    const/4 v1, 0x5
+
+    invoke-direct {v0, v1, p0}, Landroidx/picker/features/composable/widget/b;-><init>(ILjava/lang/Object;)V
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
+    goto :goto_89
+
+    :cond_5a
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isViewModeContent()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_89
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Change from CachedImage to normal widget. "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-super {p0, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    invoke-static {p0}, Lcom/honeyspace/common/utils/ViewExtensionKt;->getViewScope(Landroid/view/View;)Lkotlinx/coroutines/CoroutineScope;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    new-instance v4, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$addView$2;
+
+    const/4 v0, 0x0
+
+    invoke-direct {v4, p1, p0, v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$addView$2;-><init>(Landroid/view/View;Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;Lkotlin/coroutines/Continuation;)V
+
+    const/4 v5, 0x3
+
+    const/4 v6, 0x0
+
+    invoke-static/range {v1 .. v6}, Lkotlinx/coroutines/BuildersKt;->launch$default(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lvm/e;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+
+    :cond_89
+    :goto_89
+    return-void
+
+    :cond_8a
+    invoke-super {p0, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method public beginDeferringUpdates()V
+    .registers 5
+
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    const/16 v2, 0x3e8
+
+    int-to-long v2, v2
+
+    add-long/2addr v0, v2
+
+    iput-wide v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->deferringUpdatesTimeLimit:J
+
+    return-void
+.end method
+
+.method public cancelLongPress()V
+    .registers 1
+
+    invoke-super {p0}, Landroid/view/View;->cancelLongPress()V
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->longPressHelper:Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;
+
+    if-eqz p0, :cond_a
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;->cancelLongPress()V
+
+    :cond_a
+    return-void
+.end method
+
+.method public final captureWidgetView()V
+    .registers 8
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->hasEnforcedCornerRadius()Z
+
+    move-result v0
+
+    const-string v1, "this.getChildAt(0)"
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_49
+
+    new-instance v0, Landroid/graphics/RectF;
+
+    invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
+
+    const/4 v3, 0x0
+
+    iput v3, v0, Landroid/graphics/RectF;->left:F
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getView()Landroid/view/View;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/view/View;->getWidth()I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    iput v4, v0, Landroid/graphics/RectF;->right:F
+
+    iput v3, v0, Landroid/graphics/RectF;->top:F
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getView()Landroid/view/View;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/view/View;->getHeight()I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    iput v3, v0, Landroid/graphics/RectF;->bottom:F
+
+    new-instance v3, Landroid/graphics/Path;
+
+    invoke-direct {v3}, Landroid/graphics/Path;-><init>()V
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getEnforcedCornerRadius()F
+
+    move-result v4
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getEnforcedCornerRadius()F
+
+    move-result v5
+
+    sget-object v6, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+
+    invoke-virtual {v3, v0, v4, v5, v6}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+
+    sget-object v0, Lcom/honeyspace/ui/common/util/BitmapUtils;->INSTANCE:Lcom/honeyspace/ui/common/util/BitmapUtils;
+
+    invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-static {v2, v1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v0, v2, v3}, Lcom/honeyspace/ui/common/util/BitmapUtils;->outlineViewToBitmap(Landroid/view/View;Landroid/graphics/Path;)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    goto :goto_56
+
+    :cond_49
+    sget-object v0, Lcom/honeyspace/ui/common/util/BitmapUtils;->INSTANCE:Lcom/honeyspace/ui/common/util/BitmapUtils;
+
+    invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v2
+
+    invoke-static {v2, v1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v0, v2}, Lcom/honeyspace/ui/common/util/BitmapUtils;->viewToBitmap(Landroid/view/View;)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    :goto_56
+    if-eqz v0, :cond_7b
+
+    new-instance v1, Ljava/io/File;
+
+    sget-object v2, Lcom/honeyspace/ui/common/util/FileUtils;->INSTANCE:Lcom/honeyspace/ui/common/util/FileUtils;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    const-string v4, "context"
+
+    invoke-static {v3, v4}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v4, "widget"
+
+    invoke-virtual {v2, v3, v4}, Lcom/honeyspace/ui/common/util/FileUtils;->getTargetDir(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v2
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v3
+
+    invoke-direct {p0, v3}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getCachedFileName(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v1, v2, p0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    sget-object p0, Lcom/honeyspace/ui/common/util/BitmapUtils;->INSTANCE:Lcom/honeyspace/ui/common/util/BitmapUtils;
+
+    invoke-virtual {p0, v1, v0}, Lcom/honeyspace/ui/common/util/BitmapUtils;->saveBitmapToPngFile(Ljava/io/File;Landroid/graphics/Bitmap;)V
+
+    :cond_7b
+    return-void
+.end method
+
+.method public clearChildFocus(Landroid/view/View;)V
+    .registers 2
+
+    invoke-super {p0, p1}, Landroid/view/ViewGroup;->clearChildFocus(Landroid/view/View;)V
+
+    const/4 p1, 0x0
+
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->dispatchChildFocus(Z)V
+
+    return-void
+.end method
+
+.method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
+    .registers 4
+
+    const-string v0, "event"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    if-eqz v0, :cond_26
+
+    invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
+
+    move-result v0
+
+    const/16 v1, 0x6f
+
+    if-eq v0, v1, :cond_18
+
+    invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
+
+    move-result v0
+
+    const/4 v1, 0x4
+
+    if-ne v0, v1, :cond_26
+
+    :cond_18
+    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_26
+
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    invoke-virtual {p0}, Landroid/view/View;->requestFocus()Z
+
+    return v1
+
+    :cond_26
+    invoke-super {p0, p1}, Landroid/view/View;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public dispatchUnhandledMove(Landroid/view/View;I)Z
+    .registers 3
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    return p0
+.end method
+
+.method public draw(Landroid/graphics/Canvas;)V
+    .registers 3
+
+    const-string v0, "canvas"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isForWallPaperPreview:Z
+
+    if-eqz v0, :cond_1b
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->checkSkipRoundedCorners()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1b
+
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->clipRoundedView(Landroid/graphics/Canvas;)V
+
+    goto :goto_1c
+
+    :cond_1b
+    const/4 v0, 0x0
+
+    :goto_1c
+    invoke-super {p0, p1}, Landroid/view/View;->draw(Landroid/graphics/Canvas;)V
+
+    if-eqz v0, :cond_28
+
+    invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
+
+    :cond_28
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isForWallPaperPreview:Z
+
+    return-void
+.end method
+
+.method public endDeferringUpdates()V
+    .registers 3
+
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->deferringUpdatesTimeLimit:J
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->deferredRemoteViews:Landroid/widget/RemoteViews;
+
+    if-eqz v0, :cond_b
+
+    invoke-virtual {p0, v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->updateAppWidget(Landroid/widget/RemoteViews;)V
+
+    :cond_b
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->deferredRemoteViews:Landroid/widget/RemoteViews;
+
+    return-void
+.end method
+
+.method public findBackground()Landroid/view/View;
+    .registers 1
+
+    invoke-static {p0}, Lcom/honeyspace/sdk/transition/AnimatableWidgetView$DefaultImpls;->findBackground(Lcom/honeyspace/sdk/transition/AnimatableWidgetView;)Landroid/view/View;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public getCenterPosition()Landroid/graphics/Point;
+    .registers 3
+
+    new-instance v0, Landroid/graphics/Point;
+
+    invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidth()I
+
+    move-result v1
+
+    div-int/lit8 v1, v1, 0x2
+
+    invoke-virtual {p0}, Landroid/view/View;->getMeasuredHeight()I
+
+    move-result p0
+
+    div-int/lit8 p0, p0, 0x2
+
+    invoke-direct {v0, v1, p0}, Landroid/graphics/Point;-><init>(II)V
+
+    return-object v0
+.end method
+
+.method public final getChildrenFocused()Z
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    return p0
+.end method
+
+.method public getContainerId()I
+    .registers 1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->containerId:I
+
+    return p0
+.end method
+
+.method public getContainerItemId()I
+    .registers 1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->containerItemId:I
+
+    return p0
+.end method
+
+.method public getDefaultView()Landroid/view/View;
+    .registers 4
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->restored:Z
+
+    if-eqz v0, :cond_13
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->layoutInflater:Landroid/view/LayoutInflater;
+
+    sget v1, Lcom/honeyspace/ui/common/R$layout;->restored_widget:I
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, p0, v2}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+
+    move-result-object p0
+
+    const-string v0, "{\n        layoutInflater…idget, this, false)\n    }"
+
+    invoke-static {p0, v0}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    goto :goto_1c
+
+    :cond_13
+    invoke-super {p0}, Landroid/appwidget/AppWidgetHostView;->getDefaultView()Landroid/view/View;
+
+    move-result-object p0
+
+    const-string v0, "super.getDefaultView()"
+
+    invoke-static {p0, v0}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    :goto_1c
+    return-object p0
+.end method
+
+.method public getDescendantFocusability()I
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    if-eqz p0, :cond_7
+
+    const/high16 p0, 0x20000
+
+    goto :goto_9
+
+    :cond_7
+    const/high16 p0, 0x60000
+
+    :goto_9
+    return p0
+.end method
+
+.method public getDropTargetType()I
+    .registers 1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->dropTargetType:I
+
+    return p0
+.end method
+
+.method public final getEnableExecutor()Z
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enableExecutor:Z
+
+    return p0
+.end method
+
+.method public getEnforcedCornerRadius()F
+    .registers 1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enforcedCornerRadius:F
+
+    return p0
+.end method
+
+.method public getItemId()I
+    .registers 1
+
+    iget p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->itemId:I
+
+    return p0
+.end method
+
+.method public getMaxSpanX()I
+    .registers 3
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    if-eqz v1, :cond_b
+
+    check-cast v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    goto :goto_c
+
+    :cond_b
+    const/4 v0, 0x0
+
+    :goto_c
+    if-eqz v0, :cond_13
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMaxSpanX()I
+
+    move-result p0
+
+    goto :goto_17
+
+    :cond_13
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getDefaultSpanValue()I
+
+    move-result p0
+
+    :goto_17
+    return p0
+.end method
+
+.method public getMaxSpanY()I
+    .registers 3
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    if-eqz v1, :cond_b
+
+    check-cast v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    goto :goto_c
+
+    :cond_b
+    const/4 v0, 0x0
+
+    :goto_c
+    if-eqz v0, :cond_13
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMaxSpanY()I
+
+    move-result p0
+
+    goto :goto_17
+
+    :cond_13
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getDefaultSpanValue()I
+
+    move-result p0
+
+    :goto_17
+    return p0
+.end method
+
+.method public getMinSpanX()I
+    .registers 3
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    if-eqz v1, :cond_b
+
+    check-cast v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    goto :goto_c
+
+    :cond_b
+    const/4 v0, 0x0
+
+    :goto_c
+    if-eqz v0, :cond_13
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMinSpanX()I
+
+    move-result p0
+
+    goto :goto_17
+
+    :cond_13
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getDefaultSpanValue()I
+
+    move-result p0
+
+    :goto_17
+    return p0
+.end method
+
+.method public getMinSpanY()I
+    .registers 3
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    if-eqz v1, :cond_b
+
+    check-cast v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    goto :goto_c
+
+    :cond_b
+    const/4 v0, 0x0
+
+    :goto_c
+    if-eqz v0, :cond_13
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMinSpanY()I
+
+    move-result p0
+
+    goto :goto_17
+
+    :cond_13
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getDefaultSpanValue()I
+
+    move-result p0
+
+    :goto_17
+    return p0
+.end method
+
+.method public getMoveToOther()Z
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->moveToOther:Z
+
+    return p0
+.end method
+
+.method public getOutlineBitmap(I)Landroid/graphics/Bitmap;
+    .registers 6
+
+    invoke-virtual {p0}, Landroid/view/View;->getMeasuredHeight()I
+
+    move-result v0
+
+    if-lez v0, :cond_4b
+
+    invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidth()I
+
+    move-result v0
+
+    if-gtz v0, :cond_d
+
+    goto :goto_4b
+
+    :cond_d
+    invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidth()I
+
+    move-result v0
+
+    invoke-virtual {p0}, Landroid/view/View;->getMeasuredHeight()I
+
+    move-result v1
+
+    sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {v0, v1, v2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/graphics/Canvas;
+
+    invoke-direct {v1, v0}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    invoke-virtual {p0, v1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->draw(Landroid/graphics/Canvas;)V
+
+    sget-object v1, Lcom/honeyspace/ui/common/drag/DragOutlineGenerator;->INSTANCE:Lcom/honeyspace/ui/common/drag/DragOutlineGenerator;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    sget v3, Lcom/honeyspace/ui/common/R$dimen;->app_widget_drag_preview_radius:I
+
+    invoke-virtual {v2, v3}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
+
+    const-string v3, "bitmap"
+
+    invoke-static {v0, v3}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1, v2, p0, v0}, Lcom/honeyspace/ui/common/drag/DragOutlineGenerator;->createWidgetDragOutline(IIFLandroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_4b
+    :goto_4b
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public final getOutlinePath()Landroid/graphics/Path;
+    .registers 5
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->hasEnforcedCornerRadius()Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_8
+    new-instance v0, Landroid/graphics/Outline;
+
+    invoke-direct {v0}, Landroid/graphics/Outline;-><init>()V
+
+    invoke-virtual {p0}, Landroid/view/View;->getOutlineProvider()Landroid/view/ViewOutlineProvider;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0, v0}, Landroid/view/ViewOutlineProvider;->getOutline(Landroid/view/View;Landroid/graphics/Outline;)V
+
+    new-instance p0, Landroid/graphics/Rect;
+
+    invoke-direct {p0}, Landroid/graphics/Rect;-><init>()V
+
+    invoke-virtual {v0, p0}, Landroid/graphics/Outline;->getRect(Landroid/graphics/Rect;)Z
+
+    new-instance v1, Landroid/graphics/Path;
+
+    invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
+
+    new-instance v2, Landroid/graphics/RectF;
+
+    invoke-direct {v2, p0}, Landroid/graphics/RectF;-><init>(Landroid/graphics/Rect;)V
+
+    invoke-virtual {v0}, Landroid/graphics/Outline;->getRadius()F
+
+    move-result p0
+
+    invoke-virtual {v0}, Landroid/graphics/Outline;->getRadius()F
+
+    move-result v0
+
+    sget-object v3, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+
+    invoke-virtual {v1, v2, p0, v0, v3}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+
+    return-object v1
+.end method
+
+.method public getRequestedSizeOutlineBitmap(III)Landroid/graphics/Bitmap;
+    .registers 6
+
+    sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {p1, p2, v0}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object p1
+
+    new-instance p2, Landroid/graphics/Canvas;
+
+    invoke-direct {p2, p1}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    invoke-virtual {p0, p2}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->draw(Landroid/graphics/Canvas;)V
+
+    sget-object p2, Lcom/honeyspace/ui/common/drag/DragOutlineGenerator;->INSTANCE:Lcom/honeyspace/ui/common/drag/DragOutlineGenerator;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    sget v1, Lcom/honeyspace/ui/common/R$dimen;->app_widget_drag_preview_radius:I
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v0
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
+
+    const-string v1, "bitmap"
+
+    invoke-static {p1, v1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p2, p3, v0, p0, p1}, Lcom/honeyspace/ui/common/drag/DragOutlineGenerator;->createWidgetDragOutline(IIFLandroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final getResizeResult()Lcom/honeyspace/ui/common/widget/ResizeResult;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resizeResult:Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+    return-object p0
+.end method
+
+.method public getScaleToResize()F
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resizeResult:Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+    if-eqz p0, :cond_9
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/ResizeResult;->getScaleToResize()F
+
+    move-result p0
+
+    goto :goto_b
+
+    :cond_9
+    const/high16 p0, 0x3f800000  # 1.0f
+
+    :goto_b
+    return p0
+.end method
+
+.method public getSmartSuggestionWidgetIds()Ljava/util/ArrayList;
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/ArrayList<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isSmartSuggestion()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_16
+    return-object v0
+.end method
+
+.method public getTag()Ljava/lang/String;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->tag:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public getUniversalSwitchInfo()Lcom/honeyspace/ui/common/universalswitch/UniversalSwitchInfo;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->universalSwitchInfo:Lcom/honeyspace/ui/common/universalswitch/UniversalSwitchInfo;
+
+    return-object p0
+.end method
+
+.method public getView()Landroid/view/View;
+    .registers 1
+
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->view:Landroid/view/View;
+
+    return-object p0
+.end method
+
+.method public hasEnforcedCornerRadius()Z
+    .registers 1
+
+    invoke-virtual {p0}, Landroid/view/View;->getClipToOutline()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public isDropAcceptable()Z
+    .registers 1
+
+    invoke-static {p0}, Lcom/honeyspace/ui/common/widget/WidgetDropAcceptable$DefaultImpls;->isDropAcceptable(Lcom/honeyspace/ui/common/widget/WidgetDropAcceptable;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public isHorizontallyResizable(I)Z
+    .registers 5
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    if-eqz v1, :cond_b
+
+    check-cast v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    goto :goto_c
+
+    :cond_b
+    const/4 v0, 0x0
+
+    :goto_c
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_2a
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v2, "appWidgetInfo for "
+
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, " is null"
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    return v1
+
+    :cond_2a
+    iget p0, v0, Landroid/appwidget/AppWidgetProviderInfo;->resizeMode:I
+
+    const/4 v2, 0x1
+
+    and-int/2addr p0, v2
+
+    if-eqz p0, :cond_41
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMinSpanX()I
+
+    move-result p0
+
+    if-ge p0, p1, :cond_41
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMinSpanX()I
+
+    move-result p0
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMaxSpanX()I
+
+    move-result p1
+
+    if-ge p0, p1, :cond_41
+
+    move v1, v2
+
+    :cond_41
+    return v1
+.end method
+
+.method public final isScrollable()Z
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrollable:Z
+
+    return p0
+.end method
+
+.method public final isSmartSuggestion()Z
+    .registers 3
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_f
+
+    iget-object p0, p0, Landroid/appwidget/AppWidgetProviderInfo;->provider:Landroid/content/ComponentName;
+
+    if-eqz p0, :cond_f
+
+    invoke-virtual {p0}, Landroid/content/ComponentName;->getClassName()Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_10
+
+    :cond_f
+    const/4 p0, 0x0
+
+    :goto_10
+    sget-object v0, Lcom/honeyspace/sdk/ComponentConstants;->INSTANCE:Lcom/honeyspace/sdk/ComponentConstants;
+
+    const-string v1, "Y29tLnNhbXN1bmcuYW5kcm9pZC5zbWFydHN1Z2dlc3Rpb25zLndpZGdldC5hcHB3aWRnZXQuU21hcnRTdWdnZXN0aW9uc1dpZGdldFByb3ZpZGVy"
+
+    invoke-virtual {v0, v1}, Lcom/honeyspace/sdk/ComponentConstants;->getComponent(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public isStackedWidget()Z
+    .registers 1
+
+    iget-boolean p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isStackedWidget:Z
+
+    return p0
+.end method
+
+.method public isVerticallyResizable(I)Z
+    .registers 5
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object v0
+
+    instance-of v1, v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    if-eqz v1, :cond_b
+
+    check-cast v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;
+
+    goto :goto_c
+
+    :cond_b
+    const/4 v0, 0x0
+
+    :goto_c
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_2a
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v2, "appWidgetInfo for "
+
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, " is null"
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    return v1
+
+    :cond_2a
+    iget p0, v0, Landroid/appwidget/AppWidgetProviderInfo;->resizeMode:I
+
+    and-int/lit8 p0, p0, 0x2
+
+    if-eqz p0, :cond_41
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMinSpanY()I
+
+    move-result p0
+
+    if-ge p0, p1, :cond_41
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMinSpanY()I
+
+    move-result p0
+
+    invoke-virtual {v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetProviderInfo;->getMaxSpanY()I
+
+    move-result p1
+
+    if-ge p0, p1, :cond_41
+
+    const/4 v1, 0x1
+
+    :cond_41
+    return v1
+.end method
+
+.method public makeLongPressHelper()V
+    .registers 2
+
+    new-instance v0, Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;
+
+    invoke-direct {v0, p0, p0}, Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;-><init>(Landroid/view/View;Landroid/view/View$OnLongClickListener;)V
+
+    iput-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->longPressHelper:Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;
+
+    return-void
+.end method
+
+.method public onFocusChanged(ZILandroid/graphics/Rect;)V
+    .registers 5
+
+    if-eqz p1, :cond_8
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    invoke-direct {p0, v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->dispatchChildFocus(Z)V
+
+    :cond_8
+    invoke-super {p0, p1, p2, p3}, Landroid/view/View;->onFocusChanged(ZILandroid/graphics/Rect;)V
+
+    return-void
+.end method
+
+.method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
+    .registers 5
+
+    if-eqz p1, :cond_f
+
+    invoke-virtual {p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getExtras()Landroid/os/Bundle;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_f
+
+    const-string v1, "EDIT_HOME"
+
+    const-string v2, "Widget"
+
+    invoke-virtual {v0, v1, v2}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_f
+    invoke-super {p0, p1}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
+
+    return-void
+.end method
+
+.method public onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
+    .registers 7
+
+    const-string v0, "ev"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0, p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getCurrentHoneyState(Landroid/view/ViewGroup;)Lcom/honeyspace/sdk/HoneyState;
+
+    move-result-object v0
+
+    sget-object v1, Lcom/honeyspace/sdk/HomeScreen$Select;->INSTANCE:Lcom/honeyspace/sdk/HomeScreen$Select;
+
+    invoke-static {v0, v1}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_13
+
+    return v1
+
+    :cond_13
+    invoke-direct {p0, p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getCurrentHoneyState(Landroid/view/ViewGroup;)Lcom/honeyspace/sdk/HoneyState;
+
+    move-result-object v0
+
+    sget-object v2, Lcom/honeyspace/sdk/HomeScreen$Drag;->INSTANCE:Lcom/honeyspace/sdk/HomeScreen$Drag;
+
+    invoke-static {v0, v2}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_20
+
+    return v1
+
+    :cond_20
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
+
+    move-result v0
+
+    const/4 v2, 0x0
+
+    if-nez v0, :cond_61
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->touchDownCoordinate:Landroid/graphics/PointF;
+
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
+
+    move-result v3
+
+    iput v3, v0, Landroid/graphics/PointF;->x:F
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->touchDownCoordinate:Landroid/graphics/PointF;
+
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawY()F
+
+    move-result v3
+
+    iput v3, v0, Landroid/graphics/PointF;->y:F
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrollableSkipCondition()Z
+
+    move-result v0
+
+    if-nez v0, :cond_45
+
+    invoke-direct {p0, p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->checkScrollableRecursively(Landroid/view/ViewGroup;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_45
+
+    move v0, v1
+
+    goto :goto_46
+
+    :cond_45
+    move v0, v2
+
+    :goto_46
+    iput-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrollable:Z
+
+    iput-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrolling:Z
+
+    if-eqz v0, :cond_61
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "down action for scrollable widget, widgetId : "
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    :cond_61
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
+
+    move-result v0
+
+    const/4 v3, 0x2
+
+    if-ne v0, v3, :cond_9a
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrollable:Z
+
+    if-eqz v0, :cond_9a
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrolling:Z
+
+    if-eqz v0, :cond_9a
+
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawY()F
+
+    move-result v0
+
+    invoke-direct {p0, v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isVerticalScroll(F)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9a
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "widget scrolling vertically, widgetId : "
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-direct {p0, p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->findParentRecursively(Landroid/view/ViewGroup;)Landroid/view/ViewGroup;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_98
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->requestDisallowInterceptTouchEvent(Z)V
+
+    :cond_98
+    iput-boolean v2, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrolling:Z
+
+    :cond_9a
+    invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
+
+    move-result v0
+
+    if-ne v0, v1, :cond_d6
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v3, "touch up, widgetId : "
+
+    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetInfo()Landroid/appwidget/AppWidgetProviderInfo;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_d6
+
+    iget-object v0, v0, Landroid/appwidget/AppWidgetProviderInfo;->provider:Landroid/content/ComponentName;
+
+    if-eqz v0, :cond_d6
+
+    iget-object v1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->widgetLoggingHelper:Lcom/honeyspace/ui/common/widget/WidgetLoggingHelper;
+
+    invoke-virtual {v0}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "it.packageName"
+
+    invoke-static {v3, v4}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Landroid/content/ComponentName;->getClassName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v4, "it.className"
+
+    invoke-static {v0, v4}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v1, v3, v0}, Lcom/honeyspace/ui/common/widget/WidgetLoggingHelper;->performWidgetSALogging(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_d6
+    iget-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->longPressHelper:Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;
+
+    if-eqz v0, :cond_dd
+
+    invoke-virtual {v0, p1}, Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;->onTouchEvent(Landroid/view/MotionEvent;)V
+
+    :cond_dd
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->longPressHelper:Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;
+
+    if-eqz p0, :cond_e5
+
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;->hasPerformedLongPress()Z
+
+    move-result v2
+
+    :cond_e5
+    return v2
+.end method
+
+.method public onKeyDown(ILandroid/view/KeyEvent;)Z
+    .registers 4
+
+    const-string v0, "event"
+
+    invoke-static {p2, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    if-nez v0, :cond_16
+
+    const/16 v0, 0x42
+
+    if-eq p1, v0, :cond_11
+
+    const/16 v0, 0x17
+
+    if-ne p1, v0, :cond_16
+
+    :cond_11
+    invoke-virtual {p2}, Landroid/view/KeyEvent;->startTracking()V
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_16
+    invoke-super {p0, p1, p2}, Landroid/view/View;->onKeyDown(ILandroid/view/KeyEvent;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public onKeyUp(ILandroid/view/KeyEvent;)Z
+    .registers 7
+
+    const-string v0, "event"
+
+    invoke-static {p2, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p2}, Landroid/view/KeyEvent;->isTracking()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_53
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    if-nez v0, :cond_53
+
+    const/16 v0, 0x42
+
+    if-eq p1, v0, :cond_17
+
+    const/16 v0, 0x17
+
+    if-ne p1, v0, :cond_53
+
+    :cond_17
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    const/4 v1, 0x2
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->getFocusables(I)Ljava/util/ArrayList;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_51
+
+    if-eq v2, v0, :cond_35
+
+    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/view/View;
+
+    invoke-virtual {p0}, Landroid/view/View;->requestFocus()Z
+
+    return v0
+
+    :cond_35
+    invoke-virtual {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->shouldAllowDirectClick()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_47
+
+    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/view/View;
+
+    invoke-virtual {p1}, Landroid/view/View;->performClick()Z
+
+    iput-boolean v3, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    return v0
+
+    :cond_47
+    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/view/View;
+
+    invoke-virtual {p0}, Landroid/view/View;->requestFocus()Z
+
+    return v0
+
+    :cond_51
+    iput-boolean v3, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    :cond_53
+    invoke-super {p0, p1, p2}, Landroid/view/View;->onKeyUp(ILandroid/view/KeyEvent;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public onLayout(ZIIII)V
+    .registers 6
+
+    invoke-super/range {p0 .. p5}, Landroid/appwidget/AppWidgetHostView;->onLayout(ZIIII)V
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enforceRoundedCorners()V
+
+    return-void
+.end method
+
+.method public onLongClick(Landroid/view/View;)Z
+    .registers 3
+
+    const-string v0, "view"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrollable:Z
+
+    if-eqz v0, :cond_d
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->requestDisallowInterceptTouchEvent(Z)V
+
+    :cond_d
+    invoke-virtual {p1}, Landroid/view/View;->performLongClick()Z
+
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public onTouchEvent(Landroid/view/MotionEvent;)Z
+    .registers 4
+
+    const-string v0, "ev"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0, p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getCurrentHoneyState(Landroid/view/ViewGroup;)Lcom/honeyspace/sdk/HoneyState;
+
+    move-result-object v0
+
+    sget-object v1, Lcom/honeyspace/sdk/HomeScreen$Select;->INSTANCE:Lcom/honeyspace/sdk/HomeScreen$Select;
+
+    invoke-static {v0, v1}, Lih/a;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_13
+
+    return v1
+
+    :cond_13
+    iget-object p0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->longPressHelper:Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;
+
+    if-eqz p0, :cond_1a
+
+    invoke-virtual {p0, p1}, Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;->onTouchEvent(Landroid/view/MotionEvent;)V
+
+    :cond_1a
+    return v1
+.end method
+
+.method public operateUniversalSwitchAction(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;Landroid/os/Bundle;)Lmm/n;
+    .registers 5
+
+    invoke-static {p0, p1, p2, p3, p4}, Lcom/honeyspace/ui/common/universalswitch/UniversalSwitchOperable$DefaultImpls;->operateUniversalSwitchAction(Lcom/honeyspace/ui/common/universalswitch/UniversalSwitchOperable;Landroid/content/Context;Landroid/view/View;Ljava/lang/String;Landroid/os/Bundle;)Lmm/n;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public performAccessibilityAction(ILandroid/os/Bundle;)Z
+    .registers 7
+
+    const-string v0, "actionMenu"
+
+    if-eqz p2, :cond_9
+
+    invoke-virtual {p2, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_a
+
+    :cond_9
+    const/4 v1, 0x0
+
+    :goto_a
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "performAccessibilityAction "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {p0, v1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    if-eqz p2, :cond_2f
+
+    invoke-virtual {p2, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_2f
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    const-string v2, "context"
+
+    invoke-static {v1, v2}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0, v1, p0, v0, p2}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->operateUniversalSwitchAction(Landroid/content/Context;Landroid/view/View;Ljava/lang/String;Landroid/os/Bundle;)Lmm/n;
+
+    :cond_2f
+    invoke-super {p0, p1, p2}, Landroid/view/View;->performAccessibilityAction(ILandroid/os/Bundle;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public prepareView(Landroid/view/View;)V
+    .registers 5
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "prepareView appWidgetId : "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-super {p0, p1}, Landroid/appwidget/AppWidgetHostView;->prepareView(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method public reinflateChildrenWidgets()V
+    .registers 1
+
+    invoke-static {p0}, Lcom/honeyspace/ui/common/widget/SpannableView$DefaultImpls;->reinflateChildrenWidgets(Lcom/honeyspace/ui/common/widget/SpannableView;)V
+
+    return-void
+.end method
+
+.method public requestChildFocus(Landroid/view/View;Landroid/view/View;)V
+    .registers 4
+
+    invoke-super {p0, p1, p2}, Landroid/view/ViewGroup;->requestChildFocus(Landroid/view/View;Landroid/view/View;)V
+
+    iget-boolean p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_c
+
+    if-eqz p2, :cond_c
+
+    const/4 p1, 0x1
+
+    goto :goto_d
+
+    :cond_c
+    move p1, v0
+
+    :goto_d
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->dispatchChildFocus(Z)V
+
+    if-eqz p2, :cond_15
+
+    invoke-virtual {p2, v0}, Landroid/view/View;->setFocusableInTouchMode(Z)V
+
+    :cond_15
+    return-void
+.end method
+
+.method public requestDisallowInterceptTouchEvent(Z)V
+    .registers 3
+
+    if-eqz p1, :cond_c
+
+    iget-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isScrollable:Z
+
+    if-nez v0, :cond_c
+
+    const-string p1, "ignore requestDisallowInterceptTouchEvent for non scrollable widget"
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_c
+    invoke-super {p0, p1}, Landroid/view/ViewGroup;->requestDisallowInterceptTouchEvent(Z)V
+
+    return-void
+.end method
+
+.method public setAppWidget(ILandroid/appwidget/AppWidgetProviderInfo;)V
+    .registers 6
+
+    sget-object v0, Lcom/honeyspace/ui/common/trace/TraceUtils;->INSTANCE:Lcom/honeyspace/ui/common/trace/TraceUtils;
+
+    const-string v1, "setAppWidget "
+
+    invoke-static {v1, p1}, Landroid/support/v4/media/e;->m(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$setAppWidget$1;
+
+    invoke-direct {v2, p0, p1, p2}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView$setAppWidget$1;-><init>(Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;ILandroid/appwidget/AppWidgetProviderInfo;)V
+
+    invoke-virtual {v0, v1, v2}, Lcom/honeyspace/ui/common/trace/TraceUtils;->setTag(Ljava/lang/String;Lvm/a;)Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public final setChildrenFocused(Z)V
+    .registers 2
+
+    iput-boolean p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->childrenFocused:Z
+
+    return-void
+.end method
+
+.method public setContainerItemId(I)V
+    .registers 2
+
+    iput p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->containerItemId:I
+
+    return-void
+.end method
+
+.method public final setEnableExecutor(Z)V
+    .registers 3
+
+    if-eqz p1, :cond_8
+
+    sget-object v0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->THREAD_POOL_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    invoke-virtual {p0, v0}, Landroid/appwidget/AppWidgetHostView;->setExecutor(Ljava/util/concurrent/Executor;)V
+
+    goto :goto_c
+
+    :cond_8
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/appwidget/AppWidgetHostView;->setExecutor(Ljava/util/concurrent/Executor;)V
+
+    :goto_c
+    iput-boolean p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enableExecutor:Z
+
+    return-void
+.end method
+
+.method public setEnforcedCornerRadius(F)V
+    .registers 2
+
+    iput p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->enforcedCornerRadius:F
+
+    return-void
+.end method
+
+.method public setItemId(I)V
+    .registers 2
+
+    iput p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->itemId:I
+
+    return-void
+.end method
+
+.method public setMoveToOther(Z)V
+    .registers 2
+
+    iput-boolean p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->moveToOther:Z
+
+    return-void
+.end method
+
+.method public setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+    .registers 3
+
+    iget-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->longPressHelper:Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;
+
+    if-eqz v0, :cond_7
+
+    invoke-virtual {v0, p1}, Lcom/honeyspace/ui/common/widget/CheckLongPressHelper;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+
+    :cond_7
+    invoke-super {p0, p1}, Landroid/view/View;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+
+    return-void
+.end method
+
+.method public final setResizeResult(Lcom/honeyspace/ui/common/widget/ResizeResult;)V
+    .registers 2
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resizeResult:Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+    return-void
+.end method
+
+.method public setResizeScaleResult(Lcom/honeyspace/ui/common/widget/ResizeResult;)V
+    .registers 5
+
+    const-string v0, "result"
+
+    invoke-static {p1, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "setResizeScaleResult() "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, " (widget id = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, ")"
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resizeResult:Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Landroid/view/View;->setPivotX(F)V
+
+    invoke-virtual {p0, p1}, Landroid/view/View;->setPivotY(F)V
+
+    iget-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resizeResult:Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+    const/high16 v0, 0x3f800000  # 1.0f
+
+    if-eqz p1, :cond_3b
+
+    invoke-virtual {p1}, Lcom/honeyspace/ui/common/widget/ResizeResult;->getScaleToResize()F
+
+    move-result p1
+
+    goto :goto_3c
+
+    :cond_3b
+    move p1, v0
+
+    :goto_3c
+    invoke-virtual {p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->setScaleX(F)V
+
+    iget-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->resizeResult:Lcom/honeyspace/ui/common/widget/ResizeResult;
+
+    if-eqz p1, :cond_47
+
+    invoke-virtual {p1}, Lcom/honeyspace/ui/common/widget/ResizeResult;->getScaleToResize()F
+
+    move-result v0
+
+    :cond_47
+    invoke-virtual {p0, v0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->setScaleY(F)V
+
+    invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
+
+    return-void
+.end method
+
+.method public setScaleX(F)V
+    .registers 2
+
+    invoke-super {p0, p1}, Landroid/view/View;->setScaleX(F)V
+
+    invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
+
+    return-void
+.end method
+
+.method public setScaleY(F)V
+    .registers 2
+
+    invoke-super {p0, p1}, Landroid/view/View;->setScaleY(F)V
+
+    invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
+
+    return-void
+.end method
+
+.method public setUniversalSwitchInfo(Lcom/honeyspace/ui/common/universalswitch/UniversalSwitchInfo;)V
+    .registers 2
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->universalSwitchInfo:Lcom/honeyspace/ui/common/universalswitch/UniversalSwitchInfo;
+
+    return-void
+.end method
+
+.method public setUpChildrenWidgetsForWallpaperPreview()V
+    .registers 1
+
+    invoke-static {p0}, Lcom/honeyspace/ui/common/widget/SpannableView$DefaultImpls;->setUpChildrenWidgetsForWallpaperPreview(Lcom/honeyspace/ui/common/widget/SpannableView;)V
+
+    return-void
+.end method
+
+.method public final setUpForWallpaperPreview()V
+    .registers 2
+
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isForWallPaperPreview:Z
+
+    return-void
+.end method
+
+.method public final shouldAllowDirectClick()Z
+    .registers 1
+
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public final showErrorView(ILandroid/appwidget/AppWidgetProviderInfo;)Lmm/n;
+    .registers 6
+
+    if-eqz p2, :cond_2a
+
+    iget-object v0, p2, Landroid/appwidget/AppWidgetProviderInfo;->provider:Landroid/content/ComponentName;
+
+    if-eqz v0, :cond_2a
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "show error view for "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {p0, v1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->errorInfo(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-virtual {p0, p1, p2}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->setAppWidget(ILandroid/appwidget/AppWidgetProviderInfo;)V
+
+    new-instance p1, Landroid/widget/RemoteViews;
+
+    invoke-virtual {v0}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    move-result-object p2
+
+    const/4 v0, 0x0
+
+    invoke-direct {p1, p2, v0}, Landroid/widget/RemoteViews;-><init>(Ljava/lang/String;I)V
+
+    invoke-virtual {p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->updateAppWidget(Landroid/widget/RemoteViews;)V
+
+    sget-object p0, Lmm/n;->a:Lmm/n;
+
+    goto :goto_2b
+
+    :cond_2a
+    const/4 p0, 0x0
+
+    :goto_2b
+    return-object p0
+.end method
+
+.method public updateAppWidget(Landroid/widget/RemoteViews;)V
+    .registers 7
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "updateAppWidget  appWidgetId : "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v0, ", remoteViews : "
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->isDeferringUpdates()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_26
+
+    iput-object p1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->deferredRemoteViews:Landroid/widget/RemoteViews;
+
+    return-void
+
+    :cond_26
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->deferredRemoteViews:Landroid/widget/RemoteViews;
+
+    iget-boolean v1, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->restored:Z
+
+    if-eqz v1, :cond_49
+
+    sget-object v1, Lcom/honeyspace/ui/common/widget/WidgetSizeUtil;->Companion:Lcom/honeyspace/ui/common/widget/WidgetSizeUtil$Companion;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    const-string v3, "context"
+
+    invoke-static {v2, v3}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x2
+
+    invoke-static {v1, v2, v3, v4, v0}, Lcom/honeyspace/ui/common/widget/WidgetSizeUtil$Companion;->getDefaultWidgetPadding$default(Lcom/honeyspace/ui/common/widget/WidgetSizeUtil$Companion;Landroid/content/Context;FILjava/lang/Object;)Landroid/graphics/Rect;
+
+    move-result-object v0
+
+    iget v1, v0, Landroid/graphics/Rect;->left:I
+
+    iget v2, v0, Landroid/graphics/Rect;->top:I
+
+    iget v3, v0, Landroid/graphics/Rect;->right:I
+
+    iget v0, v0, Landroid/graphics/Rect;->bottom:I
+
+    invoke-virtual {p0, v1, v2, v3, v0}, Landroid/view/View;->setPadding(IIII)V
+
+    :cond_49
+    invoke-super {p0, p1}, Landroid/appwidget/AppWidgetHostView;->updateAppWidget(Landroid/widget/RemoteViews;)V
+
+    return-void
+.end method
+
+.method public final updateCachedWidget(I)V
+    .registers 7
+
+    new-instance v0, Ljava/io/File;
+
+    sget-object v1, Lcom/honeyspace/ui/common/util/FileUtils;->INSTANCE:Lcom/honeyspace/ui/common/util/FileUtils;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    const-string v3, "context"
+
+    invoke-static {v2, v3}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v3, "widget"
+
+    invoke-virtual {v1, v2, v3}, Lcom/honeyspace/ui/common/util/FileUtils;->getTargetDir(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object v2
+
+    invoke-direct {p0, p1}, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->getCachedFileName(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-direct {v0, v2, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_56
+
+    sget-object v2, Lcom/honeyspace/ui/common/util/BitmapUtils;->INSTANCE:Lcom/honeyspace/ui/common/util/BitmapUtils;
+
+    invoke-virtual {v2, v0}, Lcom/honeyspace/ui/common/util/BitmapUtils;->getBitmapFromFile(Ljava/io/File;)Landroid/graphics/Bitmap;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/widget/ImageView;
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v4
+
+    invoke-direct {v3, v4}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v3, v2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+
+    const/high16 v2, 0x3f800000  # 1.0f
+
+    invoke-virtual {v3, v2}, Landroid/view/View;->setTranslationZ(F)V
+
+    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v4, -0x1
+
+    invoke-direct {v2, v4, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {p0, v3, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v4, "add cachedImageView. "
+
+    invoke-direct {v2, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+
+    iput-object v3, p0, Lcom/honeyspace/ui/common/widget/HoneyAppWidgetHostView;->cachedImageView:Landroid/widget/ImageView;
+
+    invoke-virtual {v1, v0}, Lcom/honeyspace/ui/common/util/FileUtils;->deleteFile(Ljava/io/File;)Z
+
+    :cond_56
+    return-void
+.end method
+
+.method public updateWidgetSize(IILvm/g;)V
+    .registers 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(II",
+            "Lvm/g;",
+            ")V"
+        }
+    .end annotation
+
+    const-string v0, "resize"
+
+    invoke-static {p3, v0}, Lih/a;->s(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Landroid/appwidget/AppWidgetHostView;->getAppWidgetId()I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    const-string v1, "context"
+
+    invoke-static {p0, v1}, Lih/a;->r(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p2
+
+    invoke-interface {p3, v0, p0, p1, p2}, Lvm/g;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-void
+.end method

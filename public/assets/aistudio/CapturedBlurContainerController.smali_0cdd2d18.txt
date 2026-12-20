@@ -1,0 +1,1292 @@
+# classes2.dex
+
+.class public final Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;
+.super Lcom/android/systemui/util/ViewController;
+.source "qb/113247750 575931bea4bd6cc4af888c0196ae7774f8983bc2e39060f27240decb77249288"
+
+
+# instance fields
+.field public final mBlurFilter:Lcom/samsung/android/graphics/SemGfxImageFilter;
+
+.field public mBlurUtils:Lcom/android/systemui/blur/SecQpBlurController$2;
+
+.field public final mBouncerColorCurve:Lcom/android/systemui/blur/BouncerColorCurve;
+
+.field public final mColorCurve:Lcom/android/systemui/blur/QSColorCurve;
+
+.field public mIsBouncerShowing:Z
+
+.field public final mKeyguardWallpaper:Lcom/android/systemui/wallpaper/KeyguardWallpaper;
+
+.field public mLastBlurType:Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$BlurType;
+
+.field public final mMainHandler:Landroid/os/Handler;
+
+.field public final mPanelBackgroundController:Lcom/android/systemui/statusbar/phone/SecPanelBackgroundController;
+
+.field public mPrevWallpaper:Landroid/graphics/Bitmap;
+
+.field public final mSettingsHelper:Lcom/android/systemui/util/SettingsHelper;
+
+.field public final mSizePoint:Landroid/graphics/Point;
+
+.field public final mStatusBarStateController:Lcom/android/systemui/plugins/statusbar/StatusBarStateController;
+
+
+# direct methods
+.method public constructor <init>(Lcom/android/systemui/statusbar/phone/CapturedBlurContainer;Lcom/android/systemui/wallpaper/KeyguardWallpaper;Lcom/android/systemui/plugins/statusbar/StatusBarStateController;Lcom/android/systemui/statusbar/phone/SecPanelBackgroundController;Lcom/android/systemui/util/SettingsHelper;Lcom/android/systemui/statusbar/phone/CentralSurfaces;)V
+    .registers 7
+
+    .line 1
+    invoke-direct {p0, p1}, Lcom/android/systemui/util/ViewController;-><init>(Landroid/view/View;)V
+
+    .line 4
+    new-instance p1, Lcom/samsung/android/graphics/SemGfxImageFilter;
+
+    .line 6
+    invoke-direct {p1}, Lcom/samsung/android/graphics/SemGfxImageFilter;-><init>()V
+
+    .line 9
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mBlurFilter:Lcom/samsung/android/graphics/SemGfxImageFilter;
+
+    .line 11
+    new-instance p1, Landroid/graphics/Point;
+
+    .line 13
+    invoke-direct {p1}, Landroid/graphics/Point;-><init>()V
+
+    .line 16
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mSizePoint:Landroid/graphics/Point;
+
+    .line 18
+    const/4 p1, 0x0
+
+    .line 19
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mLastBlurType:Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$BlurType;
+
+    .line 21
+    new-instance p1, Landroid/os/Handler;
+
+    .line 23
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    .line 26
+    move-result-object p6
+
+    .line 27
+    invoke-direct {p1, p6}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    .line 30
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mMainHandler:Landroid/os/Handler;
+
+    .line 32
+    const/4 p1, 0x0
+
+    .line 33
+    iput-boolean p1, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mIsBouncerShowing:Z
+
+    .line 35
+    iput-object p2, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mKeyguardWallpaper:Lcom/android/systemui/wallpaper/KeyguardWallpaper;
+
+    .line 37
+    iput-object p3, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mStatusBarStateController:Lcom/android/systemui/plugins/statusbar/StatusBarStateController;
+
+    .line 39
+    iput-object p4, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mPanelBackgroundController:Lcom/android/systemui/statusbar/phone/SecPanelBackgroundController;
+
+    .line 41
+    iput-object p5, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mSettingsHelper:Lcom/android/systemui/util/SettingsHelper;
+
+    .line 43
+    new-instance p1, Lcom/android/systemui/blur/QSColorCurve;
+
+    .line 45
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 48
+    move-result-object p2
+
+    .line 49
+    invoke-direct {p1, p2}, Lcom/android/systemui/blur/QSColorCurve;-><init>(Landroid/content/Context;)V
+
+    .line 52
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mColorCurve:Lcom/android/systemui/blur/QSColorCurve;
+
+    .line 54
+    new-instance p1, Lcom/android/systemui/blur/BouncerColorCurve;
+
+    .line 56
+    invoke-direct {p1}, Lcom/android/systemui/blur/BouncerColorCurve;-><init>()V
+
+    .line 59
+    iput-object p1, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mBouncerColorCurve:Lcom/android/systemui/blur/BouncerColorCurve;
+
+    .line 61
+    iget-object p1, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 63
+    check-cast p1, Lcom/android/systemui/statusbar/phone/CapturedBlurContainer;
+
+    .line 65
+    new-instance p2, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$$ExternalSyntheticLambda0;
+
+    .line 67
+    invoke-direct {p2, p0}, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;)V
+
+    .line 70
+    invoke-virtual {p1, p2}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
+
+    .line 73
+    return-void
+.end method
+
+
+# virtual methods
+.method public final captureAndSetBackground(Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$BlurType;)V
+    .registers 20
+
+    .line 1
+    move-object/from16 v0, p0
+
+    .line 3
+    move-object/from16 v1, p1
+
+    .line 5
+    iget-object v2, v0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 7
+    check-cast v2, Lcom/android/systemui/statusbar/phone/CapturedBlurContainer;
+
+    .line 9
+    invoke-virtual {v2}, Landroid/view/View;->getVisibility()I
+
+    .line 12
+    move-result v2
+
+    .line 13
+    const/4 v3, 0x1
+
+    .line 14
+    const/4 v4, 0x0
+
+    .line 15
+    if-eqz v2, :cond_12
+
+    .line 17
+    move v2, v3
+
+    .line 18
+    goto :goto_13
+
+    .line 19
+    :cond_12
+    move v2, v4
+
+    .line 20
+    :goto_13
+    if-nez v2, :cond_21e
+
+    .line 22
+    iget-object v2, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mBlurUtils:Lcom/android/systemui/blur/SecQpBlurController$2;
+
+    .line 24
+    iget-object v2, v2, Lcom/android/systemui/blur/SecQpBlurController$2;->this$0:Lcom/android/systemui/blur/SecQpBlurController;
+
+    .line 26
+    iget-boolean v2, v2, Lcom/android/systemui/blur/SecQpBlurController;->mIsWakingUp:Z
+
+    .line 28
+    if-eqz v2, :cond_23
+
+    .line 30
+    sget-object v2, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$BlurType;->QUICK_PANEL:Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$BlurType;
+
+    .line 32
+    if-ne v1, v2, :cond_23
+
+    .line 34
+    goto/16 :goto_21e
+
+    .line 36
+    :cond_23
+    iget-object v2, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mStatusBarStateController:Lcom/android/systemui/plugins/statusbar/StatusBarStateController;
+
+    .line 38
+    invoke-interface {v2}, Lcom/android/systemui/plugins/statusbar/StatusBarStateController;->getState()I
+
+    .line 41
+    move-result v2
+
+    .line 42
+    const/4 v5, 0x0
+
+    .line 43
+    const/high16 v6, 0x437f0000  # 255.0f
+
+    .line 45
+    const/high16 v7, 0x3f800000  # 1.0f
+
+    .line 47
+    const-string v8, "CapturedBlurContainerController"
+
+    .line 49
+    const/4 v9, 0x2
+
+    .line 50
+    if-nez v2, :cond_42
+
+    .line 52
+    sget-object v2, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$BlurType;->QUICK_PANEL:Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$BlurType;
+
+    .line 54
+    if-ne v1, v2, :cond_42
+
+    .line 56
+    const-string v2, "getShadeScreenshot() SHADE WM screenshot"
+
+    .line 58
+    invoke-static {v8, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 61
+    invoke-virtual/range {p0 .. p0}, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->getWMScreenshot()Landroid/graphics/Bitmap;
+
+    .line 64
+    move-result-object v2
+
+    .line 65
+    goto/16 :goto_130
+
+    .line 67
+    :cond_42
+    invoke-virtual/range {p0 .. p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 70
+    move-result-object v2
+
+    .line 71
+    invoke-static {v2}, Lcom/android/systemui/wallpaper/WallpaperUtils;->isLiveWallpaperAppliedOnLock(Landroid/content/Context;)Z
+
+    .line 74
+    move-result v2
+
+    .line 75
+    if-eqz v2, :cond_57
+
+    .line 77
+    const-string v2, "getLiveWallpaperScreenshot() isExternalLiveWallpaper WM screenshot"
+
+    .line 79
+    invoke-static {v8, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 82
+    invoke-virtual/range {p0 .. p0}, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->getWMScreenshot()Landroid/graphics/Bitmap;
+
+    .line 85
+    move-result-object v2
+
+    .line 86
+    goto/16 :goto_130
+
+    .line 88
+    :cond_57
+    iget-object v2, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mKeyguardWallpaper:Lcom/android/systemui/wallpaper/KeyguardWallpaper;
+
+    .line 90
+    check-cast v2, Lcom/android/systemui/wallpaper/KeyguardWallpaperController;
+
+    .line 92
+    iget-object v10, v2, Lcom/android/systemui/wallpaper/KeyguardWallpaperController;->mWallpaperView:Lcom/android/systemui/wallpaper/view/SystemUIWallpaperBase;
+
+    .line 94
+    const/4 v11, 0x0
+
+    .line 95
+    if-eqz v10, :cond_65
+
+    .line 97
+    invoke-interface {v10}, Lcom/android/systemui/wallpaper/view/SystemUIWallpaperBase;->getCapturedWallpaper()Landroid/graphics/Bitmap;
+
+    .line 100
+    move-result-object v10
+
+    .line 101
+    goto :goto_66
+
+    .line 102
+    :cond_65
+    move-object v10, v11
+
+    .line 103
+    :goto_66
+    if-nez v10, :cond_7b
+
+    .line 105
+    const-string v10, "Try to get wallpaper bitmap"
+
+    .line 107
+    invoke-static {v8, v10}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 110
+    invoke-virtual {v2}, Lcom/android/systemui/wallpaper/KeyguardWallpaperController;->getWallpaperBitmap()Landroid/graphics/Bitmap;
+
+    .line 113
+    move-result-object v10
+
+    .line 114
+    if-nez v10, :cond_7b
+
+    .line 116
+    const-string v2, "Wallpaper capture failed."
+
+    .line 118
+    invoke-static {v8, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 121
+    move-object v2, v11
+
+    .line 122
+    goto/16 :goto_130
+
+    .line 124
+    :cond_7b
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    .line 126
+    const-string v11, "getNormalWallpaperScreenShot() type == "
+
+    .line 128
+    invoke-direct {v2, v11}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 131
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 134
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 137
+    move-result-object v2
+
+    .line 138
+    invoke-static {v8, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 141
+    invoke-virtual {v10}, Landroid/graphics/Bitmap;->getWidth()I
+
+    .line 144
+    move-result v2
+
+    .line 145
+    div-int/2addr v2, v9
+
+    .line 146
+    invoke-virtual {v10}, Landroid/graphics/Bitmap;->getHeight()I
+
+    .line 149
+    move-result v11
+
+    .line 150
+    div-int/2addr v11, v9
+
+    .line 151
+    invoke-virtual {v10, v2, v11}, Landroid/graphics/Bitmap;->getColor(II)Landroid/graphics/Color;
+
+    .line 154
+    move-result-object v2
+
+    .line 155
+    invoke-virtual {v2}, Landroid/graphics/Color;->toArgb()I
+
+    .line 158
+    move-result v2
+
+    .line 159
+    ushr-int/lit8 v2, v2, 0x18
+
+    .line 161
+    int-to-float v2, v2
+
+    .line 162
+    mul-float/2addr v2, v7
+
+    .line 163
+    div-float/2addr v2, v6
+
+    .line 164
+    cmpl-float v2, v2, v5
+
+    .line 166
+    if-nez v2, :cond_a9
+
+    .line 168
+    move v2, v3
+
+    .line 169
+    goto :goto_aa
+
+    .line 170
+    :cond_a9
+    move v2, v4
+
+    .line 171
+    :goto_aa
+    if-eqz v2, :cond_b1
+
+    .line 173
+    iget-object v2, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mPrevWallpaper:Landroid/graphics/Bitmap;
+
+    .line 175
+    if-eqz v2, :cond_b1
+
+    .line 177
+    move-object v10, v2
+
+    .line 178
+    :cond_b1
+    invoke-static {}, Lcom/android/systemui/wallpaper/WallpaperUtils;->isVideoWallpaper()Z
+
+    .line 181
+    move-result v2
+
+    .line 182
+    if-eqz v2, :cond_d3
+
+    .line 184
+    iget-object v2, v0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 186
+    check-cast v2, Lcom/android/systemui/statusbar/phone/CapturedBlurContainer;
+
+    .line 188
+    invoke-virtual {v2}, Landroid/view/View;->getRootView()Landroid/view/View;
+
+    .line 191
+    move-result-object v2
+
+    .line 192
+    invoke-virtual {v2}, Landroid/view/View;->getWidth()I
+
+    .line 195
+    move-result v2
+
+    .line 196
+    iget-object v11, v0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 198
+    check-cast v11, Lcom/android/systemui/statusbar/phone/CapturedBlurContainer;
+
+    .line 200
+    invoke-virtual {v11}, Landroid/view/View;->getRootView()Landroid/view/View;
+
+    .line 203
+    move-result-object v11
+
+    .line 204
+    invoke-virtual {v11}, Landroid/view/View;->getHeight()I
+
+    .line 207
+    move-result v11
+
+    .line 208
+    invoke-static {v10, v2, v11}, Lcom/android/systemui/wallpaper/WallpaperUtils;->cropBitmap(Landroid/graphics/Bitmap;II)Landroid/graphics/Bitmap;
+
+    .line 211
+    move-result-object v10
+
+    .line 212
+    :cond_d3
+    move-object v11, v10
+
+    .line 213
+    iput-object v11, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mPrevWallpaper:Landroid/graphics/Bitmap;
+
+    .line 215
+    sget-boolean v2, Lcom/android/systemui/QpRune;->QUICK_TABLET:Z
+
+    .line 217
+    if-nez v2, :cond_120
+
+    .line 219
+    iget-object v2, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mSettingsHelper:Lcom/android/systemui/util/SettingsHelper;
+
+    .line 221
+    invoke-virtual {v2, v4}, Lcom/android/systemui/util/SettingsHelper;->getLockscreenWallpaperTransparent(Z)I
+
+    .line 224
+    move-result v2
+
+    .line 225
+    if-eqz v2, :cond_120
+
+    .line 227
+    invoke-virtual/range {p0 .. p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 230
+    move-result-object v2
+
+    .line 231
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    .line 234
+    move-result-object v2
+
+    .line 235
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    .line 238
+    move-result-object v2
+
+    .line 239
+    iget v10, v2, Landroid/content/res/Configuration;->orientation:I
+
+    .line 241
+    if-ne v10, v3, :cond_f3
+
+    .line 243
+    goto :goto_120
+
+    .line 244
+    :cond_f3
+    iget-object v2, v2, Landroid/content/res/Configuration;->windowConfiguration:Landroid/app/WindowConfiguration;
+
+    .line 246
+    invoke-virtual {v2}, Landroid/app/WindowConfiguration;->getRotation()I
+
+    .line 249
+    move-result v2
+
+    .line 250
+    if-eq v2, v3, :cond_103
+
+    .line 252
+    const/4 v10, 0x3
+
+    .line 253
+    if-eq v2, v10, :cond_100
+
+    .line 255
+    move v2, v4
+
+    .line 256
+    goto :goto_105
+
+    .line 257
+    :cond_100
+    const/16 v2, 0x5a
+
+    .line 259
+    goto :goto_105
+
+    .line 260
+    :cond_103
+    const/16 v2, 0x10e
+
+    .line 262
+    :goto_105
+    new-instance v10, Landroid/graphics/Matrix;
+
+    .line 264
+    invoke-direct {v10}, Landroid/graphics/Matrix;-><init>()V
+
+    .line 267
+    int-to-float v2, v2
+
+    .line 268
+    invoke-virtual {v10, v2}, Landroid/graphics/Matrix;->postRotate(F)Z
+
+    .line 271
+    const/4 v12, 0x0
+
+    .line 272
+    const/4 v13, 0x0
+
+    .line 273
+    invoke-virtual {v11}, Landroid/graphics/Bitmap;->getWidth()I
+
+    .line 276
+    move-result v14
+
+    .line 277
+    invoke-virtual {v11}, Landroid/graphics/Bitmap;->getHeight()I
+
+    .line 280
+    move-result v15
+
+    .line 281
+    const/16 v17, 0x1
+
+    .line 283
+    move-object/from16 v16, v10
+
+    .line 285
+    invoke-static/range {v11 .. v17}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Bitmap;IIIILandroid/graphics/Matrix;Z)Landroid/graphics/Bitmap;
+
+    .line 288
+    move-result-object v11
+
+    .line 289
+    :cond_120
+    :goto_120
+    invoke-virtual {v11}, Landroid/graphics/Bitmap;->getWidth()I
+
+    .line 292
+    move-result v2
+
+    .line 293
+    div-int/lit8 v2, v2, 0x5
+
+    .line 295
+    invoke-virtual {v11}, Landroid/graphics/Bitmap;->getHeight()I
+
+    .line 298
+    move-result v10
+
+    .line 299
+    div-int/lit8 v10, v10, 0x5
+
+    .line 301
+    invoke-static {v11, v2, v10, v3}, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+
+    .line 304
+    move-result-object v2
+
+    .line 305
+    :goto_130
+    if-nez v2, :cond_133
+
+    .line 307
+    return-void
+
+    .line 308
+    :cond_133
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    .line 310
+    const-string/jumbo v11, "setBlurEffectOnBitmap : "
+
+    .line 313
+    invoke-direct {v10, v11}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 316
+    invoke-virtual {v10, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 319
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 322
+    move-result-object v10
+
+    .line 323
+    invoke-static {v8, v10}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 326
+    iput-object v1, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mLastBlurType:Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$BlurType;
+
+    .line 328
+    sget-object v8, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController$1;->$SwitchMap$com$android$systemui$statusbar$phone$CapturedBlurContainerController$BlurType:[I
+
+    .line 330
+    invoke-virtual/range {p1 .. p1}, Ljava/lang/Enum;->ordinal()I
+
+    .line 333
+    move-result v1
+
+    .line 334
+    aget v1, v8, v1
+
+    .line 336
+    iget-object v8, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mBlurFilter:Lcom/samsung/android/graphics/SemGfxImageFilter;
+
+    .line 338
+    if-eq v1, v9, :cond_19e
+
+    .line 340
+    iget-object v1, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mColorCurve:Lcom/android/systemui/blur/QSColorCurve;
+
+    .line 342
+    invoke-virtual {v1, v7}, Lcom/android/systemui/blur/QSColorCurve;->setFraction(F)V
+
+    .line 345
+    iget v7, v1, Lcom/android/systemui/blur/QSColorCurve;->radius:F
+
+    .line 347
+    invoke-virtual {v8, v7}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setBlurRadius(F)V
+
+    .line 350
+    iget-object v7, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mBlurUtils:Lcom/android/systemui/blur/SecQpBlurController$2;
+
+    .line 352
+    if-eqz v7, :cond_168
+
+    .line 354
+    invoke-virtual {v7}, Lcom/android/systemui/blur/SecQpBlurController$2;->hasCustomColorForPanelBG()Z
+
+    .line 357
+    move-result v7
+
+    .line 358
+    if-eqz v7, :cond_168
+
+    .line 360
+    goto :goto_169
+
+    .line 361
+    :cond_168
+    move v3, v4
+
+    .line 362
+    :goto_169
+    if-eqz v3, :cond_16e
+
+    .line 364
+    iget v4, v1, Lcom/android/systemui/blur/QSColorCurve;->saturation:F
+
+    .line 366
+    goto :goto_16f
+
+    .line 367
+    :cond_16e
+    move v4, v5
+
+    .line 368
+    :goto_16f
+    invoke-virtual {v8, v4}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setProportionalSaturation(F)V
+
+    .line 371
+    if-eqz v3, :cond_176
+
+    .line 373
+    move v4, v5
+
+    .line 374
+    goto :goto_178
+
+    .line 375
+    :cond_176
+    iget v4, v1, Lcom/android/systemui/blur/QSColorCurve;->curve:F
+
+    .line 377
+    :goto_178
+    invoke-virtual {v8, v4}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveLevel(F)V
+
+    .line 380
+    if-eqz v3, :cond_17f
+
+    .line 382
+    move v4, v5
+
+    .line 383
+    goto :goto_181
+
+    .line 384
+    :cond_17f
+    iget v4, v1, Lcom/android/systemui/blur/QSColorCurve;->minX:F
+
+    .line 386
+    :goto_181
+    invoke-virtual {v8, v4}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveMinX(F)V
+
+    .line 389
+    if-eqz v3, :cond_188
+
+    .line 391
+    move v4, v6
+
+    .line 392
+    goto :goto_18a
+
+    .line 393
+    :cond_188
+    iget v4, v1, Lcom/android/systemui/blur/QSColorCurve;->maxX:F
+
+    .line 395
+    :goto_18a
+    invoke-virtual {v8, v4}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveMaxX(F)V
+
+    .line 398
+    if-eqz v3, :cond_190
+
+    .line 400
+    goto :goto_192
+
+    .line 401
+    :cond_190
+    iget v5, v1, Lcom/android/systemui/blur/QSColorCurve;->minY:F
+
+    .line 403
+    :goto_192
+    invoke-virtual {v8, v5}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveMinY(F)V
+
+    .line 406
+    if-eqz v3, :cond_198
+
+    .line 408
+    goto :goto_19a
+
+    .line 409
+    :cond_198
+    iget v6, v1, Lcom/android/systemui/blur/QSColorCurve;->maxY:F
+
+    .line 411
+    :goto_19a
+    invoke-virtual {v8, v6}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveMaxY(F)V
+
+    .line 414
+    goto :goto_206
+
+    .line 415
+    :cond_19e
+    sget-boolean v1, Lcom/android/systemui/LsRune;->SECURITY_SUB_DISPLAY_LOCK:Z
+
+    .line 417
+    if-eqz v1, :cond_1da
+
+    .line 419
+    const-class v1, Lcom/android/systemui/keyguard/KeyguardFoldController;
+
+    .line 421
+    invoke-static {v1}, Lcom/android/systemui/Dependency;->get(Ljava/lang/Class;)Ljava/lang/Object;
+
+    .line 424
+    move-result-object v1
+
+    .line 425
+    check-cast v1, Lcom/android/systemui/keyguard/KeyguardFoldController;
+
+    .line 427
+    check-cast v1, Lcom/android/systemui/keyguard/KeyguardFoldControllerImpl;
+
+    .line 429
+    invoke-virtual {v1}, Lcom/android/systemui/keyguard/KeyguardFoldControllerImpl;->isFoldOpened()Z
+
+    .line 432
+    move-result v1
+
+    .line 433
+    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    .line 436
+    move-result-object v1
+
+    .line 437
+    if-eqz v1, :cond_1c0
+
+    .line 439
+    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    .line 442
+    move-result v1
+
+    .line 443
+    xor-int/2addr v1, v3
+
+    .line 444
+    invoke-static {v1}, Lcom/android/systemui/wallpaper/WallpaperUtils;->getCachedSemWallpaperColors(Z)Landroid/app/SemWallpaperColors;
+
+    .line 447
+    move-result-object v1
+
+    .line 448
+    goto :goto_1c8
+
+    .line 449
+    :cond_1c0
+    invoke-static {}, Lcom/android/systemui/wallpaper/WallpaperUtils;->isSubDisplay()Z
+
+    .line 452
+    move-result v1
+
+    .line 453
+    invoke-static {v1}, Lcom/android/systemui/wallpaper/WallpaperUtils;->getCachedSemWallpaperColors(Z)Landroid/app/SemWallpaperColors;
+
+    .line 456
+    move-result-object v1
+
+    .line 457
+    :goto_1c8
+    if-nez v1, :cond_1cb
+
+    .line 459
+    goto :goto_1d8
+
+    .line 460
+    :cond_1cb
+    const-wide/16 v9, 0x200
+
+    .line 462
+    invoke-virtual {v1, v9, v10}, Landroid/app/SemWallpaperColors;->get(J)Landroid/app/SemWallpaperColors$Item;
+
+    .line 465
+    move-result-object v1
+
+    .line 466
+    invoke-virtual {v1}, Landroid/app/SemWallpaperColors$Item;->getFontColor()I
+
+    .line 469
+    move-result v1
+
+    .line 470
+    if-ne v1, v3, :cond_1d8
+
+    .line 472
+    goto :goto_1e0
+
+    .line 473
+    :cond_1d8
+    :goto_1d8
+    move v3, v4
+
+    .line 474
+    goto :goto_1e0
+
+    .line 475
+    :cond_1da
+    const-string v1, "background"
+
+    .line 477
+    invoke-static {v1}, Lcom/android/systemui/wallpaper/WallpaperUtils;->isWhiteKeyguardWallpaper(Ljava/lang/String;)Z
+
+    .line 480
+    move-result v3
+
+    .line 481
+    :goto_1e0
+    iget-object v1, v0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mBouncerColorCurve:Lcom/android/systemui/blur/BouncerColorCurve;
+
+    .line 483
+    invoke-virtual {v1, v7, v3}, Lcom/android/systemui/blur/BouncerColorCurve;->setFraction(FZ)V
+
+    .line 486
+    iget v3, v1, Lcom/android/systemui/blur/BouncerColorCurve;->mRadius:F
+
+    .line 488
+    invoke-virtual {v8, v3}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setBlurRadius(F)V
+
+    .line 491
+    invoke-virtual {v8, v5}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setProportionalSaturation(F)V
+
+    .line 494
+    iget v3, v1, Lcom/android/systemui/blur/BouncerColorCurve;->mCurve:F
+
+    .line 496
+    invoke-virtual {v8, v3}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveLevel(F)V
+
+    .line 499
+    iget v3, v1, Lcom/android/systemui/blur/BouncerColorCurve;->mMinX:F
+
+    .line 501
+    invoke-virtual {v8, v3}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveMinX(F)V
+
+    .line 504
+    iget v3, v1, Lcom/android/systemui/blur/BouncerColorCurve;->mMaxX:F
+
+    .line 506
+    invoke-virtual {v8, v3}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveMaxX(F)V
+
+    .line 509
+    iget v3, v1, Lcom/android/systemui/blur/BouncerColorCurve;->mMinY:F
+
+    .line 511
+    invoke-virtual {v8, v3}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveMinY(F)V
+
+    .line 514
+    iget v1, v1, Lcom/android/systemui/blur/BouncerColorCurve;->mMaxY:F
+
+    .line 516
+    invoke-virtual {v8, v1}, Lcom/samsung/android/graphics/SemGfxImageFilter;->setCurveMaxY(F)V
+
+    .line 519
+    :goto_206
+    invoke-virtual {v8, v2}, Lcom/samsung/android/graphics/SemGfxImageFilter;->applyToBitmap(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+
+    .line 522
+    move-result-object v1
+
+    .line 523
+    iget-object v2, v0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 525
+    check-cast v2, Lcom/android/systemui/statusbar/phone/CapturedBlurContainer;
+
+    .line 527
+    new-instance v3, Landroid/graphics/drawable/BitmapDrawable;
+
+    .line 529
+    invoke-virtual/range {p0 .. p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 532
+    move-result-object v0
+
+    .line 533
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    .line 536
+    move-result-object v0
+
+    .line 537
+    invoke-direct {v3, v0, v1}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
+
+    .line 540
+    invoke-virtual {v2, v3}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 543
+    :cond_21e
+    :goto_21e
+    return-void
+.end method
+
+.method public final getWMScreenshot()Landroid/graphics/Bitmap;
+    .registers 11
+
+    .line 1
+    new-instance v4, Landroid/graphics/Rect;
+
+    .line 3
+    const/4 v0, 0x0
+
+    .line 4
+    invoke-direct {v4, v0, v0, v0, v0}, Landroid/graphics/Rect;-><init>(IIII)V
+
+    .line 7
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 10
+    move-result-object v1
+
+    .line 11
+    const-string/jumbo v2, "window"
+
+    .line 14
+    invoke-virtual {v1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    .line 17
+    move-result-object v1
+
+    .line 18
+    check-cast v1, Landroid/view/WindowManager;
+
+    .line 20
+    invoke-interface {v1}, Landroid/view/WindowManager;->getDefaultDisplay()Landroid/view/Display;
+
+    .line 23
+    move-result-object v1
+
+    .line 24
+    invoke-virtual {v1}, Landroid/view/Display;->getDisplayId()I
+
+    .line 27
+    move-result v1
+
+    .line 28
+    invoke-virtual {p0}, Lcom/android/systemui/util/ViewController;->getContext()Landroid/content/Context;
+
+    .line 31
+    move-result-object v2
+
+    .line 32
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    .line 35
+    move-result-object v2
+
+    .line 36
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    .line 39
+    move-result-object v2
+
+    .line 40
+    iget v2, v2, Landroid/content/res/Configuration;->orientation:I
+
+    .line 42
+    const/4 v3, 0x1
+
+    .line 43
+    if-ne v2, v3, :cond_2d
+
+    .line 45
+    move v0, v3
+
+    .line 46
+    :cond_2d
+    iget-object p0, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mSizePoint:Landroid/graphics/Point;
+
+    .line 48
+    iget v2, p0, Landroid/graphics/Point;->x:I
+
+    .line 50
+    iget v3, p0, Landroid/graphics/Point;->y:I
+
+    .line 52
+    if-eqz v0, :cond_3a
+
+    .line 54
+    invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
+
+    .line 57
+    move-result v2
+
+    .line 58
+    goto :goto_3e
+
+    .line 59
+    :cond_3a
+    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
+
+    .line 62
+    move-result v2
+
+    .line 63
+    :goto_3e
+    move v5, v2
+
+    .line 64
+    if-eqz v0, :cond_4a
+
+    .line 66
+    iget v0, p0, Landroid/graphics/Point;->x:I
+
+    .line 68
+    iget p0, p0, Landroid/graphics/Point;->y:I
+
+    .line 70
+    invoke-static {v0, p0}, Ljava/lang/Math;->max(II)I
+
+    .line 73
+    move-result p0
+
+    .line 74
+    goto :goto_52
+
+    .line 75
+    :cond_4a
+    iget v0, p0, Landroid/graphics/Point;->x:I
+
+    .line 77
+    iget p0, p0, Landroid/graphics/Point;->y:I
+
+    .line 79
+    invoke-static {v0, p0}, Ljava/lang/Math;->min(II)I
+
+    .line 82
+    move-result p0
+
+    .line 83
+    :goto_52
+    move v6, p0
+
+    .line 84
+    invoke-static {}, Lcom/samsung/android/view/SemWindowManager;->getInstance()Lcom/samsung/android/view/SemWindowManager;
+
+    .line 87
+    move-result-object v0
+
+    .line 88
+    const/16 v2, 0x7d0
+
+    .line 90
+    const/4 v3, 0x0
+
+    .line 91
+    const/4 v7, 0x0
+
+    .line 92
+    const/4 v8, 0x0
+
+    .line 93
+    const/4 v9, 0x1
+
+    .line 94
+    invoke-virtual/range {v0 .. v9}, Lcom/samsung/android/view/SemWindowManager;->screenshot(IIZLandroid/graphics/Rect;IIZIZ)Landroid/graphics/Bitmap;
+
+    .line 97
+    move-result-object p0
+
+    .line 98
+    return-object p0
+.end method
+
+.method public final onViewAttached()V
+    .registers 1
+
+    .line 1
+    return-void
+.end method
+
+.method public final onViewDetached()V
+    .registers 1
+
+    .line 1
+    return-void
+.end method
+
+.method public final updateContainerVisibility()V
+    .registers 3
+
+    .line 1
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mPanelBackgroundController:Lcom/android/systemui/statusbar/phone/SecPanelBackgroundController;
+
+    .line 3
+    iget v0, v0, Lcom/android/systemui/statusbar/phone/SecPanelBackgroundController;->mMaxAlpha:F
+
+    .line 5
+    const/high16 v1, 0x3f800000  # 1.0f
+
+    .line 7
+    cmpl-float v0, v0, v1
+
+    .line 9
+    const/4 v1, 0x0
+
+    .line 10
+    if-eqz v0, :cond_18
+
+    .line 12
+    iget-object v0, p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainerController;->mBlurUtils:Lcom/android/systemui/blur/SecQpBlurController$2;
+
+    .line 14
+    if-eqz v0, :cond_16
+
+    .line 16
+    iget-object v0, v0, Lcom/android/systemui/blur/SecQpBlurController$2;->this$0:Lcom/android/systemui/blur/SecQpBlurController;
+
+    .line 18
+    iget-boolean v0, v0, Lcom/android/systemui/blur/SecQpBlurController;->mIsBlurReduced:Z
+
+    .line 20
+    if-eqz v0, :cond_16
+
+    .line 22
+    goto :goto_18
+
+    .line 23
+    :cond_16
+    move v0, v1
+
+    .line 24
+    goto :goto_19
+
+    .line 25
+    :cond_18
+    :goto_18
+    const/4 v0, 0x1
+
+    .line 26
+    :goto_19
+    iget-object p0, p0, Lcom/android/systemui/util/ViewController;->mView:Landroid/view/View;
+
+    .line 28
+    check-cast p0, Lcom/android/systemui/statusbar/phone/CapturedBlurContainer;
+
+    .line 30
+    if-eqz v0, :cond_21
+
+    .line 32
+    const/16 v1, 0x8
+
+    .line 34
+    :cond_21
+    invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 37
+    return-void
+.end method

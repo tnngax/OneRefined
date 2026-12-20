@@ -1,0 +1,48 @@
+$ sleep 5 && dumpsys activity service com.android.systemui/.SystemUIService | grep -n -A 45 "keyguard_complication_container"
+5070:                  com.samsung.android.app.facewidget.complication.ComplicationContainer{10cf3cd V.E...... ........ 0,110-720,239 #7f0a0337 app:id/keyguard_complication_container}
+5071-                    com.samsung.android.app.facewidget.complication.c{5763032 V.E...... ........ 0,0-384,129}
+5072-                      com.samsung.android.app.facewidget.complication.a{25a7482 V.E...... ........ 0,24-256,129}
+5073-                        f6.c{8e83c39 V.E...... R....... 0,0-256,105}
+5074-                          android.widget.FrameLayout{e8f6793 V.E...... ........ 11,0-244,105 #7f090422 app:id/rootView}
+5075-                            android.widget.FrameLayout{35013d0 VFE...C.. ........ 0,0-233,105 #2}
+5076-                              android.widget.FrameLayout{201ffc9 V.E...... ........ 0,0-233,105 #3}
+5077-                                android.widget.LinearLayout{53f56ce V.E...... ........ 23,13-210,91 #4}
+5078-                                  android.widget.LinearLayout{9bee9ef V.E...... ........ 0,8-111,73 #5}
+5079-                                    android.widget.TextView{4ec6b00 V.ED..... ........ 0,0-94,27 #6}
+5080-                                    android.widget.FrameLayout{f6a9cfc V.E...... ........ 0,27-2,29 #7}
+5081-                                    android.widget.TextView{343bf39 V.ED..... ........ 0,29-46,65 #8}
+5082-                                  android.widget.FrameLayout{321cf85 V.E...... ........ 111,3-186,78 #9}
+5083-                                    android.widget.ImageView{731f97e V.ED..... ........ 0,0-75,75 #a}
+5084-                              android.widget.ImageView{fbfcedf V.ED..... ........ 0,0-233,105 #b}
+5085-                      com.samsung.android.app.facewidget.complication.a{87e11da V.E...... ........ 256,24-384,129}
+5086-                        f6.c{4f8fe06 V.E...... R....... 0,0-128,105}
+5087-                          android.widget.FrameLayout{fba360b V.E...... ........ 11,0-116,105 #7f09023b app:id/rootView}
+5088-                            android.widget.FrameLayout{6428ce8 VFE...C.. ........ 0,0-105,105 #2}
+5089-                              android.widget.FrameLayout{4b4df01 V.E...... ........ 0,0-105,105 #3}
+5090-                                android.widget.FrameLayout{8bb71a6 V.E...... ........ 9,0-95,90 #4}
+5091-                                  android.widget.ProgressBar{e48fd1d V.ED..... ........ 0,4-86,90 #5}
+5092-                                  android.widget.FrameLayout{d427e7 V.E...... ........ 25,4-61,64 #6}
+5093-                                    android.widget.FrameLayout{2278f94 V.E...... ........ 0,24-36,60 #7}
+5094-                                      android.widget.ImageView{3a0cb92 V.ED..... ........ 0,0-36,36 #8}
+5095-                                android.widget.FrameLayout{90f6a3d V.E...... ........ 38,0-66,95 #9}
+5096-                                  android.widget.LinearLayout{61d0232 V.E...... ........ 0,64-28,94 #a}
+5097-                                    android.widget.TextView{e695963 V.ED..... ........ 0,0-28,30 #b}
+5098-                              android.widget.ImageView{1a96960 V.ED..... ........ 0,0-105,105 #c}
+5099-                  android.widget.LinearLayout{5b15b83 V.E...... ........ 0,239-720,239 #7f0a0333 app:id/keyguard_aod_ui_container}
+5100-                    android.widget.FrameLayout{b81100 V.E...... ......ID 0,0-720,0 #7f0a00a4 app:id/aod_ui_holder}
+5101-                android.widget.FrameLayout{98d6d39 V.E...... ........ 0,0-720,239 #7f0a005c app:id/aod_arrow_holder}
+5102-              android.widget.LinearLayout{b950f7e V.E...... ........ 0,0-720,180 #7f0a033a app:id/keyguard_music_container}
+5103-                 [ page state :EXPAND, orientation : 1] com.samsung.android.app.facewidget.pages.music.FaceWidgetMusicPage{dc71dd8 VFE...C.. ........ 20,0-700,180}
+5104-                  android.widget.FrameLayout{2a42cdf V.E...... ........ 0,0-680,180}
+5105-                    android.widget.FrameLayout{90d3d2c V.E...... ........ 0,0-680,180 #7f0a02bc app:id/facewidget_music_page_holder}
+5106-                      androidx.viewpager2.widget.ViewPager2{f4ea3f5 V.E...... ........ 0,0-680,180 #7f0a02ce app:id/facewidget_music_page_view_pager}
+5107-                        e2.p{eeea58a VFED..... ........ 0,0-680,180 #25}
+5108-                          android.widget.FrameLayout{20373a0 V.E...... ........ 0,0-680,180 #7f0a02b7 app:id/facewidget_music_page_container}
+5109-                            android.widget.LinearLayout{4c8b7fb GFE...C.. ......I. 0,0-0,0 #7f0a02ac app:id/facewidget_music_container_single}
+5110-                              android.widget.ImageView{8a70018 V.ED..... ......ID 0,0-0,0 #7f0a02be app:id/facewidget_music_page_icon_single}
+5111-                              com.samsung.android.app.facewidget.common.SystemUITextView{5d30c45 V.ED..... ......I. 0,0-0,0 #7f0a02b8 app:id/facewidget_music_page_content}
+5112-                            android.widget.ImageView{bb28a71 V.ED..... ........ 0,0-680,150 #7f0a02aa app:id/facewidget_music_background}
+5113-                            android.widget.ImageView{5999056 V.ED..... ........ 0,0-680,150 #7f0a0289 app:id/facewidget_album_art_background}
+5114-                            android.widget.ImageView{4e0d8d7 G.ED..... ......ID 0,0-0,0 #7f0a028a app:id/facewidget_aod_music_album_art_mask}
+5115-                            android.widget.LinearLayout{31805c4 V.E...... ........ 0,0-680,150 #7f0a02ad app:id/facewidget_music_container_small_expand}
+

@@ -1,0 +1,1110 @@
+$ sleep 5 && dumpsys activity service com.android.systemui/.SystemUIService | grep -iE "keyguard|clock|media|shortcut|bottom|shade|blur"
+       activeUnlockFromWakeupsToAlwaysDismissKeyguard=[unfold_device]
+    mShadeExpanded=true
+    mFractionToShade=0.0
+    mOverScrollBottomAmount=0.0
+      BrightnessMediaDevicesBar : isAvailable = true, isShowing = true, underneathQqs = true, alpha = 1.0, translationY = 0.0, visibility = 0
+      QSMediaPlayerBar : isAvailable = true, isShowing = true, underneathQqs = false, alpha = 1.0, translationY = 0.0, visibility = 0
+      BottomLargeTileBar : isAvailable = true, isShowing = true, underneathQqs = false, alpha = 1.0, translationY = 0.0, visibility = 0
+    CarrierInfraMediator:
+      keyguardSessionId: com.android.internal.logging.InstanceId@c4cc9
+    Listeners: {com.android.systemui.statusbar.lockscreen.LockscreenSmartspaceController$deviceProvisionedListener$1@bcd8b8, com.android.systemui.statusbar.pipeline.mobile.data.repository.UserSetupRepositoryImpl$isUserSetupFlow$1$callback$1@1f8333c, com.android.systemui.statusbar.connectivity.NetworkControllerImpl$4@318965d, com.android.systemui.navigationbar.NavigationModeController$1@7ac6bcb, com.android.systemui.statusbar.notification.stack.NotificationStackScrollLayoutController$4@9453cc6, com.android.systemui.shade.SecPanelPolicy$SecPanelDeviceProvisionedListener@aa8073e, com.android.systemui.statusbar.phone.PhoneStatusBarPolicy@bfe5c5d, com.android.systemui.statusbar.notification.collection.coordinator.DeviceProvisionedCoordinator$2@db6e817, com.android.systemui.statusbar.phone.CentralSurfacesImpl$19@e1896f3, com.android.systemui.volume.SamsungVolumeDialogImpl$deviceProvisionedListener$1@e54db15}
+            mLastLockClockType = 11
+            mCurrentClockType = 11
+            mClockScale = 1.2588394
+            mClockSideStartPadding = 0
+            mClockSideEndPadding = 0
+            12-18 09:59:05.912 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 09:59:10.013 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 09:59:10.016 onKeyguardVisibilityChanged() showing = true
+            12-18 09:59:10.018 onKeyguardVisibilityChanged() pending refresh count = 1
+            12-18 09:59:10.019 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 09:59:14.223 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 09:59:16.629 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 09:59:16.630 onKeyguardVisibilityChanged() showing = false
+            12-18 10:27:36.649 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:27:40.888 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:27:40.890 onKeyguardVisibilityChanged() showing = true
+            12-18 10:27:40.891 onKeyguardVisibilityChanged() pending refresh count = 1
+            12-18 10:27:40.891 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:27:54.641 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:27:56.607 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:27:56.608 onKeyguardVisibilityChanged() showing = false
+            12-18 10:30:04.236 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:30:08.212 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:30:08.214 onKeyguardVisibilityChanged() showing = true
+            12-18 10:30:08.215 onKeyguardVisibilityChanged() pending refresh count = 1
+            12-18 10:30:08.216 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:31:39.797 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:31:46.055 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:31:46.788 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:31:54.258 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:32:29.101 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:32:31.574 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:32:31.574 onKeyguardVisibilityChanged() showing = false
+            12-18 10:44:58.892 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:44:59.201 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:44:59.207 onKeyguardVisibilityChanged() showing = true
+            12-18 10:44:59.209 onKeyguardVisibilityChanged() pending refresh count = 1
+            12-18 10:44:59.210 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:45:00.594 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:45:02.661 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:45:02.662 onKeyguardVisibilityChanged() showing = false
+            12-18 10:46:24.189 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:46:24.377 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:46:24.380 onKeyguardVisibilityChanged() showing = true
+            12-18 10:46:24.382 onKeyguardVisibilityChanged() pending refresh count = 1
+            12-18 10:46:24.383 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:46:28.376 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:46:30.462 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:46:30.463 onKeyguardVisibilityChanged() showing = false
+            12-18 10:46:37.959 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:46:37.961 onKeyguardVisibilityChanged() showing = true
+            12-18 10:46:37.990 onKeyguardVisibilityChanged() pending refresh count = 1
+            12-18 10:46:37.990 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:46:44.449 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:46:44.450 onKeyguardVisibilityChanged() showing = false
+            12-18 10:48:19.929 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:48:19.930 onKeyguardVisibilityChanged() showing = true
+            12-18 10:48:19.964 onKeyguardVisibilityChanged() pending refresh count = 1
+            12-18 10:48:19.964 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:48:23.860 refreshViews() pending reason = REFRESH_CLOCK_RECT
+            12-18 10:48:23.861 onKeyguardVisibilityChanged() showing = false
+            12-18 10:48:39.132 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+            12-18 10:48:39.134 onKeyguardVisibilityChanged() showing = true
+            12-18 10:48:39.157 onKeyguardVisibilityChanged() pending refresh count = 1
+            12-18 10:48:39.158 refreshViews() reason = REFRESH_CLOCK_RECT, force = false
+        FaceWidgetClockPage: 5eba011
+            clockType = 11
+            mClockView = 11 / scalable = false
+            media data = PluginFaceWidgetMediaData{packageName='com.google.android.youtube'isActive='true', playbackState=3', metaData=Full audio | Tôi là thiên kim thật cực kỳ tàn nhẫn | Lem Audio #truyenaudio #truyenhay, Lem Audio, Lem Audio', (APP ICON, ALBUM_ART)'}
+      FaceWidgetClockProvider
+          mLockClockTypeInternal = 11
+          mAODClockType = 0
+          mClockScale = 1.2588394
+          mClockFontType = 500
+          mClockVisibility = 0
+      KeyguardSidePadding
+          needToSidePaddingForClock: false
+        12-18 07:29:44.117 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 07:29:45.575 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 07:29:45.576 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 07:29:50.787 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 07:29:52.810 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 0, real height = 263
+        12-18 07:29:52.811 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 616, topMargin = 197, containerHeight = 110, mediaHeight = 180, complicationHeight = 129
+        12-18 07:31:11.963 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 24, real height = 263
+        12-18 07:31:11.963 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 637, topMargin = 194, containerHeight = 134, mediaHeight = 180, complicationHeight = 129
+        12-18 07:35:15.145 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 07:35:15.146 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 07:35:15.635 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 07:35:21.056 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 07:35:21.494 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 07:35:21.496 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 07:35:28.509 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 07:35:28.511 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 07:35:28.775 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 07:36:58.012 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 07:36:58.452 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 07:36:58.455 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 07:36:59.220 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 07:36:59.223 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 07:36:59.517 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 07:37:00.047 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 07:37:13.688 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = false, mIsDozing = false, source = 0, target = 0
+        12-18 07:37:13.688 FaceWidgetPositionAlgorithm: getMediaContainerHeight() supplier = 0
+        12-18 07:37:13.688 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 457, topMargin = 194, containerHeight = 134, mediaHeight = 0, complicationHeight = 129
+        12-18 07:37:18.079 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 0, real height = 263
+        12-18 07:37:18.079 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 436, topMargin = 197, containerHeight = 110, mediaHeight = 0, complicationHeight = 129
+        12-18 07:39:21.227 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 24, real height = 263
+        12-18 07:39:21.227 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 457, topMargin = 194, containerHeight = 134, mediaHeight = 0, complicationHeight = 129
+        12-18 09:12:50.231 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 0, real height = 263
+        12-18 09:12:50.231 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 436, topMargin = 197, containerHeight = 110, mediaHeight = 0, complicationHeight = 129
+        12-18 09:14:05.823 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 24, real height = 263
+        12-18 09:14:05.823 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 457, topMargin = 194, containerHeight = 134, mediaHeight = 0, complicationHeight = 129
+        12-18 09:14:09.015 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 0, real height = 263
+        12-18 09:14:09.015 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 436, topMargin = 197, containerHeight = 110, mediaHeight = 0, complicationHeight = 129
+        12-18 09:45:12.874 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 24, real height = 263
+        12-18 09:45:12.875 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 457, topMargin = 194, containerHeight = 134, mediaHeight = 0, complicationHeight = 129
+        12-18 09:46:39.713 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 09:46:39.713 FaceWidgetPositionAlgorithm: getMediaContainerHeight() supplier = 180
+        12-18 09:46:39.713 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 637, topMargin = 194, containerHeight = 134, mediaHeight = 180, complicationHeight = 129
+        12-18 09:59:06.348 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 09:59:06.354 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 09:59:06.997 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 09:59:14.226 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 09:59:14.604 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 09:59:14.606 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 09:59:15.482 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 09:59:15.487 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 09:59:15.682 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 09:59:16.706 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 09:59:16.707 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:00:00.046 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:03:05.189 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 0, real height = 263
+        12-18 10:03:05.189 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 616, topMargin = 197, containerHeight = 110, mediaHeight = 180, complicationHeight = 129
+        12-18 10:03:06.111 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 24, real height = 263
+        12-18 10:03:06.111 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 637, topMargin = 194, containerHeight = 134, mediaHeight = 180, complicationHeight = 129
+        12-18 10:03:06.690 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 0, real height = 263
+        12-18 10:03:06.690 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 616, topMargin = 197, containerHeight = 110, mediaHeight = 180, complicationHeight = 129
+        12-18 10:03:08.709 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 24, real height = 263
+        12-18 10:03:08.709 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 637, topMargin = 194, containerHeight = 134, mediaHeight = 180, complicationHeight = 129
+        12-18 10:07:25.143 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 0, real height = 263
+        12-18 10:07:25.143 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 616, topMargin = 197, containerHeight = 110, mediaHeight = 180, complicationHeight = 129
+        12-18 10:07:26.411 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 24, real height = 263
+        12-18 10:07:26.411 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 637, topMargin = 194, containerHeight = 134, mediaHeight = 180, complicationHeight = 129
+        12-18 10:21:07.620 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 0, real height = 263
+        12-18 10:21:07.620 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 616, topMargin = 197, containerHeight = 110, mediaHeight = 180, complicationHeight = 129
+        12-18 10:21:08.692 FaceWidgetPositionAlgorithm: getClockContainerHeight() supplier = 110, bottom margin = 24, real height = 263
+        12-18 10:21:08.692 FaceWidgetPositionAlgorithm: getMinStackScrollerPadding() padding = 637, topMargin = 194, containerHeight = 134, mediaHeight = 180, complicationHeight = 129
+        12-18 10:27:37.033 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:27:37.044 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:27:37.350 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:27:54.643 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:27:55.079 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:27:55.080 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:27:56.284 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:27:56.413 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:27:56.701 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:27:58.135 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:30:04.927 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:30:04.955 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:30:05.596 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:31:39.799 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:31:40.654 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:31:40.657 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:31:45.741 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:31:45.743 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:31:46.057 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:31:46.789 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:31:47.087 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:31:47.090 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:31:53.986 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:31:53.988 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:31:54.260 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:32:29.102 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:32:29.434 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:32:29.437 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:32:31.312 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:32:31.315 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:32:31.675 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:33:00.043 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:44:59.152 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:44:59.160 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:44:59.622 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:45:00.375 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:45:00.595 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:45:01.210 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:45:01.211 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:45:02.348 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:45:02.436 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:45:02.804 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:00.042 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:46:24.334 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:24.346 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:46:24.632 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:25.324 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 1.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:28.378 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:28.784 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:46:28.786 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:46:29.321 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:46:30.279 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:46:30.546 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:38.101 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:46:38.352 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:38.354 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:46:38.862 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:38.984 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:46:38.986 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:46:43.256 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:46:43.259 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:46:43.367 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:46:44.562 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:46:44.563 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:47:00.056 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:48:20.126 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:48:20.127 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:48:20.360 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:48:20.740 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:48:20.969 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:48:20.970 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:48:23.677 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = -1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:48:23.678 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+        12-18 10:48:23.945 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 0, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:48:39.221 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 8, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:48:39.463 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 0, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:48:39.464 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 643, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 6
+        12-18 10:48:40.082 FaceWidgetPositionAlgorithm: setup() mStatusBarHeight = 48, mDarkAmount = 0.0, mQsTopPadding = 637, notificationStackHeight = 68, mPanelExpansion = 0.0, mHeight = 1600, mFaceWidgetContainerHeight = 263, mCurrentClockType = 11, notificationType = 1, hasVisibleNotifs = false
+        12-18 10:48:40.232 FaceWidgetPositionAlgorithm: getMediaContainerHeight() height = 180 container Visibility = 0, isValid = true, mIsDozing = false, source = 0, target = 0
+        12-18 10:48:40.234 FaceWidgetPositionAlgorithm: run() clockX = 0, clockY = 194, clockAlpha = 1.0, stackScrollerPadding(expand=false) = 637, centerAlignClockType = false, iconTypeTranslationY = 637, position List = [Point(0, 194), Point(0, 457), Point(0, 0)], clockContainerHeight = 134, mediaContainerHeight = 180, diffMarginBetweenDetailAndNIO = 0
+      KeyguardSidePadding
+        12-17 21:10:52.606 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 06:59:25.377 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 06:59:26.487 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 06:59:29.390 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 06:59:34.191 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 07:05:01.427 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 07:05:06.088 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 07:05:10.279 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 07:05:19.564 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 07:06:07.915 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 07:06:08.689 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 07:29:52.861 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 07:31:11.965 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 07:37:18.106 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 07:39:21.235 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 09:12:50.253 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 09:14:05.832 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 09:14:09.016 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 09:45:12.972 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 10:03:05.202 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 10:03:06.112 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 10:03:06.692 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 10:03:08.711 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 10:07:25.145 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 10:07:26.413 KeyguardSidePadding: getClockSidePadding() = 45, port
+        12-18 10:21:07.630 KeyguardSidePadding: getClockSidePadding() = 507, land
+        12-18 10:21:08.693 KeyguardSidePadding: getClockSidePadding() = 45, port
+      KeyguardClockPosition
+        12-17 21:10:53.159 KeyguardClockPosition:   clockPositionInternal = KeyguardClockPositionItem(clockType=2, gravity=0, horizontalMarginRatio=0.0, bottomYMarginRatio=0.0, maxClockBottomRatio=0.36299998)
+        12-17 21:11:11.444 KeyguardClockPosition:   clockPositionInternal = KeyguardClockPositionItem(clockType=11, gravity=8388611, horizontalMarginRatio=0.0625, bottomYMarginRatio=0.09538193, maxClockBottomRatio=0.286)
+        12-17 21:11:11.756 KeyguardClockPosition: getClockY=304, guideBY=304, guideTY=140
+        12-17 21:12:59.169 KeyguardClockPosition: getClockY=194, guideBY=304, guideTY=140
+      FaceWidgetClockProvider
+        12-17 21:10:51.880 FaceWidgetClockProvider:   getClockTypeInternal() = 2
+        12-17 21:10:51.883 FaceWidgetClockProvider: updateThemeClockPkgName() package = theme (null -> ), trial theme (null -> )
+        12-17 21:10:51.928 FaceWidgetClockProvider:   getPaletteInfoInternal() palette = (0, 0, -328966)
+        12-17 21:10:51.928 FaceWidgetClockProvider: updatePaletteInfo() = (0, 0, 0) -> (0, 0, -328966)
+        12-17 21:10:51.932 FaceWidgetClockProvider:   getAODClockTypeInternal() = 0
+        12-17 21:10:51.932 FaceWidgetClockProvider: updateAODClockType() 2 -> 0
+        12-17 21:10:51.933 FaceWidgetClockProvider:   getLockClockScaleInternal() = 1.0
+        12-17 21:10:52.158 FaceWidgetClockProvider: getClockView() clockType = 2, clock = com.samsung.android.uniform.widget.clock.DigitalHorizontalClockView{d5d8db8 V.E...... ......I. 0,0-0,0}, clockType=2, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=null, paletteIndex=0, customColor=0, updateColorNeeded = false
+        12-17 21:10:52.276 FaceWidgetClockProvider:   getClockMaxScale: measuredHeight = 193.0, maxHeight = -140.8
+        12-17 21:10:52.277 FaceWidgetClockProvider: updateClockScale() -1.0 -> 0.5
+        12-17 21:10:52.280 FaceWidgetClockProvider:   getClockFontTypeInternal() = 0
+        12-17 21:10:52.281 FaceWidgetClockProvider:   getClockFontPathInternal() = 
+        12-17 21:10:52.283 FaceWidgetClockProvider:   getClockVisibilityInternal() = 0
+        12-17 21:10:52.285 FaceWidgetClockProvider:   isShowWeatherInfoInternal() = false
+        12-17 21:10:52.297 FaceWidgetClockProvider:   getWorldClockCityListInternal() = 
+        12-17 21:10:52.478 FaceWidgetClockProvider: registerFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@b2bd4e8
+        12-17 21:10:52.680 FaceWidgetClockProvider: registerClockChangedCallback() callback = com.android.systemui.statusbar.phone.NotificationIconAreaController$3@3dc79b6
+        12-17 21:10:53.095 FaceWidgetClockProvider: registerFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@89ee162
+        12-17 21:10:53.160 FaceWidgetClockProvider: registerFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@f873aba
+        12-17 21:10:53.211 FaceWidgetClockProvider:   getLockClockScaleInternal() = 1.0
+        12-17 21:10:53.237 FaceWidgetClockProvider: getClockView() clockType = 2, clock = com.samsung.android.uniform.widget.clock.DigitalHorizontalClockView{b72b8c2 V.E...... ......I. 0,0-0,0}, clockType=2, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=null, paletteIndex=0, customColor=0, updateColorNeeded = false
+        12-17 21:10:53.251 FaceWidgetClockProvider: updateClockScale() 0.5 -> 1.0
+        12-17 21:10:53.279 FaceWidgetClockProvider: getClockView() clockType = 2, clock = com.samsung.android.uniform.widget.clock.DigitalHorizontalClockView{5894109 V.E...... ......I. 0,0-0,0}, clockType=2, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=null, paletteIndex=0, customColor=0, updateColorNeeded = true
+        12-17 21:10:53.299 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 2, color = FFADADAD, 
+        12-17 21:10:53.340 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 2, color = FFADADAD, 
+        12-17 21:10:53.784 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 2, color = FFADADAD, 
+        12-17 21:10:55.635 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 2, color = FFADADAD, 
+        12-17 21:10:59.153 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 2, color = FFADADAD, 
+        12-17 21:11:10.358 FaceWidgetClockProvider: unregisterClockChangedCallback() callback = com.android.systemui.statusbar.phone.NotificationIconAreaController$3@3dc79b6
+        12-17 21:11:10.398 FaceWidgetClockProvider: unregisterFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@b2bd4e8
+        12-17 21:11:10.584 FaceWidgetClockProvider: unregisterFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@89ee162
+        12-17 21:11:10.595 FaceWidgetClockProvider: unregisterFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@f873aba
+        12-17 21:11:10.821 FaceWidgetClockProvider:   getClockTypeInternal() = 11
+        12-17 21:11:10.823 FaceWidgetClockProvider: updateClockTypeInternal() 2 -> 11
+        12-17 21:11:10.826 FaceWidgetClockProvider: updateThemeClockPkgName() package = theme (null -> ), trial theme (null -> )
+        12-17 21:11:10.828 FaceWidgetClockProvider:   getPaletteInfoInternal() palette = (1, 2147483647, 2147483647)
+        12-17 21:11:10.828 FaceWidgetClockProvider: updatePaletteInfo() = (0, 0, 0) -> (1, 2147483647, 2147483647)
+        12-17 21:11:10.832 FaceWidgetClockProvider:   getAODClockTypeInternal() = 0
+        12-17 21:11:10.832 FaceWidgetClockProvider: updateAODClockType() 2 -> 0
+        12-17 21:11:10.833 FaceWidgetClockProvider:   getLockClockScaleInternal() = 1.2588394
+        12-17 21:11:10.931 FaceWidgetClockProvider: getClockView() clockType = 11, clock = com.samsung.android.uniform.widget.clock.DigitalHorizontalSmallClockView{a119332 V.E...... ......I. 0,0-0,0}, clockType=11, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=null, paletteIndex=0, customColor=0, updateColorNeeded = false
+        12-17 21:11:10.951 FaceWidgetClockProvider:   getClockMaxScale: measuredHeight = 88.0, maxHeight = -140.8
+        12-17 21:11:10.952 FaceWidgetClockProvider: updateClockScale() -1.0 -> 0.5
+        12-17 21:11:10.954 FaceWidgetClockProvider:   getClockFontTypeInternal() = 500
+        12-17 21:11:10.954 FaceWidgetClockProvider: updateClockFontTypeInternal() 0 -> 500
+        12-17 21:11:10.955 FaceWidgetClockProvider:   getClockFontPathInternal() = 
+        12-17 21:11:10.956 FaceWidgetClockProvider:   getClockVisibilityInternal() = 0
+        12-17 21:11:10.958 FaceWidgetClockProvider:   isShowWeatherInfoInternal() = false
+        12-17 21:11:10.959 FaceWidgetClockProvider:   getWorldClockCityListInternal() = 
+        12-17 21:11:11.090 FaceWidgetClockProvider: registerFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@22d1463
+        12-17 21:11:11.304 FaceWidgetClockProvider: registerClockChangedCallback() callback = com.android.systemui.statusbar.phone.NotificationIconAreaController$3@3dc79b6
+        12-17 21:11:11.422 FaceWidgetClockProvider: registerFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@19adec6
+        12-17 21:11:11.447 FaceWidgetClockProvider: registerFaceWidgetClockCallback() callback = com.samsung.android.app.facewidget.manager.q@230634c
+        12-17 21:11:11.467 FaceWidgetClockProvider:   getLockClockScaleInternal() = 1.2588394
+        12-17 21:11:11.491 FaceWidgetClockProvider: getClockView() clockType = 11, clock = com.samsung.android.uniform.widget.clock.DigitalHorizontalSmallClockView{e994049 V.E...... ......I. 0,0-0,0}, clockType=11, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=null, paletteIndex=0, customColor=0, updateColorNeeded = false
+        12-17 21:11:11.509 FaceWidgetClockProvider: updateClockScale() 0.5 -> 1.2588394
+        12-17 21:11:11.537 FaceWidgetClockProvider: getClockView() clockType = 11, clock = com.samsung.android.uniform.widget.clock.DigitalHorizontalSmallClockView{6313826 V.E...... ......I. 0,0-0,0}, clockType=11, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=null, paletteIndex=0, customColor=0, updateColorNeeded = true
+        12-17 21:11:11.549 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:11:11.690 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:11:11.871 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:12:55.311 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:12:59.930 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:13:05.103 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:13:16.268 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:19:47.853 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:19:53.122 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:20:29.508 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:31:52.658 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:31:54.757 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 05:57:04.115 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 05:57:07.971 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 06:40:37.700 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 07:11:19.453 FaceWidgetClockProvider:   getLockClockScaleInternal() = 1.2588394
+        12-18 07:11:19.500 FaceWidgetClockProvider: getClockView() clockType = 11, clock = com.samsung.android.uniform.widget.clock.DigitalHorizontalSmallClockView{e39278f V.E...... ......I. 0,0-0,0}, clockType=11, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=null, paletteIndex=0, customColor=0, updateColorNeeded = false
+        12-18 07:11:19.545 FaceWidgetClockProvider: getClockView() clockType = 11, clock = com.samsung.android.uniform.widget.clock.DigitalHorizontalSmallClockView{43910b4 V.E...... ......I. 0,0-0,0}, clockType=11, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=null, paletteIndex=0, customColor=0, updateColorNeeded = true
+        12-18 07:11:19.559 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 07:11:19.609 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 07:29:19.564 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 07:29:41.173 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 07:35:20.886 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 07:36:57.918 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 09:59:14.097 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:27:54.475 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:31:39.628 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:31:46.742 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:32:29.036 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:45:00.551 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:46:28.268 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:46:38.484 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:48:20.102 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-18 10:48:39.632 FaceWidgetClockProvider: updateClockColor() color theme state, clockType = 11, color = FFADADAD, 
+        12-17 21:10:53.043 FaceWidgetAttribute: getMinTopMargin() 140, clockType = 0, topPlacement : false, lock icon : false, idx : 2
+        12-17 21:10:53.383 FaceWidgetAttribute: getMinTopMargin() 160, clockType = 2, topPlacement : false, lock icon : false, idx : 2
+        12-18 06:59:25.365 FaceWidgetAttribute: getMinTopMargin() 160, clockType = 11, topPlacement : true, lock icon : false, idx : 1
+            mClockScale = 1.0
+            mFaceWidgetMusicPageShown = FaceWidgetMusicShownLiveData{mIsVisible=true, mIsReattach=false, mIsHideImmediately=false}
+          FaceWidgetClockRectManager:
+            clockRectMap      = {[d:0, r:0]=RectF(45.0, 194.0, 600.0, 304.0)}
+            clockRectRatioMap = {[d:0, r:0]=RectF(0.049479168, 0.12125, 0.8463542, 0.19)}
+                Tile - TileProvider=ID:000014 LOCKSCREEN Label:Chuông báo sắp tới Loading Res :  O Preview Res : X isSecureItem : true isVisibilityCallBackItem : false com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.alarmwidget.AlarmGlanceWidgetReceiver TileContent=null
+                #7 ID:000014 LOCKSCREEN Label:Chuông báo sắp tới Loading Res :  O Preview Res : X isSecureItem : true isVisibilityCallBackItem : false com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.alarmwidget.AlarmGlanceWidgetReceiver
+            AllWidgetsList : com.samsung.android.app.reminder/com.samsung.android.app.reminder.remote.widget.complication.BigComplicationWidgetReceiver-com.android.settings.intelligence/com.samsung.android.settings.intelligence.widget.GlanceListWidgetReceiver-com.android.settings.intelligence/com.samsung.android.settings.intelligence.widget.GlanceCircleWidgetReceiver-com.samsung.android.app.reminder/com.samsung.android.app.reminder.remote.widget.complication.SmallComplicationWidgetReceiver-com.samsung.android.calendar/com.android.calendar.widget.complication.BigComplicationWidgetReceiver-com.samsung.android.calendar/com.android.calendar.widget.complication.SmallComplicationWidgetReceiver-com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.alarmwidget.AlarmGlanceWidgetReceiver-com.sec.android.daemonapp/com.sec.android.daemonapp.complication.receiver.ComplicationSimpleWeatherReceiver-com.sec.android.daemonapp/com.sec.android.daemonapp.complication.receiver.ComplicationPrecipitationReceiver-com.sec.android.daemonapp/com.sec.android.daemonapp.complication.receiver.ComplicationUVReceiver-com.sec.android.daemonapp/com.sec.android.daemonapp.complication.receiver.ComplicationAirQualityReceiver-com.sec.android.daemonapp/com.sec.android.daemonapp.complication.receiver.ComplicationSunriseSunsetReceiver-com.sec.android.daemonapp/com.sec.android.daemonapp.complication.receiver.ComplicationFineDustReceiver-com.sec.android.daemonapp/com.sec.android.daemonapp.complication.receiver.ComplicationMoonReceiver-com.sec.android.daemonapp/com.sec.android.daemonapp.complication.receiver.ComplicationWeatherDetailReceiver
+            clockColor = -5395027
+    KeyguardBypassController:
+    KeyguardBypassController:
+    KeyguardCoordinator:
+    KeyguardQuickAffordances:
+        bottom_start: home (capacity = 1)
+        bottom_end: wallet (capacity = 1)
+    KeyguardSliceViewCtrl@6758f13:
+    KeyguardStateControllerImpl:
+    KeyguardStateController:
+      isKeyguardFadingAway: false
+      isKeyguardGoingAway: false
+    KeyguardStatusBarViewController:
+    KeyguardStatusBarView:
+    KeyguardStatusBarView:
+      mKeyguardUserSwitcherEnabled: false
+     KeyguardStatusBarWallpaperHelper
+        textSize: 26.160583 from: com.android.keyguard.CarrierTextController$2.onDensityOrFontScaleChanged:33 com.android.systemui.statusbar.phone.ConfigurationControllerImpl.addCallback:10 com.android.keyguard.CarrierTextController.onViewAttached:24 com.android.systemui.util.ViewController$1.onViewAttachedToWindow:3 android.view.View.dispatchAttachedToWindow:23238 android.view.ViewGroup.dispatchAttachedToWindow:3705 
+       -0=com.android.systemui.wallpaper.KeyguardWallpaperController$3@3e15b22
+       -3=com.android.keyguard.CarrierTextManager$4@560f50b
+       -4=com.android.keyguard.CarrierTextManager$4@f181a5
+       -5=com.android.keyguard.CarrierTextManager$4@51b4de0
+       -7=com.android.systemui.keyguard.KeyguardViewMediatorHelperImpl$knoxStateCallback$1@47b545a
+       -11=com.android.keyguard.KeyguardSecAbsKeyInputViewController$2@b188511
+    mIsKeyguardShowing: true
+     mStatusBarState: KEYGUARD
+    LockscreenShadeQsTransitionController:
+      isTransitioningToFullShade: false
+    LockscreenShadeScrimTransitionController:
+    LockscreenShadeScrimTransitionController:
+    LockscreenShadeTransitionController:
+    LSShadeTransitionController:
+      useSplitShade: false
+      isWakingToShadeLocked: false
+      hasPendingHandlerOnKeyguardDismiss: false
+    MediaDataManager:
+    internalListeners: [com.android.systemui.media.controls.pipeline.MediaTimeoutListener@2d70d7e, com.android.systemui.media.controls.pipeline.MediaSessionBasedFilter@92152df]
+    externalListeners: [com.android.systemui.statusbar.NotificationMediaManager$3@db3cca9, com.android.systemui.media.SecMediaHost$2@9f29455, com.android.systemui.facewidget.plugin.FaceWidgetNotificationControllerWrapper$1@2895ab3]
+    mediaEntries: {0|com.google.android.youtube|2|null|10209= [ USERID : 0 ] [ INITIALIZED : true ] [ APP : YouTube ] [ ARTIST : Lem Audio ] [ SONG : Full audio | Tôi là thiên kim thật cực kỳ tàn nhẫn | Lem Audio #truyenaudio #truyenhay ] [ ACTIONS : Tạm dừng,  ] [ ACTIONSTOSHOWINCOMPACT : [0] ] [ PACKAGENAME : com.google.android.youtube ] [ ACTIVE : true ] [ PLAYBACKLOCATION : 0 ] [ RESUMPTION : false ] [ NOTIFICATIONKEY : 0|com.google.android.youtube|2|null|10209 ] [ HASCHECKFORRESUME : false ] [ ISPLAYING : true ] [ ISCLEARABLE : false ] [ LASTACTIVE : 1970-01-01 21:13:27.636 ] [ INSTANCEID : 977201 ] [ APPUID : 10209 ] [ CUSTOMMEDIADATA : -1 ]}
+    useMediaResumption: true
+    allowMediaRecommendations: true
+    MediaResumeListener:
+      mBottomGestureHeight=60.0
+    	mLastMedianLuma: -1.0
+    	mCurrentMedianLuma: 0.07058824
+    	mWindowHasBlurs: false
+      PendingIntentPkg=com.sec.android.app.clockpackage
+        com.android.systemui.shade.ShadeHeaderController$nextAlarmCallback$1@648a443
+    			filter=MediaCoordinator 
+        KeyguardCoordinator
+        MediaCoordinator
+        ShadeEventCoordinator
+        NotificationMediaManager$2
+        KeyguardCoordinator$collectionListener$1
+        MediaCoordinator$2
+        ShadeEventCoordinator$mNotifCollectionListener$1
+      buildListener: ShadeListBuilder$1
+    listBuilder: ShadeListBuilder
+        "MediaCoordinator" (MediaCoordinator$1)
+          sectioner: "UnknownSection" (ShadeListBuilder$2)
+        "KeyguardCoordinator" (KeyguardCoordinator$notifFilter$1)
+        "KeyguardCoordinator-unseen" (KeyguardCoordinator$unseenNotifFilter$1)
+        ShadeEventCoordinator$attach$1
+      viewRenderer: ShadeViewManager$viewRenderer$1
+    STAGE 6: UPDATE SHADE
+    shadeViewManager: ShadeViewManager
+      viewDiffer: ShadeViewDiffer
+    NotificationMediaManager:
+        mMediaNotificationKey=0|com.google.android.youtube|2|null|10209
+        mMediaController=android.media.session.MediaController@dcc8ac0 state=PlaybackState {state=PLAYING(3), position=1534421, buffered position=0, speed=1.0, updated=49141701, actions=8583, custom actions=[], active item id=-1, error=null}
+        mMediaMetadata=android.media.MediaMetadata@5b0f3174 title=Full audio | Tôi là thiên kim thật cực kỳ tàn nhẫn | Lem Audio #truyenaudio #truyenhay
+      mSplitShadeEnabled=false
+      mKeyguardNotificationBottomPadding=94.0
+      mKeyguardNotificationTopPadding=637.0
+      mMaxAllowedKeyguardNotifications=0
+      mKeyguardQsUserSwitchEnabled=false
+      mKeyguardUserSwitcherEnabled=false
+      mStatusBarHeaderHeightKeyguard=75
+      mNavigationBarBottomHeight=28
+      mIndicationBottomPadding=94
+      mAmbientIndicationBottomPadding=0
+      mBottomAreaShadeAlpha=1.0
+      mKeyguardOnlyContentAlpha=1.0
+      mKeyguardOnlyTransitionTranslationY=0
+      mSplitShadeFullTransitionDistance=750
+      mSplitShadeScrimTransitionDistance=1125
+      mSplitShadeEnabled=false
+      mInitialTouchFromKeyguard=false
+      bottomPadding=0
+        ViewState { belowSpeedBump: false, clipBottomAmount: 0, clipTopAmount: 0, dimmed: false, headsUpIsVisible: false, height: 140, hideSensitive: false, inShelf: false, isAnimatable: true, location: 4, notGoneIndex: -1, gone: true, hidden: false, mAlpha: 1.0, mScaleX: 1.0, mScaleY: 1.0, mXTranslation: 0.0, mYTranslation: 637.0, mZTranslation: 0.0 }
+        Roundable { top: { value: 0.18292683, requests: {BaseValue=0.18292683}}, bottom: { value: 1.0, requests: {BaseValue=0.18292683, Section=1.0}}}
+        ViewState { belowSpeedBump: false, clipBottomAmount: 0, clipTopAmount: 0, dimmed: false, headsUpIsVisible: false, height: 116, hideSensitive: false, inShelf: false, isAnimatable: true, location: 4, notGoneIndex: -1, gone: true, hidden: false, mAlpha: 1.0, mScaleX: 1.0, mScaleY: 1.0, mXTranslation: 0.0, mYTranslation: 637.0, mZTranslation: 0.0 }
+        Roundable { top: { value: 1.0, requests: {BaseValue=0.18292683, Section=1.0}}, bottom: { value: 0.18292683, requests: {BaseValue=0.18292683}}}
+        ViewState { firstViewInShelf: null, hasItemsInStableShelf: false, belowSpeedBump: false, clipBottomAmount: 0, clipTopAmount: 0, dimmed: false, headsUpIsVisible: false, height: 56, hideSensitive: false, inShelf: false, isAnimatable: true, location: 64, notGoneIndex: -1, gone: false, hidden: true, mAlpha: 1.0, mScaleX: 1.0, mScaleY: 1.0, mXTranslation: 0.0, mYTranslation: 637.0, mZTranslation: 0.0 }
+        Roundable { top: { value: 1.0, requests: {BaseValue=1.0}}, bottom: { value: 1.0, requests: {BaseValue=1.0}}}
+      EmptyShadeView
+        ViewState { belowSpeedBump: true, clipBottomAmount: 0, clipTopAmount: 0, dimmed: false, headsUpIsVisible: false, height: 480, hideSensitive: false, inShelf: false, isAnimatable: true, location: 4, notGoneIndex: -1, gone: true, hidden: false, mAlpha: 1.0, mScaleX: 1.0, mScaleY: 1.0, mXTranslation: 0.0, mYTranslation: 472.0, mZTranslation: 0.0 }
+    state: KEYGUARD
+            mClockPackPlugin : null
+      mediaProjectionAvailable: true
+      mUseLargeScreenShadeHeader=true
+      mLargeScreenShadeHeaderHeight=0
+      mSplitShadeEnabled=false
+      mSplitShadeNotificationsScrimMarginBottom=0
+      mTransitionToFullShadePosition=0
+      mShadeExpandedHeight=693.0
+      mLastShadeFlingWasExpanding=false
+      mExpandImmediate=false
+      mShadeExpandedFraction=1.0
+      mCachedGestureInsets=Insets{left=56, top=68, right=56, bottom=60}
+      mTransitioningToFullShadeProgress=0.0
+      mDistanceForFullShadeTransition=150
+      mTranslationForFullShadeTransition=0.0
+    ScrimShadeTransitionController:
+    ScrimShadeTransitionController:
+        inSplitShade: false
+        splitShadeScrimTransitionDistance: 1125
+        lastExpansionEvent: ShadeExpansionChangeEvent(fraction=1.0, expanded=true, tracking=false, dragDownPxAmount=693.0)
+    ShadeHeaderController:
+    shadeExpanded: false
+    shadeExpandedFraction: 0.0
+    ShadeListBuilder:
+    	ShadeListBuilder shade notifications:
+    ShadeTransitionController:
+    ShadeTransitionController:
+        inSplitShade: false
+        lastPanelExpansionChangeEvent: ShadeExpansionChangeEvent(fraction=1.0, expanded=true, tracking=false, dragDownPxAmount=693.0)
+        [7] icon=StatusBarIconView(slot='alarm_clock' alpha=1.0 icon=StatusBarIcon(icon=Icon(typ=RESOURCE pkg=com.android.systemui id=0x7f0810f4) visible user=0 ) visibleState=ICON iconColor=#0 notification=null)
+        27:(alarm_clock) holder=StatusBarIconHolder(type=ICON tag=0 visible=true) 
+    CacheKey(rotation=3, displaySize=Rect(0, 0 - 1600, 720), displayCutout=DisplayCutout{insets=Rect(45, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 272 - 45, 448), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={1} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 1547, 45)
+    CacheKey(rotation=0, displaySize=Rect(0, 0 - 1600, 720), displayCutout=DisplayCutout{insets=Rect(45, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 272 - 45, 448), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={1} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 712, 48)
+    CacheKey(rotation=1, displaySize=Rect(0, 0 - 1600, 720), displayCutout=DisplayCutout{insets=Rect(45, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 272 - 45, 448), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={1} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(45, 0 - 1592, 45)
+    CacheKey(rotation=2, displaySize=Rect(0, 0 - 1600, 720), displayCutout=DisplayCutout{insets=Rect(45, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 272 - 45, 448), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={1} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 712, 48)
+    CacheKey(rotation=3, displaySize=Rect(0, 0 - 1600, 720), displayCutout=DisplayCutout{insets=Rect(0, 0 - 45, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(1555, 272 - 1600, 448), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={3} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 1547, 45)
+    CacheKey(rotation=0, displaySize=Rect(0, 0 - 1600, 720), displayCutout=DisplayCutout{insets=Rect(0, 0 - 45, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(1555, 272 - 1600, 448), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={3} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 712, 48)
+    CacheKey(rotation=1, displaySize=Rect(0, 0 - 1600, 720), displayCutout=DisplayCutout{insets=Rect(0, 0 - 45, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(1555, 272 - 1600, 448), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={3} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(45, 0 - 1592, 45)
+    CacheKey(rotation=2, displaySize=Rect(0, 0 - 1600, 720), displayCutout=DisplayCutout{insets=Rect(0, 0 - 45, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(1555, 272 - 1600, 448), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={3} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 712, 48)
+    CacheKey(rotation=3, displaySize=Rect(0, 0 - 720, 1600), displayCutout=DisplayCutout{insets=Rect(0, 45 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(272, 0 - 448, 45), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 1547, 45)
+    CacheKey(rotation=1, displaySize=Rect(0, 0 - 720, 1600), displayCutout=DisplayCutout{insets=Rect(0, 45 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(272, 0 - 448, 45), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(45, 0 - 1592, 45)
+    CacheKey(rotation=2, displaySize=Rect(0, 0 - 720, 1600), displayCutout=DisplayCutout{insets=Rect(0, 45 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(272, 0 - 448, 45), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 712, 48)
+    CacheKey(rotation=0, displaySize=Rect(0, 0 - 720, 1600), displayCutout=DisplayCutout{insets=Rect(0, 45 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(272, 0 - 448, 45), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}) -> Rect(0, 0 - 712, 48)
+     mState=1 (KEYGUARD)
+     mLastState=0 (SHADE)
+     mLeaveOpenOnKeyguardHide=false
+     mKeyguardRequested=true
+        com.android.systemui.shade.NotificationShadeWindowControllerImpl$1@60ab04d
+        com.android.keyguard.KeyguardUpdateMonitor$1@706b813
+        com.android.systemui.statusbar.phone.KeyguardBypassController$2@d9ac26f
+        com.android.systemui.media.controls.pipeline.MediaTimeoutListener$1@c6c245a
+        com.android.systemui.keyguard.KeyguardViewMediator@2c54de6
+        com.android.systemui.media.controls.ui.KeyguardMediaController$1@5b82c26
+        com.android.systemui.statusbar.NotificationShadeDepthController$statusBarStateCallback$1@8429067
+        com.android.systemui.statusbar.LockscreenShadeTransitionController$2@3010e14
+        com.android.systemui.keyguard.animator.KeyguardTouchAnimator$1@26ae4b2
+        com.android.systemui.blur.SecQpBlurController@6ddab36
+        com.android.systemui.keyguard.data.repository.KeyguardRepositoryImpl$statusBarState$1$callback$1@f1e99fe
+        com.android.systemui.statusbar.notification.interruption.KeyguardNotificationVisibilityProviderImpl$start$3@b67255f
+        com.android.systemui.statusbar.KeyguardIndicationController$4@ec80bac
+        com.android.systemui.media.SecMediaHost@1c39075
+        com.android.systemui.statusbar.phone.SecStatusBarKeyguardViewManager@22a592d
+        com.android.systemui.statusbar.phone.SecStatusBarKeyguardViewManager$4@901de62
+        com.android.systemui.shade.NotificationPanelViewController$StatusBarStateListener@36b40b0
+        com.android.systemui.statusbar.phone.KeyguardStatusBarViewController$5@a805b29
+        com.android.keyguard.LockIconViewController$2@f237eae
+        com.android.systemui.statusbar.phone.KeyguardLiftController$statusBarStateListener$1@9bbb7dc
+        com.android.systemui.shade.SecPanelExpansionStateNotifier$1@71a80e5
+        com.android.systemui.keyguard.data.repository.KeyguardRepositoryImpl$linearDozeAmount$1$callback$1@134896f
+        com.android.systemui.keyguard.data.repository.KeyguardRepositoryImpl$linearDozeAmount$1$callback$1@18867c
+        com.android.systemui.keyguard.data.repository.KeyguardRepositoryImpl$linearDozeAmount$1$callback$1@3533b05
+      (1)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 10:48:39
+      (2)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 10:48:23
+      (3)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 10:48:19
+      (4)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 10:46:44
+      (5)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 10:46:38
+      (6)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 10:46:30
+      (7)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 10:46:24
+      (8)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 10:45:02
+      (9)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 10:44:58
+      (10)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 10:32:31
+      (11)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 10:30:04
+      (12)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 10:27:56
+      (13)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 10:27:36
+      (14)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 09:59:16
+      (15)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 09:59:05
+      (16)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 07:36:59
+      (17)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 07:35:14
+      (18)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 07:29:45
+      (19)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 07:11:17
+      (20)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 06:40:40
+      (21)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-18 06:40:29
+      (22)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-18 05:57:12
+      (23)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-17 21:20:13
+      (24)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-17 21:19:55
+      (25)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-17 21:19:00
+      (26)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-17 21:13:25
+      (27)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-17 21:12:55
+      (28)newState=0(SHADE) lastState=1(KEYGUARD) timestamp=12-17 21:11:02
+      (29)newState=1(KEYGUARD) lastState=0(SHADE) timestamp=12-17 21:10:46
+      com.android.systemui.statusbar.phone.KeyguardStatusBarViewController$2@1fe67de
+      Has media backdrop: false
+      mBottomGestureHeight=60.0
+      com.android.keyguard.KeyguardUpdateMonitor$20@804e47
+      com.android.systemui.media.controls.resume.MediaResumeListener$userTrackerCallback$1@d6987e3
+      com.android.systemui.media.controls.pipeline.MediaDataFilter$userTrackerCallback$1@9e835e0
+      com.android.systemui.keyguard.KeyguardViewMediator$3@d5ae0f8
+      com.android.systemui.statusbar.notification.interruption.KeyguardNotificationVisibilityProviderImpl$userTrackerCallback$1@6678c36
+      com.android.systemui.statusbar.policy.Clock$1@a56a209
+      com.android.systemui.keyguard.data.quickaffordance.KeyguardQuickAffordanceRemoteUserSelectionManager$userId$1$callback$1@2338941
+      com.android.systemui.keyguard.data.repository.KeyguardQuickAffordanceRepository$userId$1$callback$1@d096ee6
+      com.android.systemui.keyguard.data.quickaffordance.KeyguardQuickAffordanceLocalUserSelectionManager$userId$1$callback$1@8b27c27
+      com.android.systemui.keyguard.data.quickaffordance.KeyguardQuickAffordanceLocalUserSelectionManager$userId$1$callback$1@2fceed4
+      com.android.systemui.keyguard.data.quickaffordance.KeyguardQuickAffordanceLocalUserSelectionManager$userId$1$callback$1@26e787d
+      com.android.systemui.keyguard.data.quickaffordance.KeyguardQuickAffordanceLocalUserSelectionManager$userId$1$callback$1@f6d9372
+    VolumeDialogControllerImpl:
+    VolumeDialogControllerImpl state:
+        disallowMedia:false
+    MediaSessions state:
+        PlaybackInfo: PlaybackInfo[vol=8,max=15,type=LOCAL,vc=VOLUME_CONTROL_ABSOLUTE],atts=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
+      MediaMetadata.desc=Full audio | Tôi là thiên kim thật cực kỳ tàn nhẫn | Lem Audio #truyenaudio #truyenhay, Lem Audio, Lem Audio
+    VolumeDialogImpl:
+    VolumeDialogImpl state:
+      mConfig=ZenModeConfig[user=0,allowAlarms=true,allowMedia=true,allowSystem=false,allowReminders=false,allowEvents=false,allowCalls=false,allowRepeatCallers=false,allowMessages=false,allowConversations=false,allowCallsFrom=stars,allowMessagesFrom=stars,allowConvFrom=none,allowExceptionContacts=,allowAppBypassDndList=,suppressedVisualEffects=20,areChannelsBypassingDnd=false,
+      mConsolidatedNotificationPolicy=NotificationManager.Policy[priorityCategories=PRIORITY_CATEGORY_ALARMS,PRIORITY_CATEGORY_MEDIA,priorityCallSenders=PRIORITY_SENDERS_STARRED,priorityMessageSenders=PRIORITY_SENDERS_STARRED,priorityConvSenders=none,mExceptionContacts=,mAppBypassDndList=,suppressedVisualEffects=SUPPRESSED_EFFECT_FULL_SCREEN_INTENT,SUPPRESSED_EFFECT_PEEK,areChannelsBypassingDnd=false]
+    class com.android.keyguard.KeyguardClockSwitchController:
+    currentClockSizeLarge: false
+    mCanShowDoubleLineClock: true
+    KeyguardClockSwitch:
+      mSmallClockFrame = com.android.keyguard.KeyguardClockFrame{f393a35 I.E...... ......I. 0,0-0,0 #7f0a05c8 app:id/lockscreen_clock_view}
+      mSmallClockFrame.alpha = 1.0
+      mLargeClockFrame = com.android.keyguard.KeyguardClockFrame{5181eca G.E...... ......I. 0,0-0,0 #7f0a05c9 app:id/lockscreen_clock_view_large}
+      mLargeClockFrame.alpha = 1.0
+      mStatusArea = com.android.keyguard.KeyguardStatusAreaView{ee2d83b V.E...... ......I. 0,0-0,0 #7f0a053d app:id/keyguard_status_area}
+      mDisplayedClockSize = 1
+    ClockRegistry:
+      availableClocks[DEFAULT] = ClockInfo(metadata=ClockMetadata(clockId=DEFAULT, name=Default Clock), provider=com.android.systemui.shared.clocks.DefaultClockProvider@d1a3b58, manager=null)
+    smallClock=com.android.systemui.shared.clocks.AnimatableClockView{5044b1 V.ED..... ......ID 0,0-0,0}
+    largeClock=com.android.systemui.shared.clocks.AnimatableClockView{9015d96 V.ED..... ......ID 0,0-0,0}
+    com.android.keyguard.KeyguardBiometricLockoutLogger:
+    com.android.keyguard.KeyguardSecUpdateMonitorImpl:
+    KeyguardUpdateMonitor state:
+    SystemUI TableSection START: KeyguardFaceListen
+    timestamp|time_millis|userId|listening|authInterruptActive|biometricSettingEnabledForUser|bouncerFullyShown|faceAndFpNotAuthenticated|faceAuthAllowed|faceDisabled|faceLockedOut|goingToSleep|keyguardAwake|keyguardGoingAway|listeningForFaceAssistant|occludingAppRequestingFaceAuth|postureAllowsListening|secureCameraLaunched|supportsDetect|switchingUser|systemUser|udfpsBouncerShowing|udfpsFingerDown|userNotTrustedOrDetectionIsNeeded
+    SystemUI TableSection END: KeyguardFaceListen
+    SystemUI TableSection START: KeyguardActiveUnlockTriggers
+    timestamp|time_millis|userId|listening|awakeKeyguard|authInterruptActive|fpLockedOut|primaryAuthRequired|switchingUser|triggerActiveUnlockForAssistant|userCanDismissLockScreen
+    SystemUI TableSection END: KeyguardActiveUnlockTriggers
+    SystemUI TableSection START: KeyguardFaceListen
+    timestamp|time_millis|userId|listening|authInterruptActive|biometricSettingEnabledForUser|bouncerFullyShown|faceAndFpNotAuthenticated|faceAuthAllowed|faceDisabled|faceLockedOut|goingToSleep|keyguardAwake|keyguardGoingAway|listeningForFaceAssistant|occludingAppRequestingFaceAuth|postureAllowsListening|secureCameraLaunched|supportsDetect|switchingUser|systemUser|udfpsBouncerShowing|udfpsFingerDown|userNotTrustedOrDetectionIsNeeded
+    SystemUI TableSection END: KeyguardFaceListen
+    SystemUI TableSection START: KeyguardActiveUnlockTriggers
+    timestamp|time_millis|userId|listening|awakeKeyguard|authInterruptActive|fpLockedOut|primaryAuthRequired|switchingUser|triggerActiveUnlockForAssistant|userCanDismissLockScreen
+    SystemUI TableSection END: KeyguardActiveUnlockTriggers
+      hasBottom=false
+      bottomRoundedSize(w,h)=(15,15)
+            com.android.keyguard.KeyguardUpdateMonitor$9@250ef31
+            com.android.systemui.media.controls.resume.MediaResumeListener$userUnlockReceiver$1@4bae591
+            com.android.systemui.statusbar.policy.QSClockBellTower$TimeBroadcastReceiver@2f517e0
+            com.android.systemui.statusbar.policy.Clock$2@5693e91
+        (android.media.STREAM_DEVICES_CHANGED_ACTION: exported):
+            com.android.systemui.media.controls.pipeline.MediaDeviceManager$intentReceiver$1@5b403d
+        (android.media.INTERNAL_RINGER_MODE_CHANGED_ACTION: exported):
+        (android.app.action.NEXT_ALARM_CLOCK_CHANGED: exported):
+            com.android.keyguard.KeyguardUpdateMonitor$9@250ef31
+            com.android.systemui.statusbar.policy.QSClockBellTower$TimeBroadcastReceiver@2f517e0
+            com.android.systemui.statusbar.policy.QSClockBellTower$TimeBroadcastReceiver@2f517e0
+            com.android.systemui.shade.SecPanelTouchProximityHelper@e68ceb5
+            com.android.keyguard.KeyguardUpdateMonitor$9@250ef31
+            com.android.systemui.media.controls.pipeline.MediaDataManager$appChangeReceiver$1@b568071
+            com.android.keyguard.KeyguardUpdateMonitor$9@250ef31
+            com.android.keyguard.KeyguardUpdateMonitor$9@250ef31
+            com.android.systemui.statusbar.policy.QSClockBellTower$TimeBroadcastReceiver@2f517e0
+            com.android.systemui.statusbar.policy.QSClockBellTower$TimeBroadcastReceiver@2f517e0
+            com.android.systemui.statusbar.policy.Clock$2@5693e91
+            com.android.keyguard.KeyguardUpdateMonitor$9@250ef31
+            com.android.systemui.statusbar.phone.KeyguardSecBottomAreaViewController$mDevicePolicyReceiver$1@78b9887
+        (android.media.RINGER_MODE_CHANGED: exported):
+        (com.samsung.android.mdx.quickboard.action.ACTION_MEDIA_ROUTER_SCAN_STOP: exported):
+            com.android.systemui.media.controls.pipeline.MediaDeviceManager$intentReceiver$1@5b403d
+        (com.samsung.android.mdx.quickboard.action.ACTION_MEDIA_ROUTER_SCAN_START: exported):
+            com.android.systemui.media.controls.pipeline.MediaDeviceManager$intentReceiver$1@5b403d
+            com.android.systemui.statusbar.policy.QSClockBellTower$TimeBroadcastReceiver@2f517e0
+            com.android.systemui.statusbar.policy.Clock$2@5693e91
+            com.android.systemui.statusbar.policy.QSClockBellTower$TimeBroadcastReceiver@2f517e0
+            com.android.systemui.statusbar.policy.Clock$2@5693e91
+        (com.samsung.android.action.ALARM_CLOCK_CHANGED: exported):
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+        (com.samsung.internal.policy.impl.Keyguard.PCW_UNLOCKED: exported:com.samsung.android.permission.LOCK_SECURITY_MONITOR):
+            com.android.systemui.keyguard.KeyguardViewMediatorHelperImpl$broadcastReceiver$1@af0f6b3
+            com.android.systemui.volume.VolumeDialogControllerImpl$Receiver@c8a385a
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.systemui.keyguard.KeyguardSysDumpTrigger$receiver$1@24d02b2
+        (android.media.STREAM_DEVICES_CHANGED_ACTION: exported):
+            com.android.systemui.volume.VolumeDialogControllerImpl$Receiver@c8a385a
+        (android.media.INTERNAL_RINGER_MODE_CHANGED_ACTION: exported):
+            com.android.systemui.statusbar.KeyguardIndicationController$3@1d02cc1
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.systemui.keyguard.KeyguardSysDumpTrigger$receiver$1@24d02b2
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.systemui.volume.VolumeDialogControllerImpl$Receiver@c8a385a
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.keyguard.ClockEventController$localeBroadcastReceiver$1@2a3b79e
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+        (android.media.STREAM_MUTE_CHANGED_ACTION: exported):
+            com.android.systemui.volume.VolumeDialogControllerImpl$Receiver@c8a385a
+            com.android.systemui.volume.VolumeDialogControllerImpl$Receiver@c8a385a
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.systemui.keyguard.KeyguardViewMediator$12@b605b3b
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.systemui.shade.SecPanelPolicy$SecPanelSmartMirroringManager@d4c39d8
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+            com.android.systemui.volume.VolumeDialogControllerImpl$Receiver@c8a385a
+            com.android.systemui.statusbar.KeyguardIndicationController$3@1d02cc1
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+            com.android.systemui.statusbar.KeyguardIndicationController$3@1d02cc1
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+        (android.media.action.MICROPHONE_MUTE_CHANGED: exported):
+            com.android.systemui.keyguard.KeyguardViewMediatorHelperImpl$broadcastReceiver$1@af0f6b3
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+        (com.samsung.android.knox.intent.action.DO_KEYGUARD_INTERNAL: exported):
+            com.android.systemui.keyguard.KeyguardViewMediatorHelperImpl$broadcastReceiver$1@af0f6b3
+        (com.sec.knox.keyguard.show: exported):
+            com.android.systemui.media.SecMediaControlPanel$2@a22bca6
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.systemui.statusbar.KeyguardIndicationController$3@1d02cc1
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+        (com.samsung.internal.policy.impl.Keyguard.PCW_LOCKED: exported:com.samsung.android.permission.LOCK_SECURITY_MONITOR):
+            com.android.systemui.keyguard.KeyguardViewMediatorHelperImpl$broadcastReceiver$1@af0f6b3
+        (com.samsung.keyguard.BIOMETRIC_LOCKOUT_RESET: exported):
+            com.android.keyguard.KeyguardSecUpdateMonitorImpl$4@491ecab
+            com.android.systemui.shade.SecPanelPolicy$PhoneStateManager@d600f5b
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.systemui.statusbar.KeyguardShortcutManager$mIntentReceiver$1@9e4d3c2
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.systemui.statusbar.policy.QSClockBellTower$TimeBroadcastReceiver@2f517e0
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+            com.android.keyguard.KeyguardUpdateMonitor$8@9c93c1
+    com.android.systemui.keyguard.KeyguardViewMediator:
+      mWaitingUntilKeyguardVisible: false
+      mKeyguardDonePendingForUser: -10000
+    com.android.systemui.keyguard.ResourceTrimmer:
+    com.android.systemui.keyguard.bouncer.domain.interactor.BouncerMessageAuditLogger:
+    com.android.systemui.keyguard.data.quickaffordance.MuteQuickAffordanceCoreStartable:
+    com.android.systemui.keyguard.domain.interactor.KeyguardTransitionCoreStartable:
+    com.android.systemui.keyguard.domain.interactor.SystemUIKeyguardFaceAuthInteractor:
+      KEYGUARD instanceId=com.android.internal.logging.InstanceId@c4cc9
+    com.android.systemui.media.RingtonePlayer:
+      mAsyncPlayer=com.android.systemui.media.NotificationPlayer@81cbd17
+    com.android.systemui.media.NotificationPlayer:
+    com.android.systemui.media.controls.pipeline.MediaDeviceManager:
+    MediaDeviceManager state:
+        routingSession=RoutingSessionInfo{ sessionId=com.android.server.media/.SystemMediaRoute2Provider:SYSTEM_SESSION, name=null, clientPackageName=com.google.android.youtube, selectedRoutes={com.android.server.media/.SystemMediaRoute2Provider:DEVICE_ROUTE}, selectableRoutes={}, deselectableRoutes={}, transferableRoutes={}, volumeHandling=0, volumeMax=0, volume=0 }
+        selectedRoutes=[MediaRoute2Info{ id=com.android.server.media/.SystemMediaRoute2Provider:DEVICE_ROUTE, name=Điện thoại, features=[android.media.route.feature.LIVE_AUDIO, android.media.route.feature.LIVE_VIDEO, android.media.route.feature.LOCAL_PLAYBACK], iconUri=null, description=null, connectionState=2, clientPackageName=null, volumeHandling=1, volumeMax=15, volume=8, deduplicationIds=, providerId=com.android.server.media/.SystemMediaRoute2Provider, isVisibilityRestricted=false, allowedPackages= }]
+    com.android.systemui.media.dialog.MediaOutputSwitcherDialogUI:
+    com.android.systemui.media.taptotransfer.MediaTttCommandLineHelper:
+    com.android.systemui.media.taptotransfer.receiver.MediaTttChipControllerReceiver:
+    com.android.systemui.media.taptotransfer.sender.MediaTttSenderCoordinator:
+    QSContainerImpl updateClippingPath: leftInset(0) top(-86) rightInset(0) bottom(1514) mClippingEnabled(false) mIsFullWidth(true)
+      mShowCollapsedOnKeyguard: false
+      mLastKeyguardAndExpanded: true
+      mStatusBarState: KEYGUARD
+      mInSplitShade: false
+      mTransitioningToFullShade: false
+      mLockscreenToShadeProgress: 0.0
+    com.android.systemui.shade.NotificationShadeWindowControllerImpl:
+    NotificationShadeWindowController:
+      mKeyguardMaxRefreshRate=-1.0
+      mKeyguardPreferredRefreshRate=-1.0
+    com.android.systemui.shade.NotificationShadeWindowState@7f37aed
+        mConsumeBatchedInputImmediatelyScheduled=false
+         mInputChannel: c4bb250 NotificationShade (client)
+            mChannel = c4bb250 NotificationShade (client)
+          mDisplayCutout=DisplayCutout{insets=Rect(0, 45 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(272, 0 - 448, 45), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=720 displayHeight=1600 physicalDisplayWidth=720 physicalDisplayHeight=1600 density={1.875} cutoutSpec={M 0,0 H -46.93333333333333 V 24 H 46.93333333333333 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+          mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+        com.android.systemui.shade.NotificationShadeWindowView{653db65 V.E...... ........ 0,0-720,1600}
+            com.android.systemui.wallpaper.view.KeyguardImageWallpaper{71126bc V.ED..... ........ 0,0-720,1600}
+          com.android.systemui.statusbar.phone.CapturedBlurContainer{2a613b3 V.ED..... ........ 0,0-720,1600 #7f0a0214 app:id/captured_blur_container}
+          com.android.systemui.shade.NotificationPanelView{ad9395f V.E...... ........ 0,0-720,1600 #7f0a0751 app:id/notification_panel}
+            com.samsung.android.dynamiclock.plugin.views.dls.DynamicLockContainer{3bbcf4e V.E...... ........ 0,0-720,1600}
+            android.widget.FrameLayout{d2e1aa5 G.E...... ......I. 0,0-0,0 #7f0a04ff app:id/keyguard_edit_mode_container}
+              android.widget.ImageView{95dce7a G.ED..... ......I. 0,0-0,0 #7f0a04fe app:id/keyguard_edit_mode_blur_effect}
+              androidx.cardview.widget.CardView{e36462b V.E...... ......I. 0,0-0,0 #7f0a0501 app:id/keyguard_edit_round_layout}
+                android.widget.ImageView{6bf2a88 V.ED..... ......I. 0,0-0,0 #7f0a0500 app:id/keyguard_edit_mode_wallpaper}
+            com.samsung.android.app.facewidget.SecKeyguardStatusView{8fa5b3f V.E...... ........ 0,0-720,1600 #7f0a033b app:id/keyguard_status_view}
+              android.widget.FrameLayout{b8abc21 V.E...... ........ 0,0-720,239 #7f0a0290 app:id/facewidget_clock_container}
+                android.widget.LinearLayout{1ea5846 V.E...... ........ 0,0-720,239 #7f0a0338 app:id/keyguard_facewidget_clip_layout}
+                  android.widget.LinearLayout{3d11a07 V.E...... ........ 0,0-720,110 #7f0a0334 app:id/keyguard_clock_container}
+                     [ page state :EXPAND, orientation : 1] com.samsung.android.app.facewidget.pages.clock.FaceWidgetClockPage{5eba011 V.E...... ........ 0,0-720,110 #7f0a0336 app:id/keyguard_clock_page}
+                      android.widget.FrameLayout{e606734 V.E...... ........ 45,0-720,110 #7f0a0335 app:id/keyguard_clock_holder}
+                        com.samsung.android.uniform.widget.clock.DigitalHorizontalSmallClockView{43910b4 VFE...CL. ........ 0,0-555,110}, clockType=11, isWhiteWallpaper=false, isFixedWhiteWallpaper=null, paletteItem=SOLID color : FFADADAD, paletteIndex=-1, customColor=0
+                                    com.samsung.android.uniform.widget.ClockNonePaddingTextView{da62a1e V.ED..... ........ 0,0-64,40 #7f0a01a9 app:id/common_hour}
+                                    com.samsung.android.uniform.widget.ClockNonePaddingTextView{1c942ff V.ED..... ........ 64,6-78,34 #7f0a015a app:id/common_colon}
+                                    com.samsung.android.uniform.widget.ClockNonePaddingTextView{55568cc V.ED..... ........ 78,0-142,40 #7f0a01d0 app:id/common_minute}
+                                  com.samsung.android.uniform.widget.ClockTextView{e06ca2a V.ED..... ........ 21,0-413,66 #7f0a015f app:id/common_date}
+                                    com.samsung.android.uniform.widget.ClockTextView{4c9ef91 V.ED..... ......I. 0,0-0,0 #7f0a0206 app:id/common_weather_temperature}
+                                com.samsung.android.uniform.widget.ClockTextView{c1f5ef6 V.ED..... ........ 237,66-460,110 #7f0a01c5 app:id/common_local_date}
+                  android.widget.LinearLayout{8e92f7 V.E...... ........ 0,110-720,110 #7f0a0331 app:id/keyguard_additional_info_container}
+                    com.samsung.android.app.facewidget.FaceWidgetAdditionalInfoView{f860564 GFE...... ......I. 0,0-0,0 #7f0a0332 app:id/keyguard_addtional_info}
+                  com.samsung.android.app.facewidget.complication.ComplicationContainer{10cf3cd V.E...... ........ 0,110-720,239 #7f0a0337 app:id/keyguard_complication_container}
+                  android.widget.LinearLayout{5b15b83 V.E...... ........ 0,239-720,239 #7f0a0333 app:id/keyguard_aod_ui_container}
+              android.widget.LinearLayout{b950f7e V.E...... ........ 0,0-720,180 #7f0a033a app:id/keyguard_music_container}
+                                        androidx.appcompat.widget.AppCompatButton{ab3a5c7 GFED..C.. ......I. 0,0-0,0 #7f0a02bf app:id/facewidget_music_page_media_output_btn}
+                                          android.widget.LinearLayout{3ad763 V.E...... ........ 139,0-218,60 #7f0a02a5 app:id/facewidget_media_action_small_0_container}
+                                            android.widget.ImageView{400f60 VFED..C.. ........ 9,0-69,60 #7f0a02a4 app:id/facewidget_media_action_small_0}
+                                          android.widget.LinearLayout{435fc19 G.E...... ......ID 139,0-218,60 #7f0a02a7 app:id/facewidget_media_action_small_1_container}
+                                            android.widget.ImageView{22224de VFED..C.. ......ID 9,0-69,60 #7f0a02a6 app:id/facewidget_media_action_small_1}
+                                          android.widget.LinearLayout{17986bf G.E...... ......I. 0,0-0,0 #7f0a02a9 app:id/facewidget_media_action_small_2_container}
+                                            android.widget.ImageView{e86c18c V.ED..... ......I. 0,0-0,0 #7f0a02a8 app:id/facewidget_media_action_small_2}
+                                  android.widget.LinearLayout{841b58d V.E...... ......I. 0,0-0,0 #7f0a029b app:id/facewidget_media_action_0_container}
+                                    android.widget.ImageView{1597342 VFED..C.. ......I. 0,0-0,0 #7f0a029a app:id/facewidget_media_action_0}
+                                  android.widget.LinearLayout{b405f53 G.E...... ......I. 0,0-0,0 #7f0a029d app:id/facewidget_media_action_1_container}
+                                    android.widget.ImageView{4a61090 VFED..C.. ......I. 0,0-0,0 #7f0a029c app:id/facewidget_media_action_1}
+                                  android.widget.LinearLayout{3211d89 G.E...... ......I. 0,0-0,0 #7f0a029f app:id/facewidget_media_action_2_container}
+                                    android.widget.ImageView{d0f818e V.ED..... ......I. 0,0-0,0 #7f0a029e app:id/facewidget_media_action_2}
+                                  android.widget.LinearLayout{ae79daf G.E...... ......I. 0,0-0,0 #7f0a02a1 app:id/facewidget_media_action_3_container}
+                                    android.widget.ImageView{b03a5bc V.ED..... ......I. 0,0-0,0 #7f0a02a0 app:id/facewidget_media_action_3}
+                                  android.widget.LinearLayout{8750945 G.E...... ......I. 0,0-0,0 #7f0a02a3 app:id/facewidget_media_action_4_container}
+                                    android.widget.ImageView{306289a V.ED..... ......I. 0,0-0,0 #7f0a02a2 app:id/facewidget_media_action_4}
+                com.samsung.android.uniform.widget.notification.NotificationIconsOnlyContainer{e684d8 VFED..C.. ........ 0,0-122,68 #7f0a0339 app:id/keyguard_icononly_container_view}
+            com.android.systemui.common.ui.view.LongPressHandlingView{f028316 V.ED..... ........ 0,0-720,1600 #7f0a051c app:id/keyguard_long_press}
+            android.view.ViewStub{106b497 G.E...... ......I. 0,0-0,0 #7f0a0529 app:id/keyguard_qs_user_switch_stub}
+            com.android.systemui.shade.NotificationsQuickSettingsContainer{9ce6187 V.E...... ........ 0,0-720,1600 #7f0a0747 app:id/notification_container_parent}
+              com.android.keyguard.KeyguardStatusView{dccfe6d G.E...... ......I. 0,0-0,0 #7f0a053f app:id/keyguard_status_view}
+                com.android.keyguard.KeyguardStatusContainer{b1bbaa2 V.E...... ......I. 0,0-0,0 #7f0a0a88 app:id/status_view_container}
+                  com.android.keyguard.KeyguardClockSwitch{8f80333 G.E...... ......I. 0,0-0,0 #7f0a04fb app:id/keyguard_clock_container}
+                    com.android.keyguard.KeyguardClockFrame{f393a35 I.E...... ......I. 0,0-0,0 #7f0a05c8 app:id/lockscreen_clock_view}
+                      com.android.systemui.shared.clocks.AnimatableClockView{5044b1 V.ED..... ......ID 0,0-0,0}
+                    com.android.keyguard.KeyguardClockFrame{5181eca G.E...... ......I. 0,0-0,0 #7f0a05c9 app:id/lockscreen_clock_view_large}
+                      com.android.systemui.shared.clocks.AnimatableClockView{9015d96 V.ED..... ......ID 0,0-0,0}
+                    com.android.keyguard.KeyguardStatusAreaView{ee2d83b V.E...... ......I. 0,0-0,0 #7f0a053d app:id/keyguard_status_area}
+                      com.android.keyguard.KeyguardSliceView{f0516f0 V.E...... ......I. 0,0-0,0 #7f0a053c app:id/keyguard_slice_view}
+                        com.android.keyguard.KeyguardSliceView$Row{9edeee G.E...... ......I. 0,0-0,0 #7f0a08c6 app:id/row}
+                        StatusBarIconView(slot='com.nisha.skin_pack_maker_minecraft/0x1c6' alpha=0.0 icon=StatusBarIcon(icon=Icon(typ=RESOURCE pkg=com.nisha.skin_pack_maker_minecraft id=0x7f0801aa) visible user=0 ) visibleState=ICON iconColor=#0 notification=StatusBarNotification(pkg=com.nisha.skin_pack_maker_minecraft user=UserHandle{0} id=454 tag=null key=0|com.nisha.skin_pack_maker_minecraft|454|null|10276: Notification(channel=General Notifications shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff935f2d vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)))
+                        StatusBarIconView(slot='tw.nekomimi.nekogram/0x3b08837c' alpha=0.0 icon=StatusBarIcon(icon=Icon(typ=RESOURCE pkg=tw.nekomimi.nekogram id=0x7f080714) visible user=0 num=6 ) visibleState=ICON iconColor=#0 notification=StatusBarNotification(pkg=tw.nekomimi.nekogram user=UserHandle{0} id=990413692 tag=null key=0|tw.nekomimi.nekogram|990413692|null|10266: Notification(channel=0channel_silent_b2b3a_4485971110322655025 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x18 color=0xff11acfa category=msg sortKey=9223370239317073807 actions=1 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)))
+                  android.widget.FrameLayout{5a59f8f V.E...... ......I. 0,0-0,0 #7f0a0a89 app:id/status_view_media_container}
+                        android.widget.FrameLayout{b4f6c9 V.E...... ......ID 32,0-688,64 #7f0a0266 app:id/clock_date_buttons_container}
+                          android.widget.LinearLayout{8b481ce V.E...... ......ID 0,0-262,64 #7f0a0267 app:id/clock_parent}
+                            com.android.systemui.statusbar.policy.QSClockHeaderView{7bc38ef V.ED..... ......ID 0,14-99,50 #7f0a0468 app:id/header_clock}
+                        android.widget.LinearLayout{bb38408 V.E...... ......ID 0,101-720,292 #7f0a01a9 app:id/brightness_media_device_bar}
+                          android.widget.LinearLayout{afa0dc6 V.E...... ......ID 32,90-688,165 #7f0a0632 app:id/media_device_bar}
+                                android.widget.LinearLayout{a098fde V.E...... .......D 328,0-656,75 #7f0a065d app:id/media_touch_area}
+                                  com.android.systemui.qs.common.BasicButton{39c15bf VFED..C.. ......ID 13,0-328,75 #7f0a0659 app:id/media_title}
+                        android.widget.FrameLayout{8cfa48c V.E...... ......ID 0,292-720,588 #7f0a0640 app:id/media_player_root_view}
+                            android.widget.FrameLayout{29acbea V.E...... ......ID 0,0-680,296 #7f0a063f app:id/media_player_container}
+                              com.android.systemui.media.QSMediaCornerRoundedView{7064edb V.E...... ......ID 0,0-680,296 #7f0a0628 app:id/media_carousel_layout}
+                                androidx.viewpager.widget.ViewPager{d71f7c VFED..... ......ID 0,0-680,296 #7f0a096a app:id/sec_media_carousel_view_pager}
+                                  com.android.systemui.media.QSMediaCornerRoundedView{2187d78 V.E...... ......ID 699,0-1379,296 #7f0a0978 app:id/sec_qs_media_controls}
+                                    android.widget.LinearLayout{151bcb6 V.E...... ......ID 0,0-680,162 #7f0a0979 app:id/sec_qs_media_player}
+                                          android.widget.LinearLayout{9b4ee42 V.E...... .......D 19,21-556,59 #7f0a0636 app:id/media_header}
+                                            android.widget.TextView{f27ac8e G.ED..... ......I. 0,0-0,0 #7f0a096c app:id/sec_media_output_text}
+                                            android.widget.ImageView{e4becaf IFED..C.. ......I. 469,0-507,38 #7f0a0634 app:id/media_expansion_toggle}
+                                        android.widget.SeekBar{172e243 GF.D..... ......I. 0,0-0,0 #7f0a096e app:id/sec_media_progress_bar}
+                                        android.widget.FrameLayout{1acf0c0 V.E...... ........ 0,0-616,21 #7f0a0970 app:id/sec_notification_media_progress_time}
+                                          android.widget.TextView{c7d31f9 V.ED..... ........ 0,0-616,21 #7f0a096b app:id/sec_media_elapsed_time}
+                                          android.widget.TextView{61e553e V.ED..... ........ 0,0-616,21 #7f0a096f app:id/sec_media_total_time}
+                                    android.widget.FrameLayout{2be2731 G.E...... ......I. 0,0-0,0 #7f0a084b app:id/qs_media_controls_options}
+                                  com.android.systemui.media.QSMediaCornerRoundedView{118b69 VFE...CL. ......ID 0,0-680,296 #7f0a0978 app:id/sec_qs_media_controls}
+                                    android.widget.LinearLayout{35d6e8f V.E...... ......ID 0,0-680,241 #7f0a0979 app:id/sec_qs_media_player}
+                                          android.widget.LinearLayout{2cc64ab VFE...C.. .......D 19,21-556,59 #7f0a0636 app:id/media_header}
+                                            android.widget.TextView{1eaa087 IFED..C.. ......I. 333,0-458,37 #7f0a096c app:id/sec_media_output_text}
+                                            android.widget.ImageView{d39abb4 VFED..C.. ......ID 469,0-507,38 #7f0a0634 app:id/media_expansion_toggle}
+                                        android.widget.SeekBar{6c46238 GFED..... ......I. 0,0-0,0 #7f0a096e app:id/sec_media_progress_bar}
+                                        android.widget.FrameLayout{6db1211 V.E...... .......D 0,0-616,21 #7f0a0970 app:id/sec_notification_media_progress_time}
+                                          android.widget.TextView{4ee0f76 V.ED..... ......ID 0,0-616,21 #7f0a096b app:id/sec_media_elapsed_time}
+                                          android.widget.TextView{d56b977 V.ED..... ......ID 0,0-616,21 #7f0a096f app:id/sec_media_total_time}
+                                    android.widget.FrameLayout{223974e G.E....L. ......I. 0,0-0,0 #7f0a084b app:id/qs_media_controls_options}
+                                  com.android.systemui.media.QSMediaCornerRoundedView{4d74226 V.E...... ......ID -699,0--19,296 #7f0a0978 app:id/sec_qs_media_controls}
+                                    android.widget.LinearLayout{5fd1414 V.E...... ......ID 0,0-680,162 #7f0a0979 app:id/sec_qs_media_player}
+                                          android.widget.LinearLayout{9a15d80 V.E...... .......D 19,21-556,59 #7f0a0636 app:id/media_header}
+                                            android.widget.TextView{87ed1ac G.ED..... ......I. 0,0-0,0 #7f0a096c app:id/sec_media_output_text}
+                                            android.widget.ImageView{8e9de75 IFED..C.. ......I. 469,0-507,38 #7f0a0634 app:id/media_expansion_toggle}
+                                        android.widget.SeekBar{1754929 GF.D..... ......I. 0,0-0,0 #7f0a096e app:id/sec_media_progress_bar}
+                                        android.widget.FrameLayout{9f0d4ae V.E...... ........ 0,0-616,21 #7f0a0970 app:id/sec_notification_media_progress_time}
+                                          android.widget.TextView{8ebc24f V.ED..... ........ 0,0-616,21 #7f0a096b app:id/sec_media_elapsed_time}
+                                          android.widget.TextView{9affddc V.ED..... ........ 0,0-616,21 #7f0a096f app:id/sec_media_total_time}
+                                    android.widget.FrameLayout{f7ac47 G.E...... ......I. 0,0-0,0 #7f0a084b app:id/qs_media_controls_options}
+                                com.android.systemui.qs.SecPageIndicator{e67dd3f G.E...... ......I. 0,0-0,0 #7f0a096d app:id/sec_media_page_indicator}
+                          com.android.keyguard.AlphaOptimizedLinearLayout{bcf2bc2 V.E...... ......ID 0,43-664,89}
+                    com.android.keyguard.AlphaOptimizedLinearLayout{c30da27 V.E...... ......I. 0,0-0,0 #7f0a02dd app:id/customize_container}
+                androidx.constraintlayout.widget.Guideline{22b3349 G.ED..... ......I. 41,86-41,86 #7f0a081d app:id/qqs_header_bottom_guideline}
+                com.android.systemui.statusbar.policy.Clock{a4dcd8b I.ED..... ......ID 41,45-115,86 #7f0a0265 app:id/clock}
+                com.android.systemui.shade.carrier.ShadeCarrierGroup{3610281 V.E...... ......ID 41,45-486,86 #7f0a021d app:id/carrier_group}
+                  com.android.systemui.shade.carrier.ShadeCarrier{db40a6c VFE...... ......ID 0,0-193,41 #7f0a021a app:id/carrier1}
+                    com.android.systemui.statusbar.phone.SwitchableDoubleShadowTextView{59b4cdd V.ED..... ......ID 0,4-193,34 #7f0a09e7 app:id/shade_carrier_text}
+                    com.android.keyguard.AlphaOptimizedLinearLayout{15154ca G.E...... ......I. 0,0-0,0 #7f0a0689 app:id/mobile_combo}
+                  android.widget.TextView{7b7d1b3 G.ED..... ......ID 98,4-119,36 #7f0a09e5 app:id/shade_carrier_divider1}
+                  com.android.systemui.shade.carrier.ShadeCarrier{e9b0370 GFE...... ......I. 0,0-0,0 #7f0a021b app:id/carrier2}
+                    com.android.systemui.statusbar.phone.SwitchableDoubleShadowTextView{bacc6e9 V.ED..... ......ID 0,0-0,0 #7f0a09e7 app:id/shade_carrier_text}
+                    com.android.keyguard.AlphaOptimizedLinearLayout{ed3d60f G.E...... ......I. 0,0-0,0 #7f0a0689 app:id/mobile_combo}
+                  android.widget.TextView{54d6d34 G.ED..... ......ID 119,4-140,36 #7f0a09e6 app:id/shade_carrier_divider2}
+                  com.android.systemui.shade.carrier.ShadeCarrier{375875d GFE...... ......I. 0,0-0,0 #7f0a021c app:id/carrier3}
+                    com.android.systemui.statusbar.phone.SwitchableDoubleShadowTextView{73728d2 V.ED..... ......ID 0,0-0,0 #7f0a09e7 app:id/shade_carrier_text}
+                    com.android.keyguard.AlphaOptimizedLinearLayout{ee28a0 G.E...... ......I. 0,0-0,0 #7f0a0689 app:id/mobile_combo}
+                  StatusBarIconView(slot='alarm_clock' alpha=1.0 icon=StatusBarIcon(icon=Icon(typ=RESOURCE pkg=com.android.systemui id=0x7f0810f4) visible user=0 ) visibleState=ICON iconColor=#edffffff notification=null)
+                    com.android.keyguard.AlphaOptimizedLinearLayout{9a770f7 V.E...... .......D 0,0-34,26 #7f0a0ce5 app:id/wifi_group}
+                    com.android.keyguard.AlphaOptimizedLinearLayout{6afe2fc V.E...... .......D 0,0-28,26 #7f0a068b app:id/mobile_group}
+                    StatusBarIconView(slot='com.nisha.skin_pack_maker_minecraft/0x1c6' alpha=1.0 icon=StatusBarIcon(icon=Icon(typ=RESOURCE pkg=com.nisha.skin_pack_maker_minecraft id=0x7f0801aa) visible user=0 ) visibleState=ICON iconColor=#ffadadad notification=StatusBarNotification(pkg=com.nisha.skin_pack_maker_minecraft user=UserHandle{0} id=454 tag=null key=0|com.nisha.skin_pack_maker_minecraft|454|null|10276: Notification(channel=General Notifications shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff935f2d vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)))
+                    StatusBarIconView(slot='tw.nekomimi.nekogram/0x3b08837c' alpha=1.0 icon=StatusBarIcon(icon=Icon(typ=RESOURCE pkg=tw.nekomimi.nekogram id=0x7f080714) visible user=0 num=6 ) visibleState=ICON iconColor=#ffadadad notification=StatusBarNotification(pkg=tw.nekomimi.nekogram user=UserHandle{0} id=990413692 tag=null key=0|tw.nekomimi.nekogram|990413692|null|10266: Notification(channel=0channel_silent_b2b3a_4485971110322655025 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x18 color=0xff11acfa category=msg sortKey=9223370239317073807 actions=1 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0)))
+                com.android.systemui.statusbar.EmptyShadeView{e4c3d0 G.E...... ......ID 20,0-700,480}
+              com.android.systemui.statusbar.phone.KeyguardStatusBarView{400d8b4 V.E...... ........ 0,0-720,48 #7f0a050c app:id/keyguard_header}
+                android.widget.RelativeLayout{92f7538 V.E...... ........ 0,4-720,48 #7f0a053e app:id/keyguard_status_bar_container}
+                  com.android.systemui.statusbar.phone.IndicatorGardenMaxWidthRelativeLayout{3c2911 V.E...... ........ 55,0-245,44 #7f0a0519 app:id/keyguard_left_container}
+                        com.android.keyguard.CarrierText{a678b54 V.ED..... ..S..... 0,0-190,44 #7f0a04f8 app:id/keyguard_carrier_text}
+                      android.widget.FrameLayout{d02ace4 G.E...... ......I. 0,0-0,0 #7f0a0520 app:id/keyguard_ongoing_call_chip}
+                          StatusBarIconView(slot='alarm_clock' alpha=1.0 icon=StatusBarIcon(icon=Icon(typ=RESOURCE pkg=com.android.systemui id=0x7f0810f4) visible user=0 ) visibleState=ICON iconColor=#edffffff notification=null)
+                            com.android.keyguard.AlphaOptimizedLinearLayout{be87881 V.E...... ........ 0,0-34,26 #7f0a0ce5 app:id/wifi_group}
+                            com.android.keyguard.AlphaOptimizedLinearLayout{6325afe V.E...... ........ 0,0-27,26 #7f0a068b app:id/mobile_group}
+              com.android.systemui.statusbar.phone.TapAgainView{26914f G.ED..... ......I. 0,0-0,0 #7f0a09e8 app:id/shade_falsing_tap_again}
+            android.view.ViewStub{2cc20dc G.E...... ......I. 0,0-0,0 #7f0a0546 app:id/keyguard_user_switcher_stub}
+            com.android.keyguard.LockIconView{91535e5 G.E...... ......I. 0,0-0,0 #7f0a05be app:id/lock_icon_view}
+            com.android.keyguard.SecLockIconView{7686ec8 V.E...... ........ 330,59-390,119 #7f0a0962 app:id/sec_lock_icon_view}
+            android.view.ViewStub{fe84b61 G.E...... ......I. 0,0-0,0 #7f0a0505 app:id/keyguard_fingerprint_guide_popup_stub}
+            com.android.systemui.statusbar.phone.KeyguardBottomAreaView{ae5d686 G.E...... ......ID 0,0-0,0 #7f0a04f2 app:id/keyguard_bottom_area}
+              android.widget.LinearLayout{cdd5b47 V.E...... ......I. 0,0-0,0 #7f0a0510 app:id/keyguard_indication_area}
+                com.android.systemui.statusbar.phone.KeyguardIndicationTextView{cf4b4fa V.ED..... ......ID 0,0-0,0 #7f0a0511 app:id/keyguard_indication_text}
+                com.android.systemui.statusbar.phone.KeyguardIndicationTextView{34cb508 G.ED..... ......ID 0,0-0,0 #7f0a0512 app:id/keyguard_indication_text_bottom}
+              com.android.systemui.animation.view.LaunchableLinearLayout{38d512 G.E...... ......I. 0,0-0,0 #7f0a0536 app:id/keyguard_settings_button}
+            com.android.systemui.statusbar.phone.KeyguardSecBottomAreaView{f986255 V.E...... ........ 0,0-720,1600 #7f0a04f5 app:id/keyguard_bottom_shortcut_area}
+              com.android.systemui.statusbar.phone.KeyguardIndicationTextView{d5f30c2 G.ED..... ........ 0,0-0,0 #7f0a0544 app:id/keyguard_upper_fingerprint_indication}
+              android.widget.LinearLayout{495f46a V.E...... ........ 48,1408-672,1472 #7f0a0510 app:id/keyguard_indication_area}
+                com.android.systemui.statusbar.phone.KeyguardIndicationTextView{1ffca10 V.ED..... ........ 0,0-624,32 #7f0a0512 app:id/keyguard_indication_text_bottom}
+                  com.android.keyguard.EmergencyButton{6bae720 VFED..CL. ......I. 0,0-0,0 #7f0a0397 app:id/emergency_call_button}
+                  android.view.ViewStub{97919f8 G.E...... ......I. 0,0-0,0 #7f0a0a93 app:id/stub_keyguard_usim_text}
+                  com.android.systemui.widget.SystemUIImageView{2c058d9 V.ED..... ......I. 0,0-0,0 #7f0a051a app:id/keyguard_life_style_image}
+                  com.android.systemui.statusbar.phone.KeyguardIndicationTextView{2b571d4 V.ED..... ......ID 0,0-0,0 #7f0a051b app:id/keyguard_life_style_text}
+                com.android.systemui.statusbar.phone.KeyguardIndicationTextView{ae1d740 V.ED..... ........ 0,32-624,64 #7f0a0511 app:id/keyguard_indication_text}
+              android.widget.FrameLayout{f16ed36 I.E...... ......ID 0,0-720,1600 #7f0a04f4 app:id/keyguard_bottom_doze_area}
+              android.widget.LinearLayout{6cda437 V.E...... ........ 601,1491-672,1562 #7f0a08ab app:id/right_shortcut_area}
+                com.android.systemui.statusbar.KeyguardSecAffordanceView{3fe22e VFED..C.. ........ 0,0-71,71 #7f0a03a6 app:id/end_button}
+              android.widget.LinearLayout{721dda4 V.E...... ........ 48,1491-119,1562 #7f0a0598 app:id/left_shortcut_area}
+                com.android.systemui.statusbar.KeyguardSecAffordanceView{18a1ca9 VFED..C.. ........ 0,0-71,71 #7f0a0a71 app:id/start_button}
+            com.android.keyguard.punchhole.KeyguardPunchHoleVIView{bcb870d V.E...... ........ 0,0-720,1600 #7f0a0527 app:id/keyguard_punch_hole_vi_view}
+              com.airbnb.lottie.LottieAnimationView{9dca6c2 I.ED..... ........ 0,0-180,110 #7f0a0526 app:id/keyguard_punch_hole_vi_animation_view}
+          android.widget.LinearLayout{4d30fe6 V.E...... ........ 0,48-720,1600 #7f0a051f app:id/keyguard_message_area_container}
+            com.android.keyguard.AuthKeyguardMessageArea{440489e IFED..... ......ID 360,38-360,70 #7f0a051e app:id/keyguard_message_area}
+          android.view.ViewStub{e9a0927 G.E...... ......I. 0,0-0,0 #7f0a06f1 app:id/multi_shade_stub}
+          android.widget.FrameLayout{3394d7d G.E...... ......I. 0,0-0,0 #7f0a051d app:id/keyguard_mdm_overlay_container}
+          android.widget.FrameLayout{b04472 I.E...... ......ID 0,0-720,1600 #7f0a04f6 app:id/keyguard_bouncer_container}
+            com.android.keyguard.KeyguardSecSecurityContainer{21410c3 I.E...... ......ID 0,0-720,1600 #7f0a0534 app:id/keyguard_security_container}
+              com.android.keyguard.KeyguardSecurityViewFlipper{978bd40 V.E...... ......ID 0,0-720,1510 #7f0a0c51 app:id/view_flipper}
+                com.android.keyguard.KeyguardSecPINView{63e0f26 V.E...... ......ID 0,0-720,1510 #7f0a0525 app:id/keyguard_pin_view}
+                    android.widget.LinearLayout{a792914 V.E...... ......ID 0,0-720,1510 #7f0a016b app:id/bottom_container}
+                            com.android.keyguard.KeyguardHintTextArea{81ddcfe G.E...... ......I. 0,0-0,0 #7f0a0483 app:id/hint_text_box}
+                            com.android.keyguard.BouncerKeyguardMessageArea{1b49953 IFED.V... ..S...ID 0,0-630,41 #7f0a0939 app:id/sec_bouncer_message_area}
+                            com.android.keyguard.BouncerKeyguardMessageArea{d6577af IFED..... ..S...ID 0,52-630,81 #7f0a0540 app:id/keyguard_sub_help_text}
+                          com.android.keyguard.AlphaOptimizedRelativeLayout{880ac5f V.E...... ......ID 0,24-630,107 #7f0a07b2 app:id/password_entry_box}
+                            com.android.keyguard.SecPasswordTextView{46a1dfa VFED..C.. .FS...ID 0,0-630,83 #7f0a07c8 app:id/pinEntry}
+                          com.android.keyguard.EmergencyButton{fad1fab VFED..CL. ......I. 0,0-0,0 #7f0a0398 app:id/emergency_call_button_flex}
+                          android.widget.FrameLayout{8adaf7b V.E...... ......ID 0,0-720,749 #7f0a0a5f app:id/split_touch_bottom_container}
+                                com.android.keyguard.SecNumPadKey{addc857 VFE...C.. ......ID 0,0-120,120 #7f0a04d5 app:id/key1}
+                                com.android.keyguard.SecNumPadKey{dc2ff44 VFE...C.. ......ID 177,0-297,120 #7f0a04d6 app:id/key2}
+                                com.android.keyguard.SecNumPadKey{865982d VFE...C.. ......ID 354,0-474,120 #7f0a04d7 app:id/key3}
+                                com.android.keyguard.SecNumPadKey{98c92f3 VFE...C.. ......ID 0,0-120,120 #7f0a04d8 app:id/key4}
+                                com.android.keyguard.SecNumPadKey{92cbb0 VFE...C.. ......ID 177,0-297,120 #7f0a04d9 app:id/key5}
+                                com.android.keyguard.SecNumPadKey{2b08a29 VFE...C.. ......ID 354,0-474,120 #7f0a04da app:id/key6}
+                                com.android.keyguard.SecNumPadKey{1536b4f VFE...C.. ......ID 0,0-120,120 #7f0a04db app:id/key7}
+                                com.android.keyguard.SecNumPadKey{950f2dc VFE...C.. ......ID 177,0-297,120 #7f0a04dc app:id/key8}
+                                com.android.keyguard.SecNumPadKey{39e9fe5 VFE...C.. ......ID 354,0-474,120 #7f0a04dd app:id/key9}
+                                com.android.keyguard.NumPadButton{69619e VFED..CL. ......ID 0,0-120,120 #7f0a02ef app:id/delete_button}
+                                com.android.keyguard.SecNumPadKey{5056d6b VFE...C.. ......ID 177,0-297,120 #7f0a04d4 app:id/key0}
+                                com.android.keyguard.NumPadButton{66860c8 GFED..C.. ......I. 0,0-0,0 #7f0a04de app:id/key_enter}
+                            com.android.keyguard.SecEmergencyCarrierArea{a9e5561 V.E...... ......ID 0,636-720,704 #7f0a0535 app:id/keyguard_selector_fade_container}
+                              com.android.keyguard.CarrierText{d741886 G.ED..... ......I. 0,0-0,0 #7f0a0226 app:id/carrier_text}
+                              android.widget.LinearLayout{78b7547 V.E...... ......ID 0,0-720,68 #7f0a0502 app:id/keyguard_emergency_button_area}
+                                com.android.keyguard.EmergencyButton{5ca2c4c VFED..CL. ......ID 205,0-514,68 #7f0a0397 app:id/emergency_call_button}
+              com.android.keyguard.KeyguardCarrierTextView{d2311cc G.E...... ......I. 0,0-0,0 #7f0a0192 app:id/bouncer_status_bar_area_root}
+                    com.android.keyguard.CarrierText{e557eb8 V.ED..... ..S...ID 0,0-0,0 #7f0a0188 app:id/bouncer_carrier_text}
+              com.android.keyguard.KeyguardArrowView{1533491 V.E...... ........ 0,0-720,1600 #7f0a04ed app:id/keyguard_arrow_view}
+              com.android.keyguard.punchhole.KeyguardPunchHoleVIView{f77e582 V.E...... ......ID 0,0-720,1600 #7f0a0527 app:id/keyguard_punch_hole_vi_view}
+                com.airbnb.lottie.LottieAnimationView{2868493 I.ED..... ......ID 0,0-180,110 #7f0a0526 app:id/keyguard_punch_hole_vi_animation_view}
+              com.android.keyguard.biometrics.KeyguardBiometricView{3cee4c9 G.E...... ......ID 0,0-720,209 #7f0a04f1 app:id/keyguard_biometric_view}
+                  com.android.keyguard.SecLockIconView{28ad6ef GFE...C.. ......ID 318,59-401,142 #7f0a018b app:id/bouncer_lock_icon_view}
+                    com.android.systemui.widget.SystemUITextView{828dc8 G.ED..... ......I. 0,0-0,0 #7f0a04ee app:id/keyguard_biometric_error_text}
+                  android.widget.FrameLayout{5580485 VFE...C.. ......ID 315,119-405,209 #7f0a04ef app:id/keyguard_biometric_retry_container}
+                    com.android.systemui.widget.SystemUIImageView{8cbef6a G.ED..... ......ID 0,0-0,0 #7f0a04f0 app:id/keyguard_biometric_retry_icon}
+    SystemUI TableSection START: NotificationShadeWindowController
+    keyguardShowing|keyguardOccluded|keyguardNeedsInput|panelVisible|panelExpanded|notificationShadeFocusable|bouncerShowing|keyguardFadingAway|keyguardGoingAway|qsExpanded|headsUpShowing|lightRevealScrimOpaque|forceCollapsed|forceDozeBrightness|forceUserActivity|launchingActivity|backdropShowing|wallpaperSupportsAmbientMode|notTouchable|componentsForcingTopUi|forceOpenTokens|statusBarState|remoteInputActive|forcePluginOpen|dozing|scrimsVisibility|backgroundBlurRadius|keyguardUserActivityTimeout
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[ShellStartingWindow]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[ShellStartingWindow]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[ShellStartingWindow]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|2|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|true|2|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    false|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[ShellStartingWindow]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[ShellStartingWindow]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[ShellStartingWindow]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|2|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|true|2|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    false|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|true|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|true|false|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|true|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|false|0|0|5000
+    true|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|true|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|true|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|false|0|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|SHADE|false|false|true|2|0|5000
+    false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    false|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    false|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    false|false|false|true|true|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    false|false|false|true|false|true|false|false|false|false|false|false|false|false|false|false|true|false|false|[]|[]|KEYGUARD|false|false|true|2|0|5000
+    SystemUI TableSection END: NotificationShadeWindowController
+    com.android.systemui.shortcut.ShortcutKeyDispatcher:
+    com.android.systemui.statusbar.BlurUtils:
+    BlurUtils:
+      minBlurRadius: 1
+      maxBlurRadius: 300
+      supportsBlursOnWindows: false
+      CROSS_WINDOW_BLUR_SUPPORTED: false
+    com.android.systemui.statusbar.NotificationShadeDepthController:
+    StatusBarWindowBlurController:
+      shadeExpansion: 0.0
+      shouldApplyShadeBlur: false
+      shadeAnimation: 0.0
+      wakeAndUnlockBlur: 0.0
+      blursDisabledForAppLaunch: false
+      transitionToFullShadeProgress: 0.0
+      lastAppliedBlur: 0
+    com.android.systemui.statusbar.notification.interruption.KeyguardNotificationVisibilityProviderImpl:
+      keyguardStateController.isShowing=true
+      ShadeWindowView: 
+      mMediaManager: 
+        mMediaNotificationKey=0|com.google.android.youtube|2|null|10209
+        mMediaController=android.media.session.MediaController@dcc8ac0 state=PlaybackState {state=PLAYING(3), position=1535199, buffered position=0, speed=1.0, updated=49142479, actions=8583, custom actions=[], active item id=-1, error=null}
+        mMediaMetadata=android.media.MediaMetadata@5b0f3174 title=Full audio | Tôi là thiên kim thật cực kỳ tàn nhẫn | Lem Audio #truyenaudio #truyenhay
+    KeyguardIndicationController:
+    KeyguardIndicationRotatingTextViewController:
+    KeyguardSecIndicationPolicy history
+      state: KEYGUARD
+    StatusBarKeyguardViewManager:
+      mAfterKeyguardGoneAction: null
+      mAfterKeyguardGoneRunnables: []
+      Registered KeyguardViewManagerCallbacks:
+      QsMediaPlayerLastExpanded=false
+      showNotilusOnKeyguard : false isNotiCenterConnected : false
+    com.android.systemui.statusbar.phone.KeyguardLiftController:
+    KeyguardLiftController:
+      isShortcutEnabled=false
+      shortcutActivated=false
+      mKeyguardChangeListeners=4
+            stagePosition=SPLIT_POSITION_BOTTOM_OR_RIGHT
+        stagePosition=SPLIT_POSITION_BOTTOM_OR_RIGHT
+      NotificationShade$_2177 (readFromParcel) [5s ago]
+      1: KeyguardNotificationVisibilityProvider
+      3: SystemUIKeyguardFaceAuthInteractor
+      4: KeyguardTransitionCoreStartable
+
