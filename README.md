@@ -54,7 +54,7 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 
 ## FAQ
 **F:** Why the first version of **this module** is **v2?**
-**A:** Because this module in the past is **1UILOCKEXTENSION**
+**A:** Because this module in the past is [**1UILOCKEXTENSION**](https://github.com/tnngax/1UILockExtension)
 
 ## License
 This module is licensed under the **MIT License**
