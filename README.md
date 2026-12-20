@@ -39,8 +39,10 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 - iOS Stack **Recents**
 
 ## Screenshots
-<img width="720" height="1600" src=""/>
-<img width="720" height="1600" src=""/>
+<img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot1.png"/>
+<img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot2.png"/>
+<img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot3.png"/>
+<img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot4.png"/>
 
 ## Apply
 - **Install** this module from GitHub [**release page**](https://github.com/tnngax/1UILockExtension/releases).
@@ -53,8 +55,9 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 - Restart **SystemUI** in **the app** or your **Root manager** to apply changes.
 
 ## FAQ
-**F:** Why the first version of **this module** is **v2?**
-**A:** Because this module in the past is [**1UILOCKEXTENSION**](https://github.com/tnngax/1UILockExtension)
+**Q:** Why the first version of **this module** is **v2?**
+**A:** Because this module in the past is the [**1UILOCKEXTENSION**](https://github.com/tnngax/1UILockExtension)
+module.
 
 ## License
 This module is licensed under the **MIT License**
@@ -66,7 +69,7 @@ This module is licensed under the **MIT License**
 > of this software and associated documentation files (the "Software"), to deal
 > in the Software without restriction, including without limitation the rights
 > to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-> copies of the Software, and to permit persons to whom the Software isfurnished to do so, subject to the following conditions:*
+> copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:*
 >
 > *The above copyright notice and this permission notice shall be included in all
 > copies or substantial portions of the Software.*
