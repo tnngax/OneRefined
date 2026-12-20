@@ -1,6 +1,6 @@
 <img width="3000" height="1080"  src="" />
 
-# 1UILockExtension
+# OneRefined
 One UI but refined like iOS.
 
 ## General
@@ -51,6 +51,10 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 > *com.sec.android.app.launcher*
 - or select the **Use the what the module asks for** in the **Choose** tab.
 - Restart **SystemUI** in **the app** or your **Root manager** to apply changes.
+
+## FAQ
+**F:** Why the first version of **this module** is **v2?**
+**A:** Because this module in the past is **1UILOCKEXTENSION**
 
 ## License
 This module is licensed under the **MIT License**
