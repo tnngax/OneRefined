@@ -35,6 +35,7 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 **Home screen**
 - iOS **dock** and **search bar** with Blur texture
 - Blur texture in **widget**
+- Dark **icon**
 - Widget label under **the widget**
 - iOS Stack **Recents**
 
@@ -56,7 +57,7 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 
 ## FAQ
 **Q:** Why the first version of **this module** is **v2?**
-**A:** Because this module in the past is the [**1UILOCKEXTENSION**](https://github.com/tnngax/1UILockExtension)
+**A:** Because this module **in the past** is the [**1UILOCKEXTENSION**](https://github.com/tnngax/1UILockExtension)
 module.
 
 ## License
