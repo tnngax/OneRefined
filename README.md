@@ -1,15 +1,21 @@
-<img width="3000" height="1080"  src="https://github.com/tnngax/1UILockExtension/blob/main/public/assets/banner.png" />
+<img width="3000" height="1080"  src="" />
 
 # 1UILockExtension
-Extension for **OneUI's lock screen.**
+One UI but refined like iOS.
 
 ## General
-This is a **Xposed module**. This module brings the **extensions for your OneUI lock screen.**
+This is a **Xposed module**. This module brings the **Refined experiences for One UI Lock and Home screen.**
 > ***WARNING:** This module is still in **beta**, can **expect some bugs.***
 
 > ***WARNING:** You should install this module from **GitHub**. Any other sources of this app might be **tampered.***
 
 > ***WARNING:** We are **not responsible** for **bricked device, bootloops or system crashes** because **this module.***
+
+> ***WARNING:** Not all feature in
+> **LockStar** and **Home Up** are
+> **stable**. Can **expect some bugs.***
+
+> ***TIPS:** Turn off the **patch same like the LockStar/Home Up you will use.***
 
 > ***INFO**: This module is tested on **Galaxy A04** `(SM-A045F)`, running **OneUI 6.1** `A045FXXSGEZH2`.*
 
@@ -21,20 +27,28 @@ This is a **Xposed module**. This module brings the **extensions for your OneUI 
 - Device is **rooted and Xposed installed** **(LSPosed, Vector Xposed, etc.).**
 
 ## Features
+**Lock screen**
 - Blur texture on **Lock screen clock, Built-in widget, Music player, Notification bars, Left and right shortcuts.**
-- iOS 16 style on **Lock screen clock**.
+- iOS clock style on **Lock screen clock.**
+- iOS Stack **notifications.**
+
+**Home screen**
+- iOS **dock** and **search bar** with Blur texture
+- Blur texture in **widget**
+- Widget label under **the widget**
+- iOS Stack **Recents**
 
 ## Screenshots
-<img width="720" height="1600" src="https://github.com/tnngax/1UILockExtension/blob/main/public/assets/screenshot.png"/>
-<img width="720" height="1600" src="https://github.com/tnngax/1UILockExtension/blob/main/public/assets/screenshot2.jpg"/>
+<img width="720" height="1600" src=""/>
+<img width="720" height="1600" src=""/>
 
 ## Apply
-
 - **Install** this module from GitHub [**release page**](https://github.com/tnngax/1UILockExtension/releases).
 - Grant the **root permission** in your **Root manager** **(Magisk, KernelSU, APatch, etc.).**
 - Open your **Xposed Manager**, turn on the **module** and enable the **required scope:**
 > *com.android.systemui*
 > *com.samsung.android.app.clockpack*
+> *com.sec.android.app.launcher*
 - or select the **Use the what the module asks for** in the **Choose** tab.
 - Restart **SystemUI** in **the app** or your **Root manager** to apply changes.
 
