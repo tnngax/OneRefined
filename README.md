@@ -1,4 +1,4 @@
-<img width="3000" height="1080"  src="" />
+<img width="3000" height="1080"  src="https://github.com/tnngax/OneRefined/blob/main/public/assets/banner.png" />
 
 # OneRefined
 One UI but refined like iOS.
