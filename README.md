@@ -28,7 +28,7 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 
 ## Features
 **Lock screen**
-- **Blur texture** on Lock screen clock, Built-in widget, Music player, Notification bars, Left and right shortcuts.**
+- **Blur texture** on **Lock screen clock, Built-in widget, Music player, Notification bars, Left and right shortcuts.**
 - **iOS clock style** on Lock screen clock.
 - **iOS Stack** notifications.
 - **Free** clock position.
