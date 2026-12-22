@@ -33,7 +33,7 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 - **iOS Stack** notifications.
 - **Free** clock position.
 - **Advance** Lock screen editor.
-- **Depth** Wallpaper.
+- **Depth** wallpaper.
 
 **Home screen**
 - **iOS dock** and **search bar** with **Blur texture**
