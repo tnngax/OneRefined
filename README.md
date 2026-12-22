@@ -1,7 +1,7 @@
 <img width="3000" height="1080"  src="https://github.com/tnngax/OneRefined/blob/main/public/assets/banner.png" />
 
 # OneRefined
-One UI but refined like iOS.
+One UI but **refined like iOS.**
 
 ## General
 This is a **Xposed module**. This module brings the **Refined experiences for One UI Lock and Home screen.**
@@ -28,16 +28,16 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 
 ## Features
 **Lock screen**
-- Blur texture on **Lock screen clock, Built-in widget, Music player, Notification bars, Left and right shortcuts.**
-- iOS clock style on **Lock screen clock.**
-- iOS Stack **notifications.**
+- **Blur texture** on Lock screen clock, Built-in widget, Music player, Notification bars, Left and right shortcuts.**
+- **iOS clock style** on Lock screen clock.
+- **iOS Stack** notifications.
 
 **Home screen**
-- iOS **dock** and **search bar** with Blur texture
-- Blur texture in **widget**
-- Dark **icon**
-- Widget label under **the widget**
-- iOS Stack **Recents**
+- **iOS dock** and **search bar** with **Blur texture**
+- **Blur texture** in **widget**
+- **Dark** icon
+- **Widget label** under the widget
+- **iOS Stack** Recents
 
 ## Screenshots
 <img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot1.png"/>
