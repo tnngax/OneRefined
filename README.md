@@ -44,6 +44,8 @@ This is a **Xposed module**. This module brings the **Refined experiences for On
 
 ## Screenshots
 <img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot1.png"/>
+<img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot5.png"/>
+<img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot6.png"/>
 <img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot2.png"/>
 <img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot3.png"/>
 <img width="720" height="1600" src="https://github.com/tnngax/OneRefined/blob/main/public/assets/screenshot4.png"/>
