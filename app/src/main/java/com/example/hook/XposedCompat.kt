@@ -342,6 +342,11 @@ object XposedHelpers {
         return findField(target.javaClass, fieldName).getBoolean(target)
     }
 
+    fun setBooleanField(obj: Any?, fieldName: String, value: Boolean) {
+        val target = obj ?: throw NullPointerException("Target object is null for field $fieldName")
+        findField(target.javaClass, fieldName).setBoolean(target, value)
+    }
+
     fun getIntField(obj: Any?, fieldName: String): Int {
         val target = obj ?: throw NullPointerException("Target object is null for field $fieldName")
         return findField(target.javaClass, fieldName).getInt(target)

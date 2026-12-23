@@ -19,7 +19,6 @@
     <string name="status_recheck_active_toast">Module đang hoạt động.</string>
     <string name="status_recheck_needs_root_toast">Chưa có quyền root.</string>
     <string name="status_recheck_needs_xposed_toast">Chưa bật module trong trình quản lý Xposed.</string>
-    <string name="status_recheck_inactive_toast">Chưa có quyền root và chưa bật module Xposed.</string>
     <string name="cd_status_icon">Biểu tượng trạng thái module</string>
 
     <!-- Control cards -->
@@ -27,12 +26,25 @@
     <string name="clock_title">Đồng hồ màn hình khóa</string>
     <string name="clock_toggle_cd">Bật hoặc tắt nền mờ đồng hồ</string>
     <string name="clock_opacity_label">Độ trong suốt</string>
+    <string name="opacity_title_format">Độ trong suốt %1$d%%</string>
     <string name="clock_opacity_value">%1$d%%</string>
     <string name="clock_opacity_slider_cd">Thanh chỉnh độ trong suốt nền mờ đồng hồ</string>
     <string name="cd_clock_icon">Biểu tượng đồng hồ</string>
     <string name="clock_layout_label">Phong cách</string>
     <string name="clock_layout_time_top">Mặc định</string>
     <string name="clock_layout_date_top">iOS</string>
+    <string name="clock_pos_toggle_title">Chỉnh sửa Màn hình khoá nâng cao</string>
+    <string name="clock_pos_toggle_cd">Bật hoặc tắt chỉnh sửa Màn hình khoá nâng cao</string>
+    <string name="clock_pos_edit_button">Chỉnh sửa</string>
+    <string name="clock_pos_editor_armed_toast">Đang mở Chỉnh sửa Màn hình khoá nâng cao…</string>
+
+    <!-- Hình nền chiều sâu -->
+    <string name="depth_wallpaper_title">Hình nền chiều sâu</string>
+    <string name="depth_wallpaper_toggle_cd">Bật hoặc tắt Hình nền chiều sâu</string>
+    <string name="depth_wallpaper_processing_message">Đang làm hình nền của bạn trở nên có chiều sâu…</string>
+    <string name="depth_wallpaper_cancel_cd">Hủy xử lý Hình nền chiều sâu</string>
+    <string name="depth_wallpaper_error">Không thể tạo Hình nền chiều sâu</string>
+    <string name="depth_wallpaper_no_subject">Không tìm thấy chủ thể nổi bật</string>
 
     <string name="widget_title">Widget màn hình khoá</string>
     <string name="widget_toggle_cd">Bật hoặc tắt nền mờ widget màn hình khoá</string>
@@ -77,6 +89,8 @@
     <string name="home_widget_unblur_count">Đã loại trừ %1$d ứng dụng</string>
     <string name="home_widget_unblur_sheet_title">Widget ứng dụng không làm mờ</string>
     <string name="home_widget_unblur_search_hint">Tìm ứng dụng…</string>
+    <string name="home_widget_unblur_search_title">Tìm kiếm</string>
+    <string name="home_widget_unblur_all_apps">Tất cả ứng dụng</string>
     <string name="home_widget_unblur_empty">Không tìm thấy ứng dụng có widget</string>
     <string name="home_widget_unblur_clear">Xoá</string>
     <string name="action_done">Xong</string>
@@ -91,7 +105,6 @@
     <string name="cd_home_widget_labels_icon">Biểu tượng tên widget</string>
 
     <string name="home_dark_icons_title">Icon</string>
-    <string name="home_icon_toggle_cd">Bật hoặc tắt kiểu icon ứng dụng</string>
     <string name="home_icon_style_label">Phong cách</string>
     <string name="home_icon_style_light">Sáng</string>
     <string name="home_icon_style_dark">Tối</string>
@@ -106,9 +119,7 @@
     <string name="home_recents_stack_toggle_cd">Bật hoặc tắt gần đây dạng Stack</string>
     <string name="cd_home_recents_stack_icon">Biểu tượng gần đây dạng Stack</string>
 
-    <!-- Pending changes apply queue -->
-    <string name="pending_changes_count">%1$d thay đổi</string>
-    <string name="action_apply">Áp dụng</string>
+    <!-- Restart actions -->
     <string name="toolbar_restart_cd">Tuỳ chọn khởi động lại</string>
     <string name="action_restart_launcher">Khởi động lại launcher</string>
     <string name="action_restart_systemui">Khởi động lại SystemUI</string>
@@ -116,4 +127,31 @@
     <string name="apply_home_success">Đã buộc dừng One UI Home.</string>
     <string name="apply_both_success">Đã buộc dừng One UI Home và đang khởi động lại SystemUI…</string>
     <string name="apply_changes_failed">Không thể áp dụng thay đổi. Hãy kiểm tra quyền root.</string>
+
+    <!-- App Settings & Classic App Info -->
+    <string name="toolbar_settings_cd">Cài đặt</string>
+    <string name="toolbar_back_cd">Quay lại</string>
+    <string name="app_settings_title">Cài đặt OneRefined</string>
+    <string name="display_mode_section_title">Chế độ hiển thị</string>
+    <string name="display_mode_light">Sáng</string>
+    <string name="display_mode_dark">Tối</string>
+    <string name="display_mode_system_default">Mặc định hệ thống</string>
+    <string name="display_mode_system_default_summary">Tự động thay đổi theo chế độ Sáng/Tối của máy</string>
+    <string name="theme_section_title">Giao diện</string>
+    <string name="color_palette_title">Bảng màu theo hình nền</string>
+    <string name="color_palette_active_summary">Đang áp dụng màu từ Hình nền và phong cách</string>
+    <string name="color_palette_default_summary">Đang dùng màu xanh One UI mặc định (bật Bảng màu trong Hình nền và phong cách để đổi màu theo hình nền)</string>
+    <string name="about_section_title">Thông tin</string>
+    <string name="about_app_title">Thông tin về OneRefined</string>
+    <string name="about_app_version_summary">Phiên bản %1$s</string>
+    <string name="app_info_cd">Thông tin ứng dụng</string>
+    <string name="version_info_format">Phiên bản %1$s</string>
+    <string name="latest_version_installed">Phiên bản mới nhất đã được cài đặt.</string>
+    <string name="checking_updates_notice">Đang kiểm tra bản cập nhật…</string>
+    <string name="update_available_notice">Đã có phiên bản mới.</string>
+    <string name="no_network_notice">Không thể kiểm tra các bản cập nhật. Kết nối mạng trên điện thoại của bạn không ổn định.</string>
+    <string name="action_github">GitHub</string>
+    <string name="action_update">Cập nhật</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="no_browser_toast">Không tìm thấy ứng dụng phù hợp</string>
 </resources>

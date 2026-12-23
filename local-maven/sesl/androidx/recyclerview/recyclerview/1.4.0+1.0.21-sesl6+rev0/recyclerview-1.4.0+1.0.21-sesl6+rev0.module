@@ -1,0 +1,190 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.recyclerview",
+    "module": "recyclerview",
+    "version": "1.4.0+1.0.21-sesl6+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "sesl.androidx.viewpager2",
+          "module": "viewpager2",
+          "version": {
+            "requires": "1.1.0+1.0.0-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "recyclerview-1.4.0+1.0.21-sesl6+rev0.aar",
+          "url": "recyclerview-1.4.0+1.0.21-sesl6+rev0.aar",
+          "size": 551825,
+          "sha512": "4bf9bd55b110971a0c0387f0c2bdf58ae810083e65ab119b3969051f234b766628f9c7ac1a22fd04b313bba93e5f3c49f5dfedb968f58e65fa19b189deeeebb7",
+          "sha256": "406c23036073dce53525a8c9ae544cf6a66ca9d54111cf568b67bd9db558e381",
+          "sha1": "22ea14fb290686cd7a250fe81a27c7f76ae122a0",
+          "md5": "7737e4d5a8bb1fd8250020116a34f2e7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.4.2"
+          }
+        },
+        {
+          "group": "androidx.customview",
+          "module": "customview-poolingcontainer",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.profileinstaller",
+          "module": "profileinstaller",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev8"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "sesl.androidx.viewpager2",
+          "module": "viewpager2",
+          "version": {
+            "requires": "1.1.0+1.0.0-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "recyclerview-1.4.0+1.0.21-sesl6+rev0.aar",
+          "url": "recyclerview-1.4.0+1.0.21-sesl6+rev0.aar",
+          "size": 551825,
+          "sha512": "4bf9bd55b110971a0c0387f0c2bdf58ae810083e65ab119b3969051f234b766628f9c7ac1a22fd04b313bba93e5f3c49f5dfedb968f58e65fa19b189deeeebb7",
+          "sha256": "406c23036073dce53525a8c9ae544cf6a66ca9d54111cf568b67bd9db558e381",
+          "sha1": "22ea14fb290686cd7a250fe81a27c7f76ae122a0",
+          "md5": "7737e4d5a8bb1fd8250020116a34f2e7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "recyclerview-1.4.0+1.0.21-sesl6+rev0-sources.jar",
+          "url": "recyclerview-1.4.0+1.0.21-sesl6+rev0-sources.jar",
+          "size": 382300,
+          "sha512": "fecfb315ea45dae747121a5c637d13fcff8d18c1d350af2a004871253ce7e0b5337c3ac6c94d5c9ab1b0e2cbbf48195d944755cc0cec498c7fcc5802d10458a6",
+          "sha256": "83f19269668f3ed0bfa6a984e1bdf3015f8ed87810b9ecf796ca98e31f14db1b",
+          "sha1": "8ea20d2571abcf5537e0ae3086ad86080e49480c",
+          "md5": "ed49957b9d9f89ecf4b064ddf516b23e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "recyclerview-1.4.0+1.0.21-sesl6+rev0-javadoc.jar",
+          "url": "recyclerview-1.4.0+1.0.21-sesl6+rev0-javadoc.jar",
+          "size": 847022,
+          "sha512": "23170cb6e96701bf80cdba04c98927fc6f9194d23a2b9b50105c6dc1d24c23957a7055aa2edf8d34049cf4f7cee3058dda0bc707b70759ea57746448c1f73e10",
+          "sha256": "79bb60c6ae173702d2c2f6b72be2ce8e00895a2cd76c00889d9fdee14edc2492",
+          "sha1": "a15b6b02089730511b0190c49a3893222623c708",
+          "md5": "e0e96aa6e5c17c2f2dbd8b2bf185e904"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="status_active_color">#FF57C983</color>
+    <color name="status_active_bg">#FF162C1E</color>
+    <color name="status_warning_color">#FFFF9E43</color>
+    <color name="status_warning_bg">#FF2E1E10</color>
+    <color name="status_error_color">#FFFF6B61</color>
+    <color name="status_error_bg">#FF301616</color>
+</resources>

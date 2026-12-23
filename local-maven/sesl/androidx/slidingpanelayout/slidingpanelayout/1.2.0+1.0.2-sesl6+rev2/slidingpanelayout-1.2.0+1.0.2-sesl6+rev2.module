@@ -1,0 +1,172 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.slidingpanelayout",
+    "module": "slidingpanelayout",
+    "version": "1.2.0+1.0.2-sesl6+rev2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.31-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "slidingpanelayout-1.2.0+1.0.2-sesl6+rev2.aar",
+          "url": "slidingpanelayout-1.2.0+1.0.2-sesl6+rev2.aar",
+          "size": 87258,
+          "sha512": "e87fdd9cecf019eccbba80fd94127a0a9723e7e239353ff5a284f24e5d45b33176954e852438b3c874b124a9641c91892293fb519d2c812432ce826322d86bdf",
+          "sha256": "b1bfe5d56594dae5858d81479c4cacfb7d3e07a5ca055d7caca4b04e54e05a39",
+          "sha1": "59aeb1b2519ab4eff913faa3f7f537c14300a1ba",
+          "md5": "cf598ca6d8c79ff2ac3e75f8e1f6b98a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "sesl.androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.13.1+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.window",
+          "module": "window",
+          "version": {
+            "requires": "1.2.0"
+          }
+        },
+        {
+          "group": "androidx.transition",
+          "module": "transition",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.coordinatorlayout",
+          "module": "coordinatorlayout",
+          "version": {
+            "requires": "1.3.0-alpha02+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.31-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "slidingpanelayout-1.2.0+1.0.2-sesl6+rev2.aar",
+          "url": "slidingpanelayout-1.2.0+1.0.2-sesl6+rev2.aar",
+          "size": 87258,
+          "sha512": "e87fdd9cecf019eccbba80fd94127a0a9723e7e239353ff5a284f24e5d45b33176954e852438b3c874b124a9641c91892293fb519d2c812432ce826322d86bdf",
+          "sha256": "b1bfe5d56594dae5858d81479c4cacfb7d3e07a5ca055d7caca4b04e54e05a39",
+          "sha1": "59aeb1b2519ab4eff913faa3f7f537c14300a1ba",
+          "md5": "cf598ca6d8c79ff2ac3e75f8e1f6b98a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "slidingpanelayout-1.2.0+1.0.2-sesl6+rev2-sources.jar",
+          "url": "slidingpanelayout-1.2.0+1.0.2-sesl6+rev2-sources.jar",
+          "size": 33267,
+          "sha512": "dbeaf255e02f3748cc1beff61fb06f33b5b73aa3737c37e273aeb522801eec93a313da948313c750ed918098cb47e62136e6d45c599c6e13b664074a544ab360",
+          "sha256": "6f2247d3afdab643cc5aa16844b31fe3f9b4342b2d3598ccc112c78f4ce8b9df",
+          "sha1": "a1c24dc8837ad2ffc3f6de7d07155989e35f32f8",
+          "md5": "84209fd0311c3d3e3d38c2a7d2d5f9ec"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "slidingpanelayout-1.2.0+1.0.2-sesl6+rev2-javadoc.jar",
+          "url": "slidingpanelayout-1.2.0+1.0.2-sesl6+rev2-javadoc.jar",
+          "size": 378389,
+          "sha512": "de1d487d8a6942e5b844e0da4f5e5f01b2a29de90b66a6202ca71946ba17b7910f6eb3ac921d1742551b521c1bd64ae7cf4ca9bfe7bbe0248527f4413c885193",
+          "sha256": "3338d7974cfd57e2d9f7a6e206f3a496e6eaf67231711c5c8eb5542d783362cb",
+          "sha1": "46d4b48f8826a47547422d5e05d696063ec007be",
+          "md5": "7486823f2b26d78a90e33607c42dd006"
+        }
+      ]
+    }
+  ]
+}

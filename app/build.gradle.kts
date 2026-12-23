@@ -2,7 +2,6 @@ import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesS
 
 plugins {
   alias(libs.plugins.android.application)
-  alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.google.devtools.ksp)
   alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
@@ -16,8 +15,8 @@ android {
     applicationId = "com.tn.onerefined"
     minSdk = 34
     targetSdk = 37
-    versionCode = 2
-    versionName = "2.0"
+    versionCode = 5
+    versionName = "v3.1.1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -56,12 +55,12 @@ android {
     }
   }
   compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
   buildFeatures {
-    compose = true
     buildConfig = true
+    viewBinding = true
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
   dependenciesInfo {
@@ -80,66 +79,61 @@ secrets {
 
 googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
 
+configurations.configureEach {
+  exclude(group = "androidx.core", module = "core")
+  exclude(group = "androidx.core", module = "core-ktx")
+  exclude(group = "androidx.customview", module = "customview")
+  exclude(group = "androidx.coordinatorlayout", module = "coordinatorlayout")
+  exclude(group = "androidx.drawerlayout", module = "drawerlayout")
+  exclude(group = "androidx.viewpager", module = "viewpager")
+  exclude(group = "androidx.viewpager2", module = "viewpager2")
+  exclude(group = "androidx.appcompat", module = "appcompat")
+  exclude(group = "androidx.fragment", module = "fragment")
+  exclude(group = "androidx.preference", module = "preference")
+  exclude(group = "androidx.recyclerview", module = "recyclerview")
+  exclude(group = "androidx.slidingpanelayout", module = "slidingpanelayout")
+  exclude(group = "androidx.swiperefreshlayout", module = "swiperefreshlayout")
+  exclude(group = "com.google.android.material", module = "material")
+}
+
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
   compileOnly(libs.libxposed.api)
-  implementation(platform(libs.androidx.compose.bom))
-  // implementation(platform(libs.firebase.bom))
-  // implementation(libs.accompanist.permissions)
-  implementation(libs.androidx.activity.compose)
-  // implementation(libs.androidx.camera.camera2)
-  // implementation(libs.androidx.camera.core)
-  // implementation(libs.androidx.camera.lifecycle)
-  // implementation(libs.androidx.camera.view)
-  implementation(libs.androidx.compose.material.icons.core)
-  implementation(libs.androidx.compose.material.icons.extended)
-  implementation(libs.androidx.compose.material3)
-  implementation(libs.androidx.compose.ui)
-  implementation(libs.androidx.compose.ui.graphics)
-  implementation(libs.androidx.compose.ui.tooling.preview)
-  implementation(libs.androidx.core.ktx)
-  // implementation(libs.androidx.datastore.preferences)
-  implementation(libs.androidx.lifecycle.runtime.compose)
-  implementation(libs.androidx.lifecycle.runtime.ktx)
-  implementation(libs.androidx.lifecycle.viewmodel.compose)
-  // implementation(libs.androidx.navigation.compose)
-  // implementation(libs.androidx.room.ktx)
-  // implementation(libs.androidx.room.runtime)
-  // implementation(libs.coil.compose)
-  // implementation(libs.converter.moshi)
-  // implementation(libs.firebase.ai)
-  // Uncomment to use Firestore:
-  // implementation(libs.firebase.firestore)
 
-  // Uncomment ALL FOUR of the following dependencies together to use Firebase Auth and Google
-  // Sign-In via Credential Manager:
-  // implementation(libs.firebase.auth)
-  // implementation(libs.androidx.credentials)
-  // implementation(libs.androidx.credentials.play.services)
-  // implementation(libs.googleid)
-  // implementation(libs.firebase.appcheck.recaptcha)
-  // implementation(libs.firebase.appcheck.debug)
+  // One UI 6 Design & SESL6 components (mirrored locally from tribalfs/oneui-design)
+  implementation(libs.oneui.design)
+  implementation(libs.oneui.icons)
+  implementation(libs.sesl.core)
+  implementation(libs.sesl.core.ktx)
+  implementation(libs.sesl.fragment)
+  implementation(libs.sesl.appcompat)
+  implementation(libs.sesl.picker.basic)
+  implementation(libs.sesl.picker.color)
+  implementation(libs.sesl.preference)
+  implementation(libs.sesl.recyclerview)
+  implementation(libs.sesl.swiperefreshlayout)
+  implementation(libs.sesl.apppickerview)
+  implementation(libs.sesl.indexscroll)
+  implementation(libs.sesl.material)
+  implementation(libs.sesl.viewpager2)
+  implementation(libs.sesl.drawerlayout)
+  implementation(libs.sesl.slidingpanelayout)
+
+  implementation(libs.androidx.activity.ktx)
+  implementation(libs.androidx.fragment.ktx)
+  implementation(libs.androidx.lifecycle.runtime.ktx)
+  implementation(libs.androidx.lifecycle.viewmodel.ktx)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
-  // implementation(libs.logging.interceptor)
-  // implementation(libs.moshi.kotlin)
-  // implementation(libs.okhttp)
-  // implementation(libs.play.services.location)
-  // implementation(libs.retrofit)
-  testImplementation(libs.androidx.compose.ui.test.junit4)
+  implementation(libs.play.services.mlkit.subject.segmentation)
+
   testImplementation(libs.androidx.core)
   testImplementation(libs.androidx.junit)
   testImplementation(libs.junit)
   testImplementation(libs.kotlinx.coroutines.test)
   testImplementation(libs.robolectric)
-  androidTestImplementation(platform(libs.androidx.compose.bom))
-  androidTestImplementation(libs.androidx.compose.ui.test.junit4)
   androidTestImplementation(libs.androidx.espresso.core)
   androidTestImplementation(libs.androidx.junit)
   androidTestImplementation(libs.androidx.runner)
-  debugImplementation(libs.androidx.compose.ui.test.manifest)
-  debugImplementation(libs.androidx.compose.ui.tooling)
-  // "ksp"(libs.androidx.room.compiler)
-  // "ksp"(libs.moshi.kotlin.codegen)
 }

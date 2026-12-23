@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.drawerlayout",
+    "module": "drawerlayout",
+    "version": "1.2.0+1.0.1-sesl6+rev1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.11-sesl6+rev1"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "drawerlayout-1.2.0+1.0.1-sesl6+rev1.aar",
+          "url": "drawerlayout-1.2.0+1.0.1-sesl6+rev1.aar",
+          "size": 34261,
+          "sha512": "3170f86c529228dd98a7f205ffdaff16de135cf78192be6755eb26fcb45941bf767dec632017fcd860292980136ef17adffcf2abce293211804fdcac5115fadf",
+          "sha256": "5064720d61a8b11f02812758d883d316b0e08a4e5c43a91c1b52465282e43363",
+          "sha1": "173e1df5ef3d417a6df112a005ba6a2f22aec1d0",
+          "md5": "559a22277070508778e7a6778db44d16"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.11-sesl6+rev1"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "drawerlayout-1.2.0+1.0.1-sesl6+rev1.aar",
+          "url": "drawerlayout-1.2.0+1.0.1-sesl6+rev1.aar",
+          "size": 34261,
+          "sha512": "3170f86c529228dd98a7f205ffdaff16de135cf78192be6755eb26fcb45941bf767dec632017fcd860292980136ef17adffcf2abce293211804fdcac5115fadf",
+          "sha256": "5064720d61a8b11f02812758d883d316b0e08a4e5c43a91c1b52465282e43363",
+          "sha1": "173e1df5ef3d417a6df112a005ba6a2f22aec1d0",
+          "md5": "559a22277070508778e7a6778db44d16"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "drawerlayout-1.2.0+1.0.1-sesl6+rev1-sources.jar",
+          "url": "drawerlayout-1.2.0+1.0.1-sesl6+rev1-sources.jar",
+          "size": 21797,
+          "sha512": "11395d59765adac454c67bcedf4f4bcde8703b7a937579f0d3467b90ba64b244d1a26b08523ecb326ac124aabd6d1d78b1247fc4b891d18d0430731317ebd42e",
+          "sha256": "861c753ef13f9c78612af79b2d497000e8db80a85987ee49846757628b0002b7",
+          "sha1": "f3a4688f8c50498a32cfd38f12e85a0dbf4d838c",
+          "md5": "c8b3200cd58eefe9d320dfe87461ba8b"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "drawerlayout-1.2.0+1.0.1-sesl6+rev1-javadoc.jar",
+          "url": "drawerlayout-1.2.0+1.0.1-sesl6+rev1-javadoc.jar",
+          "size": 334456,
+          "sha512": "35cedafd871b42e1f72269df82f8c9ffe0bfdd21aa0e0e2288725d08774a442a30c6912c36978c36ed5086235dc474e93901fd7b5115214b50b42f02ce113f00",
+          "sha256": "91adb081f3d5ad37a1a2ceaed9732766d65b26a2ea30586ca4d842dc8252c319",
+          "sha1": "35e1df614898fd6035a9c155e8e4cc4dc49500d8",
+          "md5": "5c98a6d13c79ca99983bd518c5cfb027"
+        }
+      ]
+    }
+  ]
+}

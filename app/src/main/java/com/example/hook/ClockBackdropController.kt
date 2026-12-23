@@ -223,6 +223,11 @@ internal class ClockBackdropController(
 
     fun isAttachedTo(clockPage: FrameLayout): Boolean = clockPageRef?.get() === clockPage
 
+    fun getClockViewForPositioning(): View? {
+        val page = clockPageRef?.get() ?: return null
+        return resolveClockContentView(page)
+    }
+
     fun detach() {
         clearActiveEffect()
         detachListeners()

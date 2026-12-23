@@ -1,0 +1,137 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.customview",
+    "module": "customview",
+    "version": "1.2.0-alpha02+1.0.1-sesl6+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.7-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "customview-1.2.0-alpha02+1.0.1-sesl6+rev0.aar",
+          "url": "customview-1.2.0-alpha02+1.0.1-sesl6+rev0.aar",
+          "size": 33391,
+          "sha512": "6119ac2097590f3191d96d6b01453ad6a77cffc5e6207c099db2aece48c92463e905cd4c0d1fd16be36c3fbdb4993fe7f296c9b832e05b2f38cf1fcbe6a48f85",
+          "sha256": "cd97389488a39535945ce439ee182eeb8b6d79d9837b3ddad25be071e97e30a3",
+          "sha1": "186ec9f5955b3bbd97741dfff5ba958eff7f0ee6",
+          "md5": "dbf2b714dd4106f0369a00ba69839d7a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.7-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "customview-1.2.0-alpha02+1.0.1-sesl6+rev0.aar",
+          "url": "customview-1.2.0-alpha02+1.0.1-sesl6+rev0.aar",
+          "size": 33391,
+          "sha512": "6119ac2097590f3191d96d6b01453ad6a77cffc5e6207c099db2aece48c92463e905cd4c0d1fd16be36c3fbdb4993fe7f296c9b832e05b2f38cf1fcbe6a48f85",
+          "sha256": "cd97389488a39535945ce439ee182eeb8b6d79d9837b3ddad25be071e97e30a3",
+          "sha1": "186ec9f5955b3bbd97741dfff5ba958eff7f0ee6",
+          "md5": "dbf2b714dd4106f0369a00ba69839d7a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "customview-1.2.0-alpha02+1.0.1-sesl6+rev0-sources.jar",
+          "url": "customview-1.2.0-alpha02+1.0.1-sesl6+rev0-sources.jar",
+          "size": 31318,
+          "sha512": "583ec17599640aba89795af7f7db7deb1c7186a496ace5886655d16d821c4a1d054f7fd174d48468bada9787d80f2a5c7610af24587bc88ee3840257ebb56fc2",
+          "sha256": "8efb73141f24780dea4408309a1510464aff615820b1fe3c9ec858e84be6035e",
+          "sha1": "09e5ec0a82127e8d565c31161405bcf8cd4e7eea",
+          "md5": "10fc592c3f5ac35e64d4352880b135ac"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "customview-1.2.0-alpha02+1.0.1-sesl6+rev0-javadoc.jar",
+          "url": "customview-1.2.0-alpha02+1.0.1-sesl6+rev0-javadoc.jar",
+          "size": 313718,
+          "sha512": "bcd5c407b569d45b318a4a496c7601a9d58a899a33cac6fa63f78de152fbe720961a89c9a328781a524fa07d010e46601eb6696d21c66dfc013a4d5ec72bb4f3",
+          "sha256": "054ad94e01aca28626f6cdd3f6aa32fc3977ae3ea30e3c55f94fdd90880cd0e3",
+          "sha1": "57ce92fdf8c8123f695673e5dc0e21acd55f8cbe",
+          "md5": "128792c42aaf0251e5e7bb06cf5882e6"
+        }
+      ]
+    }
+  ]
+}

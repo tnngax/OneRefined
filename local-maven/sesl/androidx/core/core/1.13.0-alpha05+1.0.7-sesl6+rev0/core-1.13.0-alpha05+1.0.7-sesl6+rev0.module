@@ -1,0 +1,202 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.core",
+    "module": "core",
+    "version": "1.13.0-alpha05+1.0.7-sesl6+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-runtime",
+          "version": {
+            "requires": "2.6.2"
+          }
+        },
+        {
+          "group": "androidx.versionedparcelable",
+          "module": "versionedparcelable",
+          "version": {
+            "requires": "1.1.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-1.13.0-alpha05+1.0.7-sesl6+rev0.aar",
+          "url": "core-1.13.0-alpha05+1.0.7-sesl6+rev0.aar",
+          "size": 1328501,
+          "sha512": "d846740be160475f4ed392938558efa6e09046e191e6813c21b55ed3ff41c0501f31b80a382f6389ece15e92389189e33840bdde26a46d9220d23139d56f3f87",
+          "sha256": "84fe90f0e91a538c48d951cd5a83cdc5f28622840195a97bdb012023f01a45e7",
+          "sha1": "1b16630a1bd1a5043234085e7301e141cf362a91",
+          "md5": "45be9f48e06d480ddaf8bb0b2e2bf04e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.concurrent",
+          "module": "concurrent-futures",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.interpolator",
+          "module": "interpolator",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-runtime",
+          "version": {
+            "requires": "2.6.2"
+          }
+        },
+        {
+          "group": "androidx.versionedparcelable",
+          "module": "versionedparcelable",
+          "version": {
+            "requires": "1.1.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.10"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "sesl.androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.0-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-1.13.0-alpha05+1.0.7-sesl6+rev0.aar",
+          "url": "core-1.13.0-alpha05+1.0.7-sesl6+rev0.aar",
+          "size": 1328501,
+          "sha512": "d846740be160475f4ed392938558efa6e09046e191e6813c21b55ed3ff41c0501f31b80a382f6389ece15e92389189e33840bdde26a46d9220d23139d56f3f87",
+          "sha256": "84fe90f0e91a538c48d951cd5a83cdc5f28622840195a97bdb012023f01a45e7",
+          "sha1": "1b16630a1bd1a5043234085e7301e141cf362a91",
+          "md5": "45be9f48e06d480ddaf8bb0b2e2bf04e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "core-1.13.0-alpha05+1.0.7-sesl6+rev0-sources.jar",
+          "url": "core-1.13.0-alpha05+1.0.7-sesl6+rev0-sources.jar",
+          "size": 1018335,
+          "sha512": "e112811d8c225fffa67b3e89fdbc89f3d8265ea39473995ca529efa2c9b2f07953d24779d0c553ee5becf28eb16c53e43f79701615c3cad1c2dc019e7cb0cb42",
+          "sha256": "13a339a68701f66a237c3a3b91b6183b547214c77fcfd8ba81b20483b43dde1d",
+          "sha1": "87b357fbb190fb3e6b32df9c9e711113b6cbaec6",
+          "md5": "946717a957519a8395f61f6756725588"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "core-1.13.0-alpha05+1.0.7-sesl6+rev0-javadoc.jar",
+          "url": "core-1.13.0-alpha05+1.0.7-sesl6+rev0-javadoc.jar",
+          "size": 2591845,
+          "sha512": "4ebdaba38481f5fa12c002b6d4665f602cded3847c6e8a0c79b67d56d58b8647af700b2ebea045a835013bc37a51e013fcf47dfed5e6e4e2880e3058a8e18135",
+          "sha256": "e965a5ba47bc7c5287a048f68131a0c1f311d5bef4354e488eebc8a2d474ca3f",
+          "sha1": "5042ad736a67e76694df381ff2d299d35f6f8afd",
+          "md5": "37b374801b69d9da179679b9e46decea"
+        }
+      ]
+    }
+  ]
+}

@@ -26,6 +26,7 @@ internal object ClockPageAndComplicationHooks {
         reloadPrefs: () -> Unit,
         isFullscreenClock: (FrameLayout) -> Boolean,
         isAodState: (Enum<*>?) -> Boolean,
+        onClockGravityChanged: (() -> Unit)? = null,
     ) {
         val clockPageClass = XposedHelpers.findClassIfExists(CLASS_CLOCK_PAGE, classLoader)
         if (clockPageClass != null) {
@@ -38,6 +39,7 @@ internal object ClockPageAndComplicationHooks {
                 reloadPrefs = reloadPrefs,
                 isFullscreenClock = isFullscreenClock,
                 isAodState = isAodState,
+                onClockGravityChanged = onClockGravityChanged,
             )
         }
 
@@ -80,6 +82,7 @@ internal object ClockPageAndComplicationHooks {
         reloadPrefs: () -> Unit,
         isFullscreenClock: (FrameLayout) -> Boolean,
         isAodState: (Enum<*>?) -> Boolean,
+        onClockGravityChanged: (() -> Unit)?,
     ) {
         // public final void onAttachedToWindow()
         runCatching {
@@ -179,6 +182,7 @@ internal object ClockPageAndComplicationHooks {
                         val page = param.thisObject as? FrameLayout ?: return
                         runOnMain {
                             if (isFullscreenClock(page)) return@runOnMain
+                            onClockGravityChanged?.invoke()
                             clockController.requestGeometryRefresh()
                             page.post { clockController.requestGeometryRefresh() }
                         }

@@ -32,6 +32,11 @@ object PrefsContract {
     const val KEY_HOME_FOLDER_BLUR_ENABLED = "home_folder_blur_enabled"
     const val KEY_HOME_FOLDER_OPACITY = "home_folder_blur_opacity"
     const val KEY_HOME_RECENTS_STACK_ENABLED = "home_recents_stack_enabled"
+    const val KEY_CLOCK_POS_ENABLED = "clock_pos_enabled"
+    const val KEY_CLOCK_POS_X_RATIO = "clock_pos_x_ratio"
+    const val KEY_CLOCK_POS_Y_RATIO = "clock_pos_y_ratio"
+    const val KEY_CLOCK_POS_SCALE = "clock_pos_scale"
+    const val KEY_DEPTH_WALLPAPER_ENABLED = "depth_wallpaper_enabled"
     const val DEFAULT_CLOCK_ENABLED = true
     const val DEFAULT_CLOCK_OPACITY = 0.50f
     const val DEFAULT_WIDGET_ENABLED = true
@@ -57,10 +62,25 @@ object PrefsContract {
     const val DEFAULT_HOME_FOLDER_BLUR_ENABLED = true
     const val DEFAULT_HOME_FOLDER_OPACITY = 0.50f
     const val DEFAULT_HOME_RECENTS_STACK_ENABLED = true
+    const val DEFAULT_CLOCK_POS_ENABLED = false
+    const val DEFAULT_CLOCK_POS_X_RATIO = 0.5f
+    const val DEFAULT_CLOCK_POS_Y_RATIO = -1f
+    const val DEFAULT_CLOCK_POS_SCALE = 1.0f
+    const val MIN_CLOCK_POS_SCALE = 0.65f
+    const val MAX_CLOCK_POS_SCALE = 1.65f
+    const val DEFAULT_DEPTH_WALLPAPER_ENABLED = false
     const val ACTION_PREFS_UPDATED = "com.tn.onerefined.ACTION_PREFS_UPDATED"
     const val ACTION_STATUS_PING = "com.tn.onerefined.ACTION_STATUS_PING"
+    const val ACTION_OPEN_CLOCK_POS_EDITOR = "com.tn.onerefined.ACTION_OPEN_CLOCK_POS_EDITOR"
     const val PREFS_PROVIDER_AUTHORITY = "com.tn.onerefined.prefs"
     const val PREFS_PROVIDER_URI = "content://$PREFS_PROVIDER_AUTHORITY/config"
+    const val DEPTH_INPUT_URI = "content://$PREFS_PROVIDER_AUTHORITY/depth_input"
+    const val DEPTH_MASK_URI = "content://$PREFS_PROVIDER_AUTHORITY/depth_mask"
+    const val METHOD_GENERATE_DEPTH = "generate_depth_wallpaper"
+    const val METHOD_RESULT_STATUS = "status"
+    const val DEPTH_STATUS_OK = "ok"
+    const val DEPTH_STATUS_NO_SUBJECT = "no_subject"
+    const val DEPTH_STATUS_ERROR = "error"
     const val SYSTEMUI_PACKAGE = "com.android.systemui"
     const val CLOCKPACK_PACKAGE = "com.samsung.android.app.clockpack"
     const val HOME_PACKAGE = "com.sec.android.app.launcher"
@@ -115,33 +135,45 @@ data class BlurConfig(
     val homeFolderBlurEnabled: Boolean = PrefsContract.DEFAULT_HOME_FOLDER_BLUR_ENABLED,
     val homeFolderBlurOpacity: Float = PrefsContract.DEFAULT_HOME_FOLDER_OPACITY,
     val homeRecentsStackEnabled: Boolean = PrefsContract.DEFAULT_HOME_RECENTS_STACK_ENABLED,
+    val clockPosEnabled: Boolean = PrefsContract.DEFAULT_CLOCK_POS_ENABLED,
+    val clockPosXRatio: Float = PrefsContract.DEFAULT_CLOCK_POS_X_RATIO,
+    val clockPosYRatio: Float = PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO,
+    val clockPosScale: Float = PrefsContract.DEFAULT_CLOCK_POS_SCALE,
+    val depthWallpaperEnabled: Boolean = PrefsContract.DEFAULT_DEPTH_WALLPAPER_ENABLED,
 ) {
+    val hasCustomClockPosition: Boolean
+        get() = clockPosYRatio >= 0f ||
+            kotlin.math.abs(clockPosXRatio - PrefsContract.DEFAULT_CLOCK_POS_X_RATIO) > 0.005f ||
+            kotlin.math.abs(clockPosScale - PrefsContract.DEFAULT_CLOCK_POS_SCALE) > 0.01f
+    private fun Float.safeToPercent(): Int =
+        if (isNaN() || isInfinite()) 50 else (coerceIn(0f, 1f) * 100f).roundToInt()
+
     val clockOpacityPercent: Int
-        get() = (clockBlurOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = clockBlurOpacity.safeToPercent()
 
     val widgetOpacityPercent: Int
-        get() = (widgetBlurOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = widgetBlurOpacity.safeToPercent()
 
     val musicOpacityPercent: Int
-        get() = (musicBlurOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = musicBlurOpacity.safeToPercent()
 
     val notificationOpacityPercent: Int
-        get() = (notificationBlurOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = notificationBlurOpacity.safeToPercent()
 
     val shortcutOpacityPercent: Int
-        get() = (shortcutBlurOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = shortcutBlurOpacity.safeToPercent()
 
     val homeWidgetOpacityPercent: Int
-        get() = (homeWidgetBlurOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = homeWidgetBlurOpacity.safeToPercent()
 
     val homeDockOpacityPercent: Int
-        get() = (homeDockBlurOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = homeDockBlurOpacity.safeToPercent()
 
     val homeSearchPillOpacityPercent: Int
-        get() = (homeSearchPillOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = homeSearchPillOpacity.safeToPercent()
 
     val homeFolderOpacityPercent: Int
-        get() = (homeFolderBlurOpacity.coerceIn(0f, 1f) * 100f).roundToInt()
+        get() = homeFolderBlurOpacity.safeToPercent()
 
     fun computePendingChanges(applied: BlurConfig): PendingChanges {
         var lockCount = 0

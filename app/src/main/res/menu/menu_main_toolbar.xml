@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_restart"
+        android:icon="@drawable/ic_oui_restart"
+        android:title="@string/toolbar_restart_cd"
+        app:iconTint="?attr/actionMenuTextColor"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_app_settings"
+        android:title="@string/toolbar_settings_cd"
+        app:showAsAction="never" />
+
+</menu>

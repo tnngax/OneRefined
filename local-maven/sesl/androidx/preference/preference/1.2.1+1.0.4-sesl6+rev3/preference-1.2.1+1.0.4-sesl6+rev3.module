@@ -1,0 +1,220 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.preference",
+    "module": "preference",
+    "version": "1.2.1+1.0.4-sesl6+rev3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev2"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity-ktx",
+          "version": {
+            "requires": "1.5.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.8.3+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0-beta01+1.0.21-sesl6+rev2"
+          }
+        },
+        {
+          "group": "sesl.androidx.slidingpanelayout",
+          "module": "slidingpanelayout",
+          "version": {
+            "requires": "1.2.0+1.0.2-sesl6+rev2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "preference-1.2.1+1.0.4-sesl6+rev3.aar",
+          "url": "preference-1.2.1+1.0.4-sesl6+rev3.aar",
+          "size": 298811,
+          "sha512": "4462f9d629c5f2751adde4586d2c98f73bcb50e9af06332af36e6e68432175d1a06d20d8ac8ce1d9c0b68bec8527b8fa9bce1f04ffb0f87d3d606488e796d7aa",
+          "sha256": "96acf07ba18a60c1816cde48040c8a6f67fc61430453b670e91944fbc938a121",
+          "sha1": "f88cd11432b26f81ead6e4ad17bd5597045bb48d",
+          "md5": "1bd91c049755f2b16e8bf1300c83f72e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.4.2"
+          }
+        },
+        {
+          "group": "androidx.fragment",
+          "module": "fragment-ktx",
+          "version": {
+            "requires": "1.6.2"
+          },
+          "excludes": [
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            }
+          ]
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev2"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity-ktx",
+          "version": {
+            "requires": "1.5.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.8.3+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0-beta01+1.0.21-sesl6+rev2"
+          }
+        },
+        {
+          "group": "sesl.androidx.slidingpanelayout",
+          "module": "slidingpanelayout",
+          "version": {
+            "requires": "1.2.0+1.0.2-sesl6+rev2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "preference-1.2.1+1.0.4-sesl6+rev3.aar",
+          "url": "preference-1.2.1+1.0.4-sesl6+rev3.aar",
+          "size": 298811,
+          "sha512": "4462f9d629c5f2751adde4586d2c98f73bcb50e9af06332af36e6e68432175d1a06d20d8ac8ce1d9c0b68bec8527b8fa9bce1f04ffb0f87d3d606488e796d7aa",
+          "sha256": "96acf07ba18a60c1816cde48040c8a6f67fc61430453b670e91944fbc938a121",
+          "sha1": "f88cd11432b26f81ead6e4ad17bd5597045bb48d",
+          "md5": "1bd91c049755f2b16e8bf1300c83f72e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "preference-1.2.1+1.0.4-sesl6+rev3-sources.jar",
+          "url": "preference-1.2.1+1.0.4-sesl6+rev3-sources.jar",
+          "size": 128882,
+          "sha512": "26a37c2163be45e09c2abce1e2005442c5941c8ef3caf728cc5a603c7bf972c0de0c19602ea01f23cc658de12618c1018486a09208ee098a6f3acf8c6d440dd8",
+          "sha256": "84453901871dd4be6535fc66136b716f8db1d2c884138b3932e7226641701b72",
+          "sha1": "21a76d5fbb943bfa0150d4dde7654163e0180828",
+          "md5": "1f935423358f8a4cb5996e94979114f2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "preference-1.2.1+1.0.4-sesl6+rev3-javadoc.jar",
+          "url": "preference-1.2.1+1.0.4-sesl6+rev3-javadoc.jar",
+          "size": 639702,
+          "sha512": "3e63b184a75b4174e2596b90023910141a4c22a06e918e60e07326f71e9afaf70120549374553bca43a9a6a3a7dcc855713001178ac2b3d539f533245ebbb978",
+          "sha256": "76a9602b4e3680540d549874aa5c0aadc2b93d180ab0ce01d23f2e12dbb2a4a0",
+          "sha1": "ce2ce3f6bddf4ae602237e48bd4b63394bd20ef4",
+          "md5": "397d7a49f514d8366538088c21d43bf0"
+        }
+      ]
+    }
+  ]
+}

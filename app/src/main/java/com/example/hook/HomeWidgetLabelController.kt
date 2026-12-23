@@ -26,8 +26,9 @@ import kotlin.math.roundToInt
  * Strategy:
  * 1. Shrinks each widget's uniform scale factor slightly (around 9–18% depending on row span) so
  *    there is dedicated vertical space underneath the widget card inside its own grid cell.
- * 2. Centers the shrunk widget horizontally using `translationX` (leaving `pivotX/pivotY = 0f`
- *    to match HoneySpace's native resize math).
+ * 2. Centers the shrunk widget horizontally via an exact `pivotX` so `translationX` stays `0f`
+ *    (preventing left-shift if One UI resets `translationX` while dragging/moving widgets); falls
+ *    back to `translationX` only if `baseScale > 1f`.
  * 3. Draws a single-line ellipsized label directly onto the parent `WorkspaceCellLayout` canvas
  *    in `dispatchDraw`, styled to match a sibling `IconView` on the same workspace page.
  */
@@ -112,6 +113,7 @@ internal class HomeWidgetLabelController {
 
         val density = widget.resources.displayMetrics.density
         val targetScale: Float
+        val targetPivotX: Float
         val targetTranslationX: Float
         if (enabled) {
             val slotW = widget.width * baseScale
@@ -123,14 +125,22 @@ internal class HomeWidgetLabelController {
                 1f
             }
             targetScale = baseScale * scaleFactor
-            targetTranslationX = (slotW - widget.width * targetScale) * 0.5f
+            if (baseScale <= 1f && targetScale < 0.999f) {
+                targetPivotX = ((widget.width * 0.5f) * (baseScale - targetScale) / (1f - targetScale))
+                    .coerceIn(0f, widget.width.toFloat())
+                targetTranslationX = 0f
+            } else {
+                targetPivotX = 0f
+                targetTranslationX = (slotW - widget.width * targetScale) * 0.5f
+            }
         } else {
             targetScale = baseScale
+            targetPivotX = 0f
             targetTranslationX = 0f
         }
 
-        if (abs(widget.pivotX) > TRANSLATION_EPSILON) {
-            widget.pivotX = 0f
+        if (abs(widget.pivotX - targetPivotX) > TRANSLATION_EPSILON) {
+            widget.pivotX = targetPivotX
         }
         if (abs(widget.pivotY) > TRANSLATION_EPSILON) {
             widget.pivotY = 0f
@@ -183,7 +193,7 @@ internal class HomeWidgetLabelController {
             val slotW = child.width * baseScale
             val slotBottom = child.top + child.height * baseScale
 
-            val visualLeft = child.left + child.translationX
+            val visualLeft = child.left + child.translationX + child.pivotX * (1f - child.scaleX)
             val visualWidth = child.width * child.scaleX
             val visualCenterX = visualLeft + visualWidth * 0.5f
             val enforcedBottom = resolveVisualBottom(child)

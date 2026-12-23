@@ -66,7 +66,6 @@ internal class LockNotifStackController {
     )
 
     private class OccludedRowState(
-        val childAlphas: MutableList<Pair<View, Float>>,
         val bgView: WeakReference<View>?,
         val bgActualHeight: Int,
         val bgClipTop: Int,
@@ -75,11 +74,13 @@ internal class LockNotifStackController {
 
     private val stackedRows = WeakHashMap<View, SavedRowStyle>()
     private val occludedRowState = WeakHashMap<View, OccludedRowState>()
+    private val occludedContentRows = WeakHashMap<View, Boolean>()
     private val nativeTranslationY = WeakHashMap<View, Float>()
     private val hiddenShelves = WeakHashMap<View, Unit>()
     private var lastNsslRef: WeakReference<ViewGroup>? = null
 
     private val nsslScreenLoc = IntArray(2)
+    private val panelScreenLoc = IntArray(2)
 
     private var hasStackedHitBounds: Boolean = false
     private var stackedHitTop: Float = 0f
@@ -129,6 +130,7 @@ internal class LockNotifStackController {
         val topPadding: Field?,
         val bottomMargin: Field?,
         val maxLayoutHeight: Field?,
+        val paddingBetweenElements: Field?,
         val getTopPaddingMethod: java.lang.reflect.Method?,
         val getScrollRangeMethod: java.lang.reflect.Method?,
     )
@@ -151,6 +153,10 @@ internal class LockNotifStackController {
         val hidden: Field?,
         val alpha: Field?,
         val height: Field?,
+        val clipTopAmount: Field?,
+        val clipBottomAmount: Field?,
+        val yTranslation: Field?,
+        val tagAnimatorTranslationY: Int,
     )
 
     private class RowFields(
@@ -158,7 +164,12 @@ internal class LockNotifStackController {
         val isHeadsUp: Field?,
         val userLocked: Field?,
         val actualHeight: Field?,
+        val clipTopAmount: Field?,
+        val clipBottomAmount: Field?,
         val backgroundNormal: Field?,
+        val getIntrinsicHeightMethod: java.lang.reflect.Method?,
+        val setActualHeightMethod: java.lang.reflect.Method?,
+        val setClipBottomAmountMethod: java.lang.reflect.Method?,
     )
 
     private class BgFields(
@@ -190,10 +201,51 @@ internal class LockNotifStackController {
 
     fun isStackUserExpanded(): Boolean = stackUserExpanded
 
+    fun isCollapsedStackActive(): Boolean {
+        return enabled && !stackUserExpanded && !stackTransitionActive && lastKnownKeyguardNotDozing
+    }
+
+    fun isPointInCollapsedStack(panelView: View, x: Float, y: Float): Boolean {
+        if (!isCollapsedStackActive()) return false
+        val nssl = lastNsslRef?.get() ?: return false
+        if (!nssl.isAttachedToWindow || nssl.width <= 0 || nssl.height <= 0) return false
+
+        panelView.getLocationOnScreen(panelScreenLoc)
+        nssl.getLocationOnScreen(nsslScreenLoc)
+        val nsslX = x + (panelScreenLoc[0] - nsslScreenLoc[0])
+        val nsslY = y + (panelScreenLoc[1] - nsslScreenLoc[1])
+        if (nsslX < 0f || nsslX > nssl.width || nsslY < 0f || nsslY > nssl.height) {
+            return false
+        }
+
+        val hitSlop = TOUCH_HIT_SLOP_DP * nssl.resources.displayMetrics.density
+        if (hasStackedHitBounds && nsslY >= stackedHitTop - hitSlop && nsslY <= stackedHitBottom) {
+            return true
+        }
+        return isPointInsideExcludedRow(nssl, nsslX, nsslY)
+    }
+
     fun readStackedTopOnScreen(): Int? {
-        if (!enabled || !hasStackedHitBounds) return null
+        if (!enabled) return null
         if (stackUserExpanded && !stackTransitionActive) return null
         return lastStackedTopOnScreen
+    }
+
+    fun bindClockBlockGeometryReader(reader: () -> LockClockPositionController.ClockBlockGeometry?) {
+        barFollowController.readClockBlockGeometry = reader
+    }
+
+    fun onClockGeometryChanged() {
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            mainHandler.post { onClockGeometryChanged() }
+            return
+        }
+        val nssl = lastNsslRef?.get() ?: return
+        if (!nssl.isAttachedToWindow) return
+        if (!enabled) {
+            refreshBarFollow(nssl, inDraw = false)
+            nssl.invalidate()
+        }
     }
 
     fun invalidateStack() {
@@ -202,6 +254,50 @@ internal class LockNotifStackController {
             nssl.invalidate()
         }
     }
+
+    fun resetToCollapsedStack() {
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            mainHandler.post { resetToCollapsedStack() }
+            return
+        }
+        val needsReset = stackUserExpanded ||
+            stackTransitionActive ||
+            stackTransitionProgress > 0.001f ||
+            listScrollY > 0.5f ||
+            listScrolledRows.isNotEmpty()
+        if (!needsReset) return
+
+        val nssl = lastNsslRef?.get()
+        stopListFling(nssl)
+        val wasActive = stackTransitionActive
+        val wasExpanded = stackUserExpanded
+        stackTransitionAnimator?.cancel()
+        stackTransitionAnimator = null
+        stackTransitionActive = false
+        stackTransitionProgress = 0f
+        transitionTargetExpanded = false
+        listScrollY = 0f
+        collapseStartScrollY = 0f
+        resetTouchTracking()
+        stackUserExpanded = false
+        restoreListScrollRows()
+        if (wasActive || wasExpanded) {
+            onGroupTransitionEnd?.invoke(false)
+        }
+        notifyStateIfChanged(shadeOrQs = false, defer = false)
+        if (nssl != null && nssl.isAttachedToWindow) {
+            if (enabled && isKeyguardUnexpandedNotDozing(nssl)) {
+                applyOrRestore(nssl, inDraw = false)
+            } else {
+                restoreAll(deferInvalidate = false)
+            }
+            nssl.invalidate()
+        } else {
+            restoreAll(deferInvalidate = false)
+        }
+    }
+
+    private val barFollowController = LockBarNotifFollowController()
 
     private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var inDispatchDraw: Boolean = false
@@ -283,19 +379,25 @@ internal class LockNotifStackController {
         val changed = enabled != config.lockNotifStackEnabled
         enabled = config.lockNotifStackEnabled
         if (changed) {
+            val nssl = lastNsslRef?.get()
             if (!enabled) {
-                stopListFling(lastNsslRef?.get())
+                stopListFling(nssl)
                 listScrollY = 0f
                 collapseStartScrollY = 0f
                 cancelStackTransition(resetToCollapsed = true)
                 stackUserExpanded = false
                 restoreAll(deferInvalidate = false)
+                if (nssl != null) {
+                    refreshBarFollow(nssl, inDraw = false)
+                }
+            } else {
+                restoreBarFollowAll(nssl, deferLayout = false)
             }
             notifyStateIfChanged(shadeOrQs = false, defer = false)
-            lastNsslRef?.get()?.let { nssl ->
-                runCatching { XposedHelpers.callMethod(nssl, "requestChildrenUpdate") }
-                nssl.requestLayout()
-                nssl.invalidate()
+            nssl?.let { target ->
+                runCatching { XposedHelpers.callMethod(target, "requestChildrenUpdate") }
+                target.requestLayout()
+                target.invalidate()
             }
         }
     }
@@ -334,6 +436,7 @@ internal class LockNotifStackController {
             topPadding = findField(nsslClass, "mTopPadding"),
             bottomMargin = findField(nsslClass, "mBottomMargin"),
             maxLayoutHeight = findField(nsslClass, "mMaxLayoutHeight"),
+            paddingBetweenElements = findField(nsslClass, "mPaddingBetweenElements"),
             getTopPaddingMethod = findMethodNoArgs(nsslClass, "getTopPadding"),
             getScrollRangeMethod = findMethodNoArgs(nsslClass, "getScrollRange"),
         )
@@ -358,8 +461,61 @@ internal class LockNotifStackController {
                 isHeadsUp = findField(rowClass, "mIsHeadsUp"),
                 userLocked = findField(rowClass, "mUserLocked"),
                 actualHeight = findField(rowClass, "mActualHeight"),
+                clipTopAmount = findField(rowClass, "mClipTopAmount"),
+                clipBottomAmount = findField(rowClass, "mClipBottomAmount"),
                 backgroundNormal = findField(rowClass, "mBackgroundNormal"),
+                getIntrinsicHeightMethod = findMethodNoArgs(rowClass, "getIntrinsicHeight"),
+                setActualHeightMethod = findMethod(
+                    rowClass,
+                    "setActualHeight",
+                    Int::class.javaPrimitiveType!!,
+                    Boolean::class.javaPrimitiveType!!,
+                ),
+                setClipBottomAmountMethod = findMethod(
+                    rowClass,
+                    "setClipBottomAmount",
+                    Int::class.javaPrimitiveType!!,
+                ),
             )
+            var drawChildOwner: Class<*> = ViewGroup::class.java
+            var currentCls: Class<*>? = rowClass
+            while (currentCls != null && currentCls != ViewGroup::class.java && currentCls != Any::class.java) {
+                if (hasDeclaredMethod(
+                        currentCls,
+                        "drawChild",
+                        Canvas::class.java,
+                        View::class.java,
+                        Long::class.javaPrimitiveType!!,
+                    )
+                ) {
+                    drawChildOwner = currentCls
+                    break
+                }
+                currentCls = currentCls.superclass
+            }
+            runCatching {
+                XposedHelpers.findAndHookMethod(
+                    drawChildOwner,
+                    "drawChild",
+                    Canvas::class.java,
+                    View::class.java,
+                    Long::class.javaPrimitiveType!!,
+                    object : XC_MethodHook() {
+                        override fun beforeHookedMethod(param: MethodHookParam) {
+                            if (!enabled || occludedContentRows.isEmpty()) return
+                            val row = param.thisObject as? View ?: return
+                            if (occludedContentRows[row] != true) return
+                            val child = param.args.getOrNull(1) as? View ?: return
+                            val trackedBg = occludedRowState[row]?.bgView?.get()
+                            if (!isBackgroundChild(child, trackedBg)) {
+                                param.result = false
+                            }
+                        }
+                    },
+                )
+            }.onFailure {
+                XposedBridge.log("$LOG_TAG: Failed hooking ${drawChildOwner.simpleName}.drawChild: ${it.message}")
+            }
         }
         if (bgClass != null) {
             bgFields = BgFields(
@@ -374,10 +530,18 @@ internal class LockNotifStackController {
                 override fun afterHookedMethod(param: MethodHookParam) {
                     val argNssl = (param.args.firstOrNull() as? ViewGroup)
                         ?.takeIf { nsslClass.isInstance(it) }
-                    if (!isKeyguardAllowingFullList(argNssl ?: lastNsslRef?.get())) return
+                    val targetNssl = argNssl ?: lastNsslRef?.get()
                     val orig = (param.result as? Int) ?: return
-                    if (orig in 0 until UNLIMITED_KEYGUARD_NOTIFICATIONS) {
-                        param.result = UNLIMITED_KEYGUARD_NOTIFICATIONS
+                    if (isKeyguardAllowingFullList(targetNssl)) {
+                        if (orig in 0 until UNLIMITED_KEYGUARD_NOTIFICATIONS) {
+                            param.result = UNLIMITED_KEYGUARD_NOTIFICATIONS
+                        }
+                    } else if (isBarFollowActiveForHook(targetNssl)) {
+                        barFollowController.recordNativeMax(orig)
+                        val clamped = barFollowController.clampMaxForHook(orig, orig)
+                        if (clamped != orig) {
+                            param.result = clamped
+                        }
                     }
                 }
             }
@@ -392,10 +556,17 @@ internal class LockNotifStackController {
                 override fun beforeHookedMethod(param: MethodHookParam) {
                     val nssl = param.thisObject as? ViewGroup ?: return
                     lastNsslRef = WeakReference(nssl)
-                    if (!isKeyguardAllowingFullList(nssl)) return
                     val requested = (param.args.firstOrNull() as? Int) ?: return
-                    if (requested in 1 until UNLIMITED_KEYGUARD_NOTIFICATIONS) {
-                        param.args[0] = UNLIMITED_KEYGUARD_NOTIFICATIONS
+                    if (isKeyguardAllowingFullList(nssl)) {
+                        if (requested in 1 until UNLIMITED_KEYGUARD_NOTIFICATIONS) {
+                            param.args[0] = UNLIMITED_KEYGUARD_NOTIFICATIONS
+                        }
+                    } else if (!barFollowController.isInternalWrite() && isBarFollowActiveForHook(nssl)) {
+                        barFollowController.recordNativeMax(requested)
+                        val clamped = barFollowController.clampMaxForHook(requested, requested)
+                        if (clamped != requested) {
+                            param.args[0] = clamped
+                        }
                     }
                 }
             },
@@ -407,10 +578,16 @@ internal class LockNotifStackController {
             object : XC_MethodHook() {
                 override fun afterHookedMethod(param: MethodHookParam) {
                     val nssl = param.thisObject as? ViewGroup ?: return
-                    if (!isKeyguardAllowingFullList(nssl)) return
                     val orig = (param.result as? Int) ?: return
-                    if (orig in 1 until UNLIMITED_KEYGUARD_NOTIFICATIONS) {
-                        param.result = UNLIMITED_KEYGUARD_NOTIFICATIONS
+                    if (isKeyguardAllowingFullList(nssl)) {
+                        if (orig in 1 until UNLIMITED_KEYGUARD_NOTIFICATIONS) {
+                            param.result = UNLIMITED_KEYGUARD_NOTIFICATIONS
+                        }
+                    } else if (isBarFollowActiveForHook(nssl)) {
+                        val clamped = barFollowController.clampMaxForHook(orig, orig)
+                        if (clamped != orig) {
+                            param.result = clamped
+                        }
                     }
                 }
             },
@@ -422,10 +599,18 @@ internal class LockNotifStackController {
                 "setMaxAllowedKeyguardNotifications",
                 object : XC_MethodHook() {
                     override fun beforeHookedMethod(param: MethodHookParam) {
-                        if (!isKeyguardAllowingFullList(lastNsslRef?.get())) return
+                        val targetNssl = lastNsslRef?.get()
                         val requested = (param.args.firstOrNull() as? Int) ?: return
-                        if (requested in 1 until UNLIMITED_KEYGUARD_NOTIFICATIONS) {
-                            param.args[0] = UNLIMITED_KEYGUARD_NOTIFICATIONS
+                        if (isKeyguardAllowingFullList(targetNssl)) {
+                            if (requested in 1 until UNLIMITED_KEYGUARD_NOTIFICATIONS) {
+                                param.args[0] = UNLIMITED_KEYGUARD_NOTIFICATIONS
+                            }
+                        } else if (!barFollowController.isInternalWrite() && isBarFollowActiveForHook(targetNssl)) {
+                            barFollowController.recordNativeMax(requested)
+                            val clamped = barFollowController.clampMaxForHook(requested, requested)
+                            if (clamped != requested) {
+                                param.args[0] = clamped
+                            }
                         }
                     }
                 },
@@ -440,8 +625,30 @@ internal class LockNotifStackController {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         val shelf = param.thisObject as? View ?: return
                         val host = resolveShelfHost(shelf)
-                        if (!isKeyguardAllowingFullList(host)) return
-                        suppressShelfInState(shelf, host)
+                        if (isKeyguardAllowingFullList(host)) {
+                            suppressShelfInState(shelf, host)
+                        } else if (host != null && isBarFollowActiveForHook(host)) {
+                            val nf = nsslFields
+                            val ambient = runCatching { nf?.ambientState?.get(host) }.getOrNull()
+                            barFollowController.onShelfUpdateStateAfter(
+                                shelf = shelf,
+                                host = host,
+                                stackScrollState = param.args.firstOrNull(),
+                                stackEnabled = enabled,
+                                keyguardActive = isKeyguardUnexpandedNotDozing(host),
+                                ownScrollY = readOwnScrollY(host),
+                                rowClass = rowClassRef,
+                                topPaddingPx = readNsslTopPadding(host),
+                                gapPx = readNsslPaddingBetweenElements(host),
+                                maxDisplayedField = nf?.maxDisplayedNotifications,
+                                ambientStateObj = ambient,
+                                ambientMaxAllowedField = ambientFields?.maxAllowedKeyguardNotifications,
+                                readRowHeight = ::readUnclippedRowHeight,
+                                isRowExcluded = ::isExcludedRow,
+                                readViewStateInShelf = ::readRowInShelf,
+                                readViewStateAccess = ::toBarFollowViewStateAccess,
+                            )
+                        }
                     }
                 },
             )
@@ -453,13 +660,23 @@ internal class LockNotifStackController {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         val shelf = param.thisObject as? View ?: return
                         val host = resolveShelfHost(shelf)
-                        if (!isKeyguardAllowingFullList(host)) return
-                        if (shelf.alpha != 0f) {
-                            shelf.alpha = 0f
-                        }
-                        hiddenShelves[shelf] = Unit
-                        runCatching {
-                            XposedHelpers.callMethod(shelf, "setHasItemsInStableState", false)
+                        if (isKeyguardAllowingFullList(host)) {
+                            if (shelf.alpha != 0f) {
+                                shelf.alpha = 0f
+                            }
+                            hiddenShelves[shelf] = Unit
+                            runCatching {
+                                XposedHelpers.callMethod(shelf, "setHasItemsInStableState", false)
+                            }
+                        } else if (isBarFollowActiveForHook(host)) {
+                            barFollowController.onShelfUpdateAppearanceAfter(
+                                shelf = shelf,
+                                host = host,
+                                rowClass = rowClassRef,
+                                isRowExcluded = ::isExcludedRow,
+                                readRowHeight = ::readUnclippedRowHeight,
+                                readViewStateInShelf = ::readRowInShelf,
+                            )
                         }
                     }
                 },
@@ -485,6 +702,16 @@ internal class LockNotifStackController {
                         val nssl = param.thisObject as? ViewGroup ?: return
                         lastNsslRef = WeakReference(nssl)
                         captureNativeTranslations(nssl)
+                        if (!enabled) {
+                            barFollowController.captureNativeStateIfIdle(
+                                nssl = nssl,
+                                stackEnabled = enabled,
+                                rowClass = rowClassRef,
+                                shelf = readNsslShelf(nssl),
+                                topPaddingPx = readNsslTopPadding(nssl),
+                                isRowExcluded = ::isExcludedRow,
+                            )
+                        }
                         applyOrRestore(nssl)
                     }
                 },
@@ -608,27 +835,53 @@ internal class LockNotifStackController {
 
             val hitSlop = TOUCH_HIT_SLOP_DP * nssl.resources.displayMetrics.density
             if (!stackUserExpanded) {
-                if (hasStackedHitBounds &&
-                    ev.y >= stackedHitTop - hitSlop &&
-                    ev.y <= stackedHitBottom + hitSlop
+                if (hasStackedHitBounds) {
+                    val outsideStack = ev.y < stackedHitTop - hitSlop || ev.y > stackedHitBottom
+                    if (outsideStack &&
+                        !stackTransitionActive &&
+                        readOwnScrollY(nssl) <= 2 &&
+                        !isPointInsideExcludedRow(nssl, ev.x, ev.y)
+                    ) {
+                        nssl.parent?.requestDisallowInterceptTouchEvent(false)
+                        return HANDLE_REJECT
+                    }
+                    if (ev.y >= stackedHitTop - hitSlop &&
+                        ev.y <= stackedHitBottom
+                    ) {
+                        touchMode = TOUCH_WAIT_EXPAND
+                        activePointerId = ev.getPointerId(0)
+                        downX = ev.x
+                        downY = ev.y
+                        lastMoveY = ev.y
+                        nssl.parent?.requestDisallowInterceptTouchEvent(true)
+                    }
+                } else if (!stackTransitionActive &&
+                    readOwnScrollY(nssl) <= 2 &&
+                    !isPointInsideExcludedRow(nssl, ev.x, ev.y)
                 ) {
-                    touchMode = TOUCH_WAIT_EXPAND
-                    activePointerId = ev.getPointerId(0)
-                    downX = ev.x
-                    downY = ev.y
-                    lastMoveY = ev.y
-                    nssl.parent?.requestDisallowInterceptTouchEvent(true)
+                    nssl.parent?.requestDisallowInterceptTouchEvent(false)
+                    return HANDLE_REJECT
                 }
             } else {
                 val metrics = computeExpandedListMetrics(nssl)
-                if (metrics != null &&
-                    listScrollY > 0.5f &&
-                    (ev.y < metrics.frameTop || ev.y > metrics.frameBottom) &&
-                    isPointInsideHiddenOverflowRow(nssl, ev.y, metrics.frameTop, metrics.frameBottom)
-                ) {
-                    return HANDLE_REJECT
-                }
                 val ownScrollY = readOwnScrollY(nssl)
+                if (metrics != null && !stackTransitionActive) {
+                    val minVisibleTop = max(metrics.minNativeTop - listScrollY, metrics.frameTop)
+                    val maxVisibleBottom = min(metrics.maxNativeBottom - listScrollY, metrics.frameBottom)
+                    val belowVisibleList = ownScrollY <= 2 && ev.y > maxVisibleBottom
+                    val aboveVisibleList = ownScrollY <= 2 && ev.y < minVisibleTop - hitSlop
+                    val aboveFrameOverflow = listScrollY > 0.5f &&
+                        ev.y < metrics.frameTop &&
+                        isPointInsideHiddenOverflowRow(nssl, ev.y, metrics.frameTop, metrics.frameBottom)
+                    val belowFrameOverflow = ev.y > metrics.frameBottom &&
+                        isPointInsideHiddenOverflowRow(nssl, ev.y, metrics.frameTop, metrics.frameBottom)
+                    if ((belowVisibleList || aboveVisibleList || aboveFrameOverflow || belowFrameOverflow) &&
+                        !isPointInsideExcludedRow(nssl, ev.x, ev.y)
+                    ) {
+                        nssl.parent?.requestDisallowInterceptTouchEvent(false)
+                        return HANDLE_REJECT
+                    }
+                }
                 if (ownScrollY <= 2 &&
                     metrics != null &&
                     isPointInsideVisibleExpandedList(metrics, ev.y, hitSlop)
@@ -1067,7 +1320,11 @@ internal class LockNotifStackController {
         val bottomMarginPx = max(readNsslBottomMargin(nssl).toFloat(), nssl.paddingBottom.toFloat())
         val maxLayoutH = readNsslMaxLayoutHeight(nssl)
         var frameBottom = if (maxLayoutH in 1 until viewH) {
-            (maxLayoutH.toFloat() - bottomMarginPx).coerceAtMost(viewH.toFloat())
+            if (bottomMarginPx > 0f) {
+                min(maxLayoutH.toFloat(), viewH.toFloat() - bottomMarginPx)
+            } else {
+                maxLayoutH.toFloat()
+            }
         } else {
             val effectiveBottomInset = if (bottomMarginPx > 0f) bottomMarginPx else LIST_BOTTOM_MARGIN_DP * density
             viewH.toFloat() - effectiveBottomInset
@@ -1081,22 +1338,29 @@ internal class LockNotifStackController {
     private fun computeExpandedListMetrics(nssl: ViewGroup): ExpandedListMetrics? {
         val rowCls = rowClassRef ?: return null
         val shelf = runCatching { nsslFields?.shelf?.get(nssl) as? View }.getOrNull()
+        val gapPx = readNsslPaddingBetweenElements(nssl)
         val rows = ArrayList<View>(12)
         var minNativeTop = Float.MAX_VALUE
         var maxNativeBottom = -Float.MAX_VALUE
+        var prevBottom = Float.NaN
         for (i in 0 until nssl.childCount) {
             val child = nssl.getChildAt(i)
             if (child === shelf || child.visibility != View.VISIBLE || child.height <= 0) continue
             if (!rowCls.isInstance(child)) continue
             if (isPinnedHeadsUpRow(child)) continue
-            val h = readRowHeight(child)
+            val h = readUnclippedRowHeight(child)
             if (h <= 0f) continue
             val appliedShift = listScrolledRows[child] ?: 0f
             val baseTransY = nativeTranslationY[child] ?: (child.translationY + appliedShift)
-            val top = child.top.toFloat() + baseTransY
+            var top = child.top.toFloat() + baseTransY
+            if (!prevBottom.isNaN() && top < prevBottom + gapPx - 1f && !isExcludedRow(child)) {
+                top = prevBottom + gapPx
+                nativeTranslationY[child] = top - child.top.toFloat()
+            }
             val bottom = top + h
             if (top < minNativeTop) minNativeTop = top
             if (bottom > maxNativeBottom) maxNativeBottom = bottom
+            prevBottom = bottom
             rows.add(child)
         }
         if (rows.isEmpty() || minNativeTop == Float.MAX_VALUE) return null
@@ -1126,7 +1390,25 @@ internal class LockNotifStackController {
         val minVisibleTop = max(metrics.minNativeTop - listScrollY, metrics.frameTop)
         val maxVisibleBottom = min(metrics.maxNativeBottom - listScrollY, metrics.frameBottom)
         if (maxVisibleBottom <= minVisibleTop) return false
-        return y >= minVisibleTop - slopPx && y <= maxVisibleBottom + slopPx
+        return y >= minVisibleTop - slopPx && y <= maxVisibleBottom
+    }
+
+    private fun isPointInsideExcludedRow(nssl: ViewGroup, x: Float, y: Float): Boolean {
+        val rowCls = rowClassRef ?: return false
+        val shelf = runCatching { nsslFields?.shelf?.get(nssl) as? View }.getOrNull()
+        for (i in 0 until nssl.childCount) {
+            val child = nssl.getChildAt(i)
+            if (child === shelf || child.visibility != View.VISIBLE || child.height <= 0) continue
+            if (!rowCls.isInstance(child) || !isExcludedRow(child)) continue
+            val h = readRowHeight(child)
+            if (h <= 0f) continue
+            val top = child.y
+            val bottom = top + h
+            if (y in top..bottom && x in child.x..(child.x + child.width)) {
+                return true
+            }
+        }
+        return false
     }
 
     private fun isPointInsideHiddenOverflowRow(
@@ -1185,6 +1467,8 @@ internal class LockNotifStackController {
         val shadeOrQs = isShadeOrQsExpanded(nssl)
         val keyguardActive = isKeyguardUnexpandedNotDozing(nssl)
         if (!enabled || !keyguardActive) {
+            val wasExpanded = stackUserExpanded
+            val wasTransitionActive = stackTransitionActive
             if (!inDraw) {
                 stopListFling(nssl)
                 cancelStackTransition(resetToCollapsed = true)
@@ -1192,18 +1476,32 @@ internal class LockNotifStackController {
                 listFlingActive = false
                 stackTransitionActive = false
                 stackTransitionProgress = 0f
+                transitionTargetExpanded = false
             }
             listScrollY = 0f
             collapseStartScrollY = 0f
             hasStackedHitBounds = false
             updateStackedTopOnScreen(nssl, null)
-            if (stackUserExpanded) {
+            if (wasExpanded) {
                 stackUserExpanded = false
+                if (!wasTransitionActive || inDraw) {
+                    if (inDraw) {
+                        mainHandler.post { onGroupTransitionEnd?.invoke(false) }
+                    } else {
+                        onGroupTransitionEnd?.invoke(false)
+                    }
+                }
             }
             notifyStateIfChanged(shadeOrQs = shadeOrQs, defer = inDraw)
             restoreAll(deferInvalidate = inDraw)
+            if (!enabled) {
+                refreshBarFollow(nssl, inDraw = inDraw)
+            } else {
+                restoreBarFollowAll(nssl, deferLayout = inDraw)
+            }
             return
         }
+        restoreBarFollowAll(nssl, deferLayout = inDraw)
 
         if (stackUserExpanded && !stackTransitionActive) {
             stackTransitionProgress = 1f
@@ -1211,6 +1509,7 @@ internal class LockNotifStackController {
             updateStackedTopOnScreen(nssl, null)
             notifyStateIfChanged(shadeOrQs = false, defer = inDraw)
             restoreStackStyleRows(deferInvalidate = inDraw)
+            unclipExpandedRows(nssl, inDraw = inDraw)
             val metrics = computeExpandedListMetrics(nssl)
             if (metrics != null) {
                 listScrollY = listScrollY.coerceIn(0f, metrics.scrollRange)
@@ -1532,6 +1831,12 @@ internal class LockNotifStackController {
             restingListTopY = Float.NaN
             return
         }
+        if (!enabled &&
+            barFollowController.shouldHandleBarFollow(enabled, nssl) &&
+            readOwnScrollY(nssl) <= 2
+        ) {
+            return
+        }
 
         val transitionAlpha = if (enabled) {
             if (stackUserExpanded && !stackTransitionActive) {
@@ -1593,12 +1898,25 @@ internal class LockNotifStackController {
         } ?: 0
         val scrolledPastTop = (frameTop - minRowTop).coerceAtLeast(0f)
         val topOverflow = max(max(scrolledPastTop, firstBgClipTop.toFloat()), effectiveScrollY)
-        val topStrength = ((topOverflow / fadePx).coerceIn(0f, 1f)) * transitionAlpha
+        val topStrength = if (topOverflow > 1f) {
+            ((topOverflow / fadePx).coerceIn(0f, 1f)) * transitionAlpha
+        } else {
+            0f
+        }
 
-        val scrollRange = readNsslScrollRange(nssl)
-        val nativeRemaining = if (scrollRange > 0) (scrollRange - ownScrollY).coerceAtLeast(0).toFloat() else 0f
-        val bottomOverflow = max(maxRowBottom - frameBottom, nativeRemaining)
-        val bottomStrength = ((bottomOverflow / fadePx).coerceIn(0f, 1f)) * transitionAlpha
+        val useManagedScroll = enabled && ownScrollY <= 2 && (stackUserExpanded || stackTransitionActive)
+        val bottomOverflow = if (useManagedScroll) {
+            (maxRowBottom - frameBottom).coerceAtLeast(0f)
+        } else {
+            val scrollRange = readNsslScrollRange(nssl)
+            val nativeRemaining = if (scrollRange > 0) (scrollRange - ownScrollY).coerceAtLeast(0).toFloat() else 0f
+            max(maxRowBottom - frameBottom, nativeRemaining)
+        }
+        val bottomStrength = if (bottomOverflow > 1f) {
+            ((bottomOverflow / fadePx).coerceIn(0f, 1f)) * transitionAlpha
+        } else {
+            0f
+        }
 
         val topFadeH = if (topStrength > 0.01f) fadePx * topStrength else 0f
         val bottomFadeH = if (bottomStrength > 0.01f) fadePx * bottomStrength else 0f
@@ -1665,6 +1983,60 @@ internal class LockNotifStackController {
         return evaluateKeyguardNotDozing(target) ?: lastKnownKeyguardNotDozing
     }
 
+    private fun isBarFollowActiveForHook(nssl: ViewGroup?): Boolean {
+        if (enabled) return false
+        val target = nssl ?: lastNsslRef?.get()
+        val keyguardOk = target?.let { evaluateKeyguardNotDozing(it) } ?: lastKnownKeyguardNotDozing
+        if (!keyguardOk) return false
+        return barFollowController.shouldHandleBarFollow(enabled, target)
+    }
+
+    private fun readNsslShelf(nssl: ViewGroup): View? {
+        return runCatching { nsslFields?.shelf?.get(nssl) as? View }.getOrNull()
+    }
+
+    private fun readRowInShelf(row: View): Boolean {
+        val rowVs = runCatching { XposedHelpers.callMethod(row, "getViewState") }.getOrNull() ?: return false
+        val vsf = resolveViewStateFields(rowVs) ?: return false
+        return runCatching { vsf.inShelf?.getBoolean(rowVs) == true }.getOrDefault(false)
+    }
+
+    private fun refreshBarFollow(nssl: ViewGroup, inDraw: Boolean) {
+        val nf = nsslFields
+        val ambient = runCatching { nf?.ambientState?.get(nssl) }.getOrNull()
+        barFollowController.applyOrRestore(
+            nssl = nssl,
+            stackEnabled = enabled,
+            keyguardActive = isKeyguardUnexpandedNotDozing(nssl),
+            ownScrollY = readOwnScrollY(nssl),
+            rowClass = rowClassRef,
+            shelf = readNsslShelf(nssl),
+            topPaddingPx = readNsslTopPadding(nssl),
+            gapPx = readNsslPaddingBetweenElements(nssl),
+            maxDisplayedField = nf?.maxDisplayedNotifications,
+            ambientStateObj = ambient,
+            ambientMaxAllowedField = ambientFields?.maxAllowedKeyguardNotifications,
+            readRowHeight = ::readUnclippedRowHeight,
+            isRowExcluded = ::isExcludedRow,
+            readViewStateInShelf = ::readRowInShelf,
+            readViewStateAccess = ::toBarFollowViewStateAccess,
+            inDraw = inDraw,
+        )
+    }
+
+    private fun restoreBarFollowAll(nssl: ViewGroup?, deferLayout: Boolean) {
+        val nf = nsslFields
+        val ambient = nssl?.let { runCatching { nf?.ambientState?.get(it) }.getOrNull() }
+        barFollowController.restoreAll(
+            nssl = nssl,
+            shelf = nssl?.let(::readNsslShelf),
+            maxDisplayedField = nf?.maxDisplayedNotifications,
+            ambientStateObj = ambient,
+            ambientMaxAllowedField = ambientFields?.maxAllowedKeyguardNotifications,
+            deferLayout = deferLayout,
+        )
+    }
+
     private fun updateLastKnownKeyguardState(nssl: ViewGroup) {
         evaluateKeyguardNotDozing(nssl)?.let { state ->
             lastKnownKeyguardNotDozing = state
@@ -1721,18 +2093,142 @@ internal class LockNotifStackController {
         return (shelf.parent as? ViewGroup)?.takeIf { nsslClassRef?.isInstance(it) == true }
     }
 
+    private fun toBarFollowViewStateAccess(viewState: Any): LockBarNotifFollowController.ViewStateAccess? {
+        val vsf = resolveViewStateFields(viewState) ?: return null
+        return LockBarNotifFollowController.ViewStateAccess(
+            inShelf = vsf.inShelf,
+            hidden = vsf.hidden,
+            alpha = vsf.alpha,
+            yTranslation = vsf.yTranslation,
+            tagAnimatorTranslationY = vsf.tagAnimatorTranslationY,
+        )
+    }
+
     private fun resolveViewStateFields(viewState: Any): ViewStateFields? {
         if (viewStateFieldsResolved) return viewStateFields
         val cls = viewState.javaClass
+        val tagAnimY = findStaticIntField(cls, "TAG_ANIMATOR_TRANSLATION_Y") ?: 0
         val resolved = ViewStateFields(
             inShelf = findField(cls, "inShelf") ?: findField(cls, "mInShelf"),
             hidden = findField(cls, "hidden") ?: findField(cls, "mHidden"),
             alpha = findField(cls, "alpha") ?: findField(cls, "mAlpha"),
             height = findField(cls, "height") ?: findField(cls, "mHeight"),
+            clipTopAmount = findField(cls, "clipTopAmount") ?: findField(cls, "mClipTopAmount"),
+            clipBottomAmount = findField(cls, "clipBottomAmount") ?: findField(cls, "mClipBottomAmount"),
+            yTranslation = findField(cls, "mYTranslation") ?: findField(cls, "yTranslation"),
+            tagAnimatorTranslationY = tagAnimY,
         )
         viewStateFields = resolved
         viewStateFieldsResolved = true
         return resolved
+    }
+
+    private fun findStaticIntField(startClass: Class<*>, name: String): Int? {
+        var current: Class<*>? = startClass
+        while (current != null && current != Any::class.java) {
+            val value = runCatching {
+                val f = current.getDeclaredField(name)
+                f.isAccessible = true
+                f.getInt(null)
+            }.getOrNull()
+            if (value != null && value != 0) return value
+            current = current.superclass
+        }
+        return null
+    }
+
+    private fun readNsslPaddingBetweenElements(nssl: ViewGroup): Float {
+        val raw = runCatching { nsslFields?.paddingBetweenElements?.getInt(nssl) }.getOrNull()
+        if (raw != null && raw >= 0) return raw.toFloat()
+        return DEFAULT_ROW_GAP_DP * nssl.resources.displayMetrics.density
+    }
+
+    private fun readIntrinsicRowHeight(row: View): Int {
+        val m = rowFields?.getIntrinsicHeightMethod ?: return 0
+        return runCatching { (m.invoke(row) as? Number)?.toInt() ?: 0 }.getOrDefault(0)
+    }
+
+    private fun readUnclippedRowHeight(row: View): Float {
+        val actual = readRowHeight(row)
+        if (isExcludedRow(row)) return actual
+        val intrinsic = readIntrinsicRowHeight(row).toFloat()
+        return max(actual, intrinsic)
+    }
+
+    private fun unclipExpandedRows(nssl: ViewGroup, inDraw: Boolean) {
+        val rowCls = rowClassRef ?: return
+        val rf = rowFields ?: return
+        val bf = bgFields
+        val shelf = runCatching { nsslFields?.shelf?.get(nssl) as? View }.getOrNull()
+        val ownScrollY = readOwnScrollY(nssl)
+        for (i in 0 until nssl.childCount) {
+            val child = nssl.getChildAt(i)
+            if (child === shelf || child.visibility != View.VISIBLE || child.height <= 0) continue
+            if (!rowCls.isInstance(child)) continue
+            if (isExcludedRow(child) || abs(child.translationX) > 2f) continue
+
+            val intrinsic = readIntrinsicRowHeight(child)
+            val actual = runCatching { rf.actualHeight?.getInt(child) ?: -1 }.getOrDefault(-1)
+            val clipBottom = runCatching { rf.clipBottomAmount?.getInt(child) ?: 0 }.getOrDefault(0)
+            val targetH = if (intrinsic > 0 && actual in 0 until (intrinsic - 1)) intrinsic else actual
+
+            if (intrinsic > 0 && actual in 0 until (intrinsic - 1)) {
+                val appliedViaMethod = if (!inDraw && rf.setActualHeightMethod != null) {
+                    runCatching {
+                        rf.setActualHeightMethod.invoke(child, intrinsic, false)
+                        true
+                    }.getOrDefault(false)
+                } else {
+                    false
+                }
+                if (!appliedViaMethod) {
+                    runCatching { rf.actualHeight?.setInt(child, intrinsic) }
+                }
+                if (inDraw) child.post { child.invalidate() } else child.invalidate()
+            }
+
+            if (clipBottom > 0) {
+                val appliedViaMethod = if (!inDraw && rf.setClipBottomAmountMethod != null) {
+                    runCatching {
+                        rf.setClipBottomAmountMethod.invoke(child, 0)
+                        true
+                    }.getOrDefault(false)
+                } else {
+                    false
+                }
+                if (!appliedViaMethod) {
+                    runCatching { rf.clipBottomAmount?.setInt(child, 0) }
+                }
+                if (inDraw) child.post { child.invalidate() } else child.invalidate()
+            }
+
+            val bgView = runCatching { rf.backgroundNormal?.get(child) as? View }.getOrNull()
+            if (bgView != null && bf != null) {
+                var bgChanged = false
+                if (targetH > 0) {
+                    val bgH = runCatching { bf.actualHeight?.getInt(bgView) ?: -1 }.getOrDefault(-1)
+                    if (bgH in 0 until (targetH - 1)) {
+                        runCatching { bf.actualHeight?.setInt(bgView, targetH) }
+                        bgChanged = true
+                    }
+                }
+                val bgClipBottom = runCatching { bf.clipBottomAmount?.getInt(bgView) ?: 0 }.getOrDefault(0)
+                if (bgClipBottom > 0) {
+                    runCatching { bf.clipBottomAmount?.setInt(bgView, 0) }
+                    bgChanged = true
+                }
+                if (ownScrollY <= 2) {
+                    val bgClipTop = runCatching { bf.clipTopAmount?.getInt(bgView) ?: 0 }.getOrDefault(0)
+                    if (bgClipTop > 0) {
+                        runCatching { bf.clipTopAmount?.setInt(bgView, 0) }
+                        bgChanged = true
+                    }
+                }
+                if (bgChanged) {
+                    if (inDraw) bgView.post { bgView.invalidate() } else bgView.invalidate()
+                }
+            }
+        }
     }
 
     private fun suppressShelfInState(shelf: View, host: ViewGroup?) {
@@ -1749,31 +2245,75 @@ internal class LockNotifStackController {
 
         val nssl = host ?: return
         val rowCls = rowClassRef ?: return
+        val ownScrollY = readOwnScrollY(nssl)
+        val gapPx = readNsslPaddingBetweenElements(nssl)
+        var prevBottomY = Float.NaN
+
         for (i in 0 until nssl.childCount) {
             val child = nssl.getChildAt(i)
             if (child === shelf || child.visibility == View.GONE || !rowCls.isInstance(child)) continue
+            if (isExcludedRow(child)) {
+                val exVs = runCatching { XposedHelpers.callMethod(child, "getViewState") }.getOrNull()
+                if (exVs != null) {
+                    val vsf = resolveViewStateFields(exVs)
+                    val exY = runCatching { vsf?.yTranslation?.getFloat(exVs) }.getOrNull()
+                    val exH = runCatching { vsf?.height?.getInt(exVs) ?: 0 }.getOrDefault(0)
+                    if (exY != null && exH > 0) {
+                        prevBottomY = exY + exH
+                    }
+                }
+                continue
+            }
             val rowVs = runCatching { XposedHelpers.callMethod(child, "getViewState") }.getOrNull()
                 ?: continue
             val vsf = resolveViewStateFields(rowVs) ?: continue
             val inShelf = runCatching { vsf.inShelf?.getBoolean(rowVs) == true }.getOrDefault(false)
-            if (inShelf) {
-                runCatching { vsf.inShelf?.setBoolean(rowVs, false) }
-                runCatching { vsf.hidden?.setBoolean(rowVs, false) }
-                runCatching {
-                    val a = vsf.alpha?.getFloat(rowVs) ?: 1f
-                    if (a < 0.01f) {
-                        vsf.alpha?.setFloat(rowVs, 1f)
+            val isHidden = runCatching { vsf.hidden?.getBoolean(rowVs) == true }.getOrDefault(false)
+            val curH = runCatching { vsf.height?.getInt(rowVs) ?: 0 }.getOrDefault(0)
+            val curClipBottom = runCatching { vsf.clipBottomAmount?.getInt(rowVs) ?: 0 }.getOrDefault(0)
+            val curClipTop = runCatching { vsf.clipTopAmount?.getInt(rowVs) ?: 0 }.getOrDefault(0)
+            var curY = runCatching { vsf.yTranslation?.getFloat(rowVs) }.getOrNull()
+            val intrinsic = readIntrinsicRowHeight(child)
+            val isShrunk = intrinsic > 0 && curH < intrinsic - 1
+            val isClippedBottom = curClipBottom > 0
+            val isSwiping = abs(child.translationX) > 2f
+
+            if (inShelf || isShrunk || isClippedBottom) {
+                if (inShelf) {
+                    runCatching { vsf.inShelf?.setBoolean(rowVs, false) }
+                    if (isHidden) {
+                        runCatching { vsf.hidden?.setBoolean(rowVs, false) }
                     }
                 }
-                runCatching {
-                    val hField = vsf.height
-                    if (hField != null && hField.getInt(rowVs) <= 0) {
-                        val intrinsic = (XposedHelpers.callMethod(child, "getIntrinsicHeight") as? Int) ?: 0
-                        if (intrinsic > 0) {
-                            hField.setInt(rowVs, intrinsic)
+                if (!isSwiping && (inShelf || isShrunk || isClippedBottom)) {
+                    runCatching {
+                        val a = vsf.alpha?.getFloat(rowVs) ?: 1f
+                        if ((inShelf && a < 0.01f) || ((isShrunk || isClippedBottom) && !isHidden && a < 0.99f)) {
+                            vsf.alpha?.setFloat(rowVs, 1f)
                         }
                     }
                 }
+                if (intrinsic > 0 && (inShelf || isShrunk)) {
+                    runCatching { vsf.height?.setInt(rowVs, intrinsic) }
+                }
+                if (curClipBottom > 0) {
+                    runCatching { vsf.clipBottomAmount?.setInt(rowVs, 0) }
+                }
+                if (inShelf && ownScrollY <= 2 && curClipTop > 0) {
+                    runCatching { vsf.clipTopAmount?.setInt(rowVs, 0) }
+                }
+                if (curY != null && !prevBottomY.isNaN()) {
+                    val minNextY = prevBottomY + gapPx
+                    if (inShelf || curY < minNextY - 1f) {
+                        runCatching { vsf.yTranslation?.setFloat(rowVs, minNextY) }
+                        curY = minNextY
+                    }
+                }
+            }
+
+            val finalH = if (intrinsic > 0 && (inShelf || isShrunk)) intrinsic else curH
+            if (curY != null && finalH > 0) {
+                prevBottomY = curY + finalH
             }
         }
     }
@@ -1818,8 +2358,7 @@ internal class LockNotifStackController {
 
     private fun applyOccludedStyle(row: View, targetHeightPx: Int, deferInvalidate: Boolean = false) {
         val bgView = runCatching { rowFields?.backgroundNormal?.get(row) as? View }.getOrNull()
-        val existing = occludedRowState[row]
-        if (existing == null) {
+        if (!occludedRowState.containsKey(row)) {
             val bf = bgFields
             val origBgHeight = if (bgView != null) {
                 runCatching { bf?.actualHeight?.getInt(bgView) ?: -1 }.getOrDefault(-1)
@@ -1837,7 +2376,6 @@ internal class LockNotifStackController {
                 0
             }
             occludedRowState[row] = OccludedRowState(
-                childAlphas = ArrayList(0),
                 bgView = bgView?.let(::WeakReference),
                 bgActualHeight = origBgHeight,
                 bgClipTop = origClipTop,
@@ -1845,8 +2383,18 @@ internal class LockNotifStackController {
             )
         }
 
-        // Never hide child content (alpha = 0f) on stacked back cards — keep content visible so
-        // cards behind card 0 never appear as blank empty bars during peeks, reordering, or swipes.
+        // Hide content views (text, icons, actions, grouped children) via drawChild without
+        // mutating child.alpha so native wake/appear fades never get captured or broken on expand.
+        val contentNewlyOccluded = occludedContentRows[row] != true
+        if (contentNewlyOccluded) {
+            occludedContentRows[row] = true
+            if (deferInvalidate) {
+                row.post { row.invalidate() }
+            } else {
+                row.invalidate()
+            }
+        }
+
         if (bgView != null) {
             val density = row.resources.displayMetrics.density
             val minBlurBgPx = (24f * density).toInt().coerceAtLeast(1)
@@ -1885,21 +2433,22 @@ internal class LockNotifStackController {
     }
 
     private fun restoreOccludedStyle(row: View, deferInvalidate: Boolean = false) {
-        val state = occludedRowState.remove(row) ?: return
-        for ((child, savedAlpha) in state.childAlphas) {
-            child.alpha = savedAlpha
-        }
-        val bgView = state.bgView?.get()
+        val wasOccludedContent = occludedContentRows.remove(row) != null
+        val state = occludedRowState.remove(row)
+        if (!wasOccludedContent && state == null) return
+        val bgView = state?.bgView?.get()
             ?: runCatching { rowFields?.backgroundNormal?.get(row) as? View }.getOrNull()
         if (bgView != null) {
             val bf = bgFields
             val liveRowH = runCatching { rowFields?.actualHeight?.getInt(row) ?: -1 }.getOrDefault(-1)
-            val restoreH = if (liveRowH > 0) liveRowH else state.bgActualHeight
+            val restoreH = if (liveRowH > 0) liveRowH else (state?.bgActualHeight ?: -1)
             if (restoreH >= 0) {
                 runCatching { bf?.actualHeight?.setInt(bgView, restoreH) }
             }
-            runCatching { bf?.clipTopAmount?.setInt(bgView, state.bgClipTop) }
-            runCatching { bf?.clipBottomAmount?.setInt(bgView, state.bgClipBottom) }
+            if (state != null) {
+                runCatching { bf?.clipTopAmount?.setInt(bgView, state.bgClipTop) }
+                runCatching { bf?.clipBottomAmount?.setInt(bgView, state.bgClipBottom) }
+            }
             if (deferInvalidate) {
                 bgView.post { bgView.invalidate() }
             } else {
@@ -1965,11 +2514,13 @@ internal class LockNotifStackController {
             }
             stackedRows.clear()
         }
-        if (occludedRowState.isNotEmpty()) {
-            occludedRowState.keys.toList().forEach { row ->
+        if (occludedRowState.isNotEmpty() || occludedContentRows.isNotEmpty()) {
+            val residualRows = (occludedRowState.keys + occludedContentRows.keys).distinct()
+            residualRows.forEach { row ->
                 restoreOccludedStyle(row, deferInvalidate = deferInvalidate)
             }
             occludedRowState.clear()
+            occludedContentRows.clear()
         }
         if (hiddenShelves.isNotEmpty() && !isKeyguardAllowingFullList(lastNsslRef?.get())) {
             hiddenShelves.keys.toList().forEach { shelf ->
@@ -2025,10 +2576,18 @@ internal class LockNotifStackController {
     }
 
     private fun findMethodNoArgs(startClass: Class<*>, name: String): java.lang.reflect.Method? {
+        return findMethod(startClass, name)
+    }
+
+    private fun findMethod(
+        startClass: Class<*>,
+        name: String,
+        vararg paramTypes: Class<*>,
+    ): java.lang.reflect.Method? {
         var current: Class<*>? = startClass
         while (current != null && current != Any::class.java) {
             val found = runCatching {
-                current.getDeclaredMethod(name).apply { isAccessible = true }
+                current.getDeclaredMethod(name, *paramTypes).apply { isAccessible = true }
             }.getOrNull()
             if (found != null) return found
             current = current.superclass
@@ -2069,9 +2628,14 @@ internal class LockNotifStackController {
         private const val Z_ORDER_CARD_1 = 0.03f
         private const val Z_ORDER_CARD_2 = 0.02f
 
-        private const val BOTTOM_MARGIN_DP = 132f
+        const val STACK_BOTTOM_MARGIN_DP = 132f
+        const val STACK_COLLAPSED_MAX_HEIGHT_DP = 96f
+        const val STACK_RESERVED_TOTAL_DP = STACK_BOTTOM_MARGIN_DP + STACK_COLLAPSED_MAX_HEIGHT_DP
+        private const val BOTTOM_MARGIN_DP = STACK_BOTTOM_MARGIN_DP
+        const val BASELINE_STACK_RESERVED_HEIGHT_DP = STACK_COLLAPSED_MAX_HEIGHT_DP
         private const val LIST_BOTTOM_MARGIN_DP = 108f
         private const val LIST_FADE_EDGE_HEIGHT_DP = 40f
+        private const val DEFAULT_ROW_GAP_DP = 8f
         private const val CARD_1_OFFSET_DP = 11f
         private const val CARD_2_OFFSET_DP = 20f
         private const val TOP_TUCK_CARD1_DP = 6f
@@ -2083,10 +2647,10 @@ internal class LockNotifStackController {
         private const val CARD_1_ALPHA = 0.88f
         private const val CARD_2_ALPHA = 0.70f
 
-        const val GROUP_TRANSITION_DURATION_MS = 280L
+        const val GROUP_TRANSITION_DURATION_MS = 360L
 
         fun createGroupInterpolator(): Interpolator {
-            return PathInterpolator(0.22f, 1f, 0.36f, 1f)
+            return PathInterpolator(0.20f, 1.0f, 0.32f, 1.0f)
         }
     }
 }

@@ -109,6 +109,9 @@ internal class HomeSearchPillController(
             opacityProvider = { opacity },
             dotsBoundsProvider = { measureVisibleMarkersBounds(readDotsLayout(view)) },
             dotsProgressProvider = { entryRef[0]?.dotsProgress ?: 0f },
+            enforceDotsStateProvider = { dotsAlpha ->
+                enforceDotsOverlayState(view, dotsAlpha)
+            },
         )
         val layoutListener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             entryRef[0]?.let { syncEntry(view, it) }
@@ -220,6 +223,7 @@ internal class HomeSearchPillController(
         cancelDotsMode(entry, resetProgress = true)
         runCatching { view.removeOnLayoutChangeListener(entry.layoutListener) }
         readDotsLayout(view)?.let { dots ->
+            dots.visibility = View.VISIBLE
             dots.alpha = 1f
             dots.translationX = 0f
             clearMarkerTint(dots)
@@ -284,15 +288,8 @@ internal class HomeSearchPillController(
         val dots = readDotsLayout(view)
         if (dots != null) {
             if (showPill) {
-                val p = entry.dotsProgress.coerceIn(0f, 1f)
-                if (dots.alpha != p) {
-                    dots.alpha = p
-                }
-                val markersBounds = measureVisibleMarkersBounds(dots)
-                val targetShift = computeDotsCenterShiftPx(view, dots, markersBounds)
-                if (dots.translationX != targetShift) {
-                    dots.translationX = targetShift
-                }
+                val dotsAlpha = computeDotsAlpha(entry.dotsProgress)
+                applyDotsState(view, dots, dotsAlpha)
                 val inkColor = resolveBlendedInkColor(view.context, opacity)
                 if (!entry.tintedMarkers || entry.lastTintColor != inkColor) {
                     applyMarkerTint(dots, inkColor)
@@ -300,6 +297,9 @@ internal class HomeSearchPillController(
                     entry.lastTintColor = inkColor
                 }
             } else {
+                if (dots.visibility != View.VISIBLE) {
+                    dots.visibility = View.VISIBLE
+                }
                 if (dots.alpha != 1f) {
                     dots.alpha = 1f
                 }
@@ -318,6 +318,27 @@ internal class HomeSearchPillController(
             view.isClickable = targetClickable
         }
         view.invalidate()
+    }
+
+    private fun enforceDotsOverlayState(view: ViewGroup, dotsAlpha: Float) {
+        val dots = readDotsLayout(view) ?: return
+        applyDotsState(view, dots, dotsAlpha)
+    }
+
+    private fun applyDotsState(view: ViewGroup, dots: LinearLayout, dotsAlpha: Float) {
+        val clamped = dotsAlpha.coerceIn(0f, 1f)
+        val targetVis = if (clamped <= 0.01f) View.INVISIBLE else View.VISIBLE
+        if (dots.visibility != targetVis) {
+            dots.visibility = targetVis
+        }
+        if (dots.alpha != clamped) {
+            dots.alpha = clamped
+        }
+        val markersBounds = measureVisibleMarkersBounds(dots)
+        val targetShift = computeDotsCenterShiftPx(view, dots, markersBounds)
+        if (dots.translationX != targetShift) {
+            dots.translationX = targetShift
+        }
     }
 
     private fun resolveBlendedInkColor(context: Context, opacity: Float): Int {
@@ -508,6 +529,7 @@ internal class HomeSearchPillController(
         private val opacityProvider: () -> Float,
         private val dotsBoundsProvider: () -> MarkersBounds?,
         private val dotsProgressProvider: () -> Float,
+        private val enforceDotsStateProvider: (dotsAlpha: Float) -> Unit,
     ) : Drawable() {
 
         private val viewRef = WeakReference(indicator)
@@ -626,7 +648,9 @@ internal class HomeSearchPillController(
                 canvas.drawRoundRect(pillRect, cornerRadius, cornerRadius, fillPaint)
             }
 
-            val searchAlpha = ((1f - dotsProgress) * visAlpha).coerceIn(0f, 1f)
+            val dotsAlpha = computeDotsAlpha(dotsProgress)
+            enforceDotsStateProvider(dotsAlpha)
+            val searchAlpha = (computeSearchAlpha(dotsProgress) * visAlpha).coerceIn(0f, 1f)
             if (searchAlpha > 0.01f) {
                 val dominantColor = snapshot?.dominantColor ?: Color.TRANSPARENT
                 drawSearchForeground(view.context, canvas, pillRect, dominantColor, searchAlpha, opacity)
@@ -762,8 +786,22 @@ internal class HomeSearchPillController(
         private const val ICON_GAP_DP = 5f
         private const val LABEL_TEXT_SP = 11.5f
         private const val PAGE_SWITCH_HOLD_MS = 1200L
-        private const val DOTS_FADE_IN_MS = 140L
-        private const val DOTS_FADE_OUT_MS = 220L
+        private const val DOTS_FADE_IN_MS = 180L
+        private const val DOTS_FADE_OUT_MS = 240L
+
+        /**
+         * Mutually exclusive crossfade so Search label and page indicator dots
+         * are never simultaneously visible on top of each other.
+         */
+        private fun computeSearchAlpha(progress: Float): Float {
+            val p = progress.coerceIn(0f, 1f)
+            return ((0.38f - p) / 0.38f).coerceIn(0f, 1f)
+        }
+
+        private fun computeDotsAlpha(progress: Float): Float {
+            val p = progress.coerceIn(0f, 1f)
+            return ((p - 0.42f) / 0.58f).coerceIn(0f, 1f)
+        }
 
         @Volatile
         private var loggedFieldFailure = false

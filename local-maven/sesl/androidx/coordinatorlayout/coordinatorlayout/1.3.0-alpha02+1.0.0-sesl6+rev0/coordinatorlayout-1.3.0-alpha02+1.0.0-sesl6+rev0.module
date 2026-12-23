@@ -1,0 +1,151 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.coordinatorlayout",
+    "module": "coordinatorlayout",
+    "version": "1.3.0-alpha02+1.0.0-sesl6+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coordinatorlayout-1.3.0-alpha02+1.0.0-sesl6+rev0.aar",
+          "url": "coordinatorlayout-1.3.0-alpha02+1.0.0-sesl6+rev0.aar",
+          "size": 45773,
+          "sha512": "6cb84d10db92d640c2bbbcda2844eadf5afec75f2fbc907a1b4bebaf6f9203a1a8c2fa44a8c799c9ef75e5015072d8870154d24444dcab084bcfaf0ba3a6316f",
+          "sha256": "8f9486db89d2222255f138ed46c77efa3a9c8556242e779688ec208a24ef551e",
+          "sha1": "d606d6968902e48b511a20ed6fc7ac323c94a904",
+          "md5": "f91d791b3d417cffd4338f5ca3bb9a3a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coordinatorlayout-1.3.0-alpha02+1.0.0-sesl6+rev0.aar",
+          "url": "coordinatorlayout-1.3.0-alpha02+1.0.0-sesl6+rev0.aar",
+          "size": 45773,
+          "sha512": "6cb84d10db92d640c2bbbcda2844eadf5afec75f2fbc907a1b4bebaf6f9203a1a8c2fa44a8c799c9ef75e5015072d8870154d24444dcab084bcfaf0ba3a6316f",
+          "sha256": "8f9486db89d2222255f138ed46c77efa3a9c8556242e779688ec208a24ef551e",
+          "sha1": "d606d6968902e48b511a20ed6fc7ac323c94a904",
+          "md5": "f91d791b3d417cffd4338f5ca3bb9a3a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "coordinatorlayout-1.3.0-alpha02+1.0.0-sesl6+rev0-sources.jar",
+          "url": "coordinatorlayout-1.3.0-alpha02+1.0.0-sesl6+rev0-sources.jar",
+          "size": 32971,
+          "sha512": "56a25d9c71a28852b80cd712195880f4a5bd1793417dd3acfc8e90acb6748d76a670f8fe45b2a3e8b5c326d1ff907fad5c376545001724b1167e7bf0d768ce6c",
+          "sha256": "2e2fa82124bcaf290856458f01a574eacbcdd1acc5b0e186031f51b6109c5a3d",
+          "sha1": "e8cd05f6531c2ceb8a6d0f435336572f0bd9aa8d",
+          "md5": "bcfc6eabb692dafa47be9f075be93fe5"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "coordinatorlayout-1.3.0-alpha02+1.0.0-sesl6+rev0-javadoc.jar",
+          "url": "coordinatorlayout-1.3.0-alpha02+1.0.0-sesl6+rev0-javadoc.jar",
+          "size": 362877,
+          "sha512": "a57e62a86424437b2a01934b5a970d97773f22d9a39be2f2ceac4914c65250856c8a4287f4c95d7c9544b54753c1d00068912aec03d00cb36a9326a8833b57e1",
+          "sha256": "72403247345fee0126afdb85293a110564c3aeea2ff211cef983a8cd62e6bba0",
+          "sha1": "6c0652574bb041789ed95098857a9e2fed01e93a",
+          "md5": "621eef622da204c1130b62507072f972"
+        }
+      ]
+    }
+  ]
+}

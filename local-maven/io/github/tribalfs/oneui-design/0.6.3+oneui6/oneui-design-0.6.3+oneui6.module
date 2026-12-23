@@ -1,0 +1,1402 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.tribalfs",
+    "module": "oneui-design",
+    "version": "0.6.3+oneui6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.9.1"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "oneui-design-0.6.3+oneui6.aar",
+          "url": "oneui-design-0.6.3+oneui6.aar",
+          "size": 1175157,
+          "sha512": "4c29f177ba288c8ad4446c4ab6161a5f384efd46ddbbd70b1626f193539cc57223e562678d1e36e8bd8ceb28e181544265a8d4b981dcb00b7ac65f3ea1e37e68",
+          "sha256": "a0337995312883a60d305dd580ac273bc1944f64a3e51d1f5aa6b4e0ff662526",
+          "sha1": "8c8f1a4e39ef5eae133c078357d122c26ea41062",
+          "md5": "1db024429bb07db2bbcaef113c51a937"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-parcelize-runtime",
+          "version": {
+            "requires": "2.1.0"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev8"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.androidx.indexscroll",
+          "module": "indexscroll",
+          "version": {
+            "requires": "1.0.3+1.0.3-sesl6+rev5"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.androidx.picker",
+          "module": "picker-color",
+          "version": {
+            "requires": "1.0.6+1.0.6-sesl6+rev3"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.androidx.picker",
+          "module": "picker-basic",
+          "version": {
+            "requires": "1.0.16+1.0.16-sesl6+rev0"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.androidx.preference",
+          "module": "preference",
+          "version": {
+            "requires": "1.2.1+1.0.4-sesl6+rev3"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.com.google.android.material",
+          "module": "material",
+          "version": {
+            "requires": "1.12.0+1.0.23-sesl6+rev3"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.androidx.apppickerview",
+          "module": "apppickerview",
+          "version": {
+            "requires": "1.0.1+1.0.1-sesl6+rev3"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.androidx.drawerlayout",
+          "module": "drawerlayout",
+          "version": {
+            "requires": "1.2.0+1.0.1-sesl6+rev3"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "sesl.androidx.slidingpanelayout",
+          "module": "slidingpanelayout",
+          "version": {
+            "requires": "1.2.0+1.0.2-sesl6+rev7"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "com.google.zxing",
+          "module": "core",
+          "version": {
+            "requires": "3.5.3"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "com.airbnb.android",
+          "module": "lottie",
+          "version": {
+            "requires": "6.6.2"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "dev.rikka.tools.refine",
+          "module": "runtime",
+          "version": {
+            "requires": "4.4.0"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "androidx.navigation",
+          "module": "navigation-runtime-ktx",
+          "version": {
+            "requires": "2.8.7"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "androidx.navigation",
+          "module": "navigation-fragment-ktx",
+          "version": {
+            "requires": "2.8.7"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "androidx.navigation",
+          "module": "navigation-ui-ktx",
+          "version": {
+            "requires": "2.8.7"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.9.1"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          },
+          "excludes": [
+            {
+              "group": "androidx.core",
+              "module": "core"
+            },
+            {
+              "group": "androidx.core",
+              "module": "core-ktx"
+            },
+            {
+              "group": "androidx.customview",
+              "module": "customview"
+            },
+            {
+              "group": "androidx.coordinatorlayout",
+              "module": "coordinatorlayout"
+            },
+            {
+              "group": "androidx.drawerlayout",
+              "module": "drawerlayout"
+            },
+            {
+              "group": "androidx.viewpager2",
+              "module": "viewpager2"
+            },
+            {
+              "group": "androidx.viewpager",
+              "module": "viewpager"
+            },
+            {
+              "group": "androidx.appcompat",
+              "module": "appcompat"
+            },
+            {
+              "group": "androidx.fragment",
+              "module": "fragment"
+            },
+            {
+              "group": "androidx.preference",
+              "module": "preference"
+            },
+            {
+              "group": "androidx.recyclerview",
+              "module": "recyclerview"
+            },
+            {
+              "group": "androidx.slidingpanelayout",
+              "module": "slidingpanelayout"
+            },
+            {
+              "group": "androidx.swiperefreshlayout",
+              "module": "swiperefreshlayout"
+            },
+            {
+              "group": "com.google.android.material",
+              "module": "material"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "oneui-design-0.6.3+oneui6.aar",
+          "url": "oneui-design-0.6.3+oneui6.aar",
+          "size": 1175157,
+          "sha512": "4c29f177ba288c8ad4446c4ab6161a5f384efd46ddbbd70b1626f193539cc57223e562678d1e36e8bd8ceb28e181544265a8d4b981dcb00b7ac65f3ea1e37e68",
+          "sha256": "a0337995312883a60d305dd580ac273bc1944f64a3e51d1f5aa6b4e0ff662526",
+          "sha1": "8c8f1a4e39ef5eae133c078357d122c26ea41062",
+          "md5": "1db024429bb07db2bbcaef113c51a937"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "oneui-design-0.6.3+oneui6-sources.jar",
+          "url": "oneui-design-0.6.3+oneui6-sources.jar",
+          "size": 227486,
+          "sha512": "08ebaaecbb2a008492cd6f1f18c0dedee2840610b6679bc3c5ae809d66230ad809183c9a0b958fe34cfcd9eec7f303b964ca89baae4bc92dbc8e4375fa8959f3",
+          "sha256": "833ac7b97a27f396e4d792b5bd844c28f41d435f4463ab3f570de2c7e6d1967d",
+          "sha1": "e488ddb2d5fa3ed26133825d7abf17bf4d1dfc6c",
+          "md5": "0dd232d5ae86a807cfbdffb77916d3e4"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "oneui-design-0.6.3+oneui6-javadoc.jar",
+          "url": "oneui-design-0.6.3+oneui6-javadoc.jar",
+          "size": 1711520,
+          "sha512": "7db01ebbfd8298103b0e49f341b2dc4318bab7ba4f69c658157a8761b71c6d30b2d25dd4622bf9537368148a64ea15ecbb7ab4b1563314fafdbfac5776e5f3a1",
+          "sha256": "351e8eeff8672f5954eda80db1b80e20e308f9221bea0d881aa64b506f25b2ef",
+          "sha1": "dfdfbac010d2b389a1629708128f98ccd909fac5",
+          "md5": "aaab348818c6fde5e0bd6954312c5559"
+        }
+      ]
+    }
+  ]
+}

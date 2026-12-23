@@ -1,0 +1,172 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.viewpager2",
+    "module": "viewpager2",
+    "version": "1.1.0+1.0.0-sesl6+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.7.0+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0-alpha01+1.0.13-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "viewpager2-1.1.0+1.0.0-sesl6+rev0.aar",
+          "url": "viewpager2-1.1.0+1.0.0-sesl6+rev0.aar",
+          "size": 66119,
+          "sha512": "de71d9f2ce00ba2b9a2935a40eb2fd55a2326736b830ab8ec3827247409c011638454d803a7e8a7995c8e416c73b995730be104801da8e038973f0e409356f3c",
+          "sha256": "790d56268ec2a6ec25615408182b099fb3a571b9b205a5bc122a113323b14b1e",
+          "sha1": "43d7f1fc32250bbd3f27a0078ef9283d19ee8c92",
+          "md5": "c94ade939c297934323957108de6433c"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.7.0+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0-alpha01+1.0.13-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "viewpager2-1.1.0+1.0.0-sesl6+rev0.aar",
+          "url": "viewpager2-1.1.0+1.0.0-sesl6+rev0.aar",
+          "size": 66119,
+          "sha512": "de71d9f2ce00ba2b9a2935a40eb2fd55a2326736b830ab8ec3827247409c011638454d803a7e8a7995c8e416c73b995730be104801da8e038973f0e409356f3c",
+          "sha256": "790d56268ec2a6ec25615408182b099fb3a571b9b205a5bc122a113323b14b1e",
+          "sha1": "43d7f1fc32250bbd3f27a0078ef9283d19ee8c92",
+          "md5": "c94ade939c297934323957108de6433c"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "viewpager2-1.1.0+1.0.0-sesl6+rev0-sources.jar",
+          "url": "viewpager2-1.1.0+1.0.0-sesl6+rev0-sources.jar",
+          "size": 41523,
+          "sha512": "5c9206a2245844e78298ebe5e067502d539b6b0c15028a6a57cd22049d856d9d3dc48f8b6bbb6bf627b6bbc166c4e99b33d4a3301f082d1cd0d3c6e813574f79",
+          "sha256": "a3312f46d6caa07306733d3901e4bf3c036baaf8e50b551e4e6a37b85984b8ed",
+          "sha1": "619ad1f66eec9deee843217c2b8819e0ae6e2572",
+          "md5": "2c9d27e0169477a56f1a7a3c89a6f6b3"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "viewpager2-1.1.0+1.0.0-sesl6+rev0-javadoc.jar",
+          "url": "viewpager2-1.1.0+1.0.0-sesl6+rev0-javadoc.jar",
+          "size": 378619,
+          "sha512": "cc7709562f415cf80bef0426cf358943f7591e25cbdef7a4c2ebac1caa5295e97c5ee2d163caf60ec8f7d9f5c952676ab0f46c06ca6b2c0a678eca8fea5dad52",
+          "sha256": "74158e0c7c39a3f4870da4fbc7420e0269cf2f62b9baba77e05c09c2b0317f40",
+          "sha1": "4286899f284e0973b9917ed78fd005745a103aa6",
+          "md5": "55709b8b46b74b10e3c4e48e0ad01a69"
+        }
+      ]
+    }
+  ]
+}

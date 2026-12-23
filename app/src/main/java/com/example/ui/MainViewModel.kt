@@ -34,6 +34,10 @@ enum class ApplyChangesResult {
     Failed,
 }
 
+enum class ClockPosMessage {
+    EditorArmed,
+}
+
 data class MainUiState(
     val config: BlurConfig = BlurConfig(),
     val appliedConfig: BlurConfig = BlurConfig(),
@@ -43,6 +47,7 @@ data class MainUiState(
     val pendingStatusMessage: ModuleStatus? = null,
     val isApplyingChanges: Boolean = false,
     val pendingApplyResult: ApplyChangesResult? = null,
+    val pendingClockPosMessage: ClockPosMessage? = null,
 ) {
     val pendingChanges: PendingChanges
         get() = config.computePendingChanges(appliedConfig)
@@ -123,42 +128,6 @@ class MainViewModel(
 
     fun consumeStatusMessage() {
         _uiState.update { it.copy(pendingStatusMessage = null) }
-    }
-
-    fun applyPendingChanges() {
-        if (restartJob?.isActive == true) return
-        flushPendingSave()
-        val snapshot = _uiState.value
-        val pending = snapshot.pendingChanges
-        if (pending.totalCount == 0) return
-
-        val targetConfig = snapshot.config
-        val restartSystemUi = pending.needsSystemUiRestart
-        val forceStopHome = pending.needsHomeForceStop
-
-        _uiState.update { it.copy(isApplyingChanges = true) }
-        restartJob = viewModelScope.launch {
-            val success = repository.applyTargetRestarts(
-                restartSystemUi = restartSystemUi,
-                forceStopHome = forceStopHome,
-            )
-            val result = when {
-                !success -> ApplyChangesResult.Failed
-                restartSystemUi && forceStopHome -> ApplyChangesResult.SuccessBoth
-                restartSystemUi -> ApplyChangesResult.SuccessSystemUi
-                else -> ApplyChangesResult.SuccessHome
-            }
-            _uiState.update { current ->
-                current.copy(
-                    appliedConfig = if (success) targetConfig else current.appliedConfig,
-                    isApplyingChanges = false,
-                    pendingApplyResult = result,
-                )
-            }
-            if (success && restartSystemUi && _uiState.value.envInfo?.hasRoot != true) {
-                probeEnvironmentAsync(forceShowLoading = false)
-            }
-        }
     }
 
     fun restartLauncher() {
@@ -249,6 +218,10 @@ class MainViewModel(
         _uiState.update { it.copy(pendingApplyResult = null) }
     }
 
+    fun consumeClockPosMessage() {
+        _uiState.update { it.copy(pendingClockPosMessage = null) }
+    }
+
     private fun probeEnvironmentAsync(forceShowLoading: Boolean) {
         if (probeJob?.isActive == true) return
         _uiState.update { current ->
@@ -305,6 +278,28 @@ class MainViewModel(
         val updated = _uiState.value.config.copy(clockDateOnTop = dateOnTop)
         _uiState.update { it.copy(config = updated) }
         repository.saveConfig(updated)
+    }
+
+    fun onToggleClockPosEnabled(enabled: Boolean) {
+        saveJob?.cancel()
+        saveJob = null
+        val updated = _uiState.value.config.copy(clockPosEnabled = enabled)
+        _uiState.update { it.copy(config = updated) }
+        repository.saveConfig(updated)
+    }
+
+    fun onOpenClockPositionEditor() {
+        saveJob?.cancel()
+        saveJob = null
+        val updated = _uiState.value.config.copy(clockPosEnabled = true)
+        _uiState.update {
+            it.copy(
+                config = updated,
+                pendingClockPosMessage = ClockPosMessage.EditorArmed,
+            )
+        }
+        repository.saveConfig(updated)
+        repository.launchClockPositionEditor()
     }
 
     fun onToggleWidgetBlur(enabled: Boolean) {

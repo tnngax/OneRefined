@@ -196,6 +196,14 @@ internal object KeyguardWallpaperHooks {
         }.getOrNull()
     }
 
+    fun readRawWallpaperBitmap(): Bitmap? {
+        val controller = resolveController() ?: return null
+        val src = runCatching {
+            XposedHelpers.callMethod(controller, "getWallpaperBitmap") as? Bitmap
+        }.getOrNull() ?: return null
+        return if (src.isRecycled || src.width <= 0 || src.height <= 0) null else src
+    }
+
     /**
      * Fallback snapshot capture via `KeyguardWallpaperController.getWallpaperBitmap()`, used only
      * outside `onDraw(Canvas)` when `KeyguardImageWallpaper` has not yet published a live snapshot

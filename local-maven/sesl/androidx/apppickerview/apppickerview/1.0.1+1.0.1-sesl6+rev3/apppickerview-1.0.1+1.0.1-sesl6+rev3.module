@@ -1,0 +1,158 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.apppickerview",
+    "module": "apppickerview",
+    "version": "1.0.1+1.0.1-sesl6+rev3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev6"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0-rc01+1.0.21-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "apppickerview-1.0.1+1.0.1-sesl6+rev3.aar",
+          "url": "apppickerview-1.0.1+1.0.1-sesl6+rev3.aar",
+          "size": 94385,
+          "sha512": "0bfa9a1faeace7850fbda14b2a8fa53a980c366de1b13e0e520e7224f532be0961cd37086c0a725b2a36dd929808ed7c03b75fd1ad5ed49c694e6fd548ecbf2d",
+          "sha256": "d5df9b5bc441b838d5bd1e6d1a48d3ce90d88c508e3312f70a9c1895f517c5d9",
+          "sha1": "42a55a967788a3b8f96daebb42895984f37abed9",
+          "md5": "e8d8edf8ec3cc5ac515f383d9796bd70"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev6"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0-rc01+1.0.21-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "apppickerview-1.0.1+1.0.1-sesl6+rev3.aar",
+          "url": "apppickerview-1.0.1+1.0.1-sesl6+rev3.aar",
+          "size": 94385,
+          "sha512": "0bfa9a1faeace7850fbda14b2a8fa53a980c366de1b13e0e520e7224f532be0961cd37086c0a725b2a36dd929808ed7c03b75fd1ad5ed49c694e6fd548ecbf2d",
+          "sha256": "d5df9b5bc441b838d5bd1e6d1a48d3ce90d88c508e3312f70a9c1895f517c5d9",
+          "sha1": "42a55a967788a3b8f96daebb42895984f37abed9",
+          "md5": "e8d8edf8ec3cc5ac515f383d9796bd70"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "apppickerview-1.0.1+1.0.1-sesl6+rev3-sources.jar",
+          "url": "apppickerview-1.0.1+1.0.1-sesl6+rev3-sources.jar",
+          "size": 21422,
+          "sha512": "88eb0ad16e8329b749133c2a7fd6939c82920c36e9f331765360a8f4927983df5200bf1864d013571901ac5b9db39b5c082e1bcbaaafa18b677b86c81bbbf5da",
+          "sha256": "a0b30636d9f8f4656f9d83830cd8e89adc0b9806fd21dd690960930e60869915",
+          "sha1": "94d6d393477b325f67e8a6fac0e877d3fb9aa6ef",
+          "md5": "997d389dfaf9fcf6062b0c7c1b545892"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "apppickerview-1.0.1+1.0.1-sesl6+rev3-javadoc.jar",
+          "url": "apppickerview-1.0.1+1.0.1-sesl6+rev3-javadoc.jar",
+          "size": 377061,
+          "sha512": "8c210fb41bc0ff817fa30780f3ce69e5859f93f33a08adc6af28f8aec20a13befa524bb4f36a4553e4a406bad276f7eb8e8f798dbc475e27ed540f7251746e3d",
+          "sha256": "7c03a8935e8752d0ed77006c3872969af2d67a4da69e69e9025a247016f41ce7",
+          "sha1": "02f1691e3646af11f81c39967f51e9e53e1de488",
+          "md5": "f725dcf60ef27e3243f9774e1170e34a"
+        }
+      ]
+    }
+  ]
+}

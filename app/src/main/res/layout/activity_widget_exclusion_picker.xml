@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev.oneuiproject.oneui.layout.ToolbarLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/toolbar_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:expandable="false"
+    app:expanded="false"
+    app:showNavButtonAsBack="true"
+    app:title="@string/home_widget_unblur_title"
+    tools:context=".ui.WidgetExclusionPickerActivity">
+
+    <dev.oneuiproject.oneui.widget.RoundedFrameLayout
+        android:id="@+id/picker_content_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/oui_round_and_bgcolor"
+        app:layout_location="main_content"
+        app:roundedCorners="all">
+
+        <androidx.apppickerview.widget.AppPickerView
+            android:id="@+id/app_picker_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/oui_background_color"
+            android:clipToPadding="false"
+            android:scrollbars="none"
+            android:visibility="gone" />
+
+        <androidx.appcompat.widget.SeslProgressBar
+            android:id="@+id/loading_widget_apps"
+            style="@style/Widget.AppCompat.ProgressBar.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+
+        <TextView
+            android:id="@+id/empty_widget_apps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/home_widget_unblur_empty"
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            android:visibility="gone" />
+    </dev.oneuiproject.oneui.widget.RoundedFrameLayout>
+
+</dev.oneuiproject.oneui.layout.ToolbarLayout>

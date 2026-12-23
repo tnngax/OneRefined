@@ -16,11 +16,14 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.view.animation.PathInterpolator
+import android.widget.Checkable
 import android.widget.ImageView
 import android.widget.TextView
 import com.example.data.PrefsContract
 import java.lang.ref.WeakReference
 import java.lang.reflect.Field
+import java.lang.reflect.Method
 import java.util.WeakHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
@@ -64,6 +67,8 @@ internal class HomeRecentsStackController(
     private val cachedContainerToList = WeakHashMap<ViewGroup, WeakReference<ViewGroup>>()
     private val interestingFieldsCache = WeakHashMap<Class<*>, Array<Field>>()
     private val taskAccessorCache = WeakHashMap<Class<*>, TaskAccessor>()
+    private val lockProbeCache = WeakHashMap<Class<*>, LockClassProbe>()
+    private val resEntryNameCache = HashMap<Int, String>()
     private val rawTaskIcons = WeakHashMap<ImageView, Drawable>()
     private val pendingIconUpdates = WeakHashMap<ImageView, Unit>()
     private val pkgLabelCache = LruCache<String, String>(64)
@@ -92,14 +97,22 @@ internal class HomeRecentsStackController(
     private var cachedBaselineOffset: Float = 0f
 
     private class TaskAccessor(
-        val getTask: java.lang.reflect.Method?,
+        val getTask: Method?,
         val taskField: Field?,
-        val getTaskData: java.lang.reflect.Method?,
+        val getTaskData: Method?,
         val taskDataField: Field?,
-        val getPackageName: java.lang.reflect.Method?,
-        val getComponent: java.lang.reflect.Method?,
+        val getPackageName: Method?,
+        val getComponent: Method?,
         val keyField: Field?,
         val componentFields: Array<Field>,
+    )
+
+    private class LockClassProbe(
+        val lockBoolMethods: Array<Method>,
+        val lockBoolFields: Array<Field>,
+        val lockValueFields: Array<Field>,
+        val childTaskMethods: Array<Method>,
+        val childTaskFields: Array<Field>,
     )
 
     private class TabHitRegion(
@@ -121,8 +134,29 @@ internal class HomeRecentsStackController(
     private var cachedRegionsDrawingTime: Long = Long.MIN_VALUE
 
     private var activeDismissCardRef: WeakReference<View>? = null
+    private var activeDismissListRef: WeakReference<ViewGroup>? = null
+    private var activeDismissPrevChildCount: Int = -1
+    private var prevActiveListRef: WeakReference<ViewGroup>? = null
+    private var prevActiveChildCount: Int = -1
+    private val stackEaseInterpolator = PathInterpolator(0.22f, 1.0f, 0.36f, 1.0f)
+    private var compactAnimActive: Boolean = false
+    private var openAnimActive: Boolean = false
+    private var stackAnimStartMs: Long = 0L
+    private var animScrollAnchorX: Int = 0
+    private val openAnimDoneLists = WeakHashMap<ViewGroup, Boolean>()
+    private val attachedSessionListeners = WeakHashMap<ViewGroup, View.OnAttachStateChangeListener>()
+    private val focusListeners = WeakHashMap<ViewGroup, ViewTreeObserver.OnWindowFocusChangeListener>()
     private var activeGestureCardRef: WeakReference<View>? = null
     private var gestureContainerRef: WeakReference<ViewGroup>? = null
+    private var isCardGestureActive: Boolean = false
+    private var lastUpwardGestureTimeMs: Long = 0L
+    private var gestureDownY: Float = 0f
+    private var gestureMovedUp: Boolean = false
+    private var clearAllDismissActive: Boolean = false
+    private var clearAllStartMs: Long = 0L
+    private var clearAllPeakShiftY: Float = 0f
+    private var clearAllMinFade: Float = 1f
+    private val clearAllDrivenCards = WeakHashMap<View, Unit>()
     private var lastHandledContainerEventRef: WeakReference<MotionEvent>? = null
     private var lastHandledEventAction: Int = -1
     private var lastHandledEventTime: Long = -1L
@@ -207,10 +241,28 @@ internal class HomeRecentsStackController(
         var lockedBackAlpha: Float = Float.NaN,
         var lockedBackZ: Float = Float.NaN,
         var lockedLabelAlpha: Float = Float.NaN,
+        var lastAppliedViewportCenterX: Float = Float.NaN,
+        var lastAppliedLabelAlpha: Float = Float.NaN,
+        var animFromCenterX: Float = Float.NaN,
+        var animFromScale: Float = Float.NaN,
+        var animFromAlpha: Float = Float.NaN,
+        var animFromZ: Float = Float.NaN,
+        var animFromLabelAlpha: Float = Float.NaN,
+        var animDelayFraction: Float = 0f,
         var lastDrawnLabelAlpha: Float = Float.NaN,
         var lastDrawnLabelText: String? = null,
         var lastDrawnLabelX: Float = Float.NaN,
         var lastDrawnLabelBaselineY: Float = Float.NaN,
+        var cachedIsLocked: Boolean = false,
+        var lockCheckAtMs: Long = 0L,
+    )
+
+    private data class BackCardPose(
+        val centerX: Float,
+        val scale: Float,
+        val alpha: Float,
+        val z: Float,
+        val labelAlpha: Float,
     )
 
     fun setTargetClasses(
@@ -360,6 +412,34 @@ internal class HomeRecentsStackController(
         return null
     }
 
+    private fun resetSessionAnimationState(taskListGroup: ViewGroup?) {
+        if (taskListGroup != null) {
+            openAnimDoneLists.remove(taskListGroup)
+            if (prevActiveListRef?.get() === taskListGroup) {
+                prevActiveChildCount = -1
+            }
+            if (activeDismissListRef?.get() === taskListGroup) {
+                activeDismissCardRef = null
+                activeDismissListRef = null
+                activeDismissPrevChildCount = -1
+            }
+            clearCardAnimSnapshots(taskListGroup)
+            clearLockedSnapshots(taskListGroup)
+        } else {
+            openAnimDoneLists.clear()
+            prevActiveChildCount = -1
+            activeDismissCardRef = null
+            activeDismissListRef = null
+            activeDismissPrevChildCount = -1
+        }
+        openAnimActive = false
+        compactAnimActive = false
+        clearAllDismissActive = false
+        clearAllPeakShiftY = 0f
+        clearAllMinFade = 1f
+        clearAllDrivenCards.clear()
+    }
+
     private fun buildTabHitRegions(taskListGroup: ViewGroup): List<TabHitRegion> {
         val drawingTime = taskListGroup.drawingTime
         if (cachedRegionsListRef?.get() === taskListGroup &&
@@ -456,10 +536,14 @@ internal class HomeRecentsStackController(
 
         val taskListGroup = resolveTaskListGroup(view) ?: return
 
+        val upSlopPx = 6f * view.resources.displayMetrics.density
         when (action) {
             MotionEvent.ACTION_DOWN -> {
                 activeGestureCardRef = null
                 gestureContainerRef = null
+                isCardGestureActive = true
+                gestureDownY = event.y
+                gestureMovedUp = false
 
                 val hitCard = if (isContainer) {
                     if (!BackdropGeometry.mapDescendantBounds(view, taskListGroup, hitListBoundsRect) ||
@@ -481,7 +565,19 @@ internal class HomeRecentsStackController(
                 gestureContainerRef = WeakReference(view)
             }
 
+            MotionEvent.ACTION_MOVE -> {
+                if (gestureDownY - event.y > upSlopPx) {
+                    gestureMovedUp = true
+                    lastUpwardGestureTimeMs = SystemClock.uptimeMillis()
+                }
+            }
+
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (gestureMovedUp || gestureDownY - event.y > upSlopPx || activeDismissCardRef?.get() != null) {
+                    lastUpwardGestureTimeMs = SystemClock.uptimeMillis()
+                }
+                gestureMovedUp = false
+                isCardGestureActive = false
                 if (gestureContainerRef?.get() === view) {
                     activeGestureCardRef = null
                     gestureContainerRef = null
@@ -651,6 +747,228 @@ internal class HomeRecentsStackController(
         activePreDrawListeners[taskListGroup] = listener
     }
 
+    private fun ensureSessionListeners(container: ViewGroup, taskListGroup: ViewGroup) {
+        if (!attachedSessionListeners.containsKey(taskListGroup)) {
+            val containerRef = WeakReference(container)
+            val listRef = WeakReference(taskListGroup)
+            val listener = object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) = Unit
+                override fun onViewDetachedFromWindow(v: View) {
+                    val liveList = listRef.get() ?: return
+                    openAnimDoneLists.remove(liveList)
+                    if (prevActiveListRef?.get() === liveList) {
+                        prevActiveChildCount = -1
+                    }
+                    if (activeDismissListRef?.get() === liveList) {
+                        activeDismissCardRef = null
+                        activeDismissListRef = null
+                        activeDismissPrevChildCount = -1
+                    }
+                    val liveContainer = containerRef.get()
+                    focusListeners.remove(liveContainer)?.let { fl ->
+                        val cVto = liveContainer?.viewTreeObserver
+                        if (cVto != null && cVto.isAlive) {
+                            cVto.removeOnWindowFocusChangeListener(fl)
+                        }
+                    }
+                    attachedSessionListeners.remove(liveList)
+                }
+            }
+            taskListGroup.addOnAttachStateChangeListener(listener)
+            attachedSessionListeners[taskListGroup] = listener
+        }
+        if (!focusListeners.containsKey(container)) {
+            val containerRef = WeakReference(container)
+            val listRef = WeakReference(taskListGroup)
+            val focusListener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
+                if (!hasFocus) {
+                    mainHandler.postDelayed({
+                        val liveContainer = containerRef.get() ?: return@postDelayed
+                        val liveList = listRef.get() ?: return@postDelayed
+                        if (liveContainer.windowVisibility != View.VISIBLE || !liveContainer.isShown || liveContainer.alpha <= 0.05f) {
+                            resetSessionAnimationState(liveList)
+                        }
+                    }, OPEN_RESET_FOCUS_DELAY_MS)
+                }
+            }
+            val vto = container.viewTreeObserver
+            if (vto.isAlive) {
+                vto.addOnWindowFocusChangeListener(focusListener)
+                focusListeners[container] = focusListener
+            }
+        }
+    }
+
+    private fun computeBackPose(
+        depth: Float,
+        cardW: Float,
+        viewportCenterX: Float,
+        density: Float,
+    ): BackCardPose {
+        val clamped = depth.coerceIn(0f, MAX_BACK_DEPTH)
+        val scale = (1f - BACK_SCALE_STEP * clamped).coerceAtLeast(MIN_BACK_SCALE)
+        val frontLeft = viewportCenterX - cardW * 0.5f
+        val maxSafePeekPx = (frontLeft - SAFE_LEFT_MARGIN_DP * density)
+            .coerceIn(0f, MAX_LEFT_PEEK_DP * density)
+        val leftEdgePeekPx = maxSafePeekPx * (clamped / (clamped + LEFT_PEEK_CURVE_K))
+        val desiredLeft = frontLeft - leftEdgePeekPx
+        val desiredCenterX = desiredLeft + cardW * scale * 0.5f
+        val alpha = computeBackAlpha(clamped)
+        val z = (BACK_MAX_Z_PX - clamped * BACK_Z_SLOPE_PX).coerceIn(0.5f, BACK_MAX_Z_PX)
+        val labelAlpha = (1f - (clamped - LABEL_FADE_START_NORM) / LABEL_FADE_SPAN_NORM).coerceIn(0f, 1f)
+        return BackCardPose(
+            centerX = desiredCenterX,
+            scale = scale,
+            alpha = alpha,
+            z = z,
+            labelAlpha = labelAlpha,
+        )
+    }
+
+    private fun clearCardAnimSnapshots(taskListGroup: ViewGroup) {
+        for (i in 0 until taskListGroup.childCount) {
+            val c = taskListGroup.getChildAt(i) ?: continue
+            modifiedCards[c]?.let { st ->
+                st.animFromCenterX = Float.NaN
+                st.animFromScale = Float.NaN
+                st.animFromAlpha = Float.NaN
+                st.animFromZ = Float.NaN
+                st.animFromLabelAlpha = Float.NaN
+                st.animDelayFraction = 0f
+            }
+        }
+    }
+
+    private fun clearLockedSnapshots(taskListGroup: ViewGroup) {
+        for (i in 0 until taskListGroup.childCount) {
+            val c = taskListGroup.getChildAt(i) ?: continue
+            modifiedCards[c]?.let { st ->
+                st.lockedVisualCenterX = Float.NaN
+                st.lockedBackScale = Float.NaN
+                st.lockedBackAlpha = Float.NaN
+                st.lockedBackZ = Float.NaN
+                st.lockedLabelAlpha = Float.NaN
+            }
+        }
+    }
+
+    private fun startCompactAnimationFromSnapshots(
+        taskListGroup: ViewGroup,
+        viewportCenterX: Float,
+        listLeftOffset: Float,
+        density: Float,
+        nowMs: Long,
+        useLocked: Boolean,
+    ): Boolean {
+        var anyAnimated = false
+        val childCount = taskListGroup.childCount
+        // Sort surviving candidates front-to-back for subtle cascading stagger.
+        val ranks = ArrayList<Pair<View, Float>>(childCount)
+        for (i in 0 until childCount) {
+            val c = taskListGroup.getChildAt(i) ?: continue
+            if (c.visibility != View.VISIBLE || c.width <= 0 || c.height <= 0) continue
+            val st = modifiedCards[c] ?: continue
+            val fromCenterX = if (useLocked) st.lockedVisualCenterX else st.lastAppliedViewportCenterX
+            if (fromCenterX.isNaN()) continue
+            val cardCenterX = listLeftOffset + c.left.toFloat() + c.width * 0.5f
+            val norm = (cardCenterX - viewportCenterX) / c.width.toFloat()
+            if (norm > 0.35f) continue
+            val fromScale = (if (useLocked) st.lockedBackScale else st.appliedScale)
+                .takeIf { !it.isNaN() } ?: c.scaleX
+            val fromAlpha = (if (useLocked) st.lockedBackAlpha else st.appliedAlpha)
+                .takeIf { !it.isNaN() } ?: c.alpha
+            val fromZ = (if (useLocked) st.lockedBackZ else st.appliedZ)
+                .takeIf { !it.isNaN() } ?: c.translationZ
+            val fromLabelAlpha = (if (useLocked) st.lockedLabelAlpha else st.lastAppliedLabelAlpha)
+                .takeIf { !it.isNaN() } ?: st.headerLabelAlpha
+
+            val targetPose = if (norm < 0f) {
+                computeBackPose(-norm, c.width.toFloat(), viewportCenterX, density)
+            } else {
+                BackCardPose(viewportCenterX, 1f, 1f, BASE_Z_PX, 1f)
+            }
+            if (abs(targetPose.centerX - fromCenterX) > 2f * density ||
+                abs(targetPose.scale - fromScale) > 0.01f
+            ) {
+                st.animFromCenterX = fromCenterX
+                st.animFromScale = fromScale
+                st.animFromAlpha = fromAlpha
+                st.animFromZ = fromZ
+                st.animFromLabelAlpha = fromLabelAlpha
+                ranks.add(c to -norm)
+                anyAnimated = true
+            }
+        }
+        if (anyAnimated) {
+            ranks.sortBy { it.second }
+            for (idx in ranks.indices) {
+                val st = modifiedCards[ranks[idx].first] ?: continue
+                st.animDelayFraction = (idx * ANIM_STAGGER_STEP).coerceAtMost(ANIM_MAX_STAGGER)
+            }
+            openAnimActive = false
+            compactAnimActive = true
+            stackAnimStartMs = nowMs
+            animScrollAnchorX = taskListGroup.scrollX
+        }
+        return anyAnimated
+    }
+
+    private fun startOpenFanOutAnimation(
+        taskListGroup: ViewGroup,
+        viewportCenterX: Float,
+        listLeftOffset: Float,
+        density: Float,
+        nowMs: Long,
+    ): Boolean {
+        var anyAnimated = false
+        val childCount = taskListGroup.childCount
+        val ranks = ArrayList<Pair<View, Float>>(childCount)
+        for (i in 0 until childCount) {
+            val c = taskListGroup.getChildAt(i) ?: continue
+            if (c.visibility != View.VISIBLE || c.width <= 0 || c.height <= 0) continue
+            val cardW = c.width.toFloat()
+            val cardCenterX = listLeftOffset + c.left.toFloat() + cardW * 0.5f
+            val norm = (cardCenterX - viewportCenterX) / cardW
+            if (norm >= -0.1f) continue
+
+            val depth = (-norm).coerceIn(0f, MAX_BACK_DEPTH)
+            // Exact reverse of closing-app compacting (d + 1 -> d): start tucked forward at (d - 1) and fan out to d.
+            val fromDepth = (depth - 1f).coerceAtLeast(0f)
+            val fromPose = computeBackPose(fromDepth, cardW, viewportCenterX, density)
+            val toPose = computeBackPose(depth, cardW, viewportCenterX, density)
+
+            val st = modifiedCards[c] ?: SavedCardState(
+                translationX = c.translationX,
+                translationY = c.translationY,
+                scaleX = c.scaleX,
+                scaleY = c.scaleY,
+                alpha = c.alpha,
+                elevation = c.elevation,
+                translationZ = c.translationZ,
+            ).also { modifiedCards[c] = it }
+
+            st.animFromCenterX = fromPose.centerX
+            st.animFromScale = fromPose.scale
+            st.animFromAlpha = fromPose.alpha
+            st.animFromZ = toPose.z
+            st.animFromLabelAlpha = if (fromDepth <= 0.05f) 0f else fromPose.labelAlpha
+            ranks.add(c to depth)
+            anyAnimated = true
+        }
+        if (anyAnimated) {
+            ranks.sortBy { it.second }
+            for (idx in ranks.indices) {
+                val st = modifiedCards[ranks[idx].first] ?: continue
+                st.animDelayFraction = (idx * ANIM_STAGGER_STEP).coerceAtMost(ANIM_MAX_STAGGER)
+            }
+            compactAnimActive = false
+            openAnimActive = true
+            stackAnimStartMs = nowMs
+            animScrollAnchorX = taskListGroup.scrollX
+        }
+        return anyAnimated
+    }
+
     private fun ensureListTouchHooks(taskListGroup: ViewGroup) {
         var cls: Class<*>? = taskListGroup.javaClass
         while (cls != null && cls !== ViewGroup::class.java && cls !== Any::class.java) {
@@ -693,7 +1011,13 @@ internal class HomeRecentsStackController(
     }
 
     private fun hasAnyVisualDrift(taskListGroup: ViewGroup): Boolean {
-        if (activeDismissCardRef?.get() != null) return true
+        if (activeDismissCardRef?.get() != null ||
+            compactAnimActive ||
+            openAnimActive ||
+            clearAllDismissActive
+        ) {
+            return true
+        }
         val childCount = taskListGroup.childCount
         for (i in 0 until childCount) {
             val card = taskListGroup.getChildAt(i) ?: continue
@@ -751,15 +1075,31 @@ internal class HomeRecentsStackController(
         if (viewportW <= 0 || viewportH <= 0) return
 
         ensurePreDrawAttached(container, taskListGroup)
+        ensureSessionListeners(container, taskListGroup)
         ensureListTouchHooks(taskListGroup)
+
+        val containerVisible = container.isShown && container.windowVisibility == View.VISIBLE && container.alpha > 0.05f
+        if (!containerVisible) {
+            resetSessionAnimationState(taskListGroup)
+            if (stackEnabled) return
+        }
 
         val scrollX = taskListGroup.scrollX
         val listTransX = taskListGroup.translationX
         val childCount = taskListGroup.childCount
         val drawingTime = taskListGroup.drawingTime
+        val needsOpenAnimCheck = stackEnabled &&
+            !openAnimDoneLists.containsKey(taskListGroup) &&
+            containerVisible &&
+            container.alpha > 0.25f &&
+            childCount > 1
         if (
             stackEnabled &&
             !fromPreDraw &&
+            !compactAnimActive &&
+            !openAnimActive &&
+            !clearAllDismissActive &&
+            !needsOpenAnimCheck &&
             lastFrameTaskListRef?.get() === taskListGroup &&
             drawingTime == lastFrameDrawingTime &&
             scrollX == lastFrameScrollX &&
@@ -773,6 +1113,10 @@ internal class HomeRecentsStackController(
         }
         if (fromPreDraw &&
             stackEnabled &&
+            !compactAnimActive &&
+            !openAnimActive &&
+            !clearAllDismissActive &&
+            !needsOpenAnimCheck &&
             lastFrameTaskListRef?.get() === taskListGroup &&
             scrollX == lastFrameScrollX &&
             abs(listTransX - lastFrameListTransX) < 0.25f &&
@@ -801,6 +1145,7 @@ internal class HomeRecentsStackController(
         val viewportCenterX = viewportW * 0.5f
         val listLeftOffset = taskListGroup.left.toFloat() + listTransX - scrollX
         val dismissThresholdPx = SWIPE_DISMISS_THRESHOLD_DP * density
+        val slightMoveThresholdPx = 1.5f * density
         val nowMs = SystemClock.uptimeMillis()
 
         if (stackEnabled && loggedAttach.compareAndSet(false, true)) {
@@ -811,23 +1156,126 @@ internal class HomeRecentsStackController(
             )
         }
 
-        // First detect whether any card is currently being swiped upward to close.
+        // Scan ALL visible cards so multi-card "Clear All" (Đóng tất cả) is detected cleanly
+        // alongside single-card swipe-up dismissals, while ignoring locked cards for Clear All.
         var dismissingCard: View? = null
+        var dismissingCount = 0
+        var movingUpCount = 0
+        var unlockedVisibleCount = 0
+        var nativeClearLeadShiftY = 0f
+        var nativeClearLeadFade = 1f
         val sceneCls = taskSceneViewClassRef
         for (i in 0 until childCount) {
             val card = taskListGroup.getChildAt(i) ?: continue
-            if (card.visibility != View.VISIBLE || card.alpha <= 0.05f || card.width <= 0 || card.height <= 0) {
+            if (card.visibility != View.VISIBLE || card.width <= 0 || card.height <= 0) {
                 continue
             }
             val existing = modifiedCards[card]
-            if (isCardDismissingUpward(card, existing, sceneCls, dismissThresholdPx)) {
-                dismissingCard = card
-                break
+            val cardLocked = isCardLockedCached(card, existing, nowMs)
+            if (!cardLocked) {
+                unlockedVisibleCount += 1
+            }
+            val drivenByClearAll = clearAllDrivenCards.containsKey(card)
+            val upShiftY = if (drivenByClearAll) 0f else readCardUpwardShiftY(card, existing, sceneCls)
+            val baseAlpha = existing?.appliedAlpha?.takeIf { !it.isNaN() } ?: 1f
+            val alphaFading = !drivenByClearAll && card.alpha < (baseAlpha - 0.08f).coerceAtLeast(0.05f)
+            val isDismissing = !drivenByClearAll &&
+                card.alpha > 0.05f &&
+                isCardDismissingUpward(card, existing, sceneCls, dismissThresholdPx)
+
+            if (isDismissing) {
+                dismissingCount += 1
+                if (dismissingCard == null) {
+                    dismissingCard = card
+                }
+            }
+            if (!cardLocked && (isDismissing || (!drivenByClearAll && (upShiftY < -slightMoveThresholdPx || alphaFading)))) {
+                movingUpCount += 1
+                if (upShiftY < nativeClearLeadShiftY) {
+                    nativeClearLeadShiftY = upShiftY
+                }
+                if (baseAlpha > 0.05f) {
+                    val normFade = (card.alpha / baseAlpha).coerceIn(0f, 1f)
+                    if (normFade < nativeClearLeadFade) {
+                        nativeClearLeadFade = normFade
+                    }
+                }
             }
         }
-        if (dismissingCard != null) {
+
+        if (childCount == 0 || !stackEnabled) {
+            clearAllDismissActive = false
+            clearAllPeakShiftY = 0f
+            clearAllMinFade = 1f
+            clearAllDrivenCards.clear()
+        } else {
+            val externalClearAllTrigger = !clearAllDismissActive &&
+                movingUpCount >= 1 &&
+                dismissingCount >= 1 &&
+                !isCardGestureActive &&
+                activeDismissCardRef?.get() == null &&
+                (nowMs - lastUpwardGestureTimeMs) > CLEAR_ALL_TOUCH_GRACE_MS
+            val multiCardClearAllTrigger = !clearAllDismissActive &&
+                movingUpCount >= 2
+            if (externalClearAllTrigger || multiCardClearAllTrigger) {
+                // Re-evaluate lock state fresh at Clear All start so recently toggled locks are respected.
+                for (i in 0 until childCount) {
+                    val c = taskListGroup.getChildAt(i) ?: continue
+                    modifiedCards[c]?.lockCheckAtMs = 0L
+                }
+                clearAllDismissActive = true
+                clearAllStartMs = nowMs
+                clearAllPeakShiftY = nativeClearLeadShiftY
+                clearAllMinFade = nativeClearLeadFade
+                clearAllDrivenCards.clear()
+                compactAnimActive = false
+                openAnimActive = false
+                activeDismissCardRef = null
+                activeDismissListRef = null
+                activeDismissPrevChildCount = -1
+                clearCardAnimSnapshots(taskListGroup)
+                clearLockedSnapshots(taskListGroup)
+            } else if (clearAllDismissActive) {
+                if (isCardGestureActive ||
+                    unlockedVisibleCount == 0 ||
+                    (nowMs - clearAllStartMs) > CLEAR_ALL_MAX_DURATION_MS
+                ) {
+                    clearAllDismissActive = false
+                    clearAllPeakShiftY = 0f
+                    clearAllMinFade = 1f
+                    clearAllDrivenCards.clear()
+                } else {
+                    if (nativeClearLeadShiftY < clearAllPeakShiftY) {
+                        clearAllPeakShiftY = nativeClearLeadShiftY
+                    } else if (movingUpCount == 0 && clearAllPeakShiftY < -4f * density) {
+                        // Lead card already detached/finished: continue smooth exit glide for remaining unlocked cards.
+                        clearAllPeakShiftY -= 12f * density
+                        clearAllMinFade = (clearAllMinFade - 0.12f).coerceIn(0f, 1f)
+                    }
+                    if (nativeClearLeadFade < clearAllMinFade) {
+                        clearAllMinFade = nativeClearLeadFade
+                    }
+                }
+            }
+        }
+
+        val sameListAsPrev = prevActiveListRef?.get() === taskListGroup
+        val childRemoved = sameListAsPrev && prevActiveChildCount > 0 && childCount < prevActiveChildCount
+        if (clearAllDismissActive) {
+            dismissingCard = null
+            activeDismissCardRef = null
+            activeDismissListRef = null
+            activeDismissPrevChildCount = -1
+        } else if (dismissingCard != null) {
+            if (compactAnimActive || openAnimActive) {
+                compactAnimActive = false
+                openAnimActive = false
+                clearCardAnimSnapshots(taskListGroup)
+            }
             if (activeDismissCardRef?.get() !== dismissingCard) {
                 activeDismissCardRef = WeakReference(dismissingCard)
+                activeDismissListRef = WeakReference(taskListGroup)
+                activeDismissPrevChildCount = childCount
                 val dismissCenterX = listLeftOffset + dismissingCard.left.toFloat() +
                     dismissingCard.width * 0.5f + dismissingCard.translationX
                 // Snapshot current back-card viewport centers so they stay frozen even if scrollX drifts.
@@ -847,19 +1295,80 @@ internal class HomeRecentsStackController(
                     }
                 }
             }
-        } else if (activeDismissCardRef != null) {
-            activeDismissCardRef = null
-            for (i in 0 until childCount) {
-                val c = taskListGroup.getChildAt(i) ?: continue
-                modifiedCards[c]?.let { st ->
-                    st.lockedVisualCenterX = Float.NaN
-                    st.lockedBackScale = Float.NaN
-                    st.lockedBackAlpha = Float.NaN
-                    st.lockedBackZ = Float.NaN
-                    st.lockedLabelAlpha = Float.NaN
+        } else {
+            if (activeDismissCardRef != null) {
+                val prevCard = activeDismissCardRef?.get()
+                val prevCardGone = prevCard == null ||
+                    prevCard.parent !== taskListGroup ||
+                    prevCard.visibility != View.VISIBLE ||
+                    prevCard.alpha <= 0.05f
+                val countDropped = activeDismissListRef?.get() === taskListGroup &&
+                    activeDismissPrevChildCount > 0 &&
+                    childCount < activeDismissPrevChildCount
+                if (stackEnabled && (prevCardGone || countDropped)) {
+                    startCompactAnimationFromSnapshots(
+                        taskListGroup = taskListGroup,
+                        viewportCenterX = viewportCenterX,
+                        listLeftOffset = listLeftOffset,
+                        density = density,
+                        nowMs = nowMs,
+                        useLocked = true,
+                    )
                 }
+                activeDismissCardRef = null
+                activeDismissListRef = null
+                activeDismissPrevChildCount = -1
+                clearLockedSnapshots(taskListGroup)
+            } else if (stackEnabled && childRemoved && !compactAnimActive) {
+                // Also handle quick-fling / button dismissals where a card disappears without long drag lock.
+                startCompactAnimationFromSnapshots(
+                    taskListGroup = taskListGroup,
+                    viewportCenterX = viewportCenterX,
+                    listLeftOffset = listLeftOffset,
+                    density = density,
+                    nowMs = nowMs,
+                    useLocked = false,
+                )
             }
         }
+
+        // Trigger the exact reverse fan-out animation once per fresh visible Recents open.
+        if (needsOpenAnimCheck &&
+            !clearAllDismissActive &&
+            dismissingCard == null &&
+            !compactAnimActive
+        ) {
+            if (startOpenFanOutAnimation(taskListGroup, viewportCenterX, listLeftOffset, density, nowMs)) {
+                openAnimDoneLists[taskListGroup] = true
+            }
+        }
+
+        // Cancel in-flight deck animation if user begins manually scrolling horizontally.
+        if ((compactAnimActive || openAnimActive) &&
+            activeGestureCardRef?.get() != null &&
+            abs(scrollX - animScrollAnchorX) > CANCEL_ANIM_SCROLL_DP * density
+        ) {
+            compactAnimActive = false
+            openAnimActive = false
+            clearCardAnimSnapshots(taskListGroup)
+        }
+
+        val isAnimatingNow = compactAnimActive || openAnimActive
+        val animRawT = if (isAnimatingNow) {
+            ((nowMs - stackAnimStartMs).toFloat() / STACK_ANIM_DURATION_MS).coerceIn(0f, 1f)
+        } else {
+            1f
+        }
+        if (isAnimatingNow && animRawT >= 1f) {
+            compactAnimActive = false
+            openAnimActive = false
+        }
+
+        prevActiveListRef = WeakReference(taskListGroup)
+        prevActiveChildCount = childCount
+
+        val effectiveClearLeadShiftY = min(nativeClearLeadShiftY, clearAllPeakShiftY)
+        val effectiveClearLeadFade = min(nativeClearLeadFade, clearAllMinFade)
 
         var anyHeaderMoved = false
         for (i in 0 until childCount) {
@@ -902,6 +1411,73 @@ internal class HomeRecentsStackController(
 
             if (card.elevation != 0f) card.elevation = 0f
 
+            if (clearAllDismissActive) {
+                // During "Clear All" (Đóng tất cả), animate unlocked tabs upward & fade cleanly,
+                // while excluding locked app tabs so they remain steady in the stack.
+                val pose = if (norm < 0f) {
+                    computeBackPose(-norm, cardW, viewportCenterX, density)
+                } else {
+                    val depthRight = norm.coerceIn(0f, MAX_RIGHT_DEPTH)
+                    val rightAlpha = if (depthRight <= RIGHT_FADE_START_DEPTH) {
+                        1f
+                    } else {
+                        (1f - (depthRight - RIGHT_FADE_START_DEPTH) / (MAX_RIGHT_DEPTH - RIGHT_FADE_START_DEPTH))
+                            .coerceIn(0f, 1f)
+                    }
+                    val rightZ = (BASE_Z_PX + depthRight * RIGHT_Z_SLOPE_PX).coerceAtMost(MAX_Z_PX)
+                    BackCardPose(cardCenterX, 1f, rightAlpha, rightZ, 1f)
+                }
+                val targetTx = pose.centerX - cardCenterX
+                if (abs(card.translationX - targetTx) > PX_EPSILON) card.translationX = targetTx
+                if (abs(card.scaleX - pose.scale) > UNIT_EPSILON) card.scaleX = pose.scale
+                if (abs(card.scaleY - pose.scale) > UNIT_EPSILON) card.scaleY = pose.scale
+                if (abs(card.translationZ - pose.z) > 0.1f) card.translationZ = pose.z
+
+                val isLocked = isCardLockedCached(card, saved, nowMs)
+                if (isLocked) {
+                    clearAllDrivenCards.remove(card)
+                    if (abs(card.translationY) > PX_EPSILON) card.translationY = 0f
+                    if (abs(card.alpha - pose.alpha) > UNIT_EPSILON) card.alpha = pose.alpha
+                    saved.appliedTranslationY = 0f
+                    saved.appliedAlpha = pose.alpha
+                } else {
+                    val alreadyDriven = clearAllDrivenCards.containsKey(card)
+                    val upShiftY = if (alreadyDriven) 0f else readCardUpwardShiftY(card, saved, sceneCls)
+                    val nativelyAnimating = !alreadyDriven &&
+                        (upShiftY < -slightMoveThresholdPx || card.alpha < (pose.alpha - 0.08f).coerceAtLeast(0.05f))
+
+                    if (nativelyAnimating) {
+                        val cappedAlpha = min(card.alpha, pose.alpha)
+                        if (abs(card.alpha - cappedAlpha) > UNIT_EPSILON) card.alpha = cappedAlpha
+                        saved.appliedAlpha = cappedAlpha
+                        saved.appliedTranslationY = card.translationY
+                    } else {
+                        val depth = if (norm < 0f) (-norm).coerceIn(0f, MAX_BACK_DEPTH) else 0f
+                        val staggerPx = depth * CLEAR_ALL_STAGGER_DP * density
+                        val followShiftY = (effectiveClearLeadShiftY + staggerPx).coerceAtMost(0f)
+                        val fadeDist = max(cardH * 0.42f, 120f * density)
+                        val transFade = (1f - abs(followShiftY) / fadeDist).coerceIn(0f, 1f)
+                        val leadFade = (effectiveClearLeadFade + depth * 0.14f).coerceIn(0f, 1f)
+                        val followAlpha = (pose.alpha * min(transFade, leadFade)).coerceIn(0f, 1f)
+                        if (abs(card.translationY - followShiftY) > PX_EPSILON) card.translationY = followShiftY
+                        if (abs(card.alpha - followAlpha) > UNIT_EPSILON) card.alpha = followAlpha
+                        saved.appliedTranslationY = followShiftY
+                        saved.appliedAlpha = followAlpha
+                        clearAllDrivenCards[card] = Unit
+                    }
+                }
+                saved.appliedTranslationX = targetTx
+                saved.appliedScale = pose.scale
+                saved.appliedZ = pose.z
+                saved.lastAppliedViewportCenterX = pose.centerX
+                saved.wasStacked = true
+                if (applyCardHeaderLayout(card, saved, norm, density, scaledDensity, nowMs, isDismissing = !isLocked)) {
+                    anyHeaderMoved = true
+                }
+                saved.lastAppliedLabelAlpha = saved.headerLabelAlpha
+                continue
+            }
+
             if (card === dismissingCard) {
                 // Let One UI move card/scene vertically & fade during dismiss, while keeping
                 // horizontal alignment & topmost Z above back cards, and keep header tracking live.
@@ -912,10 +1488,12 @@ internal class HomeRecentsStackController(
                 saved.appliedTranslationY = card.translationY
                 saved.appliedScale = card.scaleX
                 saved.appliedAlpha = card.alpha
+                saved.lastAppliedViewportCenterX = cardCenterX + card.translationX
                 saved.wasStacked = true
                 if (applyCardHeaderLayout(card, saved, norm = 0f, density, scaledDensity, nowMs, isDismissing = true)) {
                     anyHeaderMoved = true
                 }
+                saved.lastAppliedLabelAlpha = saved.headerLabelAlpha
                 continue
             }
 
@@ -926,88 +1504,155 @@ internal class HomeRecentsStackController(
                 val al = saved.lockedBackAlpha.takeIf { !it.isNaN() } ?: card.alpha
                 val tz = saved.lockedBackZ.takeIf { !it.isNaN() } ?: card.translationZ
                 if (abs(card.translationX - tx) > PX_EPSILON) card.translationX = tx
-                if (abs(card.translationY) > PX_EPSILON) card.translationY = 0f
+                if (card.translationY > PX_EPSILON) card.translationY = 0f
                 if (abs(card.scaleX - sc) > UNIT_EPSILON) card.scaleX = sc
                 if (abs(card.scaleY - sc) > UNIT_EPSILON) card.scaleY = sc
                 if (abs(card.alpha - al) > UNIT_EPSILON) card.alpha = al
                 if (abs(card.translationZ - tz) > 0.25f) card.translationZ = tz
                 saved.appliedTranslationX = tx
-                saved.appliedTranslationY = 0f
+                saved.appliedTranslationY = if (card.translationY < -PX_EPSILON) card.translationY else 0f
                 saved.appliedScale = sc
                 saved.appliedAlpha = al
                 saved.appliedZ = tz
+                saved.lastAppliedViewportCenterX = saved.lockedVisualCenterX
                 saved.wasStacked = true
                 if (applyCardHeaderLayout(card, saved, norm, density, scaledDensity, nowMs, isDismissing = false)) {
                     anyHeaderMoved = true
                 }
                 if (!saved.lockedLabelAlpha.isNaN()) {
                     saved.headerLabelAlpha = saved.lockedLabelAlpha
+                    saved.lastAppliedLabelAlpha = saved.lockedLabelAlpha
                 }
                 continue
             }
 
+            val hasCardAnim = isAnimatingNow && animRawT < 1f && !saved.animFromCenterX.isNaN()
+            val easedT = if (hasCardAnim) {
+                val delay = saved.animDelayFraction.coerceIn(0f, ANIM_MAX_STAGGER)
+                val localT = ((animRawT - delay) / (1f - delay)).coerceIn(0f, 1f)
+                stackEaseInterpolator.getInterpolation(localT)
+            } else {
+                1f
+            }
+            var overrideLabelAlpha = Float.NaN
+
             if (norm < 0f) {
                 // Older tasks fan horizontally to the left in an iOS-style overlapping deck.
                 val depth = (-norm).coerceIn(0f, MAX_BACK_DEPTH)
-                val scale = (1f - BACK_SCALE_STEP * depth).coerceAtLeast(MIN_BACK_SCALE)
-                val frontLeft = viewportCenterX - cardW * 0.5f
-                val maxSafePeekPx = (frontLeft - SAFE_LEFT_MARGIN_DP * density)
-                    .coerceIn(0f, MAX_LEFT_PEEK_DP * density)
-                val leftEdgePeekPx = maxSafePeekPx * (depth / (depth + LEFT_PEEK_CURVE_K))
-                val desiredLeft = frontLeft - leftEdgePeekPx
-                val desiredCenterX = desiredLeft + cardW * scale * 0.5f
-                val targetTranslationX = desiredCenterX - cardCenterX
+                val pose = computeBackPose(depth, cardW, viewportCenterX, density)
+                val finalCenterX = if (hasCardAnim) lerpF(saved.animFromCenterX, pose.centerX, easedT) else pose.centerX
+                val scale = if (hasCardAnim) lerpF(saved.animFromScale, pose.scale, easedT) else pose.scale
+                val targetAlpha = if (hasCardAnim) lerpF(saved.animFromAlpha, pose.alpha, easedT) else pose.alpha
+                // Keep Z strictly at target Z during open fan-out so back cards never pop over the front card.
+                val targetZ = if (hasCardAnim && compactAnimActive) {
+                    lerpF(saved.animFromZ, pose.z, easedT)
+                } else {
+                    pose.z
+                }
+                if (hasCardAnim && !saved.animFromLabelAlpha.isNaN()) {
+                    overrideLabelAlpha = lerpF(saved.animFromLabelAlpha, pose.labelAlpha, easedT)
+                }
+                val targetTranslationX = finalCenterX - cardCenterX
                 val targetTranslationY = 0f
-                val targetAlpha = computeBackAlpha(depth)
-                // Continuous strictly decreasing Z prevents ties & back-card pop-through.
-                val targetZ = (BACK_MAX_Z_PX - depth * BACK_Z_SLOPE_PX).coerceIn(0.5f, BACK_MAX_Z_PX)
 
                 if (abs(card.translationX - targetTranslationX) > PX_EPSILON) card.translationX = targetTranslationX
-                if (abs(card.translationY - targetTranslationY) > PX_EPSILON) card.translationY = targetTranslationY
+                if (card.translationY > PX_EPSILON || (card.translationY < -PX_EPSILON && hasCardAnim)) {
+                    card.translationY = targetTranslationY
+                }
                 if (abs(card.scaleX - scale) > UNIT_EPSILON) card.scaleX = scale
                 if (abs(card.scaleY - scale) > UNIT_EPSILON) card.scaleY = scale
                 if (abs(card.alpha - targetAlpha) > UNIT_EPSILON) card.alpha = targetAlpha
                 if (abs(card.translationZ - targetZ) > 0.1f) card.translationZ = targetZ
                 saved.appliedTranslationX = targetTranslationX
-                saved.appliedTranslationY = targetTranslationY
+                saved.appliedTranslationY = if (card.translationY < -PX_EPSILON) card.translationY else targetTranslationY
                 saved.appliedScale = scale
                 saved.appliedAlpha = targetAlpha
                 saved.appliedZ = targetZ
+                saved.lastAppliedViewportCenterX = finalCenterX
                 saved.wasStacked = true
             } else {
                 // Focused card sits crisp in front; right-side outgoing card slides naturally off the deck.
                 val depth = norm.coerceIn(0f, MAX_RIGHT_DEPTH)
                 val targetTranslationY = 0f
-                // Keep hero card at alpha = 1f during normal swiping to avoid full-screen FBO layers.
-                val targetAlpha = if (depth <= RIGHT_FADE_START_DEPTH) {
+                val baseAlpha = if (depth <= RIGHT_FADE_START_DEPTH) {
                     1f
                 } else {
                     (1f - (depth - RIGHT_FADE_START_DEPTH) / (MAX_RIGHT_DEPTH - RIGHT_FADE_START_DEPTH))
                         .coerceIn(0f, 1f)
                 }
-                val targetZ = (BASE_Z_PX + depth * RIGHT_Z_SLOPE_PX).coerceAtMost(MAX_Z_PX)
+                val baseZ = (BASE_Z_PX + depth * RIGHT_Z_SLOPE_PX).coerceAtMost(MAX_Z_PX)
+                val useCompactHeroAnim = hasCardAnim && compactAnimActive && norm <= 0.35f
+                val finalCenterX = if (useCompactHeroAnim) {
+                    lerpF(saved.animFromCenterX, cardCenterX, easedT)
+                } else {
+                    cardCenterX
+                }
+                val targetTx = finalCenterX - cardCenterX
+                val scale = if (useCompactHeroAnim) lerpF(saved.animFromScale, 1f, easedT) else 1f
+                val targetAlpha = if (useCompactHeroAnim) lerpF(saved.animFromAlpha, baseAlpha, easedT) else baseAlpha
+                val targetZ = if (useCompactHeroAnim) lerpF(saved.animFromZ, baseZ, easedT) else baseZ
+                if (useCompactHeroAnim && !saved.animFromLabelAlpha.isNaN()) {
+                    overrideLabelAlpha = lerpF(saved.animFromLabelAlpha, 1f, easedT)
+                }
 
-                if (abs(card.translationX) > PX_EPSILON) card.translationX = 0f
+                if (abs(card.translationX - targetTx) > PX_EPSILON) card.translationX = targetTx
                 if (card.translationY > PX_EPSILON) card.translationY = targetTranslationY
-                if (abs(card.scaleX - 1f) > UNIT_EPSILON) card.scaleX = 1f
-                if (abs(card.scaleY - 1f) > UNIT_EPSILON) card.scaleY = 1f
+                if (abs(card.scaleX - scale) > UNIT_EPSILON) card.scaleX = scale
+                if (abs(card.scaleY - scale) > UNIT_EPSILON) card.scaleY = scale
                 if (abs(card.alpha - targetAlpha) > UNIT_EPSILON) card.alpha = targetAlpha
                 if (abs(card.translationZ - targetZ) > 0.1f) card.translationZ = targetZ
-                saved.appliedTranslationX = 0f
+                saved.appliedTranslationX = targetTx
                 saved.appliedTranslationY = if (card.translationY < -PX_EPSILON) card.translationY else targetTranslationY
-                saved.appliedScale = 1f
+                saved.appliedScale = scale
                 saved.appliedAlpha = targetAlpha
                 saved.appliedZ = targetZ
+                saved.lastAppliedViewportCenterX = finalCenterX
                 saved.wasStacked = true
             }
 
             if (applyCardHeaderLayout(card, saved, norm, density, scaledDensity, nowMs, isDismissing = false)) {
                 anyHeaderMoved = true
             }
+            if (!overrideLabelAlpha.isNaN()) {
+                val finalLabelA = overrideLabelAlpha.coerceIn(0f, 1f)
+                if (abs(saved.headerLabelAlpha - finalLabelA) > 0.01f) {
+                    saved.headerLabelAlpha = finalLabelA
+                    card.invalidate()
+                }
+            }
+            saved.lastAppliedLabelAlpha = saved.headerLabelAlpha
+        }
+        if ((isAnimatingNow && animRawT < 1f) || clearAllDismissActive) {
+            taskListGroup.postInvalidateOnAnimation()
+            container.postInvalidateOnAnimation()
+        } else if (isAnimatingNow) {
+            clearCardAnimSnapshots(taskListGroup)
         }
         if (fromPreDraw && anyHeaderMoved) {
             taskListGroup.invalidate()
         }
+    }
+
+    private fun lerpF(start: Float, end: Float, t: Float): Float = start + (end - start) * t
+
+    private fun readCardUpwardShiftY(
+        card: View,
+        existing: SavedCardState?,
+        sceneCls: Class<*>?,
+    ): Float {
+        var minShift = min(0f, card.translationY)
+        if (existing != null && !existing.restingSceneTop.isNaN() && card is ViewGroup && sceneCls != null) {
+            val scene = existing.cachedSceneViewRef?.get()
+                ?.takeIf { it.isAttachedToWindow && it.width > 0 && it.height > 0 }
+                ?: findFirstDescendantOfClass(card, sceneCls, maxDepth = 4)
+            if (scene != null && BackdropGeometry.mapDescendantBounds(card, scene, headerSceneRect)) {
+                val sceneShift = headerSceneRect.top - existing.restingSceneTop
+                if (sceneShift < minShift) {
+                    minShift = sceneShift
+                }
+            }
+        }
+        return minShift
     }
 
     private fun isCardDismissingUpward(
@@ -1531,6 +2176,193 @@ internal class HomeRecentsStackController(
         return value.contains('.') && !value.contains(' ') && !value.startsWith('.')
     }
 
+    private fun isCardLockedCached(card: View, saved: SavedCardState?, nowMs: Long): Boolean {
+        if (saved != null && saved.lockCheckAtMs > 0L && nowMs < saved.lockCheckAtMs) {
+            return saved.cachedIsLocked
+        }
+        val locked = detectCardLocked(card, taskSceneViewClassRef)
+        if (saved != null) {
+            saved.cachedIsLocked = locked
+            saved.lockCheckAtMs = nowMs + LOCK_CHECK_TTL_MS
+        }
+        return locked
+    }
+
+    private fun detectCardLocked(card: View, sceneCls: Class<*>?): Boolean {
+        val cardDesc = card.contentDescription?.toString()?.lowercase()
+        if (cardDesc != null &&
+            (cardDesc.contains("đã khóa") || cardDesc.contains("đã khoá") || cardDesc.endsWith("locked") || cardDesc.contains(", locked"))
+        ) {
+            return true
+        }
+        if (hasLockedModelProperty(card, depth = 0)) {
+            return true
+        }
+        if (card is ViewGroup && hasVisibleLockIndicator(card, sceneCls, depth = 0)) {
+            return true
+        }
+        return false
+    }
+
+    private fun getLockProbe(cls: Class<*>): LockClassProbe {
+        lockProbeCache[cls]?.let { return it }
+        val boolMethods = ArrayList<Method>()
+        val boolFields = ArrayList<Field>()
+        val valueFields = ArrayList<Field>()
+        val childMethods = ArrayList<Method>()
+        val childFields = ArrayList<Field>()
+
+        var cur: Class<*>? = cls
+        var hops = 0
+        while (cur != null && cur !== Any::class.java && hops < 3) {
+            val name = cur.name
+            if (name.startsWith("android.") || name.startsWith("androidx.") || name.startsWith("java.")) {
+                break
+            }
+            for (m in cur.declaredMethods) {
+                if (m.parameterCount != 0) continue
+                val mLower = m.name.lowercase()
+                val ret = m.returnType
+                val isBool = ret == Boolean::class.javaPrimitiveType || ret == java.lang.Boolean::class.java
+                if (isBool &&
+                    mLower.contains("lock") &&
+                    !mLower.startsWith("set") &&
+                    !mLower.startsWith("on") &&
+                    !mLower.startsWith("toggle") &&
+                    !mLower.startsWith("change") &&
+                    !mLower.startsWith("update")
+                ) {
+                    runCatching { m.isAccessible = true }
+                    boolMethods.add(m)
+                } else if (!ret.isPrimitive &&
+                    (mLower == "gettask" || mLower == "gettaskdata" || mLower == "gettasklist" || mLower == "getlockdata")
+                ) {
+                    runCatching { m.isAccessible = true }
+                    childMethods.add(m)
+                }
+            }
+            for (f in cur.declaredFields) {
+                val fLower = f.name.lowercase()
+                val fType = f.type
+                val isBool = fType == Boolean::class.javaPrimitiveType || fType == java.lang.Boolean::class.java
+                if (isBool && fLower.contains("lock")) {
+                    runCatching { f.isAccessible = true }
+                    boolFields.add(f)
+                } else if (!fType.isPrimitive && fType != String::class.java) {
+                    val tName = fType.name.lowercase()
+                    if (fLower.contains("lock")) {
+                        runCatching { f.isAccessible = true }
+                        valueFields.add(f)
+                    } else if (fLower.contains("task") || tName.contains("task") || tName.contains("lock")) {
+                        runCatching { f.isAccessible = true }
+                        childFields.add(f)
+                    }
+                }
+            }
+            cur = cur.superclass
+            hops += 1
+        }
+        return LockClassProbe(
+            lockBoolMethods = boolMethods.toTypedArray(),
+            lockBoolFields = boolFields.toTypedArray(),
+            lockValueFields = valueFields.toTypedArray(),
+            childTaskMethods = childMethods.toTypedArray(),
+            childTaskFields = childFields.toTypedArray(),
+        ).also { lockProbeCache[cls] = it }
+    }
+
+    private fun readReactiveBool(obj: Any?): Boolean {
+        if (obj == null) return false
+        if (obj is Boolean) return obj
+        val clsName = obj.javaClass.name
+        if (clsName.startsWith("android.") || clsName.startsWith("java.")) return false
+        val getVal = runCatching { obj.javaClass.getMethod("getValue") }.getOrNull() ?: return false
+        val v = runCatching { getVal.invoke(obj) }.getOrNull()
+        return (v as? Boolean) == true
+    }
+
+    private fun hasLockedModelProperty(target: Any?, depth: Int): Boolean {
+        if (target == null || depth > 2) return false
+        if (target is Iterable<*>) {
+            for (item in target) {
+                if (hasLockedModelProperty(item, depth + 1)) return true
+            }
+            return false
+        }
+        val probe = getLockProbe(target.javaClass)
+        for (m in probe.lockBoolMethods) {
+            if ((runCatching { m.invoke(target) }.getOrNull() as? Boolean) == true) return true
+        }
+        for (f in probe.lockBoolFields) {
+            if ((runCatching { f.get(target) }.getOrNull() as? Boolean) == true) return true
+        }
+        for (f in probe.lockValueFields) {
+            val v = runCatching { f.get(target) }.getOrNull() ?: continue
+            if (readReactiveBool(v)) return true
+        }
+        if (depth < 2) {
+            for (m in probe.childTaskMethods) {
+                val childObj = runCatching { m.invoke(target) }.getOrNull() ?: continue
+                if (childObj !== target && hasLockedModelProperty(childObj, depth + 1)) return true
+            }
+            for (f in probe.childTaskFields) {
+                val childObj = runCatching { f.get(target) }.getOrNull() ?: continue
+                if (childObj !== target && hasLockedModelProperty(childObj, depth + 1)) return true
+            }
+        }
+        return false
+    }
+
+    private fun getResourceEntryNameSafe(view: View): String {
+        val id = view.id
+        if (id == View.NO_ID || id == 0) return ""
+        resEntryNameCache[id]?.let { return it }
+        val resolved = runCatching { view.resources.getResourceEntryName(id).lowercase() }.getOrDefault("")
+        if (resEntryNameCache.size < 128) {
+            resEntryNameCache[id] = resolved
+        }
+        return resolved
+    }
+
+    private fun hasVisibleLockIndicator(group: ViewGroup, sceneCls: Class<*>?, depth: Int): Boolean {
+        if (depth > 4) return false
+        for (i in 0 until group.childCount) {
+            val child = group.getChildAt(i) ?: continue
+            if (sceneCls != null && sceneCls.isInstance(child)) continue
+            if (child.visibility == View.VISIBLE && child.alpha > 0.05f) {
+                val clsLower = child.javaClass.simpleName.lowercase()
+                val resLower = getResourceEntryNameSafe(child)
+                val descLower = child.contentDescription?.toString()?.lowercase().orEmpty()
+                if (clsLower.contains("lock") || resLower.contains("lock")) {
+                    if (hasLockedModelProperty(child, depth = 1)) return true
+                    if (descLower.contains("unlock") ||
+                        descLower.contains("mở khóa") ||
+                        descLower.contains("mở khoá") ||
+                        descLower.contains("locked") ||
+                        descLower.contains("đã khóa") ||
+                        descLower.contains("đã khoá")
+                    ) {
+                        return true
+                    }
+                    if (descLower.contains("lock this") ||
+                        descLower.contains("khóa ứng dụng") ||
+                        descLower.contains("khoá ứng dụng")
+                    ) {
+                        if (child.isSelected || child.isActivated || (child as? Checkable)?.isChecked == true) {
+                            return true
+                        }
+                    } else {
+                        return true
+                    }
+                }
+                if (child is ViewGroup && hasVisibleLockIndicator(child, sceneCls, depth + 1)) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
     private fun computeBackAlpha(depth: Float): Float {
         // Keep visible deck cards opaque (alpha = 1f) to avoid full-card offscreen GPU FBO layers.
         if (depth <= FADE_START_DEPTH) {
@@ -1663,8 +2495,23 @@ internal class HomeRecentsStackController(
     private fun restoreAllModifiedCards() {
         invalidateFrameCache()
         activeDismissCardRef = null
+        activeDismissListRef = null
+        activeDismissPrevChildCount = -1
+        prevActiveListRef = null
+        prevActiveChildCount = -1
+        compactAnimActive = false
+        openAnimActive = false
+        clearAllDismissActive = false
+        clearAllPeakShiftY = 0f
+        clearAllMinFade = 1f
+        clearAllDrivenCards.clear()
+        openAnimDoneLists.clear()
         activeGestureCardRef = null
         gestureContainerRef = null
+        isCardGestureActive = false
+        lastUpwardGestureTimeMs = 0L
+        gestureDownY = 0f
+        gestureMovedUp = false
         tabHitRegions.clear()
         cachedRegionsListRef = null
         val listeners = activePreDrawListeners.entries.toList().also { activePreDrawListeners.clear() }
@@ -1672,6 +2519,17 @@ internal class HomeRecentsStackController(
             val vto = listView.viewTreeObserver
             if (vto.isAlive) {
                 vto.removeOnPreDrawListener(listener)
+            }
+        }
+        val attachListeners = attachedSessionListeners.entries.toList().also { attachedSessionListeners.clear() }
+        attachListeners.forEach { (listView, listener) ->
+            listView.removeOnAttachStateChangeListener(listener)
+        }
+        val winFocusListeners = focusListeners.entries.toList().also { focusListeners.clear() }
+        winFocusListeners.forEach { (containerView, listener) ->
+            val vto = containerView.viewTreeObserver
+            if (vto.isAlive) {
+                vto.removeOnWindowFocusChangeListener(listener)
             }
         }
         val snapshot = modifiedCards.entries.toList().also { modifiedCards.clear() }
@@ -1690,6 +2548,15 @@ internal class HomeRecentsStackController(
     companion object {
         private const val LOG_TAG = "LockBlurHome"
         private const val SWIPE_DISMISS_THRESHOLD_DP = 6f
+        private const val STACK_ANIM_DURATION_MS = 340L
+        private const val ANIM_STAGGER_STEP = 0.055f
+        private const val ANIM_MAX_STAGGER = 0.165f
+        private const val CANCEL_ANIM_SCROLL_DP = 14f
+        private const val OPEN_RESET_FOCUS_DELAY_MS = 150L
+        private const val LOCK_CHECK_TTL_MS = 250L
+        private const val CLEAR_ALL_TOUCH_GRACE_MS = 300L
+        private const val CLEAR_ALL_MAX_DURATION_MS = 1400L
+        private const val CLEAR_ALL_STAGGER_DP = 14f
         private const val SAFE_LEFT_MARGIN_DP = 6f
         private const val MAX_LEFT_PEEK_DP = 76f
         private const val LEFT_PEEK_CURVE_K = 0.85f

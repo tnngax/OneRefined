@@ -183,6 +183,32 @@ internal class MusicBackdropController(
         }
     }
 
+    fun isPointInVisibleMusicContainer(panelView: View, x: Float, y: Float): Boolean {
+        if (!isStatusViewVisible || !isMusicContainerVisible) return false
+        val container = resolveMusicContainer() ?: return false
+        if (!container.isAttachedToWindow ||
+            container.visibility != View.VISIBLE ||
+            container.alpha <= ALPHA_EPSILON ||
+            container.width <= 0 ||
+            container.height <= 0
+        ) {
+            return false
+        }
+        val page = musicPageRef?.get()
+        if (page != null && page.visibility != View.VISIBLE) return false
+        val holder = holderRef?.get()
+        if (holder != null && holder.visibility != View.VISIBLE) return false
+
+        panelView.getLocationOnScreen(parentScreenLoc)
+        container.getLocationOnScreen(winLoc)
+        val screenX = x + parentScreenLoc[0]
+        val screenY = y + parentScreenLoc[1]
+        return screenX >= winLoc[0] &&
+            screenX <= winLoc[0] + container.width &&
+            screenY >= winLoc[1] &&
+            screenY <= winLoc[1] + container.height
+    }
+
     fun onNotifStackLayoutChanged() {
         if (groupTransitionActive) return
         syncMusicBottomPlacement(animate = true, fromPreDraw = false)
@@ -731,13 +757,28 @@ internal class MusicBackdropController(
             bg.alpha = 0f
             state.isOverridingMusicBg = true
         }
-        val art = state.albumArtBgRef?.get()
-        if (art != null && art.alpha > ALPHA_EPSILON) {
-            if (art.alpha >= MIN_SAVED_ALPHA) {
-                state.savedAlbumArtBgAlpha = art.alpha
+        if (isExpandedMode) {
+            restoreAlbumArtBackground(state)
+        } else {
+            val art = state.albumArtBgRef?.get()
+            if (art != null && art.alpha > ALPHA_EPSILON) {
+                if (art.alpha >= MIN_SAVED_ALPHA) {
+                    state.savedAlbumArtBgAlpha = art.alpha
+                }
+                art.alpha = 0f
+                state.isOverridingAlbumArt = true
             }
-            art.alpha = 0f
-            state.isOverridingAlbumArt = true
+        }
+    }
+
+    private fun restoreAlbumArtBackground(state: CardState) {
+        if (state.isOverridingAlbumArt) {
+            state.isOverridingAlbumArt = false
+            state.albumArtBgRef?.get()?.let { art ->
+                if (art.alpha <= ALPHA_EPSILON) {
+                    art.alpha = state.savedAlbumArtBgAlpha
+                }
+            }
         }
     }
 
@@ -750,14 +791,7 @@ internal class MusicBackdropController(
                 }
             }
         }
-        if (state.isOverridingAlbumArt) {
-            state.isOverridingAlbumArt = false
-            state.albumArtBgRef?.get()?.let { art ->
-                if (art.alpha <= ALPHA_EPSILON) {
-                    art.alpha = state.savedAlbumArtBgAlpha
-                }
-            }
-        }
+        restoreAlbumArtBackground(state)
     }
 
     @SuppressLint("DiscouragedApi")

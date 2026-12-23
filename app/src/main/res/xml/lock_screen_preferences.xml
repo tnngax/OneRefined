@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <dev.oneuiproject.oneui.preference.LayoutPreference
+        android:key="module_status"
+        android:layout="@layout/view_module_status_card" />
+
+    <PreferenceCategory android:title="@string/section_active_hooks">
+        <SwitchPreferenceCompat
+            android:key="clock_blur_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/clock_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="clock_blur_opacity"
+            android:title="@string/clock_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.StyleSpinnerPreference
+            android:key="clock_date_on_top"
+            android:title="@string/clock_layout_label"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.SwitchActionPreference
+            android:key="clock_pos_enabled"
+            android:title="@string/clock_pos_toggle_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="widget_blur_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/widget_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="widget_blur_opacity"
+            android:title="@string/widget_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="music_blur_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/music_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="music_blur_opacity"
+            android:title="@string/music_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="notification_blur_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/notification_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="notification_blur_opacity"
+            android:title="@string/notification_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:key="lock_notif_stack_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/lock_notif_stack_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="shortcut_blur_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/shortcut_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="shortcut_blur_opacity"
+            android:title="@string/shortcut_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

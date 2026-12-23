@@ -1,0 +1,172 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.picker",
+    "module": "picker-basic",
+    "version": "1.0.17+1.0.17-sesl6+rev2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.7.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.dynamicanimation",
+          "module": "dynamicanimation",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.viewpager",
+          "module": "viewpager",
+          "version": {
+            "requires": "1.1.0-alpha01+1.0.0-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "picker-basic-1.0.17+1.0.17-sesl6+rev2.aar",
+          "url": "picker-basic-1.0.17+1.0.17-sesl6+rev2.aar",
+          "size": 461787,
+          "sha512": "e0e10440029350b41bb13e3662340502b6a16821214a542263532bdad88076bc316cb557aae8a361232d5d039cdbe3efb206e8993986b9fc38b897bd30193832",
+          "sha256": "b8dedf7d20a2236c81f707ded4ffd7870b3701c0583ce1def5b41edc8c4dab6d",
+          "sha1": "a9566fdcd6b53059db4fb6377e8252c4b9697285",
+          "md5": "910b9a011809ab763d099b659c69bf09"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev2"
+          }
+        },
+        {
+          "group": "androidx.constraintlayout",
+          "module": "constraintlayout",
+          "version": {
+            "requires": "2.0.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.7.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.dynamicanimation",
+          "module": "dynamicanimation",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.viewpager",
+          "module": "viewpager",
+          "version": {
+            "requires": "1.1.0-alpha01+1.0.0-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "picker-basic-1.0.17+1.0.17-sesl6+rev2.aar",
+          "url": "picker-basic-1.0.17+1.0.17-sesl6+rev2.aar",
+          "size": 461787,
+          "sha512": "e0e10440029350b41bb13e3662340502b6a16821214a542263532bdad88076bc316cb557aae8a361232d5d039cdbe3efb206e8993986b9fc38b897bd30193832",
+          "sha256": "b8dedf7d20a2236c81f707ded4ffd7870b3701c0583ce1def5b41edc8c4dab6d",
+          "sha1": "a9566fdcd6b53059db4fb6377e8252c4b9697285",
+          "md5": "910b9a011809ab763d099b659c69bf09"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "picker-basic-1.0.17+1.0.17-sesl6+rev2-sources.jar",
+          "url": "picker-basic-1.0.17+1.0.17-sesl6+rev2-sources.jar",
+          "size": 142042,
+          "sha512": "1a752d628305b7316eca937a11f180a766b8f4b2ae307303c3e48ef7c180992e31886ba3d430814a37ca54001ec8275410db18e903541c48cd88e974eb75802e",
+          "sha256": "40a135b9fd091791439e59f3913cbd94df79438bb31ab529a222531bec0aec80",
+          "sha1": "dd8ab8331898a2b189e325ace98be7f8af69521a",
+          "md5": "ba345dd8c88c837bc9b1de2b569b419d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "picker-basic-1.0.17+1.0.17-sesl6+rev2-javadoc.jar",
+          "url": "picker-basic-1.0.17+1.0.17-sesl6+rev2-javadoc.jar",
+          "size": 517551,
+          "sha512": "34c8d9ba0226f1a2d224e56818069586dfac78efeb06b705d4105fd8bbab5c0f417d78d37d0da4224fb5ddea63e83601eca12191fd66b2631ac38d4cac84ba5c",
+          "sha256": "bf1a5db3a1db17745e5eb9ca02d2066813eaf8cdd0e16ee90ab5b5bbe886dde1",
+          "sha1": "8389011f14292dede78d666810c64fd956e1e225",
+          "md5": "f9be1580ce13432b380f0117c7b98a8e"
+        }
+      ]
+    }
+  ]
+}

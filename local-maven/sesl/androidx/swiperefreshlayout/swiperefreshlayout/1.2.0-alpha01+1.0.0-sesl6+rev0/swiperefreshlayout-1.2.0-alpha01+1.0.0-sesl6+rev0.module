@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.swiperefreshlayout",
+    "module": "swiperefreshlayout",
+    "version": "1.2.0-alpha01+1.0.0-sesl6+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.interpolator",
+          "module": "interpolator",
+          "version": {
+            "requires": "1.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "swiperefreshlayout-1.2.0-alpha01+1.0.0-sesl6+rev0.aar",
+          "url": "swiperefreshlayout-1.2.0-alpha01+1.0.0-sesl6+rev0.aar",
+          "size": 47972,
+          "sha512": "30ca211f251980954d98d0307152f45671a1fe16871fb51f9f2c424fd9ab94c0774d5d31af6e9d53a21acfd58f40c3ff860205cde88b8c56164b09569611a772",
+          "sha256": "db23b69b22a919f8114d98f9a5599aa3fbde1832e2781820e59775703eba3ca7",
+          "sha1": "0ce25c361fd25d3c0e3332e48f88b925fa8daf8b",
+          "md5": "4f7c1e276b7b3538d6615ce9cb7beb2f"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.interpolator",
+          "module": "interpolator",
+          "version": {
+            "requires": "1.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "swiperefreshlayout-1.2.0-alpha01+1.0.0-sesl6+rev0.aar",
+          "url": "swiperefreshlayout-1.2.0-alpha01+1.0.0-sesl6+rev0.aar",
+          "size": 47972,
+          "sha512": "30ca211f251980954d98d0307152f45671a1fe16871fb51f9f2c424fd9ab94c0774d5d31af6e9d53a21acfd58f40c3ff860205cde88b8c56164b09569611a772",
+          "sha256": "db23b69b22a919f8114d98f9a5599aa3fbde1832e2781820e59775703eba3ca7",
+          "sha1": "0ce25c361fd25d3c0e3332e48f88b925fa8daf8b",
+          "md5": "4f7c1e276b7b3538d6615ce9cb7beb2f"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "swiperefreshlayout-1.2.0-alpha01+1.0.0-sesl6+rev0-sources.jar",
+          "url": "swiperefreshlayout-1.2.0-alpha01+1.0.0-sesl6+rev0-sources.jar",
+          "size": 19424,
+          "sha512": "c29d15ba23ea5309f369f830178c5844f0665d076c27bfe0e8bd4a19b62885913aa3787b8da21d41a9a9a7120a225fb90761fd413dd359e3737e0b625c2a6b77",
+          "sha256": "51d27da7c4fafb5a876bb136e99ebe1dc6017560e9e03fa469485fd3f32ce0dc",
+          "sha1": "a32c35c5fa947edb00ec80c94e504f8e6aab97e2",
+          "md5": "583d4810b7d82e3edee49e9ca653ab99"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "swiperefreshlayout-1.2.0-alpha01+1.0.0-sesl6+rev0-javadoc.jar",
+          "url": "swiperefreshlayout-1.2.0-alpha01+1.0.0-sesl6+rev0-javadoc.jar",
+          "size": 340319,
+          "sha512": "418426658c07574b289a8d4651fdcddda93a97eb21d4a5beb23e17c2dfab898dcd11b94901001429796cd63cdfbf6e6e4c1097495b7a2e9bec4d2259d34f4892",
+          "sha256": "6eac1cec4dc7cf9cf9c0db8916657e171d050d61144abbda6cf737dd03e27e51",
+          "sha1": "e9ef83091edba5f4a98ca0da3a638d4b43a27df5",
+          "md5": "b273615461e9269bf1d2feb2d2769c52"
+        }
+      ]
+    }
+  ]
+}

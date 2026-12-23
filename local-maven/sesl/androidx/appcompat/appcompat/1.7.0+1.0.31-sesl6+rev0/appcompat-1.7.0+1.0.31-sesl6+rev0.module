@@ -1,0 +1,284 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.appcompat",
+    "module": "appcompat",
+    "version": "1.7.0+1.0.31-sesl6+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.13.1+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.cursoradapter",
+          "module": "cursoradapter",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.8.1+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat-resources",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.drawerlayout",
+          "module": "drawerlayout",
+          "version": {
+            "requires": "1.2.0+1.0.1-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.savedstate",
+          "module": "savedstate",
+          "version": {
+            "requires": "1.2.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "appcompat-1.7.0+1.0.31-sesl6+rev0.aar",
+          "url": "appcompat-1.7.0+1.0.31-sesl6+rev0.aar",
+          "size": 1598050,
+          "sha512": "54638a25e446a0968a3dc011d6890a9e0829ce0e6504be8fd65b5ccd2863917f9fabbb6b1e810e8499bc44a206f125c99e92641a4ba8b59f79c4cf97ef428cf1",
+          "sha256": "9b44097a2c04e9226af85070e3e08fdc7da4674544efad430809b638cfec977a",
+          "sha1": "b97c8bba655d69614e20115cf8f924551e14cba2",
+          "md5": "91419989aace9d2cc2daab163b3a5cd7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.22"
+          }
+        },
+        {
+          "group": "androidx.emoji2",
+          "module": "emoji2",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "androidx.emoji2",
+          "module": "emoji2-views-helper",
+          "version": {
+            "requires": "1.2.0"
+          }
+        },
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-runtime",
+          "version": {
+            "requires": "2.6.1"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel",
+          "version": {
+            "requires": "2.6.1"
+          }
+        },
+        {
+          "group": "androidx.profileinstaller",
+          "module": "profileinstaller",
+          "version": {
+            "requires": "1.3.1"
+          }
+        },
+        {
+          "group": "androidx.resourceinspection",
+          "module": "resourceinspection-annotation",
+          "version": {
+            "requires": "1.0.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.13.1+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.cursoradapter",
+          "module": "cursoradapter",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.8.1+1.0.0-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat-resources",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "sesl.androidx.drawerlayout",
+          "module": "drawerlayout",
+          "version": {
+            "requires": "1.2.0+1.0.1-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.savedstate",
+          "module": "savedstate",
+          "version": {
+            "requires": "1.2.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "appcompat-1.7.0+1.0.31-sesl6+rev0.aar",
+          "url": "appcompat-1.7.0+1.0.31-sesl6+rev0.aar",
+          "size": 1598050,
+          "sha512": "54638a25e446a0968a3dc011d6890a9e0829ce0e6504be8fd65b5ccd2863917f9fabbb6b1e810e8499bc44a206f125c99e92641a4ba8b59f79c4cf97ef428cf1",
+          "sha256": "9b44097a2c04e9226af85070e3e08fdc7da4674544efad430809b638cfec977a",
+          "sha1": "b97c8bba655d69614e20115cf8f924551e14cba2",
+          "md5": "91419989aace9d2cc2daab163b3a5cd7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "appcompat-1.7.0+1.0.31-sesl6+rev0-sources.jar",
+          "url": "appcompat-1.7.0+1.0.31-sesl6+rev0-sources.jar",
+          "size": 586873,
+          "sha512": "b97261791828914f25ce973c823c61ebd0db8efc2fd261c772f724cb9e1fc0e8f61ae850651a58ecdb96b4eb97768114087e98eaa95c0a4701986600ecac2e63",
+          "sha256": "74011e5ed8b44917eb8fbc1dd4632ff7e87b33ee4e899dcbe30c3d43a1c9d65a",
+          "sha1": "3ed9fe52fc3a6bc52c5aa74838df5300f8962c5d",
+          "md5": "16ce24d72c13836df25c1cce75400123"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "appcompat-1.7.0+1.0.31-sesl6+rev0-javadoc.jar",
+          "url": "appcompat-1.7.0+1.0.31-sesl6+rev0-javadoc.jar",
+          "size": 1807718,
+          "sha512": "4de45c208ba6d85ea92934dfe5c32fb9271e12b8d73ffc1af22eefc7cb78ee8a073e715c06709696572d2a00b9b88d0163977c1cdaa309cb49d5137c843b2bfa",
+          "sha256": "4966542f7de5434fb71f8c460ff32fc0e78ff70bbaae12312d94fb292d77e06a",
+          "sha1": "f1732f76701d8e09ccdd2e04ccd9eb7422100488",
+          "md5": "89c9b3dea9efb673543627d1514c386b"
+        }
+      ]
+    }
+  ]
+}

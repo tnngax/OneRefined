@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.picker",
+    "module": "picker-color",
+    "version": "1.0.6+1.0.6-sesl6+rev3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.8.2+1.0.0-sesl6+rev2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "picker-color-1.0.6+1.0.6-sesl6+rev3.aar",
+          "url": "picker-color-1.0.6+1.0.6-sesl6+rev3.aar",
+          "size": 248135,
+          "sha512": "37e5151c43e9313fb3a32cac53f6060231809cff4e8869741243398918e5b13315c2c168951fe45ed1d252a0cb0df10d80fbdb32a5c25c5fd559a316f59ffc4f",
+          "sha256": "f8a6502880932b21f42301b299a960d92cf6c60cdb8ff5a8d03aef993480b6b6",
+          "sha1": "aeec219309aa1c85fa475ed83a456b7650a9b500",
+          "md5": "c1cf2ceb59d0cee63ad18c1156e803a0"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev2"
+          }
+        },
+        {
+          "group": "sesl.com.google.android.material",
+          "module": "material",
+          "version": {
+            "requires": "1.12.0+1.0.23-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.1+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.8.2+1.0.0-sesl6+rev2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "picker-color-1.0.6+1.0.6-sesl6+rev3.aar",
+          "url": "picker-color-1.0.6+1.0.6-sesl6+rev3.aar",
+          "size": 248135,
+          "sha512": "37e5151c43e9313fb3a32cac53f6060231809cff4e8869741243398918e5b13315c2c168951fe45ed1d252a0cb0df10d80fbdb32a5c25c5fd559a316f59ffc4f",
+          "sha256": "f8a6502880932b21f42301b299a960d92cf6c60cdb8ff5a8d03aef993480b6b6",
+          "sha1": "aeec219309aa1c85fa475ed83a456b7650a9b500",
+          "md5": "c1cf2ceb59d0cee63ad18c1156e803a0"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "picker-color-1.0.6+1.0.6-sesl6+rev3-sources.jar",
+          "url": "picker-color-1.0.6+1.0.6-sesl6+rev3-sources.jar",
+          "size": 42283,
+          "sha512": "5ea07a62a71879f36708dd3e7c01c2a176e61c949972a2d503497a1b83bf2b4f1de86d49571e41b9b0897b2793705b0ab21fffabc65aa0b82f65634409aee0d3",
+          "sha256": "76c411037c614fb348cbc3ecbff21b06d7bb756e30e028380226830ba03163dc",
+          "sha1": "ae4b061cbd0854b477e2cea1913153c4914ca9df",
+          "md5": "784819897cdd6d9be7abf6e32b1c5fa6"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "picker-color-1.0.6+1.0.6-sesl6+rev3-javadoc.jar",
+          "url": "picker-color-1.0.6+1.0.6-sesl6+rev3-javadoc.jar",
+          "size": 383558,
+          "sha512": "ddb3c5e25db480ab43d2ee1bd18ac92c1a1d7df1331d355937f8d1dfee7630a5ab71076f8a151a245165182b915868c69e0d13d518dec8ba9e06319e1432f546",
+          "sha256": "a50a241bc88c0c3ce14ad028aa43d0cb14a3f1b2c53a579a0ff12a56a85d1892",
+          "sha1": "5e7bb19778f8e15063cafc34ee07111f6afa1932",
+          "md5": "7d214d765eda9f448319a1e832048fff"
+        }
+      ]
+    }
+  ]
+}

@@ -184,6 +184,36 @@ class SettingsRepository(private val appContext: Context) {
                     PrefsContract.KEY_HOME_RECENTS_STACK_ENABLED,
                     PrefsContract.DEFAULT_HOME_RECENTS_STACK_ENABLED,
                 ),
+                clockPosEnabled = json.safeBoolean(
+                    PrefsContract.KEY_CLOCK_POS_ENABLED,
+                    PrefsContract.DEFAULT_CLOCK_POS_ENABLED,
+                ),
+                clockPosXRatio = sanitizePosRatio(
+                    json.safeRawFloat(
+                        PrefsContract.KEY_CLOCK_POS_X_RATIO,
+                        PrefsContract.DEFAULT_CLOCK_POS_X_RATIO,
+                    ),
+                    allowUnset = false,
+                    default = PrefsContract.DEFAULT_CLOCK_POS_X_RATIO,
+                ),
+                clockPosYRatio = sanitizePosRatio(
+                    json.safeRawFloat(
+                        PrefsContract.KEY_CLOCK_POS_Y_RATIO,
+                        PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO,
+                    ),
+                    allowUnset = true,
+                    default = PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO,
+                ),
+                clockPosScale = sanitizeClockScale(
+                    json.safeRawFloat(
+                        PrefsContract.KEY_CLOCK_POS_SCALE,
+                        PrefsContract.DEFAULT_CLOCK_POS_SCALE,
+                    ),
+                ),
+                depthWallpaperEnabled = json.safeBoolean(
+                    PrefsContract.KEY_DEPTH_WALLPAPER_ENABLED,
+                    PrefsContract.DEFAULT_DEPTH_WALLPAPER_ENABLED,
+                ),
             )
             StoredConfig(config = config, revision = revision, source = source)
         }.onFailure { error ->
@@ -240,6 +270,20 @@ class SettingsRepository(private val appContext: Context) {
                 sanitizeOpacity(config.homeFolderBlurOpacity, PrefsContract.DEFAULT_HOME_FOLDER_OPACITY).toDouble(),
             )
             .put(PrefsContract.KEY_HOME_RECENTS_STACK_ENABLED, config.homeRecentsStackEnabled)
+            .put(PrefsContract.KEY_CLOCK_POS_ENABLED, config.clockPosEnabled)
+            .put(
+                PrefsContract.KEY_CLOCK_POS_X_RATIO,
+                sanitizePosRatio(config.clockPosXRatio, allowUnset = false, default = PrefsContract.DEFAULT_CLOCK_POS_X_RATIO).toDouble(),
+            )
+            .put(
+                PrefsContract.KEY_CLOCK_POS_Y_RATIO,
+                sanitizePosRatio(config.clockPosYRatio, allowUnset = true, default = PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO).toDouble(),
+            )
+            .put(
+                PrefsContract.KEY_CLOCK_POS_SCALE,
+                sanitizeClockScale(config.clockPosScale).toDouble(),
+            )
+            .put(PrefsContract.KEY_DEPTH_WALLPAPER_ENABLED, config.depthWallpaperEnabled)
             .toString()
         return json.toByteArray(StandardCharsets.UTF_8)
     }
@@ -407,6 +451,36 @@ class SettingsRepository(private val appContext: Context) {
                     PrefsContract.KEY_HOME_RECENTS_STACK_ENABLED,
                     PrefsContract.DEFAULT_HOME_RECENTS_STACK_ENABLED,
                 ),
+                clockPosEnabled = entries.safeBoolean(
+                    PrefsContract.KEY_CLOCK_POS_ENABLED,
+                    PrefsContract.DEFAULT_CLOCK_POS_ENABLED,
+                ),
+                clockPosXRatio = sanitizePosRatio(
+                    entries.safeRawFloat(
+                        PrefsContract.KEY_CLOCK_POS_X_RATIO,
+                        PrefsContract.DEFAULT_CLOCK_POS_X_RATIO,
+                    ),
+                    allowUnset = false,
+                    default = PrefsContract.DEFAULT_CLOCK_POS_X_RATIO,
+                ),
+                clockPosYRatio = sanitizePosRatio(
+                    entries.safeRawFloat(
+                        PrefsContract.KEY_CLOCK_POS_Y_RATIO,
+                        PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO,
+                    ),
+                    allowUnset = true,
+                    default = PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO,
+                ),
+                clockPosScale = sanitizeClockScale(
+                    entries.safeRawFloat(
+                        PrefsContract.KEY_CLOCK_POS_SCALE,
+                        PrefsContract.DEFAULT_CLOCK_POS_SCALE,
+                    ),
+                ),
+                depthWallpaperEnabled = entries.safeBoolean(
+                    PrefsContract.KEY_DEPTH_WALLPAPER_ENABLED,
+                    PrefsContract.DEFAULT_DEPTH_WALLPAPER_ENABLED,
+                ),
             )
             StoredConfig(config = config, revision = revision, source = source)
         }.onFailure { error ->
@@ -485,6 +559,20 @@ class SettingsRepository(private val appContext: Context) {
                     sanitizeOpacity(config.homeFolderBlurOpacity, PrefsContract.DEFAULT_HOME_FOLDER_OPACITY),
                 )
                 .putBoolean(PrefsContract.KEY_HOME_RECENTS_STACK_ENABLED, config.homeRecentsStackEnabled)
+                .putBoolean(PrefsContract.KEY_CLOCK_POS_ENABLED, config.clockPosEnabled)
+                .putFloat(
+                    PrefsContract.KEY_CLOCK_POS_X_RATIO,
+                    sanitizePosRatio(config.clockPosXRatio, allowUnset = false, default = PrefsContract.DEFAULT_CLOCK_POS_X_RATIO),
+                )
+                .putFloat(
+                    PrefsContract.KEY_CLOCK_POS_Y_RATIO,
+                    sanitizePosRatio(config.clockPosYRatio, allowUnset = true, default = PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO),
+                )
+                .putFloat(
+                    PrefsContract.KEY_CLOCK_POS_SCALE,
+                    sanitizeClockScale(config.clockPosScale),
+                )
+                .putBoolean(PrefsContract.KEY_DEPTH_WALLPAPER_ENABLED, config.depthWallpaperEnabled)
                 .commit()
             if (!committed) {
                 Log.w(LOG_TAG, "SharedPreferences commit() returned false for $label")
@@ -673,6 +761,13 @@ class SettingsRepository(private val appContext: Context) {
         }
     }
 
+    fun launchClockPositionEditor() {
+        val intent = Intent(PrefsContract.ACTION_OPEN_CLOCK_POS_EDITOR).apply {
+            setPackage(PrefsContract.SYSTEMUI_PACKAGE)
+        }
+        runCatching { appContext.sendBroadcast(intent) }
+    }
+
     private fun BlurConfig.sanitized(): BlurConfig = BlurConfig(
         clockBlurEnabled = clockBlurEnabled,
         clockBlurOpacity = sanitizeOpacity(clockBlurOpacity, PrefsContract.DEFAULT_CLOCK_OPACITY),
@@ -708,10 +803,26 @@ class SettingsRepository(private val appContext: Context) {
         homeFolderBlurEnabled = homeFolderBlurEnabled,
         homeFolderBlurOpacity = sanitizeOpacity(homeFolderBlurOpacity, PrefsContract.DEFAULT_HOME_FOLDER_OPACITY),
         homeRecentsStackEnabled = homeRecentsStackEnabled,
+        clockPosEnabled = clockPosEnabled,
+        clockPosXRatio = sanitizePosRatio(clockPosXRatio, allowUnset = false, default = PrefsContract.DEFAULT_CLOCK_POS_X_RATIO),
+        clockPosYRatio = sanitizePosRatio(clockPosYRatio, allowUnset = true, default = PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO),
+        clockPosScale = sanitizeClockScale(clockPosScale),
+        depthWallpaperEnabled = depthWallpaperEnabled,
     )
+
+    private fun sanitizeClockScale(raw: Float): Float {
+        if (!raw.isFinite()) return PrefsContract.DEFAULT_CLOCK_POS_SCALE
+        return raw.coerceIn(PrefsContract.MIN_CLOCK_POS_SCALE, PrefsContract.MAX_CLOCK_POS_SCALE)
+    }
 
     private fun sanitizeOpacity(value: Float, default: Float): Float {
         return if (value.isFinite()) value.coerceIn(0f, 1f) else default
+    }
+
+    private fun sanitizePosRatio(value: Float, allowUnset: Boolean, default: Float): Float {
+        if (!value.isFinite()) return default
+        if (allowUnset && value < 0f) return -1f
+        return value.coerceIn(0f, 1f)
     }
 
     private fun hasAnyKnownSettingKey(entries: Map<String, *>): Boolean {
@@ -733,13 +844,16 @@ class SettingsRepository(private val appContext: Context) {
     }
 
     private fun JSONObject.safeFloat(key: String, default: Float): Float {
+        return sanitizeOpacity(safeRawFloat(key, default), default)
+    }
+
+    private fun JSONObject.safeRawFloat(key: String, default: Float): Float {
         if (!has(key) || isNull(key)) return default
-        val parsed = when (val value = opt(key)) {
+        return when (val value = opt(key)) {
             is Number -> value.toFloat()
             is String -> value.trim().toFloatOrNull() ?: default
             else -> default
         }
-        return sanitizeOpacity(parsed, default)
     }
 
     private fun JSONObject.safeLong(key: String, default: Long): Long {
@@ -773,12 +887,15 @@ class SettingsRepository(private val appContext: Context) {
     }
 
     private fun Map<String, *>.safeFloat(key: String, default: Float): Float {
-        val parsed = when (val value = this[key]) {
+        return sanitizeOpacity(safeRawFloat(key, default), default)
+    }
+
+    private fun Map<String, *>.safeRawFloat(key: String, default: Float): Float {
+        return when (val value = this[key]) {
             is Number -> value.toFloat()
             is String -> value.trim().toFloatOrNull() ?: default
             else -> default
         }
-        return sanitizeOpacity(parsed, default)
     }
 
     private fun Map<String, *>.safeLong(key: String, default: Long): Long {
@@ -830,6 +947,11 @@ class SettingsRepository(private val appContext: Context) {
             PrefsContract.KEY_HOME_FOLDER_BLUR_ENABLED,
             PrefsContract.KEY_HOME_FOLDER_OPACITY,
             PrefsContract.KEY_HOME_RECENTS_STACK_ENABLED,
+            PrefsContract.KEY_CLOCK_POS_ENABLED,
+            PrefsContract.KEY_CLOCK_POS_X_RATIO,
+            PrefsContract.KEY_CLOCK_POS_Y_RATIO,
+            PrefsContract.KEY_CLOCK_POS_SCALE,
+            PrefsContract.KEY_DEPTH_WALLPAPER_ENABLED,
         )
 
         private val CONFIG_LOCK = Any()

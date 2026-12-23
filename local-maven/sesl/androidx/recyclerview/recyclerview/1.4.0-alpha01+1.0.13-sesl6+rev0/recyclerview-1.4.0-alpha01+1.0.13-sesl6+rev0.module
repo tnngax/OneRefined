@@ -1,0 +1,204 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.recyclerview",
+    "module": "recyclerview",
+    "version": "1.4.0-alpha01+1.0.13-sesl6+rev0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.9.10"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "sesl.androidx.viewpager2",
+          "module": "viewpager2",
+          "version": {
+            "requires": "1.1.0-beta02+1.0.0-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "recyclerview-1.4.0-alpha01+1.0.13-sesl6+rev0.aar",
+          "url": "recyclerview-1.4.0-alpha01+1.0.13-sesl6+rev0.aar",
+          "size": 547913,
+          "sha512": "22195ea427e48ef8bb568fb773c76cbb482115f26030a5f1579469e696fd5831c92d4bd15dd6b281fb89a295aa85a03f7f565bbfd5f57099f7e9a30632450cd1",
+          "sha256": "29c315b1ab2a29f3e6538a11e1d0e8821cec9eb3ed6b53d11d5ad4e19d38f08f",
+          "sha1": "599b060e87de038e6435874a2a77aefada7b4429",
+          "md5": "77df36f0c96f60dc5ee95b166029379e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.customview",
+          "module": "customview-poolingcontainer",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.profileinstaller",
+          "module": "profileinstaller",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0-alpha03+1.0.28-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.1.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.13.0-alpha05+1.0.7-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.9.10"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "sesl.androidx.viewpager2",
+          "module": "viewpager2",
+          "version": {
+            "requires": "1.1.0-beta02+1.0.0-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "recyclerview-1.4.0-alpha01+1.0.13-sesl6+rev0.aar",
+          "url": "recyclerview-1.4.0-alpha01+1.0.13-sesl6+rev0.aar",
+          "size": 547913,
+          "sha512": "22195ea427e48ef8bb568fb773c76cbb482115f26030a5f1579469e696fd5831c92d4bd15dd6b281fb89a295aa85a03f7f565bbfd5f57099f7e9a30632450cd1",
+          "sha256": "29c315b1ab2a29f3e6538a11e1d0e8821cec9eb3ed6b53d11d5ad4e19d38f08f",
+          "sha1": "599b060e87de038e6435874a2a77aefada7b4429",
+          "md5": "77df36f0c96f60dc5ee95b166029379e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "recyclerview-1.4.0-alpha01+1.0.13-sesl6+rev0-sources.jar",
+          "url": "recyclerview-1.4.0-alpha01+1.0.13-sesl6+rev0-sources.jar",
+          "size": 381160,
+          "sha512": "4630ad3af325743b44c6c3045a633f781eec306046cf23a12c582446d70b3a249a7004608ca1740d267e8c32ef16d1e9b1c7b917c905556e4271a0e1274dc499",
+          "sha256": "a3c5205431013255624a9cdfc109b5f4874da9cf8eebd55c1b1b1213d28c3fe9",
+          "sha1": "91cd0121770d0c2869fe5a2fe6b6015412c5b93b",
+          "md5": "650faab910bf48972c6a5176d2620cfc"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "recyclerview-1.4.0-alpha01+1.0.13-sesl6+rev0-javadoc.jar",
+          "url": "recyclerview-1.4.0-alpha01+1.0.13-sesl6+rev0-javadoc.jar",
+          "size": 842310,
+          "sha512": "dbe580fbb76aa97962d84515af59c254a1a225535f088e9098c8b77418fe5f04b70d93bfab161ded991a0aec02ade6efad2cfd684f8377fe3f8029b6c778a380",
+          "sha256": "409a1e0a26687c99447682bd39130c9f907998d631766ec17acaf559f680be60",
+          "sha1": "1c1c45b956e3720c250983bdec397d3e6b2f6be3",
+          "md5": "7f1e3ff991eb617f43b52bbc7f2fd601"
+        }
+      ]
+    }
+  ]
+}

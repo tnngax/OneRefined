@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="pref_icon_size">24dp</dimen>
+    <dimen name="pref_icon_text_gap">12dp</dimen>
+    <dimen name="status_icon_container_size">40dp</dimen>
+    <dimen name="status_body_start_margin">52dp</dimen>
+</resources>

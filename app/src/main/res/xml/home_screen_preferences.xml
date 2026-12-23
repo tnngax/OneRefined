@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <dev.oneuiproject.oneui.preference.LayoutPreference
+        android:key="module_status"
+        android:layout="@layout/view_module_status_card" />
+
+    <PreferenceCategory android:title="@string/section_home_hooks">
+        <SwitchPreferenceCompat
+            android:key="home_dock_blur_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/home_dock_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="home_dock_blur_opacity"
+            android:title="@string/home_dock_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="home_widget_blur_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/home_widget_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="home_widget_blur_opacity"
+            android:title="@string/home_widget_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="home_widget_unblur"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/home_widget_unblur_title"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:key="home_widget_labels_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/home_widget_labels_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="home_search_pill_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/home_search_pill_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="home_search_pill_opacity"
+            android:title="@string/home_search_pill_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <com.example.ui.StyleSpinnerPreference
+            android:key="home_dark_icons_enabled"
+            android:title="@string/home_dark_icons_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="home_folder_blur_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/home_folder_blur_title"
+            app:iconSpaceReserved="false" />
+
+        <com.example.ui.OpacitySliderPreference
+            android:key="home_folder_blur_opacity"
+            android:title="@string/home_folder_opacity_slider_cd"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="home_recents_stack_enabled"
+            android:layout="@layout/pref_oneui_item"
+            android:title="@string/home_recents_stack_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

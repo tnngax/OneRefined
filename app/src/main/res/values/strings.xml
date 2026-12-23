@@ -19,7 +19,6 @@
     <string name="status_recheck_active_toast">Module is working.</string>
     <string name="status_recheck_needs_root_toast">Root permission not granted.</string>
     <string name="status_recheck_needs_xposed_toast">Module is not enabled in the Xposed manager.</string>
-    <string name="status_recheck_inactive_toast">No root permission and module is not enabled in Xposed.</string>
     <string name="cd_status_icon">Module status icon</string>
 
     <!-- Control cards -->
@@ -27,12 +26,25 @@
     <string name="clock_title">Lock screen clock</string>
     <string name="clock_toggle_cd">Toggle lock screen clock blur</string>
     <string name="clock_opacity_label">Opacity</string>
+    <string name="opacity_title_format">Opacity %1$d%%</string>
     <string name="clock_opacity_value">%1$d%%</string>
     <string name="clock_opacity_slider_cd">Lock screen clock blur opacity slider</string>
     <string name="cd_clock_icon">Clock icon</string>
     <string name="clock_layout_label">Style</string>
     <string name="clock_layout_time_top">Default</string>
     <string name="clock_layout_date_top">iOS</string>
+    <string name="clock_pos_toggle_title">Advanced Lock screen editor</string>
+    <string name="clock_pos_toggle_cd">Toggle advanced Lock screen editor</string>
+    <string name="clock_pos_edit_button">Edit</string>
+    <string name="clock_pos_editor_armed_toast">Opening Advanced Lock screen editor…</string>
+
+    <!-- Depth wallpaper -->
+    <string name="depth_wallpaper_title">Depth wallpaper</string>
+    <string name="depth_wallpaper_toggle_cd">Toggle Depth wallpaper</string>
+    <string name="depth_wallpaper_processing_message">Adding depth to your wallpaper…</string>
+    <string name="depth_wallpaper_cancel_cd">Cancel Depth wallpaper processing</string>
+    <string name="depth_wallpaper_error">Could not create Depth wallpaper</string>
+    <string name="depth_wallpaper_no_subject">No clear subject found</string>
 
     <string name="widget_title">Lock screen widgets</string>
     <string name="widget_toggle_cd">Toggle lock screen widgets blur</string>
@@ -72,11 +84,13 @@
     <string name="home_widget_toggle_cd">Toggle home screen widget blur</string>
     <string name="home_widget_opacity_slider_cd">Home screen widget blur opacity slider</string>
     <string name="cd_home_widget_icon">Home screen widgets icon</string>
-    <string name="home_widget_unblur_title">Un-blur apps widgets</string>
+    <string name="home_widget_unblur_title">Unblurred app widgets</string>
     <string name="home_widget_unblur_none">None excluded</string>
     <string name="home_widget_unblur_count">%1$d app(s) excluded</string>
-    <string name="home_widget_unblur_sheet_title">Un-blur apps widgets</string>
+    <string name="home_widget_unblur_sheet_title">Unblurred app widgets</string>
     <string name="home_widget_unblur_search_hint">Search apps…</string>
+    <string name="home_widget_unblur_search_title">Search</string>
+    <string name="home_widget_unblur_all_apps">All apps</string>
     <string name="home_widget_unblur_empty">No widget apps found</string>
     <string name="home_widget_unblur_clear">Clear</string>
     <string name="action_done">Done</string>
@@ -91,7 +105,6 @@
     <string name="cd_home_widget_labels_icon">Widget labels icon</string>
 
     <string name="home_dark_icons_title">Icon</string>
-    <string name="home_icon_toggle_cd">Toggle app icon style</string>
     <string name="home_icon_style_label">Style</string>
     <string name="home_icon_style_light">Light</string>
     <string name="home_icon_style_dark">Dark</string>
@@ -106,9 +119,7 @@
     <string name="home_recents_stack_toggle_cd">Toggle Recents stack</string>
     <string name="cd_home_recents_stack_icon">Recents stack icon</string>
 
-    <!-- Pending changes apply queue -->
-    <string name="pending_changes_count">%1$d change(s)</string>
-    <string name="action_apply">Apply</string>
+    <!-- Restart actions -->
     <string name="toolbar_restart_cd">Restart options</string>
     <string name="action_restart_launcher">Restart launcher</string>
     <string name="action_restart_systemui">Restart SystemUI</string>
@@ -116,4 +127,31 @@
     <string name="apply_home_success">Force-stopped One UI Home.</string>
     <string name="apply_both_success">Force-stopped One UI Home and restarting SystemUI…</string>
     <string name="apply_changes_failed">Unable to apply changes. Please check root permission.</string>
+
+    <!-- App Settings & Classic App Info -->
+    <string name="toolbar_settings_cd">Settings</string>
+    <string name="toolbar_back_cd">Navigate up</string>
+    <string name="app_settings_title">OneRefined settings</string>
+    <string name="display_mode_section_title">Display mode</string>
+    <string name="display_mode_light">Light</string>
+    <string name="display_mode_dark">Dark</string>
+    <string name="display_mode_system_default">System default</string>
+    <string name="display_mode_system_default_summary">Follow the device Dark mode setting</string>
+    <string name="theme_section_title">Theme</string>
+    <string name="color_palette_title">Wallpaper color palette</string>
+    <string name="color_palette_active_summary">Applying colors from Wallpaper and style</string>
+    <string name="color_palette_default_summary">Using default One UI Blue (turn on Color palette in Wallpaper and style to match your wallpaper)</string>
+    <string name="about_section_title">About</string>
+    <string name="about_app_title">About OneRefined</string>
+    <string name="about_app_version_summary">Version %1$s</string>
+    <string name="app_info_cd">App info</string>
+    <string name="version_info_format">Version %1$s</string>
+    <string name="latest_version_installed">The latest version is already installed.</string>
+    <string name="checking_updates_notice">Checking for updates…</string>
+    <string name="update_available_notice">A new version is available.</string>
+    <string name="no_network_notice">Can\'t check for updates. Your phone\'s network connection isn\'t stable.</string>
+    <string name="action_github">GitHub</string>
+    <string name="action_update">Update</string>
+    <string name="action_retry">Retry</string>
+    <string name="no_browser_toast">No suitable activity found</string>
 </resources>

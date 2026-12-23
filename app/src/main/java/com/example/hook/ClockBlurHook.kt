@@ -77,22 +77,64 @@ internal object ClockBlurHook {
     private val complicationController = ComplicationBackdropController(wallpaperProvider)
     private val musicController = MusicBackdropController(wallpaperProvider)
     private val notificationController = NotificationBackdropController(wallpaperProvider)
+    private val prefsExecutor = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "LockBlur-Prefs").apply { isDaemon = true }
+    }
     private val notifStackController = LockNotifStackController()
+    private val depthController = LockDepthWallpaperController(runOnMain = ::runOnMain)
+    private val clockPosController = LockClockPositionController(
+        readClockView = { clockController.getClockViewForPositioning() },
+        readStackedNotifsTopOnScreen = { notifStackController.readStackedTopOnScreen() },
+        isStackExpanded = { notifStackController.isStackUserExpanded() },
+        runOnMain = ::runOnMain,
+        bgExecutor = prefsExecutor,
+        onHostContextBound = { ctx -> registerReceivers(resolveSystemUiContext(ctx)) },
+        depthController = depthController,
+        blurredBgProvider = {
+            val ctx = receiverContextRef?.get()
+                ?: runCatching { AndroidAppHelper.currentApplication() }.getOrNull()
+            if (ctx != null) {
+                val (w, h) = BackdropGeometry.readDisplaySize(ctx)
+                wallpaperProvider.getCached(w, h)
+                    ?.takeIf { it.isPreBlurred && !it.bitmap.isRecycled }
+                    ?.bitmap
+            } else {
+                null
+            }
+        },
+    )
 
     init {
         musicController.readStackedNotifsTopOnScreen = { notifStackController.readStackedTopOnScreen() }
-        notifStackController.onStackLayoutChanged = { musicController.onNotifStackLayoutChanged() }
+        notifStackController.bindClockBlockGeometryReader { clockPosController.readClockBlockGeometry() }
+        clockPosController.isCollapsedStackActive = { notifStackController.isCollapsedStackActive() }
+        clockPosController.isPointInCollapsedStack = { panel, x, y ->
+            notifStackController.isPointInCollapsedStack(panel, x, y)
+        }
+        clockPosController.isPointInVisibleMusic = { panel, x, y ->
+            musicController.isPointInVisibleMusicContainer(panel, x, y)
+        }
+        clockPosController.onClockGeometryChanged = {
+            notifStackController.onClockGeometryChanged()
+        }
+        notifStackController.onStackLayoutChanged = {
+            musicController.onNotifStackLayoutChanged()
+            clockPosController.onStackLayoutChanged()
+        }
         notifStackController.onStackStateChanged = { stackExpanded, shadeOrQs ->
             musicController.updateStackInteractionState(stackExpanded, shadeOrQs)
         }
         notifStackController.onGroupTransitionStart = { expand, finalStackedTop ->
             musicController.onGroupTransitionStart(expand, finalStackedTop)
+            clockPosController.onGroupTransitionStart(expand, finalStackedTop)
         }
         notifStackController.onGroupTransitionTick = { progress ->
             musicController.onGroupTransitionTick(progress)
+            clockPosController.onGroupTransitionTick(progress)
         }
         notifStackController.onGroupTransitionEnd = { expanded ->
             musicController.onGroupTransitionEnd(expanded)
+            clockPosController.onGroupTransitionEnd(expanded)
         }
     }
     private val shortcutController = ShortcutBackdropController(
@@ -110,9 +152,6 @@ internal object ClockBlurHook {
     private var lastProviderQueryAtMs: Long = 0L
     private val providerQueryInFlight = AtomicBoolean(false)
     private val pendingProviderForce = AtomicBoolean(false)
-    private val prefsExecutor = Executors.newSingleThreadExecutor { runnable ->
-        Thread(runnable, "LockBlur-Prefs").apply { isDaemon = true }
-    }
     private val prefsProviderUri: Uri = Uri.parse(PrefsContract.PREFS_PROVIDER_URI)
     private var statusViewRef: WeakReference<ViewGroup>? = null
     private var viewModelRef: WeakReference<Any>? = null
@@ -134,8 +173,22 @@ internal object ClockBlurHook {
                         syncPrefsFromProviderAsync(force = true)
                         rebindFromController()
                     }
+                    PrefsContract.ACTION_OPEN_CLOCK_POS_EDITOR -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                            val sender = sentFromPackage
+                            if (sender != null && sender != PrefsContract.MODULE_PACKAGE_NAME) {
+                                return@runOnMain
+                            }
+                        }
+                        clockPosController.requestEnterEditMode(lockScreenNow = true)
+                    }
+                    Intent.ACTION_SCREEN_OFF -> {
+                        clockPosController.onScreenOff()
+                        notifStackController.resetToCollapsedStack()
+                    }
                     Intent.ACTION_SCREEN_ON -> {
                         reloadPrefs()
+                        notifStackController.resetToCollapsedStack()
                         clockController.updateBoundsAndVisibility(requestWallpaperIfMissing = true)
                         complicationController.sync(requestWallpaperIfMissing = true)
                         musicController.sync(requestWallpaperIfMissing = true)
@@ -146,6 +199,7 @@ internal object ClockBlurHook {
                     Intent.ACTION_WALLPAPER_CHANGED -> {
                         SystemUiBlurHooks.resetSignature()
                         wallpaperProvider.invalidate()
+                        depthController.clearCachedMask()
                         refreshBottomWhiteWallpaper(fallback = null)
                         clockController.updateBoundsAndVisibility(requestWallpaperIfMissing = true)
                         complicationController.sync(requestWallpaperIfMissing = true)
@@ -196,6 +250,10 @@ internal object ClockBlurHook {
             onKeyguardStateChanged = { onKeyguard ->
                 notificationController.updateKeyguardState(onKeyguard)
                 musicController.updateKeyguardState(onKeyguard)
+                clockPosController.onKeyguardStateChanged(onKeyguard)
+                if (!onKeyguard) {
+                    notifStackController.resetToCollapsedStack()
+                }
             },
         )
         val wallpaperInstalled = KeyguardWallpaperHooks.tryInstall(
@@ -235,8 +293,9 @@ internal object ClockBlurHook {
             onViewBound = ::handleNotificationViewBound,
         )
         val notifStackInstalled = notifStackController.install(classLoader)
+        val clockPosInstalled = clockPosController.install(classLoader)
         return systemUiInstalled || wallpaperInstalled || shortcutsInstalled ||
-            affordanceInstalled || notificationsInstalled || notifStackInstalled
+            affordanceInstalled || notificationsInstalled || notifStackInstalled || clockPosInstalled
     }
 
     @Synchronized
@@ -277,6 +336,7 @@ internal object ClockBlurHook {
             reloadPrefs = ::reloadPrefs,
             isFullscreenClock = ::isFullscreenPage,
             isAodState = ::isAodStateEnum,
+            onClockGravityChanged = { clockPosController.onNativeClockGravityChanged() },
         )
         FaceWidgetViewModelHooks.install(
             classLoader = actualLoader,
@@ -290,6 +350,10 @@ internal object ClockBlurHook {
                 musicController.updateDarkAmount(amount)
                 notificationController.updateDarkAmount(amount)
                 shortcutController.updateDarkAmount(amount)
+                clockPosController.updateDarkAmount(amount)
+                if (amount >= 0.5f) {
+                    notifStackController.resetToCollapsedStack()
+                }
             },
             onDozingChanged = { dozing ->
                 clockController.updateDozing(dozing)
@@ -297,6 +361,10 @@ internal object ClockBlurHook {
                 musicController.updateDozing(dozing)
                 notificationController.updateDozing(dozing)
                 shortcutController.updateGlobalDozing(dozing)
+                clockPosController.updateDozing(dozing)
+                if (dozing) {
+                    notifStackController.resetToCollapsedStack()
+                }
             },
             onStatusViewVisibleChanged = { visible ->
                 if (visible) reloadPrefs()
@@ -314,6 +382,7 @@ internal object ClockBlurHook {
                 musicController.updateDozing(false)
                 notificationController.updateDozing(false)
                 shortcutController.updateGlobalDozing(false)
+                clockPosController.updateDozing(false)
                 rebindFromController()
             },
             onGoingToSleep = {
@@ -322,9 +391,15 @@ internal object ClockBlurHook {
                 musicController.updateDozing(true)
                 notificationController.updateDozing(true)
                 shortcutController.updateGlobalDozing(true)
+                clockPosController.updateDozing(true)
+                notifStackController.resetToCollapsedStack()
             },
             onGeometryOrLayoutChanged = ::handleViewModelGeometryChanged,
             onViewModelDestroyed = ::handleViewModelDestroyed,
+        )
+        ClockPositionHooks.install(
+            classLoader = actualLoader,
+            isCustomPositionActive = { clockPosController.isCustomPositionEnabled() },
         )
         MusicPageHooks.install(
             classLoader = actualLoader,
@@ -986,6 +1061,32 @@ internal object ClockBlurHook {
                     PrefsContract.KEY_LOCK_NOTIF_STACK_ENABLED,
                     PrefsContract.DEFAULT_LOCK_NOTIF_STACK_ENABLED,
                 ),
+                clockPosEnabled = prefs.getBoolean(
+                    PrefsContract.KEY_CLOCK_POS_ENABLED,
+                    PrefsContract.DEFAULT_CLOCK_POS_ENABLED,
+                ),
+                clockPosXRatio = prefs.getFloat(
+                    PrefsContract.KEY_CLOCK_POS_X_RATIO,
+                    PrefsContract.DEFAULT_CLOCK_POS_X_RATIO,
+                ).let { if (it.isFinite()) it.coerceIn(0f, 1f) else PrefsContract.DEFAULT_CLOCK_POS_X_RATIO },
+                clockPosYRatio = prefs.getFloat(
+                    PrefsContract.KEY_CLOCK_POS_Y_RATIO,
+                    PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO,
+                ).let { if (!it.isFinite()) PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO else if (it < 0f) -1f else it.coerceIn(0f, 1f) },
+                clockPosScale = prefs.getFloat(
+                    PrefsContract.KEY_CLOCK_POS_SCALE,
+                    PrefsContract.DEFAULT_CLOCK_POS_SCALE,
+                ).let {
+                    if (it.isFinite()) {
+                        it.coerceIn(PrefsContract.MIN_CLOCK_POS_SCALE, PrefsContract.MAX_CLOCK_POS_SCALE)
+                    } else {
+                        PrefsContract.DEFAULT_CLOCK_POS_SCALE
+                    }
+                },
+                depthWallpaperEnabled = prefs.getBoolean(
+                    PrefsContract.KEY_DEPTH_WALLPAPER_ENABLED,
+                    PrefsContract.DEFAULT_DEPTH_WALLPAPER_ENABLED,
+                ),
             )
         }.onFailure {
             logHookError("reloadPrefs", it)
@@ -1092,6 +1193,46 @@ internal object ClockBlurHook {
                     PrefsContract.KEY_LOCK_NOTIF_STACK_ENABLED,
                     PrefsContract.DEFAULT_LOCK_NOTIF_STACK_ENABLED,
                 ),
+                clockPosEnabled = readBool(
+                    PrefsContract.KEY_CLOCK_POS_ENABLED,
+                    PrefsContract.DEFAULT_CLOCK_POS_ENABLED,
+                ),
+                clockPosXRatio = c.getColumnIndex(PrefsContract.KEY_CLOCK_POS_X_RATIO).let { idx ->
+                    if (idx >= 0 && !c.isNull(idx)) {
+                        val v = c.getFloat(idx)
+                        if (v.isFinite()) v.coerceIn(0f, 1f) else PrefsContract.DEFAULT_CLOCK_POS_X_RATIO
+                    } else {
+                        PrefsContract.DEFAULT_CLOCK_POS_X_RATIO
+                    }
+                },
+                clockPosYRatio = c.getColumnIndex(PrefsContract.KEY_CLOCK_POS_Y_RATIO).let { idx ->
+                    if (idx >= 0 && !c.isNull(idx)) {
+                        val v = c.getFloat(idx)
+                        when {
+                            !v.isFinite() -> PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO
+                            v < 0f -> -1f
+                            else -> v.coerceIn(0f, 1f)
+                        }
+                    } else {
+                        PrefsContract.DEFAULT_CLOCK_POS_Y_RATIO
+                    }
+                },
+                clockPosScale = c.getColumnIndex(PrefsContract.KEY_CLOCK_POS_SCALE).let { idx ->
+                    if (idx >= 0 && !c.isNull(idx)) {
+                        val v = c.getFloat(idx)
+                        if (v.isFinite()) {
+                            v.coerceIn(PrefsContract.MIN_CLOCK_POS_SCALE, PrefsContract.MAX_CLOCK_POS_SCALE)
+                        } else {
+                            PrefsContract.DEFAULT_CLOCK_POS_SCALE
+                        }
+                    } else {
+                        PrefsContract.DEFAULT_CLOCK_POS_SCALE
+                    }
+                },
+                depthWallpaperEnabled = readBool(
+                    PrefsContract.KEY_DEPTH_WALLPAPER_ENABLED,
+                    PrefsContract.DEFAULT_DEPTH_WALLPAPER_ENABLED,
+                ),
             )
         }
     }
@@ -1107,6 +1248,8 @@ internal object ClockBlurHook {
                     "music=${config.musicBlurEnabled}/${config.musicOpacityPercent}%, " +
                     "notif=${config.notificationBlurEnabled}/${config.notificationOpacityPercent}%, " +
                     "notifStack=${config.lockNotifStackEnabled}, " +
+                    "clockPos=${config.clockPosEnabled}(${config.clockPosXRatio},${config.clockPosYRatio},x${config.clockPosScale}), " +
+                    "depth=${config.depthWallpaperEnabled}, " +
                     "shortcut=${config.shortcutBlurEnabled}/${config.shortcutOpacityPercent}%)",
             )
         }
@@ -1115,6 +1258,7 @@ internal object ClockBlurHook {
         musicController.updateConfig(config)
         notificationController.updateConfig(config)
         notifStackController.updateConfig(config)
+        clockPosController.updateConfig(config)
         shortcutController.updateConfig(config)
     }
 
@@ -1126,7 +1270,9 @@ internal object ClockBlurHook {
         val appContext = context.applicationContext ?: context
         val filter = IntentFilter().apply {
             addAction(PrefsContract.ACTION_PREFS_UPDATED)
+            addAction(PrefsContract.ACTION_OPEN_CLOCK_POS_EDITOR)
             addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_SCREEN_OFF)
             @Suppress("DEPRECATION")
             addAction(Intent.ACTION_WALLPAPER_CHANGED)
         }

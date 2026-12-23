@@ -1,0 +1,165 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "sesl.androidx.indexscroll",
+    "module": "indexscroll",
+    "version": "1.0.3+1.0.3-sesl6+rev5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7-rc-1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev8"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "indexscroll-1.0.3+1.0.3-sesl6+rev5.aar",
+          "url": "indexscroll-1.0.3+1.0.3-sesl6+rev5.aar",
+          "size": 44511,
+          "sha512": "99e0b39322acddb907b64cf6b16ba948c2d1ea50914180ffb51b684fda3fbd33645dd3c5facb96fef486bfa39242e7878cbe0c8c4c487ec184e760c048514d21",
+          "sha256": "fde8b7e107d76ecde5453d64d6c9c80361a0cfb8bea78c2c63bd513641d4113f",
+          "sha1": "b86cdb82461bccda4099b0afe85c748c810d51c3",
+          "md5": "e4eddc0df7b80423ce3f5c961419ddb3"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "sesl.androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0-rc01+1.0.21-sesl6+rev0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "sesl.androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0+1.0.34-sesl6+rev8"
+          }
+        },
+        {
+          "group": "sesl.androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0+1.0.11-sesl6+rev0"
+          }
+        },
+        {
+          "group": "sesl.androidx.customview",
+          "module": "customview",
+          "version": {
+            "requires": "1.2.0-alpha02+1.0.1-sesl6+rev0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "indexscroll-1.0.3+1.0.3-sesl6+rev5.aar",
+          "url": "indexscroll-1.0.3+1.0.3-sesl6+rev5.aar",
+          "size": 44511,
+          "sha512": "99e0b39322acddb907b64cf6b16ba948c2d1ea50914180ffb51b684fda3fbd33645dd3c5facb96fef486bfa39242e7878cbe0c8c4c487ec184e760c048514d21",
+          "sha256": "fde8b7e107d76ecde5453d64d6c9c80361a0cfb8bea78c2c63bd513641d4113f",
+          "sha1": "b86cdb82461bccda4099b0afe85c748c810d51c3",
+          "md5": "e4eddc0df7b80423ce3f5c961419ddb3"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "indexscroll-1.0.3+1.0.3-sesl6+rev5-sources.jar",
+          "url": "indexscroll-1.0.3+1.0.3-sesl6+rev5-sources.jar",
+          "size": 17607,
+          "sha512": "bf11886bac8b303795f0235ccc485b4d72f401022aebc8ac7511d82e7659a62108c8fb87b3ae900c58ca400d8e0cc4b7626d2288b2cc3f647d6de0168d341b34",
+          "sha256": "03183e00bb3e1d6097dd241b020c1ccde740bef25ec6bb71f2f875e083c995b3",
+          "sha1": "64157a74f060239f4c126179c82b790f63648c3c",
+          "md5": "7a5a860c0c30e6d2fae221ef7745be52"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "indexscroll-1.0.3+1.0.3-sesl6+rev5-javadoc.jar",
+          "url": "indexscroll-1.0.3+1.0.3-sesl6+rev5-javadoc.jar",
+          "size": 330688,
+          "sha512": "1bd0e910cf02e1cdad3e35c3bf16d1ad9556506ae0f6fd10f8cbd78c861326e0855e7e60fb6eeee69e78786306332b89638af6122aa7824fe7295acf6317046b",
+          "sha256": "6ee95ddca07c9e60409320d63703e11c5e3ff289e15eec5bd276ca7d42975400",
+          "sha1": "5140cf5edd41a9cb83de51bfe8052b166c5e16dd",
+          "md5": "e18eeccc048e9ee32189d0fddd07c119"
+        }
+      ]
+    }
+  ]
+}
