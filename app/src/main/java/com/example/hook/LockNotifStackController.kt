@@ -1008,6 +1008,11 @@ internal class LockNotifStackController {
                                 return HANDLE_CONSUMED
                             }
                             if (dy > swipeThreshold && abs(dy) > abs(dx) * 1.2f && readOwnScrollY(nssl) <= 2) {
+                                if (isRowActivelyExpandingAt(nssl, downX, downY)) {
+                                    nssl.parent?.requestDisallowInterceptTouchEvent(false)
+                                    resetTouchTracking()
+                                    return HANDLE_PASS
+                                }
                                 interceptedSwipe = true
                                 touchMode = TOUCH_NONE
                                 dispatchSyntheticCancel(nssl, ev)
@@ -1366,7 +1371,7 @@ internal class LockNotifStackController {
         if (rows.isEmpty() || minNativeTop == Float.MAX_VALUE) return null
 
         val ownScrollY = readOwnScrollY(nssl)
-        if (ownScrollY <= 2 && stackUserExpanded && !stackTransitionActive) {
+        if (ownScrollY <= 2 && listScrollY <= 0.5f && stackUserExpanded && !stackTransitionActive) {
             restingListTopY = minNativeTop
         }
         val frameTop = resolveListFrameTop(nssl, minNativeTop)
@@ -1406,6 +1411,28 @@ internal class LockNotifStackController {
             val bottom = top + h
             if (y in top..bottom && x in child.x..(child.x + child.width)) {
                 return true
+            }
+        }
+        return false
+    }
+
+    private fun isRowActivelyExpandingAt(nssl: ViewGroup, x: Float, y: Float): Boolean {
+        val rowCls = rowClassRef ?: return false
+        val rf = rowFields ?: return false
+        val shelf = runCatching { nsslFields?.shelf?.get(nssl) as? View }.getOrNull()
+        for (i in 0 until nssl.childCount) {
+            val child = nssl.getChildAt(i)
+            if (child === shelf || child.visibility != View.VISIBLE || child.height <= 0) continue
+            if (!rowCls.isInstance(child)) continue
+            val h = readRowHeight(child)
+            if (h <= 0f) continue
+            val top = child.y
+            val bottom = top + h
+            if (y in top..bottom && x in child.x..(child.x + child.width)) {
+                val userLocked = runCatching { rf.userLocked?.getBoolean(child) == true }.getOrDefault(false)
+                if (userLocked || callBoolSafe(child, "isExpandAnimationRunning")) {
+                    return true
+                }
             }
         }
         return false

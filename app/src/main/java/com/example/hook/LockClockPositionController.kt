@@ -509,6 +509,7 @@ internal class LockClockPositionController(
                         if (param.result != true) return
                         val npvc = param.thisObject ?: return
                         if (!shouldAllowKeyguardSwipeOverride(npvc)) return
+                        if (isCollapsedStackActive?.invoke() != true) return
                         val panelView = panelViewRef?.get() ?: return
                         val x = param.args[0] as? Float ?: return
                         val y = param.args[1] as? Float ?: return

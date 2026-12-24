@@ -54,10 +54,11 @@ internal class HomeDarkIconController {
     private val viewCache = WeakHashMap<View, CachedEntry>()
     private val externalViewCache = WeakHashMap<View, CachedEntry>()
     private val bitmapCache = LruCache<Int, Bitmap>(MAX_CACHED_BITMAPS)
+    private val skippedBitmapKeys = LruCache<Int, Boolean>(MAX_CACHED_BITMAPS)
 
     private class CachedEntry(
         val raw: Drawable,
-        val dark: DarkIconBitmapDrawable,
+        val dark: DarkIconBitmapDrawable?,
     )
 
     private class DarkIconBitmapDrawable(
@@ -80,6 +81,7 @@ internal class HomeDarkIconController {
         val snapshot = synchronized(cacheLock) {
             viewCache.clear()
             externalViewCache.clear()
+            skippedBitmapKeys.evictAll()
             rawIcons.entries.toList()
         }
         snapshot.forEach { (view, raw) ->
@@ -106,18 +108,18 @@ internal class HomeDarkIconController {
 
         // Fast path: IconView.onDraw repeatedly invokes setIcon(iconSupplier.get()) with the same
         // Drawable instance; returning the exact same DarkIconBitmapDrawable triggers IconView's
-        // built-in equality short-circuit.
+        // built-in equality short-circuit, and caching null avoids re-evaluating skipped icons.
         val existing = synchronized(cacheLock) { viewCache[iconView] }
         if (existing != null && existing.raw === incoming) {
-            return existing.dark
+            return existing.dark ?: incoming
         }
 
-        val darkBitmap = getOrCreateDarkBitmap(incoming) ?: return incoming
-        val wrapped = DarkIconBitmapDrawable(iconView.resources, darkBitmap)
+        val darkBitmap = getOrCreateDarkBitmap(incoming)
+        val wrapped = darkBitmap?.let { DarkIconBitmapDrawable(iconView.resources, it) }
         synchronized(cacheLock) {
             viewCache[iconView] = CachedEntry(raw = incoming, dark = wrapped)
         }
-        return wrapped
+        return wrapped ?: incoming
     }
 
     internal fun transformBitmapIfNeeded(source: Bitmap?): Bitmap? {
@@ -134,12 +136,17 @@ internal class HomeDarkIconController {
         }
         return try {
             val key = computeContentHash(software)
+            if (skippedBitmapKeys.get(key) == true) return source
             bitmapCache.get(key)?.let { cached ->
                 if (!cached.isRecycled) {
                     return cached
                 }
             }
             val transformed = transformRasterIcon(software)
+            if (transformed == null) {
+                skippedBitmapKeys.put(key, true)
+                return source
+            }
             bitmapCache.put(key, transformed)
             transformed
         } catch (_: OutOfMemoryError) {
@@ -157,14 +164,14 @@ internal class HomeDarkIconController {
         if (!enabled) return incoming
         val existing = synchronized(cacheLock) { externalViewCache[view] }
         if (existing != null && existing.raw === incoming) {
-            return existing.dark
+            return existing.dark ?: incoming
         }
-        val darkBitmap = getOrCreateDarkBitmap(incoming) ?: return incoming
-        val wrapped = DarkIconBitmapDrawable(view.resources, darkBitmap)
+        val darkBitmap = getOrCreateDarkBitmap(incoming)
+        val wrapped = darkBitmap?.let { DarkIconBitmapDrawable(view.resources, it) }
         synchronized(cacheLock) {
             externalViewCache[view] = CachedEntry(raw = incoming, dark = wrapped)
         }
-        return wrapped
+        return wrapped ?: incoming
     }
 
     internal fun isDarkIconDrawable(drawable: Drawable?): Boolean = drawable is DarkIconBitmapDrawable
@@ -193,10 +200,20 @@ internal class HomeDarkIconController {
 
     private fun getOrCreateDarkBitmap(drawable: Drawable, depth: Int = 0): Bitmap? {
         if (depth >= MAX_DRAWABLE_DEPTH) return null
-        val size = resolveRenderSize(drawable)
-        val rendered = renderToBitmap(drawable, size) ?: return null
+        val target = unwrapDrawable(drawable)
+        val isStructuredAdaptive = target is AdaptiveIconDrawable
+        val isStructuredLayer = target is LayerDrawable && target.numberOfLayers >= 2
+        val renderTarget = if (isStructuredAdaptive) target else drawable
+        val size = resolveRenderSize(renderTarget)
+        val rendered = renderToBitmap(renderTarget, size) ?: return null
         return try {
-            val key = computeContentHash(rendered)
+            val baseKey = computeContentHash(rendered)
+            val key = when {
+                isStructuredAdaptive -> baseKey xor ADAPTIVE_CACHE_SALT
+                isStructuredLayer -> baseKey xor LAYERED_CACHE_SALT
+                else -> baseKey
+            }
+            if (skippedBitmapKeys.get(key) == true) return null
             bitmapCache.get(key)?.let { cached ->
                 if (!cached.isRecycled) {
                     return cached
@@ -204,13 +221,14 @@ internal class HomeDarkIconController {
             }
 
             val result = when {
-                drawable is AdaptiveIconDrawable -> transformAdaptiveIcon(drawable, rendered, size)
-                drawable is LayerDrawable && drawable.numberOfLayers == 2 ->
-                    transformCornerBadgedLayerDrawable(drawable, size, depth + 1) ?: transformRasterIcon(rendered)
+                target is AdaptiveIconDrawable -> transformAdaptiveIcon(target, rendered, size)
+                target is LayerDrawable -> transformLayerDrawableToDark(target, rendered, size, depth + 1)
                 else -> transformRasterIcon(rendered)
             }
             if (result != null) {
                 bitmapCache.put(key, result)
+            } else {
+                skippedBitmapKeys.put(key, true)
             }
             result
         } catch (_: OutOfMemoryError) {
@@ -222,57 +240,204 @@ internal class HomeDarkIconController {
         }
     }
 
-    private fun transformCornerBadgedLayerDrawable(
+    private fun unwrapDrawable(drawable: Drawable, maxDepth: Int = MAX_DRAWABLE_DEPTH): Drawable {
+        var current = drawable
+        var depth = 0
+        while (depth < maxDepth) {
+            val next: Drawable? = when {
+                current is AdaptiveIconDrawable -> null
+                current is DrawableWrapper -> current.drawable?.takeIf { it !== current }
+                current is StateListDrawable -> current.current?.takeIf { it !== current }
+                current is LayerDrawable && current.numberOfLayers == 1 ->
+                    current.getDrawable(0)?.takeIf { it !== current }
+                else -> null
+            }
+            if (next == null) break
+            current = next
+            depth += 1
+        }
+        return current
+    }
+
+    private fun unwrapAdaptiveIcon(drawable: Drawable): AdaptiveIconDrawable? {
+        return unwrapDrawable(drawable) as? AdaptiveIconDrawable
+    }
+
+    private fun renderLayerChildBitmap(
+        parent: LayerDrawable,
+        child: Drawable,
+        size: Int,
+    ): Bitmap? {
+        val prevParentBounds = android.graphics.Rect(parent.bounds)
+        val prevChildBounds = android.graphics.Rect(child.bounds)
+        return try {
+            parent.setBounds(0, 0, size, size)
+            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bmp)
+            if (child.bounds.isEmpty) {
+                child.setBounds(0, 0, size, size)
+            }
+            child.draw(canvas)
+            bmp
+        } catch (_: Throwable) {
+            null
+        } finally {
+            child.bounds = prevChildBounds
+            parent.bounds = prevParentBounds
+        }
+    }
+
+    private fun renderLayerRangeBitmap(
+        parent: LayerDrawable,
+        startIndex: Int,
+        endExclusive: Int,
+        size: Int,
+    ): Bitmap? {
+        val prevParentBounds = android.graphics.Rect(parent.bounds)
+        val childCount = (endExclusive - startIndex).coerceAtLeast(0)
+        val prevChildBounds = ArrayList<Pair<Drawable, android.graphics.Rect>>(childCount)
+        return try {
+            parent.setBounds(0, 0, size, size)
+            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bmp)
+            for (i in startIndex until endExclusive) {
+                val child = parent.getDrawable(i) ?: continue
+                prevChildBounds.add(child to android.graphics.Rect(child.bounds))
+                if (child.bounds.isEmpty) {
+                    child.setBounds(0, 0, size, size)
+                }
+                child.draw(canvas)
+            }
+            bmp
+        } catch (_: Throwable) {
+            null
+        } finally {
+            for ((child, bounds) in prevChildBounds) {
+                child.bounds = bounds
+            }
+            parent.bounds = prevParentBounds
+        }
+    }
+
+    private fun isBackgroundPlateDrawable(drawable: Drawable, size: Int): Boolean {
+        val target = unwrapDrawable(drawable)
+        if (target is ColorDrawable || target is GradientDrawable) return true
+        val bmp = renderToBitmap(target, size) ?: return false
+        return try {
+            if (!hasOpaqueFullBleedBackground(bmp)) return false
+            val w = bmp.width
+            val h = bmp.height
+            val pixels = IntArray(w * h)
+            bmp.getPixels(pixels, 0, w, 0, 0, w, h)
+            val plate = detectDominantRingColor(pixels, w, h, workBadge = null)
+            plate != null && plate.agreement >= 0.60f
+        } finally {
+            bmp.recycle()
+        }
+    }
+
+    private fun transformLayerDrawableToDark(
         layerDrawable: LayerDrawable,
+        renderedFallback: Bitmap,
         size: Int,
         depth: Int,
     ): Bitmap? {
-        val layer0 = layerDrawable.getDrawable(0) ?: return null
-        val layer1 = layerDrawable.getDrawable(1) ?: return null
+        val count = layerDrawable.numberOfLayers
+        if (count <= 0) return transformRasterIcon(renderedFallback)
+        val layer0 = layerDrawable.getDrawable(0) ?: return transformRasterIcon(renderedFallback)
+        if (count == 1) return getOrCreateDarkBitmap(layer0, depth)
 
-        val prevBounds = android.graphics.Rect(layerDrawable.bounds)
-        val prevLayer1Bounds = android.graphics.Rect(layer1.bounds)
-        val badgeOverlay = runCatching {
-            layerDrawable.setBounds(0, 0, size, size)
-            val l1Bounds = android.graphics.Rect(layer1.bounds)
-            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(bmp)
-            if (!l1Bounds.isEmpty) {
-                layer1.draw(canvas)
-            } else {
-                layer1.setBounds(0, 0, size, size)
-                layer1.draw(canvas)
+        val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
+        }
+
+        if (count == 2) {
+            val layer1 = layerDrawable.getDrawable(1) ?: return transformRasterIcon(renderedFallback)
+            val layer1Bitmap = renderLayerChildBitmap(layerDrawable, layer1, size)
+            if (layer1Bitmap != null && isCornerBadgeLayer(layer1Bitmap)) {
+                return transformCornerBadgedLayerDrawable(layer0, layer1Bitmap, size, depth)
+                    ?: transformRasterIcon(renderedFallback)
             }
-            bmp
-        }.getOrNull()
-        layer1.bounds = prevLayer1Bounds
-        layerDrawable.bounds = prevBounds
-        if (badgeOverlay == null) return null
-
-        if (!isCornerBadgeLayer(badgeOverlay)) {
-            badgeOverlay.recycle()
-            return null
+            val adaptive0 = unwrapAdaptiveIcon(layer0)
+            if (adaptive0 != null) {
+                val base = transformAdaptiveIcon(adaptive0, renderedFallback, size)
+                if (base != null && layer1Bitmap != null && hasAnyVisiblePixel(layer1Bitmap)) {
+                    ensureForegroundContrastOnDark(layer1Bitmap)
+                    Canvas(base).drawBitmap(layer1Bitmap, 0f, 0f, xferPaint)
+                }
+                layer1Bitmap?.recycle()
+                return base ?: transformRasterIcon(renderedFallback)
+            }
+            if (layer1Bitmap != null &&
+                hasAnyVisiblePixel(layer1Bitmap) &&
+                !hasOpaqueFullBleedBackground(layer1Bitmap) &&
+                isBackgroundPlateDrawable(layer0, size)
+            ) {
+                val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+                val canvas = Canvas(output)
+                fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
+                ensureForegroundContrastOnDark(layer1Bitmap)
+                canvas.drawBitmap(layer1Bitmap, 0f, 0f, xferPaint)
+                layer1Bitmap.recycle()
+                return output
+            }
+            layer1Bitmap?.recycle()
+            return transformRasterIcon(renderedFallback)
         }
 
-        val darkBase = getOrCreateDarkBitmap(layer0, depth)
-        if (darkBase == null) {
-            badgeOverlay.recycle()
-            return null
+        val adaptive0 = unwrapAdaptiveIcon(layer0)
+        val overlay = renderLayerRangeBitmap(layerDrawable, 1, count, size)
+        if (adaptive0 != null) {
+            val base = transformAdaptiveIcon(adaptive0, renderedFallback, size)
+            if (base != null) {
+                if (overlay != null && hasAnyVisiblePixel(overlay)) {
+                    ensureForegroundContrastOnDark(overlay)
+                    Canvas(base).drawBitmap(overlay, 0f, 0f, xferPaint)
+                }
+                overlay?.recycle()
+                return base
+            }
         }
+        if (overlay != null &&
+            hasAnyVisiblePixel(overlay) &&
+            !hasOpaqueFullBleedBackground(overlay) &&
+            isBackgroundPlateDrawable(layer0, size)
+        ) {
+            val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(output)
+            fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
+            ensureForegroundContrastOnDark(overlay)
+            canvas.drawBitmap(overlay, 0f, 0f, xferPaint)
+            overlay.recycle()
+            return output
+        }
+        overlay?.recycle()
+        return transformRasterIcon(renderedFallback)
+    }
 
-        val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-        transformIsolatedWorkBadgeBitmap(badgeOverlay)
-        val canvas = Canvas(output)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        canvas.drawBitmap(
-            darkBase,
-            android.graphics.Rect(0, 0, darkBase.width, darkBase.height),
-            android.graphics.Rect(0, 0, size, size),
-            paint,
-        )
-        canvas.drawBitmap(badgeOverlay, 0f, 0f, paint)
-        badgeOverlay.recycle()
-        return output
+    private fun transformCornerBadgedLayerDrawable(
+        layer0: Drawable,
+        badgeOverlay: Bitmap,
+        size: Int,
+        depth: Int,
+    ): Bitmap? {
+        return try {
+            val darkBase = getOrCreateDarkBitmap(layer0, depth) ?: return null
+            val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            transformIsolatedWorkBadgeBitmap(badgeOverlay)
+            val canvas = Canvas(output)
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+            canvas.drawBitmap(
+                darkBase,
+                android.graphics.Rect(0, 0, darkBase.width, darkBase.height),
+                android.graphics.Rect(0, 0, size, size),
+                paint,
+            )
+            canvas.drawBitmap(badgeOverlay, 0f, 0f, paint)
+            output
+        } finally {
+            badgeOverlay.recycle()
+        }
     }
 
     private fun isCornerBadgeLayer(bmp: Bitmap): Boolean {
@@ -340,17 +505,56 @@ internal class HomeDarkIconController {
         bmp.setPixels(pixels, 0, w, 0, 0, w, h)
     }
 
+    private fun hasAnyVisiblePixel(bmp: Bitmap): Boolean {
+        val w = bmp.width
+        val h = bmp.height
+        for (y in 0 until h step 2) {
+            for (x in 0 until w step 2) {
+                if (((bmp.getPixel(x, y) ushr 24) and 0xFF) >= 24) return true
+            }
+        }
+        return false
+    }
+
+    private fun hasOpaqueFullBleedBackground(bmp: Bitmap): Boolean {
+        val w = bmp.width
+        val h = bmp.height
+        if (w < 16 || h < 16) return false
+        val cx = w * 0.5f
+        val cy = h * 0.5f
+        val radius = min(w, h) * 0.43f
+        var opaque = 0
+        for (i in 0 until FULL_BLEED_RING_SAMPLES) {
+            val sx = (cx + radius * RING_COS_36[i]).roundToInt().coerceIn(0, w - 1)
+            val sy = (cy + radius * RING_SIN_36[i]).roundToInt().coerceIn(0, h - 1)
+            if (((bmp.getPixel(sx, sy) ushr 24) and 0xFF) >= 220) {
+                opaque += 1
+            }
+        }
+        return opaque >= FULL_BLEED_MIN_OPAQUE
+    }
+
     private fun transformAdaptiveIcon(
         adaptive: AdaptiveIconDrawable,
         renderedFallback: Bitmap,
         size: Int,
-    ): Bitmap? {
+    ): Bitmap {
         val foreground = adaptive.foreground ?: return transformRasterIcon(renderedFallback)
+
+        val extraFraction = AdaptiveIconDrawable.getExtraInsetFraction()
+        val fgPadPx = (size * (extraFraction / (1f - 2f * extraFraction)))
+            .roundToInt()
+            .coerceIn(0, size / 2)
+        val fgBitmap = renderToBitmap(foreground, size, paddingPx = fgPadPx)
+        if (fgBitmap == null || !hasAnyVisiblePixel(fgBitmap)) {
+            fgBitmap?.recycle()
+            return transformRasterIcon(renderedFallback)
+        }
 
         val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
 
-        // Draw exact shape mask from the system AdaptiveIconDrawable.iconMask, or fallback to the
+        // Always draw exact shape mask from AdaptiveIconDrawable.iconMask, or fallback to the
         // rendered icon's alpha channel if iconMask is empty.
         val maskPath = adaptive.iconMask
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -374,19 +578,18 @@ internal class HomeDarkIconController {
             fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
         }
 
-        val extraFraction = AdaptiveIconDrawable.getExtraInsetFraction()
-        val fgPadPx = (size * (extraFraction / (1f - 2f * extraFraction)))
-            .roundToInt()
-            .coerceIn(0, size / 2)
-        val fgBitmap = renderToBitmap(foreground, size, paddingPx = fgPadPx)
-        if (fgBitmap != null) {
-            ensureForegroundContrastOnDark(fgBitmap)
-            val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
-                xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
-            }
-            canvas.drawBitmap(fgBitmap, 0f, 0f, xferPaint)
-            fgBitmap.recycle()
+        val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
         }
+        if (hasOpaqueFullBleedBackground(fgBitmap)) {
+            val processedFg = transformRasterIcon(fgBitmap)
+            canvas.drawBitmap(processedFg, 0f, 0f, xferPaint)
+            processedFg.recycle()
+        } else {
+            ensureForegroundContrastOnDark(fgBitmap)
+            canvas.drawBitmap(fgBitmap, 0f, 0f, xferPaint)
+        }
+        fgBitmap.recycle()
         return output
     }
 
@@ -464,9 +667,10 @@ internal class HomeDarkIconController {
             val bgSat = hsv[1]
 
             when {
-                // Light/white background plate (e.g. Gemini, Chrome, Proton VPN, Messages):
-                // replace background with #151515 and lift near-black neutral glyphs.
-                bgLum >= 0.70f && bgSat <= 0.26f -> {
+                // Light/white or off-white/light-gray background plate (e.g. Gemini, Chrome,
+                // Proton VPN, Messages): replace background with #151515 and lift near-black glyphs.
+                (bgLum >= 0.70f && bgSat <= 0.26f) ||
+                    (bgLum >= 0.58f && bgSat <= 0.26f && plate.agreement >= 0.48f) -> {
                     val hasDarkNeutralGlyph = hasMostlyDarkNeutralForeground(
                         pixels, w, h, bgR, bgG, bgB, workBadge,
                     )
@@ -497,7 +701,7 @@ internal class HomeDarkIconController {
                 // Voice Recorder): swap background to #151515 and tint the glyph with the vibrant
                 // brand accent color.
                 bgSat >= 0.28f && plate.agreement >= 0.45f &&
-                    measureWhiteGlyphShare(pixels, w, h, workBadge) >= 0.07f -> {
+                    measureWhiteGlyphShare(pixels, w, h, workBadge) >= 0.025f -> {
                     val accent = deriveDarkModeAccent(plate.color)
                     val accR = Color.red(accent)
                     val accG = Color.green(accent)
@@ -511,12 +715,12 @@ internal class HomeDarkIconController {
                         if (bgBlend < 0.99f) {
                             val pxLum = luminance(px)
                             Color.colorToHSV(px, hsv)
-                            val isLightGlyph = pxLum >= 0.68f && hsv[1] <= 0.30f
+                            val isLightGlyph = pxLum >= 0.65f && hsv[1] <= 0.30f
                             val fgR: Int
                             val fgG: Int
                             val fgB: Int
                             if (isLightGlyph) {
-                                val strength = ((pxLum - 0.68f) / 0.32f).coerceIn(0f, 1f)
+                                val strength = ((pxLum - 0.65f) / 0.35f).coerceIn(0f, 1f)
                                 fgR = lerpInt(Color.red(px), accR, strength)
                                 fgG = lerpInt(Color.green(px), accG, strength)
                                 fgB = lerpInt(Color.blue(px), accB, strength)
@@ -532,14 +736,41 @@ internal class HomeDarkIconController {
                         } else {
                             val pxLum = luminance(px)
                             Color.colorToHSV(px, hsv)
-                            if (pxLum >= 0.68f && hsv[1] <= 0.30f) {
-                                val strength = ((pxLum - 0.68f) / 0.32f).coerceIn(0f, 1f)
+                            if (pxLum >= 0.65f && hsv[1] <= 0.30f) {
+                                val strength = ((pxLum - 0.65f) / 0.35f).coerceIn(0f, 1f)
                                 val outR = lerpInt(Color.red(px), accR, strength)
                                 val outG = lerpInt(Color.green(px), accG, strength)
                                 val outB = lerpInt(Color.blue(px), accB, strength)
                                 pixels[i] = Color.argb(a, outR, outG, outB)
                             }
                         }
+                    }
+                }
+
+                // Saturated colored plate with dark neutral glyph: swap background to #151515 and
+                // lift dark neutral glyphs so they remain legible.
+                bgSat >= 0.28f && plate.agreement >= 0.50f &&
+                    hasMostlyDarkNeutralForeground(pixels, w, h, bgR, bgG, bgB, workBadge) -> {
+                    for (i in pixels.indices) {
+                        val px = pixels[i]
+                        val a = (px ushr 24) and 0xFF
+                        if (a < 8) continue
+                        val dist = colorDistance(px, bgR, bgG, bgB)
+                        val bgBlend = smoothStep(BG_LOW_DIST_COLOR, BG_HIGH_DIST_COLOR, dist)
+                        var outR = lerpInt(DARK_R, Color.red(px), bgBlend)
+                        var outG = lerpInt(DARK_G, Color.green(px), bgBlend)
+                        var outB = lerpInt(DARK_B, Color.blue(px), bgBlend)
+                        if (bgBlend > 0.45f) {
+                            val pxLum = luminance(px)
+                            Color.colorToHSV(px, hsv)
+                            if (pxLum < 0.34f && hsv[1] < 0.28f) {
+                                val t = ((0.34f - pxLum) / 0.34f).coerceIn(0f, 1f) * bgBlend
+                                outR = lerpInt(outR, LIFTED_GLYPH_GRAY, t)
+                                outG = lerpInt(outG, LIFTED_GLYPH_GRAY, t)
+                                outB = lerpInt(outB, LIFTED_GLYPH_GRAY, t)
+                            }
+                        }
+                        pixels[i] = Color.argb(a, outR, outG, outB)
                     }
                 }
 
@@ -558,12 +789,12 @@ internal class HomeDarkIconController {
                     }
                 }
 
-                // Rich multi-tone/pastel/artwork icon with uniform non-white frame: gently dim.
-                else -> applySubtleDarkHarmony(pixels)
+                // Non-qualifying multi-tone/pastel/artwork icon: tint directly with dark plate color.
+                else -> applyDirectDarkPlateTint(pixels)
             }
         } else {
-            // Full-bleed game/artwork icon without uniform background plate: gently dim.
-            applySubtleDarkHarmony(pixels)
+            // Non-qualifying full-bleed icon without uniform plate: tint directly with dark plate color.
+            applyDirectDarkPlateTint(pixels)
         }
 
         if (workBadge != null && origPixels != null) {
@@ -573,15 +804,14 @@ internal class HomeDarkIconController {
         return Bitmap.createBitmap(pixels, w, h, Bitmap.Config.ARGB_8888)
     }
 
-    private fun applySubtleDarkHarmony(pixels: IntArray) {
-        val factor = 0.85f
+    private fun applyDirectDarkPlateTint(pixels: IntArray) {
         for (i in pixels.indices) {
             val px = pixels[i]
             val a = (px ushr 24) and 0xFF
             if (a < 8) continue
-            val outR = (Color.red(px) * factor).roundToInt().coerceIn(0, 255)
-            val outG = (Color.green(px) * factor).roundToInt().coerceIn(0, 255)
-            val outB = (Color.blue(px) * factor).roundToInt().coerceIn(0, 255)
+            val outR = lerpInt(Color.red(px), DARK_R, DIRECT_DARK_TINT_ALPHA)
+            val outG = lerpInt(Color.green(px), DARK_G, DIRECT_DARK_TINT_ALPHA)
+            val outB = lerpInt(Color.blue(px), DARK_B, DIRECT_DARK_TINT_ALPHA)
             pixels[i] = Color.argb(a, outR, outG, outB)
         }
     }
@@ -641,7 +871,7 @@ internal class HomeDarkIconController {
                 if (((px ushr 24) and 0xFF) < 200) continue
                 opaque += 1
                 Color.colorToHSV(px, hsv)
-                if (luminance(px) >= 0.72f && hsv[1] <= 0.24f) {
+                if (luminance(px) >= 0.65f && hsv[1] <= 0.30f) {
                     white += 1
                 }
             }
@@ -1167,6 +1397,7 @@ internal class HomeDarkIconController {
         private const val DARK_G = 0x15
         private const val DARK_B = 0x15
         private const val LIFTED_GLYPH_GRAY = 0xE6
+        private const val DIRECT_DARK_TINT_ALPHA = 0.52f
 
         private const val BG_LOW_DIST_LIGHT = 26f
         private const val BG_HIGH_DIST_LIGHT = 76f
@@ -1174,6 +1405,16 @@ internal class HomeDarkIconController {
         private const val BG_HIGH_DIST_COLOR = 82f
         private const val BADGE_LOW_DIST = 26f
         private const val BADGE_HIGH_DIST = 72f
+
+        private const val FULL_BLEED_RING_SAMPLES = 36
+        private const val FULL_BLEED_MIN_OPAQUE = 31
+
+        private val RING_COS_36 = FloatArray(FULL_BLEED_RING_SAMPLES) { i ->
+            cos(i * (2.0 * PI / FULL_BLEED_RING_SAMPLES)).toFloat()
+        }
+        private val RING_SIN_36 = FloatArray(FULL_BLEED_RING_SAMPLES) { i ->
+            sin(i * (2.0 * PI / FULL_BLEED_RING_SAMPLES)).toFloat()
+        }
 
         private const val BADGE_RING_SAMPLES = 16
         private const val BADGE_INNER_RING_SAMPLES = 12
@@ -1216,6 +1457,9 @@ internal class HomeDarkIconController {
         private const val MAX_DIRECT_BITMAP_PX = 320
         private const val MAX_DRAWABLE_DEPTH = 4
         private const val MAX_CACHED_BITMAPS = 160
+
+        private const val ADAPTIVE_CACHE_SALT = 0x5A3C7E1B
+        private const val LAYERED_CACHE_SALT = 0x2F91D46C
 
         private const val FIELD_IS_TRANSPARENT_DRAWABLE = "isTransparentDrawable"
         private const val METHOD_SET_ICON = "setIcon"
