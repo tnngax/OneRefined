@@ -15,8 +15,8 @@ android {
     applicationId = "com.tn.onerefined"
     minSdk = 34
     targetSdk = 37
-    versionCode = 5
-    versionName = "v3.1.1"
+    versionCode = 6
+    versionName = "3.1.2"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

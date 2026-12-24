@@ -1,5 +1,6 @@
 package com.example.hook
 
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -13,9 +14,11 @@ import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import com.example.data.PrefsContract
 import java.lang.ref.WeakReference
 import java.util.WeakHashMap
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -172,10 +175,18 @@ internal class HomeDockBackdropController(
             underlying = newUnderlying
         }
 
+        private var lastAllowedContext = true
+        private var hideAnimator: ValueAnimator? = null
+
         fun syncVisibility() {
             val container = containerRef.get() ?: return
-            currentVisible = isEnabledProvider() &&
-                isAllowedHomeDockContext(container)
+            val allowed = isEnabledProvider() && isAllowedHomeDockContext(container)
+            if (allowed != lastAllowedContext) {
+                lastAllowedContext = allowed
+                hideAnimator?.cancel()
+                container.alpha = if (allowed) 1f else 0f
+            }
+            currentVisible = allowed
         }
 
         override fun onBoundsChange(bounds: Rect) {

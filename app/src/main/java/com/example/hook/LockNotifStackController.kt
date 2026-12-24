@@ -1582,6 +1582,13 @@ internal class LockNotifStackController {
             }
         }
 
+        // Initialize any newly arrived rows cleanly
+        rows.forEach { row ->
+            if (!nativeTranslationY.containsKey(row)) {
+                nativeTranslationY[row] = row.translationY
+            }
+        }
+
         val t = if (stackTransitionActive) stackTransitionProgress.coerceIn(0f, 1f) else 0f
         val isAnimating = stackTransitionActive && t > 0.001f
 

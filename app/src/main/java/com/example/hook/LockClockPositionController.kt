@@ -509,11 +509,13 @@ internal class LockClockPositionController(
                         if (param.result != true) return
                         val npvc = param.thisObject ?: return
                         if (!shouldAllowKeyguardSwipeOverride(npvc)) return
-                        if (isCollapsedStackActive?.invoke() != true) return
                         val panelView = panelViewRef?.get() ?: return
                         val x = param.args[0] as? Float ?: return
                         val y = param.args[1] as? Float ?: return
-                        if (isPointInCollapsedStack?.invoke(panelView, x, y) != true) {
+                        val inClockOrWidgets = isPointInClockOrWidgets(panelView, x, y)
+                        val inMusic = isPointInVisibleMusic?.invoke(panelView, x, y) == true
+                        val inStack = isPointInCollapsedStack?.invoke(panelView, x, y) == true
+                        if (!inClockOrWidgets && !inMusic && !inStack) {
                             param.result = false
                         }
                     }
@@ -533,7 +535,9 @@ internal class LockClockPositionController(
                         if (!shouldAllowKeyguardSwipeOverride(npvc)) return
                         val ev = param.args[0] as? MotionEvent ?: return
                         val panelView = panelViewRef?.get() ?: return
-                        if (isPointInVisibleMusic?.invoke(panelView, ev.x, ev.y) == true) return
+                        val inClockOrWidgets = isPointInClockOrWidgets(panelView, ev.x, ev.y)
+                        val inMusic = isPointInVisibleMusic?.invoke(panelView, ev.x, ev.y) == true
+                        if (inClockOrWidgets || inMusic) return
                         if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
                             runCatching {
                                 XposedHelpers.setBooleanField(npvc, "mIsFaceWidgetOnTouchDown", false)
@@ -557,13 +561,14 @@ internal class LockClockPositionController(
                         if (!shouldAllowKeyguardSwipeOverride(npvc)) return
                         val ev = param.args[0] as? MotionEvent ?: return
                         val panelView = panelViewRef?.get() ?: return
-                        if (isPointInVisibleMusic?.invoke(panelView, ev.x, ev.y) == true) return
-                        if (isPointInCollapsedStack?.invoke(panelView, ev.x, ev.y) == true) return
-
                         val inClockOrWidgets = isPointInClockOrWidgets(panelView, ev.x, ev.y)
+                        val inMusic = isPointInVisibleMusic?.invoke(panelView, ev.x, ev.y) == true
+                        val inStack = isPointInCollapsedStack?.invoke(panelView, ev.x, ev.y) == true
+                        if (inClockOrWidgets || inMusic || inStack) return
+
                         val inEmptyAboveBottomArea = isCollapsedStackActive?.invoke() == true &&
                             isPointAboveBottomArea(panelView, ev.y)
-                        if (inClockOrWidgets || inEmptyAboveBottomArea) {
+                        if (inEmptyAboveBottomArea) {
                             param.result = true
                         }
                     }
@@ -1194,8 +1199,12 @@ internal class LockClockPositionController(
         if (screenW <= 0 || screenH <= 0) return
 
         val safeBounds = computeSafeBounds(ctx, screenW, screenH)
-        val maxAllowedScale = computeMaxScaleForBounds(container, clockView, safeBounds.rect)
-        val baseScale = targetScale.coerceIn(PrefsContract.MIN_CLOCK_POS_SCALE, maxAllowedScale)
+        val baseScale = if (isEditing) {
+            val maxAllowedScale = computeMaxScaleForBounds(container, clockView, safeBounds.rect)
+            targetScale.coerceIn(PrefsContract.MIN_CLOCK_POS_SCALE, maxAllowedScale)
+        } else {
+            targetScale.coerceIn(PrefsContract.MIN_CLOCK_POS_SCALE, PrefsContract.MAX_CLOCK_POS_SCALE)
+        }
         // Gently ease oversized clocks back toward <= 1.0x when notifications expand.
         val expandedScale = min(baseScale, 1f)
         val effectiveScale = if (blendToTop > 0.001f) {
