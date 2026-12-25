@@ -341,7 +341,7 @@ internal class HomeRecentsStackController(
 
     fun onTaskIconSetBitmap(view: View, incoming: android.graphics.Bitmap?): android.graphics.Bitmap? {
         if (incoming == null || !darkIconController.isEnabled) return incoming
-        return darkIconController.transformBitmapIfNeeded(incoming)
+        return darkIconController.transformBitmapForView(view, incoming)
     }
 
     fun isTaskListContainer(viewGroup: ViewGroup): Boolean {

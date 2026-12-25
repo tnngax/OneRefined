@@ -263,6 +263,8 @@ object HomeScreenBlurHook {
 
         if (!installedAny) {
             hotseatHooked.set(false)
+        } else {
+            installSharedDispatchDrawHook()
         }
         return installedAny
     }
@@ -364,6 +366,10 @@ object HomeScreenBlurHook {
                 object : XC_MethodHook() {
                     override fun beforeHookedMethod(param: MethodHookParam) {
                         val viewGroup = param.thisObject as? ViewGroup ?: return
+                        val hotseatCls = hotseatClassRef
+                        if (hotseatCls != null && hotseatCls.isInstance(viewGroup)) {
+                            dockController.invalidateIfNeeded(viewGroup)
+                        }
                         val handledRecents = recentsStackController.onDispatchDraw(viewGroup)
                         val handledFinder = finderIconController.onDispatchDraw(viewGroup)
                         if (handledRecents || handledFinder) {
@@ -464,33 +470,45 @@ object HomeScreenBlurHook {
         var supplierOk = folderSupplierHooked.get()
         if (!supplierOk) {
             val supplierCls = XposedHelpers.findClassIfExists(CLASS_FOLDER_ICON_SUPPLIER, classLoader)
-            val infoCls = XposedHelpers.findClassIfExists(CLASS_FOLDER_ICON_INFO, classLoader)
             if (supplierCls != null && folderSupplierHooked.compareAndSet(false, true)) {
-                var hookedAny = false
-                if (infoCls != null) {
-                    runCatching {
-                        XposedHelpers.findAndHookMethod(
-                            supplierCls,
-                            "createChildIconBitmap",
-                            infoCls,
-                            Int::class.javaPrimitiveType,
-                            object : XC_MethodHook() {
-                                override fun afterHookedMethod(param: MethodHookParam) {
-                                    if (!darkIconController.isEnabled) return
-                                    val bmp = param.result as? Bitmap ?: return
-                                    val transformed = darkIconController.transformBitmapIfNeeded(bmp)
-                                    if (transformed != null && transformed !== bmp) {
-                                        param.result = transformed
-                                    }
-                                }
-                            },
-                        )
-                        hookedAny = true
-                    }.onFailure {
-                        XposedBridge.log("$LOG_TAG: Failed hooking FolderIconSupplier.createChildIconBitmap: ${it.message}")
+                var hookedCount = 0
+                runCatching {
+                    val hook = object : XC_MethodHook() {
+                        override fun afterHookedMethod(param: MethodHookParam) {
+                            val bmp = param.result as? Bitmap ?: return
+                            val appContext = runCatching {
+                                AndroidAppHelper.currentApplication()
+                            }.getOrNull()
+                            if (appContext != null && !initialProviderSynced.get()) {
+                                ensureInitialSync(appContext)
+                            }
+                            if (!darkIconController.isEnabled) return
+                            val transformed = darkIconController.transformBitmapIfNeeded(
+                                source = bmp,
+                                context = appContext,
+                                infoHint = param.args,
+                            )
+                            if (transformed != null && transformed !== bmp) {
+                                param.result = transformed
+                            }
+                        }
                     }
+                    val matchingMethods = supplierCls.declaredMethods.filter {
+                        it.name == "createChildIconBitmap"
+                    }
+                    for (method in matchingMethods) {
+                        runCatching {
+                            XposedBridge.hookMethod(method, hook)
+                            hookedCount += 1
+                        }.onFailure {
+                            XposedBridge.log("$LOG_TAG: Failed hooking $method: ${it.message}")
+                        }
+                    }
+                    XposedBridge.log("$LOG_TAG: Hooked $hookedCount FolderIconSupplier.createChildIconBitmap overload(s)")
+                }.onFailure {
+                    XposedBridge.log("$LOG_TAG: Failed hooking FolderIconSupplier.createChildIconBitmap: ${it.message}")
                 }
-                supplierOk = hookedAny && infoCls != null
+                supplierOk = hookedCount > 0
                 if (!supplierOk) {
                     folderSupplierHooked.set(false)
                 }
@@ -513,6 +531,9 @@ object HomeScreenBlurHook {
                             val view = param.thisObject as? View ?: return
                             ensureInitialSync(view.context)
                             folderBackdropController.attachOrRefreshOpenFolder(view)
+                            if (darkIconController.isEnabled && view is ViewGroup) {
+                                darkIconController.applyDarkIconsInContainer(view)
+                            }
                         }
                     },
                 )
@@ -574,6 +595,17 @@ object HomeScreenBlurHook {
         return gestureCls != null || recyclerCls != null
     }
 
+    private fun isTaskIconOrDescendant(view: View, taskIconCls: Class<*>): Boolean {
+        var current: Any? = view
+        var depth = 0
+        while (current is View && depth < 3) {
+            if (taskIconCls.isInstance(current)) return true
+            current = current.parent
+            depth += 1
+        }
+        return false
+    }
+
     private fun installSharedImageViewHooks() {
         if (!imageViewHooked.compareAndSet(false, true)) return
         var hookedAny = false
@@ -586,8 +618,11 @@ object HomeScreenBlurHook {
                     override fun beforeHookedMethod(param: MethodHookParam) {
                         val iv = param.thisObject as? ImageView ?: return
                         val incoming = param.args.firstOrNull() as? Drawable ?: return
+                        if (!initialProviderSynced.get()) {
+                            ensureInitialSync(iv.context)
+                        }
                         val taskIconCls = taskIconViewClassRef
-                        if (taskIconCls != null && taskIconCls.isInstance(iv)) {
+                        if (taskIconCls != null && isTaskIconOrDescendant(iv, taskIconCls)) {
                             ensureInitialSync(iv.context)
                             val replaced = recentsStackController.onTaskIconSetDrawable(iv, incoming)
                             if (replaced != null && replaced !== incoming) {
@@ -617,11 +652,14 @@ object HomeScreenBlurHook {
                 Bitmap::class.java,
                 object : XC_MethodHook() {
                     override fun beforeHookedMethod(param: MethodHookParam) {
-                        if (!darkIconController.isEnabled) return
                         val iv = param.thisObject as? ImageView ?: return
                         val incoming = param.args.firstOrNull() as? Bitmap ?: return
+                        if (!initialProviderSynced.get()) {
+                            ensureInitialSync(iv.context)
+                        }
+                        if (!darkIconController.isEnabled) return
                         val taskIconCls = taskIconViewClassRef
-                        if (taskIconCls != null && taskIconCls.isInstance(iv)) {
+                        if (taskIconCls != null && isTaskIconOrDescendant(iv, taskIconCls)) {
                             ensureInitialSync(iv.context)
                             val replaced = recentsStackController.onTaskIconSetBitmap(iv, incoming)
                             if (replaced != null && replaced !== incoming) {
@@ -921,6 +959,7 @@ object HomeScreenBlurHook {
                         val openFolderCls = openFolderFRViewClassRef
                         if (openFolderCls != null && openFolderCls.isInstance(view)) {
                             folderBackdropController.detachOpenFolder(view)
+                            dockController.onExternalTransition()
                             return
                         }
                         val folderCls = folderIconViewClassRef
@@ -930,9 +969,35 @@ object HomeScreenBlurHook {
                     }
                 },
             )
+            XposedHelpers.findAndHookMethod(
+                View::class.java,
+                "onVisibilityAggregated",
+                Boolean::class.javaPrimitiveType,
+                object : XC_MethodHook() {
+                    override fun afterHookedMethod(param: MethodHookParam) {
+                        val view = param.thisObject as? View ?: return
+                        val isVisible = param.args.firstOrNull() as? Boolean ?: return
+                        val hotseatCls = hotseatClassRef
+                        if (hotseatCls != null && hotseatCls.isInstance(view) && view is ViewGroup) {
+                            if (isVisible) {
+                                dockController.onExternalTransition()
+                            }
+                            return
+                        }
+                        val openFolderCls = openFolderFRViewClassRef
+                        if (openFolderCls != null && openFolderCls.isInstance(view)) {
+                            if (isVisible) {
+                                folderBackdropController.attachOrRefreshOpenFolder(view)
+                            } else {
+                                dockController.onExternalTransition()
+                            }
+                        }
+                    }
+                },
+            )
         }.onFailure {
             detachHookInstalled.set(false)
-            XposedBridge.log("$LOG_TAG: Failed hooking View.onDetachedFromWindow: ${it.message}")
+            XposedBridge.log("$LOG_TAG: Failed hooking View lifecycle hooks: ${it.message}")
         }
     }
 

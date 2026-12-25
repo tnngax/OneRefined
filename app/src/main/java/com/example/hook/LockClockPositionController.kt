@@ -147,6 +147,8 @@ internal class LockClockPositionController(
     var onClockGeometryChanged: (() -> Unit)? = null
     var isCollapsedStackActive: (() -> Boolean)? = null
     var isPointInCollapsedStack: ((panelView: View, x: Float, y: Float) -> Boolean)? = null
+    var isExpandedStackActive: (() -> Boolean)? = null
+    var isPointInExpandedStack: ((panelView: View, x: Float, y: Float) -> Boolean)? = null
     var isPointInVisibleMusic: ((panelView: View, x: Float, y: Float) -> Boolean)? = null
 
     fun isCustomPositionEnabled(): Boolean = config.clockPosEnabled || isEditing
@@ -509,14 +511,21 @@ internal class LockClockPositionController(
                         if (param.result != true) return
                         val npvc = param.thisObject ?: return
                         if (!shouldAllowKeyguardSwipeOverride(npvc)) return
-                        if (isCollapsedStackActive?.invoke() != true) return
+                        val inCollapsed = isCollapsedStackActive?.invoke() == true
+                        val inExpanded = isExpandedStackActive?.invoke() == true
+                        if (!inCollapsed && !inExpanded) return
                         val panelView = panelViewRef?.get() ?: return
                         val x = param.args[0] as? Float ?: return
                         val y = param.args[1] as? Float ?: return
                         val inClockOrWidgets = isPointInClockOrWidgets(panelView, x, y)
                         val inMusic = isPointInVisibleMusic?.invoke(panelView, x, y) == true
-                        val inStack = isPointInCollapsedStack?.invoke(panelView, x, y) == true
-                        if (!inClockOrWidgets && !inMusic && !inStack) {
+                        val inNotif = if (inCollapsed) {
+                            isPointInCollapsedStack?.invoke(panelView, x, y) == true
+                        } else {
+                            isPointInExpandedStack?.invoke(panelView, x, y) == true
+                        }
+                        val inShortcut = isPointInBottomShortcut(panelView, x, y)
+                        if (!inClockOrWidgets && !inMusic && !inNotif && !inShortcut) {
                             param.result = false
                         }
                     }
@@ -560,16 +569,24 @@ internal class LockClockPositionController(
                         if (param.result == true) return
                         val npvc = param.thisObject ?: return
                         if (!shouldAllowKeyguardSwipeOverride(npvc)) return
+                        val inCollapsed = isCollapsedStackActive?.invoke() == true
+                        val inExpanded = isExpandedStackActive?.invoke() == true
+                        if (!inCollapsed && !inExpanded) return
                         val ev = param.args[0] as? MotionEvent ?: return
                         val panelView = panelViewRef?.get() ?: return
                         val inClockOrWidgets = isPointInClockOrWidgets(panelView, ev.x, ev.y)
                         val inMusic = isPointInVisibleMusic?.invoke(panelView, ev.x, ev.y) == true
-                        val inStack = isPointInCollapsedStack?.invoke(panelView, ev.x, ev.y) == true
-                        if (inClockOrWidgets || inMusic || inStack) return
+                        val inNotif = if (inCollapsed) {
+                            isPointInCollapsedStack?.invoke(panelView, ev.x, ev.y) == true
+                        } else {
+                            isPointInExpandedStack?.invoke(panelView, ev.x, ev.y) == true
+                        }
+                        if (inClockOrWidgets || inMusic || inNotif) return
+                        val inShortcut = isPointInBottomShortcut(panelView, ev.x, ev.y)
+                        if (inShortcut) return
 
-                        val inEmptyAboveBottomArea = isCollapsedStackActive?.invoke() == true &&
-                            isPointAboveBottomArea(panelView, ev.y)
-                        if (inEmptyAboveBottomArea) {
+                        val allowBottomSwipe = inExpanded || isPointAboveBottomArea(panelView, ev.y)
+                        if (allowBottomSwipe) {
                             param.result = true
                         }
                     }
@@ -625,6 +642,42 @@ internal class LockClockPositionController(
         val screenY = y + tmpLoc[1]
         val bottomExclusionTop = readOwnerInfoTopOnScreen(screenH, ctx.resources.displayMetrics.density)
         return screenY < bottomExclusionTop
+    }
+
+    private fun isPointInBottomShortcut(panelView: View, x: Float, y: Float): Boolean {
+        val bottomArea = bottomAreaRef?.get()
+        if (bottomArea == null || !bottomArea.isAttachedToWindow) {
+            return !isPointAboveBottomArea(panelView, y)
+        }
+        val panelW = panelView.width.toFloat().coerceAtLeast(1f)
+        val pad = 8f * panelView.resources.displayMetrics.density
+        panelView.getLocationOnScreen(tmpLoc)
+        val screenX = x + tmpLoc[0]
+        val screenY = y + tmpLoc[1]
+
+        fun hitsShortcut(view: View, depth: Int): Boolean {
+            if (depth > 6 || view.visibility != View.VISIBLE || view.alpha <= 0.05f) return false
+            if (view.id == ID_INDICATION_AREA || view.id == ID_INDICATION_UPPER_TEXT) return false
+            if (view.width > 0 && view.height > 0 && view.width < panelW * 0.4f) {
+                val isShortcut = view.javaClass.name.contains("Affordance", ignoreCase = true) ||
+                    view.isClickable
+                if (isShortcut) {
+                    view.getLocationOnScreen(tmpWinLoc)
+                    val l = tmpWinLoc[0].toFloat() - pad
+                    val t = tmpWinLoc[1].toFloat() - pad
+                    val r = tmpWinLoc[0].toFloat() + view.width + pad
+                    val b = tmpWinLoc[1].toFloat() + view.height + pad
+                    if (screenX in l..r && screenY in t..b) return true
+                }
+            }
+            if (view is ViewGroup) {
+                for (i in 0 until view.childCount) {
+                    if (hitsShortcut(view.getChildAt(i), depth + 1)) return true
+                }
+            }
+            return false
+        }
+        return hitsShortcut(bottomArea, 0)
     }
 
     private fun hookNpv(npvClass: Class<*>) {

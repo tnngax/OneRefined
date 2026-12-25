@@ -111,6 +111,10 @@ internal object ClockBlurHook {
         clockPosController.isPointInCollapsedStack = { panel, x, y ->
             notifStackController.isPointInCollapsedStack(panel, x, y)
         }
+        clockPosController.isExpandedStackActive = { notifStackController.isExpandedStackActive() }
+        clockPosController.isPointInExpandedStack = { panel, x, y ->
+            notifStackController.isPointInExpandedStack(panel, x, y)
+        }
         clockPosController.isPointInVisibleMusic = { panel, x, y ->
             musicController.isPointInVisibleMusicContainer(panel, x, y)
         }

@@ -166,21 +166,21 @@ class OneUiThemeAndSettingsTest {
         assertNull(switchActionView.findViewById<View>(android.R.id.icon))
         assertNotNull(switchActionView.findViewById<View>(R.id.action_button))
 
-        val switchItemView = inflater.inflate(R.layout.pref_oneui_item, null)
-        val switchHolder = androidx.preference.PreferenceViewHolder.createInstanceForTests(switchItemView)
-        val mainCardPref = homePrefs.findPreference<Preference>("home_dock_blur_enabled")!!
-        mainCardPref.isEnabled = false
-        mainCardPref.onBindViewHolder(switchHolder)
+        val opacityItemView = inflater.inflate(R.layout.pref_oneui_opacity, null)
+        val opacityHolder = androidx.preference.PreferenceViewHolder.createInstanceForTests(opacityItemView)
+        val subItemPref = homePrefs.findPreference<Preference>("home_dock_blur_opacity")!!
+        subItemPref.isEnabled = false
+        subItemPref.onBindViewHolder(opacityHolder)
 
         val spinnerItemView = inflater.inflate(R.layout.pref_oneui_style_spinner, null)
         val spinnerHolder = androidx.preference.PreferenceViewHolder.createInstanceForTests(spinnerItemView)
         homeIconPref!!.isEnabled = false
         homeIconPref.onBindViewHolder(spinnerHolder)
 
-        val mainTitle = switchItemView.findViewById<TextView>(android.R.id.title)
+        val subTitle = opacityItemView.findViewById<TextView>(android.R.id.title)
         val iconTitle = spinnerItemView.findViewById<TextView>(android.R.id.title)
-        assertEquals(mainTitle.alpha, iconTitle.alpha, 0.001f)
-        assertEquals(mainTitle.currentTextColor, iconTitle.currentTextColor)
+        assertEquals(subTitle.alpha, iconTitle.alpha, 0.001f)
+        assertEquals(subTitle.currentTextColor, iconTitle.currentTextColor)
     }
 
     @Test

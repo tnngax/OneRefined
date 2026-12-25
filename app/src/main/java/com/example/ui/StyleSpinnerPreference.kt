@@ -68,7 +68,7 @@ class StyleSpinnerPreference @JvmOverloads constructor(
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
 
-        val valueAlpha = if (isEnabled) 1f else 0.4f
+        val rowAlpha = if (isEnabled) 1f else 0.4f
         val titleView = holder.findViewById(android.R.id.title) as? TextView
         val valueView = holder.findViewById(android.R.id.summary) as? TextView
         val spinner = holder.findViewById(R.id.style_spinner) as? AppCompatSpinner
@@ -78,14 +78,14 @@ class StyleSpinnerPreference @JvmOverloads constructor(
 
         titleView?.apply {
             isEnabled = this@StyleSpinnerPreference.isEnabled
-            this.alpha = 1f
+            this.alpha = rowAlpha
         }
 
         valueView?.apply {
             text = currentEntryLabel()
             visibility = if (entries.isNotEmpty()) View.VISIBLE else View.GONE
             isEnabled = this@StyleSpinnerPreference.isEnabled
-            this.alpha = valueAlpha
+            this.alpha = rowAlpha
         }
 
         spinner?.apply {
@@ -115,7 +115,7 @@ class StyleSpinnerPreference @JvmOverloads constructor(
             isUpdatingSpinner = false
 
             isEnabled = this@StyleSpinnerPreference.isEnabled
-            this.alpha = 1f
+            this.alpha = rowAlpha
             contentDescription = "${this@StyleSpinnerPreference.title ?: ""} ${currentEntryLabel()}".trim()
 
             onItemSelectedListener = object : AdapterView.OnItemSelectedListener {

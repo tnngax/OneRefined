@@ -1,13 +1,23 @@
 package com.example.hook
 
+import android.appwidget.AppWidgetHostView
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
+import android.content.pm.ShortcutInfo
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
+import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.AnimatedVectorDrawable
 import android.graphics.drawable.BitmapDrawable
@@ -19,15 +29,23 @@ import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.StateListDrawable
 import android.graphics.drawable.VectorDrawable
+import android.os.Process
+import android.os.UserHandle
+import android.os.UserManager
 import android.util.LruCache
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import com.example.data.PrefsContract
+import java.lang.reflect.Modifier
+import java.util.IdentityHashMap
+import java.util.Locale
 import java.util.WeakHashMap
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.PI
-import kotlin.math.atan2
-import kotlin.math.ceil
 import kotlin.math.cos
-import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -35,11 +53,15 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Converts One UI Home app icons (`com.honeyspace.ui.common.iconview.IconView`) into an iOS 18
- * dark-mode aesthetic using `#151515` as the dark background plate while preserving One UI's exact
- * icon shape mask (squircle, circle, or Theme Park custom shapes).
+ * Converts One UI Home app icons into a dark-mode aesthetic:
+ * - Adaptive icons (whether supplied directly as [AdaptiveIconDrawable], wrapped in another
+ *   [Drawable], or resolved from [PackageManager] / [LauncherApps] when HoneySpace pre-flattens
+ *   icons into a [BitmapDrawable]): `#151515` dark background plate + the exact original
+ *   foreground drawable without altering foreground colors.
+ * - Non-adaptive icons (or icons without a resolvable adaptive icon/foreground): left completely
+ *   untouched in their default appearance.
  *
- * Skips [com.honeyspace.ui.common.iconview.FolderIconView] and transparent placeholder drawables.
+ * Skips transparent placeholder drawables.
  */
 internal class HomeDarkIconController {
 
@@ -53,12 +75,54 @@ internal class HomeDarkIconController {
     private val rawIcons = WeakHashMap<View, Drawable>()
     private val viewCache = WeakHashMap<View, CachedEntry>()
     private val externalViewCache = WeakHashMap<View, CachedEntry>()
+    private val retryAttempted = WeakHashMap<View, Drawable>()
+    private val folderIconViews = WeakHashMap<View, Unit>()
+    private val folderIconRawIcons = WeakHashMap<View, Drawable>()
     private val bitmapCache = LruCache<Int, Bitmap>(MAX_CACHED_BITMAPS)
-    private val skippedBitmapKeys = LruCache<Int, Boolean>(MAX_CACHED_BITMAPS)
+    private val componentDarkCache = LruCache<String, ComponentCacheEntry>(MAX_CACHED_COMPONENTS)
+    private val installedPackageCache = ConcurrentHashMap<String, Boolean>()
+    private val visualMatchCache = LruCache<Int, VisualMatchCacheEntry>(MAX_CACHED_COMPONENTS)
+
+    @Volatile
+    private var labelCandidatesMap: Map<String, List<ComponentEntry>>? = null
+
+    @Volatile
+    private var labelMapBuildAttempted = false
+
+    @Volatile
+    private var visualAppSamples: List<VisualAppSample>? = null
+
+    @Volatile
+    private var visualSamplesBuildAttempted = false
+
+    private val diagLoggedCount = AtomicInteger(0)
+    private val folderDiagCount = AtomicInteger(0)
+    private val visualMatchLogCount = AtomicInteger(0)
 
     private class CachedEntry(
         val raw: Drawable,
-        val dark: DarkIconBitmapDrawable?,
+        val dark: DarkIconBitmapDrawable,
+        val usedAdaptiveLookup: Boolean,
+    )
+
+    internal class ComponentEntry(
+        val componentName: ComponentName,
+        val userHandle: UserHandle?,
+    )
+
+    private class ComponentCacheEntry(
+        val bitmap: Bitmap?,
+        val isAdaptive: Boolean,
+        val sample16: IntArray? = null,
+    )
+
+    private class VisualAppSample(
+        val entry: ComponentEntry,
+        val sample16: IntArray,
+    )
+
+    private class VisualMatchCacheEntry(
+        val entry: ComponentEntry?,
     )
 
     private class DarkIconBitmapDrawable(
@@ -81,14 +145,27 @@ internal class HomeDarkIconController {
         val snapshot = synchronized(cacheLock) {
             viewCache.clear()
             externalViewCache.clear()
-            skippedBitmapKeys.evictAll()
+            retryAttempted.clear()
             rawIcons.entries.toList()
+        }
+        val folderSnapshots = synchronized(cacheLock) {
+            folderIconViews.keys.map { it to folderIconRawIcons[it] }
         }
         snapshot.forEach { (view, raw) ->
             view.post {
                 runCatching {
                     XposedHelpers.callMethod(view, METHOD_SET_ICON, raw)
                 }
+            }
+        }
+        folderSnapshots.forEach { (folder, raw) ->
+            folder.post {
+                if (raw != null) {
+                    runCatching {
+                        XposedHelpers.callMethod(folder, METHOD_SET_ICON, raw)
+                    }
+                }
+                folder.invalidate()
             }
         }
     }
@@ -98,7 +175,27 @@ internal class HomeDarkIconController {
         if (incoming is DarkIconBitmapDrawable) return incoming
 
         val folderCls = folderIconViewClassRef
-        if (folderCls != null && folderCls.isInstance(iconView)) return incoming
+        if (folderCls != null && folderCls.isInstance(iconView)) {
+            synchronized(cacheLock) {
+                folderIconViews[iconView] = Unit
+                folderIconRawIcons[iconView] = incoming
+            }
+            if (!enabled) return incoming
+            val existingFolder = synchronized(cacheLock) { viewCache[iconView] }
+            if (existingFolder != null && existingFolder.raw === incoming) {
+                return existingFolder.dark
+            }
+            val darkened = darkenClosedFolderCompositeIfLight(incoming, iconView.context) ?: return incoming
+            val wrappedFolder = DarkIconBitmapDrawable(iconView.resources, darkened)
+            synchronized(cacheLock) {
+                viewCache[iconView] = CachedEntry(
+                    raw = incoming,
+                    dark = wrappedFolder,
+                    usedAdaptiveLookup = false,
+                )
+            }
+            return wrappedFolder
+        }
         if (isTransparentDrawable(iconView)) return incoming
 
         synchronized(cacheLock) {
@@ -106,23 +203,64 @@ internal class HomeDarkIconController {
         }
         if (!enabled) return incoming
 
-        // Fast path: IconView.onDraw repeatedly invokes setIcon(iconSupplier.get()) with the same
-        // Drawable instance; returning the exact same DarkIconBitmapDrawable triggers IconView's
-        // built-in equality short-circuit, and caching null avoids re-evaluating skipped icons.
         val existing = synchronized(cacheLock) { viewCache[iconView] }
         if (existing != null && existing.raw === incoming) {
-            return existing.dark ?: incoming
+            return existing.dark
         }
 
-        val darkBitmap = getOrCreateDarkBitmap(incoming)
-        val wrapped = darkBitmap?.let { DarkIconBitmapDrawable(iconView.resources, it) }
-        synchronized(cacheLock) {
-            viewCache[iconView] = CachedEntry(raw = incoming, dark = wrapped)
+        val resolved = resolveDarkBitmapForView(
+            context = iconView.context,
+            view = iconView,
+            incoming = incoming,
+            allowLabelFallback = true,
+        )
+        if (resolved == null) {
+            // HoneySpace may call IconView.setIcon() right before assigning item/tag/text metadata.
+            // Schedule a single deferred retry to resolve an AdaptiveIconDrawable once bound;
+            // non-adaptive icons remain untouched at default.
+            if (shouldRetryDeferredBinding(iconView, incoming)) {
+                iconView.post {
+                    if (!enabled) return@post
+                    val latestRaw = synchronized(cacheLock) { rawIcons[iconView] }
+                    if (latestRaw !== incoming) return@post
+                    val retryResolved = resolveDarkBitmapForView(
+                        context = iconView.context,
+                        view = iconView,
+                        incoming = incoming,
+                        allowLabelFallback = true,
+                    ) ?: return@post
+                    val retryWrapped = DarkIconBitmapDrawable(iconView.resources, retryResolved.bitmap)
+                    synchronized(cacheLock) {
+                        viewCache[iconView] = CachedEntry(
+                            raw = incoming,
+                            dark = retryWrapped,
+                            usedAdaptiveLookup = true,
+                        )
+                    }
+                    runCatching {
+                        XposedHelpers.callMethod(iconView, METHOD_SET_ICON, retryWrapped)
+                    }
+                }
+            }
+            return incoming
         }
-        return wrapped ?: incoming
+
+        val wrapped = DarkIconBitmapDrawable(iconView.resources, resolved.bitmap)
+        synchronized(cacheLock) {
+            viewCache[iconView] = CachedEntry(
+                raw = incoming,
+                dark = wrapped,
+                usedAdaptiveLookup = resolved.isAdaptive,
+            )
+        }
+        return wrapped
     }
 
-    internal fun transformBitmapIfNeeded(source: Bitmap?): Bitmap? {
+    internal fun transformBitmapIfNeeded(
+        source: Bitmap?,
+        context: Context? = null,
+        infoHint: Any? = null,
+    ): Bitmap? {
         if (!enabled || source == null || source.isRecycled) return source
         val srcW = source.width
         val srcH = source.height
@@ -135,20 +273,126 @@ internal class HomeDarkIconController {
             source
         }
         return try {
+            val hashKey = computeContentHash(software)
+            bitmapCache.get(hashKey)?.let { cached ->
+                if (!cached.isRecycled) {
+                    return cached
+                }
+            }
+
+            if (context != null) {
+                val entryFromHint = if (infoHint != null) extractComponentEntryFromHint(infoHint, context) else null
+                if (folderDiagCount.getAndIncrement() < 5 && infoHint != null) {
+                    val hintSummary = if (infoHint is Array<*>) {
+                        infoHint.filterNotNull().joinToString(",") { it.javaClass.simpleName }
+                    } else {
+                        infoHint.javaClass.name
+                    }
+                    XposedBridge.log(
+                        "$LOG_TAG: FolderChild ${srcW}x${srcH} hint=$hintSummary entry=${entryFromHint?.componentName?.flattenToShortString()}"
+                    )
+                }
+                val entry = entryFromHint ?: findAdaptiveEntryByVisualSample(context, software)
+                if (entry != null) {
+                    val size = max(srcW, srcH).coerceIn(MIN_ICON_SIZE_PX, MAX_ICON_SIZE_PX)
+                    val adaptiveResult = resolveFromComponentEntry(
+                        context = context,
+                        entry = entry,
+                        fallbackMaskBitmap = software,
+                        size = size,
+                    )
+                    if (adaptiveResult != null) {
+                        val sizedResult = if (adaptiveResult.width != srcW || adaptiveResult.height != srcH) {
+                            runCatching {
+                                Bitmap.createScaledBitmap(adaptiveResult, srcW, srcH, true)
+                            }.getOrDefault(adaptiveResult)
+                        } else {
+                            adaptiveResult
+                        }
+                        bitmapCache.put(hashKey, sizedResult)
+                        return sizedResult
+                    }
+                }
+                if (infoHint != null) {
+                    val directAdaptive = extractAdaptiveDrawableFromHint(infoHint)
+                    if (directAdaptive != null) {
+                        val size = max(srcW, srcH).coerceIn(MIN_ICON_SIZE_PX, MAX_ICON_SIZE_PX)
+                        val scaledFallback = if (srcW != size || srcH != size) {
+                            runCatching { Bitmap.createScaledBitmap(software, size, size, true) }.getOrNull() ?: software
+                        } else {
+                            software
+                        }
+                        val ownsScaled = scaledFallback !== software
+                        val darkAdaptive = try {
+                            transformAdaptiveIcon(
+                                adaptive = directAdaptive,
+                                renderedFallback = scaledFallback,
+                                size = size,
+                                preferRenderedMask = true,
+                            )
+                        } finally {
+                            if (ownsScaled) scaledFallback.recycle()
+                        }
+                        if (darkAdaptive != null) {
+                            val sizedResult = if (darkAdaptive.width != srcW || darkAdaptive.height != srcH) {
+                                runCatching {
+                                    Bitmap.createScaledBitmap(darkAdaptive, srcW, srcH, true)
+                                }.getOrDefault(darkAdaptive)
+                            } else {
+                                darkAdaptive
+                            }
+                            bitmapCache.put(hashKey, sizedResult)
+                            return sizedResult
+                        }
+                    }
+                }
+            }
+            source
+        } catch (_: OutOfMemoryError) {
+            source
+        } catch (_: Throwable) {
+            source
+        } finally {
+            if (software !== source) software.recycle()
+        }
+    }
+
+    internal fun transformBitmapForView(view: View, source: Bitmap?): Bitmap? {
+        if (!enabled || source == null || source.isRecycled) return source
+        val srcW = source.width
+        val srcH = source.height
+        if (srcW <= 0 || srcH <= 0) return source
+        if (max(srcW, srcH) > MAX_DIRECT_BITMAP_PX) return source
+        val software = if (source.config == Bitmap.Config.HARDWARE) {
+            runCatching { source.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull() ?: return source
+        } else {
+            source
+        }
+        return try {
             val key = computeContentHash(software)
-            if (skippedBitmapKeys.get(key) == true) return source
             bitmapCache.get(key)?.let { cached ->
                 if (!cached.isRecycled) {
                     return cached
                 }
             }
-            val transformed = transformRasterIcon(software)
-            if (transformed == null) {
-                skippedBitmapKeys.put(key, true)
-                return source
+            val context = view.context
+            val entry = findComponentEntryInHierarchy(view, context)
+                ?: findComponentByUniqueLabel(context, view, software, checkParents = true)
+                ?: findAdaptiveEntryByVisualSample(context, software)
+            if (entry != null) {
+                val size = max(srcW, srcH).coerceIn(MIN_ICON_SIZE_PX, MAX_ICON_SIZE_PX)
+                val adaptiveResult = resolveFromComponentEntry(
+                    context = context,
+                    entry = entry,
+                    fallbackMaskBitmap = software,
+                    size = size,
+                )
+                if (adaptiveResult != null) {
+                    bitmapCache.put(key, adaptiveResult)
+                    return adaptiveResult
+                }
             }
-            bitmapCache.put(key, transformed)
-            transformed
+            source
         } catch (_: OutOfMemoryError) {
             source
         } catch (_: Throwable) {
@@ -164,26 +408,117 @@ internal class HomeDarkIconController {
         if (!enabled) return incoming
         val existing = synchronized(cacheLock) { externalViewCache[view] }
         if (existing != null && existing.raw === incoming) {
-            return existing.dark ?: incoming
+            return existing.dark
         }
-        val darkBitmap = getOrCreateDarkBitmap(incoming)
-        val wrapped = darkBitmap?.let { DarkIconBitmapDrawable(view.resources, it) }
+        val resolved = resolveDarkBitmapForView(
+            context = view.context,
+            view = view,
+            incoming = incoming,
+            allowLabelFallback = true,
+            checkParentHierarchy = true,
+        )
+        if (resolved == null) {
+            if (view is ImageView && shouldRetryDeferredBinding(view, incoming)) {
+                view.post {
+                    if (!enabled) return@post
+                    if (view.drawable !== incoming) return@post
+                    val retryResolved = resolveDarkBitmapForView(
+                        context = view.context,
+                        view = view,
+                        incoming = incoming,
+                        allowLabelFallback = true,
+                        checkParentHierarchy = true,
+                    ) ?: return@post
+                    val retryWrapped = DarkIconBitmapDrawable(view.resources, retryResolved.bitmap)
+                    synchronized(cacheLock) {
+                        externalViewCache[view] = CachedEntry(
+                            raw = incoming,
+                            dark = retryWrapped,
+                            usedAdaptiveLookup = true,
+                        )
+                    }
+                    view.setImageDrawable(retryWrapped)
+                }
+            }
+            return incoming
+        }
+        val wrapped = DarkIconBitmapDrawable(view.resources, resolved.bitmap)
         synchronized(cacheLock) {
-            externalViewCache[view] = CachedEntry(raw = incoming, dark = wrapped)
+            externalViewCache[view] = CachedEntry(
+                raw = incoming,
+                dark = wrapped,
+                usedAdaptiveLookup = resolved.isAdaptive,
+            )
         }
-        return wrapped ?: incoming
+        return wrapped
+    }
+
+    internal fun applyDarkIconsInContainer(container: ViewGroup) {
+        if (!enabled) return
+        val folderCls = folderIconViewClassRef
+        val density = container.resources.displayMetrics.density
+        fun walk(view: View, depth: Int) {
+            if (depth < 0 || view.visibility != View.VISIBLE) return
+            if (view is AppWidgetHostView) return
+            if (folderCls != null && folderCls.isInstance(view)) return
+            val rawTracked = synchronized(cacheLock) { rawIcons[view] }
+            if (rawTracked != null) {
+                val existing = synchronized(cacheLock) { viewCache[view] }
+                if (existing == null || existing.raw !== rawTracked) {
+                    view.post {
+                        if (!enabled) return@post
+                        runCatching {
+                            XposedHelpers.callMethod(view, METHOD_SET_ICON, rawTracked)
+                        }
+                    }
+                }
+            }
+            if (view is ImageView) {
+                val current = view.drawable
+                if (current != null &&
+                    !isDarkIconDrawable(current) &&
+                    view.colorFilter == null &&
+                    view.imageTintList == null &&
+                    isEligibleAppIconDrawable(current, density)
+                ) {
+                    val w = view.width
+                    val h = view.height
+                    val sizeOk = if (w > 0 && h > 0) {
+                        val wDp = w / density
+                        val hDp = h / density
+                        wDp in 24f..110f && hDp in 24f..110f && min(wDp, hDp) / max(wDp, hDp) >= 0.78f
+                    } else {
+                        true
+                    }
+                    if (sizeOk) {
+                        val replaced = transformDrawable(view, current)
+                        if (replaced != null && replaced !== current) {
+                            view.setImageDrawable(replaced)
+                        }
+                    }
+                }
+                return
+            }
+            if (view is ViewGroup && depth > 0) {
+                for (i in 0 until view.childCount) {
+                    walk(view.getChildAt(i), depth - 1)
+                }
+            }
+        }
+        walk(container, depth = 8)
     }
 
     internal fun isDarkIconDrawable(drawable: Drawable?): Boolean = drawable is DarkIconBitmapDrawable
 
     internal fun isEligibleAppIconDrawable(drawable: Drawable?, density: Float): Boolean {
         if (drawable == null || drawable is DarkIconBitmapDrawable) return false
-        if (drawable is VectorDrawable ||
-            drawable is AnimatedVectorDrawable ||
-            drawable is ColorDrawable ||
-            drawable is GradientDrawable ||
-            drawable is RippleDrawable ||
-            drawable is StateListDrawable
+        val target = unwrapDrawable(drawable)
+        if (target is VectorDrawable ||
+            target is AnimatedVectorDrawable ||
+            target is ColorDrawable ||
+            target is GradientDrawable ||
+            target is RippleDrawable ||
+            target is StateListDrawable
         ) {
             return false
         }
@@ -192,10 +527,1410 @@ internal class HomeDarkIconController {
         if (iw > 0 && ih > 0) {
             val minSide = min(iw, ih)
             val maxSide = max(iw, ih)
-            if (minSide / density < 22f) return false
+            if (minSide / density < 16f) return false
             if (minSide.toFloat() / maxSide < 0.78f) return false
         }
         return true
+    }
+
+    internal fun hasFilledPlateOrChromaticDrawable(drawable: Drawable): Boolean {
+        val target = unwrapDrawable(drawable)
+        if (target is AdaptiveIconDrawable || (target is LayerDrawable && hasAdaptiveLayer(target))) {
+            return true
+        }
+        if (target is BitmapDrawable) {
+            val bmp = target.bitmap
+            if (bmp != null && !bmp.isRecycled) {
+                return hasFilledPlateOrChromaticBitmap(bmp)
+            }
+        }
+        val size = resolveRenderSize(drawable).coerceAtMost(64)
+        val rendered = renderToBitmap(drawable, size) ?: return true
+        return try {
+            hasFilledPlateOrChromaticBitmap(rendered)
+        } finally {
+            rendered.recycle()
+        }
+    }
+
+    internal fun hasFilledPlateOrChromaticBitmap(bitmap: Bitmap): Boolean {
+        if (bitmap.isRecycled || bitmap.width <= 0 || bitmap.height <= 0) return false
+        val w = bitmap.width
+        val h = bitmap.height
+        val soft = if (bitmap.config == Bitmap.Config.HARDWARE) {
+            runCatching { bitmap.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull() ?: return true
+        } else {
+            bitmap
+        }
+        return try {
+            val pixels = IntArray(w * h)
+            soft.getPixels(pixels, 0, w, 0, 0, w, h)
+            var minX = w
+            var maxX = -1
+            var minY = h
+            var maxY = -1
+            var opaqueCount = 0
+            var chromaticCount = 0
+            for (y in 0 until h) {
+                val row = y * w
+                for (x in 0 until w) {
+                    val px = pixels[row + x]
+                    val a = (px ushr 24) and 0xFF
+                    if (a < 128) continue
+                    if (x < minX) minX = x
+                    if (x > maxX) maxX = x
+                    if (y < minY) minY = y
+                    if (y > maxY) maxY = y
+                    if (a >= 160) {
+                        opaqueCount += 1
+                    }
+                    val r = Color.red(px)
+                    val g = Color.green(px)
+                    val b = Color.blue(px)
+                    val chroma = max(r, max(g, b)) - min(r, min(g, b))
+                    if (chroma >= 28) {
+                        chromaticCount += 1
+                    }
+                }
+            }
+            if (maxX < minX || maxY < minY) return false
+            val area = (maxX - minX + 1) * (maxY - minY + 1)
+            val fillRatio = opaqueCount.toFloat() / area.coerceAtLeast(1)
+            fillRatio >= 0.40f || chromaticCount >= max(8, area / 20)
+        } finally {
+            if (soft !== bitmap) soft.recycle()
+        }
+    }
+
+    private class ResolvedIcon(
+        val bitmap: Bitmap,
+        val isAdaptive: Boolean,
+    )
+
+    private fun resolveDarkBitmapForView(
+        context: Context,
+        view: View,
+        incoming: Drawable,
+        allowLabelFallback: Boolean,
+        checkParentHierarchy: Boolean = false,
+    ): ResolvedIcon? {
+        val target = unwrapDrawable(incoming)
+        val size = resolveRenderSize(if (target is AdaptiveIconDrawable) target else incoming)
+
+        // 1. Incoming drawable itself is already an AdaptiveIconDrawable or wraps one.
+        if (target is AdaptiveIconDrawable || (target is LayerDrawable && hasAdaptiveLayer(target))) {
+            val bmp = getOrCreateDarkBitmap(incoming)
+            if (bmp != null) {
+                return ResolvedIcon(bitmap = bmp, isAdaptive = true)
+            }
+        }
+
+        // 2. HoneySpace frequently passes pre-flattened BitmapDrawables to IconView/Finder/Recents.
+        //    Resolve the real unflattened AdaptiveIconDrawable via ComponentName, unique/disambiguated
+        //    label, or visual adaptive icon matching.
+        val directEntry = if (checkParentHierarchy) {
+            findComponentEntryInHierarchy(view, context)
+        } else {
+            extractComponentEntry(view.tag, context) ?: extractComponentEntry(view, context)
+        }
+        val renderedMask = renderToBitmap(incoming, size)
+        try {
+            val componentEntry = directEntry
+                ?: (if (allowLabelFallback) {
+                    findComponentByUniqueLabel(
+                        context = context,
+                        view = view,
+                        renderedMask = renderedMask,
+                        checkParents = checkParentHierarchy,
+                    )
+                } else {
+                    null
+                })
+                ?: renderedMask?.let { findAdaptiveEntryByVisualSample(context, it) }
+
+            if (componentEntry != null) {
+                val adaptiveBitmap = resolveFromComponentEntry(
+                    context = context,
+                    entry = componentEntry,
+                    fallbackMaskBitmap = renderedMask,
+                    size = size,
+                )
+                if (adaptiveBitmap != null) {
+                    return ResolvedIcon(bitmap = adaptiveBitmap, isAdaptive = true)
+                }
+            } else if (allowLabelFallback && diagLoggedCount.getAndIncrement() < 8) {
+                runCatching {
+                    val parent = view.parent as? ViewGroup
+                    val desc = view.contentDescription?.toString()
+                    val text = (view as? TextView)?.text?.toString()
+                    val siblingText = parent?.takeIf { !isMultiItemContainer(it, view) }?.let { p ->
+                        (0 until p.childCount).firstNotNullOfOrNull { idx ->
+                            (p.getChildAt(idx) as? TextView)?.text?.toString()?.takeIf { it.isNotBlank() }
+                        }
+                    }
+                    val visualHint = renderedMask?.let { describeClosestVisualCandidate(context, it) }
+                    XposedBridge.log(
+                        "$LOG_TAG: No ComponentName for ${view.javaClass.simpleName} " +
+                            "(parent=${parent?.javaClass?.simpleName}, incoming=${incoming.javaClass.simpleName}, " +
+                            "tag=${view.tag?.javaClass?.name}, pTag=${parent?.tag?.javaClass?.name}, " +
+                            "desc=$desc, text=$text, siblingText=$siblingText, visual=$visualHint)"
+                    )
+                }
+            }
+        } finally {
+            renderedMask?.recycle()
+        }
+
+        // 3. Not an adaptive icon and no matching adaptive icon found: leave default untouched.
+        return null
+    }
+
+    private fun shouldRetryDeferredBinding(view: View, incoming: Drawable): Boolean {
+        synchronized(cacheLock) {
+            if (retryAttempted[view] === incoming) return false
+            retryAttempted[view] = incoming
+            return true
+        }
+    }
+
+    private fun resolveFromComponentEntry(
+        context: Context,
+        entry: ComponentEntry,
+        fallbackMaskBitmap: Bitmap?,
+        size: Int,
+    ): Bitmap? {
+        val userId = entry.userHandle?.hashCode() ?: 0
+        val cacheKey = "${entry.componentName.flattenToShortString()}@$userId#$size"
+        componentDarkCache.get(cacheKey)?.let { cached ->
+            if (!cached.isAdaptive) return null
+            val bmp = cached.bitmap
+            if (bmp != null && !bmp.isRecycled) {
+                if (fallbackMaskBitmap != null && cached.sample16 != null &&
+                    !doesBitmapMatchSample16(fallbackMaskBitmap, cached.sample16)
+                ) {
+                    return null
+                }
+                return bmp
+            }
+        }
+
+        val pmDrawable = loadAppIconDrawable(context, entry) ?: run {
+            componentDarkCache.put(cacheKey, ComponentCacheEntry(bitmap = null, isAdaptive = false))
+            return null
+        }
+
+        var chosenDrawable = pmDrawable
+        var chosenSample16 = buildSample16(chosenDrawable)
+        if (fallbackMaskBitmap != null &&
+            chosenSample16 != null &&
+            !doesBitmapMatchSample16(fallbackMaskBitmap, chosenSample16) &&
+            entry.componentName.packageName.isNotEmpty()
+        ) {
+            val appFallback = runCatching {
+                context.packageManager.getApplicationIcon(entry.componentName.packageName)
+            }.getOrNull()
+            if (appFallback != null && appFallback !== chosenDrawable) {
+                val appSample16 = buildSample16(appFallback)
+                if (appSample16 != null && doesBitmapMatchSample16(fallbackMaskBitmap, appSample16)) {
+                    chosenDrawable = appFallback
+                    chosenSample16 = appSample16
+                }
+            }
+        }
+
+        val adaptiveBitmap: Bitmap? = renderDarkAdaptiveFromDrawable(
+            drawable = chosenDrawable,
+            fallbackMaskBitmap = fallbackMaskBitmap,
+            size = size,
+        )
+
+        componentDarkCache.put(
+            cacheKey,
+            ComponentCacheEntry(
+                bitmap = adaptiveBitmap,
+                isAdaptive = adaptiveBitmap != null,
+                sample16 = chosenSample16,
+            ),
+        )
+        if (adaptiveBitmap != null && fallbackMaskBitmap != null && chosenSample16 != null &&
+            !doesBitmapMatchSample16(fallbackMaskBitmap, chosenSample16)
+        ) {
+            return null
+        }
+        return adaptiveBitmap
+    }
+
+    private fun renderDarkAdaptiveFromDrawable(
+        drawable: Drawable,
+        fallbackMaskBitmap: Bitmap?,
+        size: Int,
+    ): Bitmap? {
+        val target = unwrapDrawable(drawable)
+        val scaledFallback = if (fallbackMaskBitmap != null &&
+            (fallbackMaskBitmap.width != size || fallbackMaskBitmap.height != size)
+        ) {
+            runCatching { Bitmap.createScaledBitmap(fallbackMaskBitmap, size, size, true) }.getOrNull()
+        } else {
+            fallbackMaskBitmap
+        }
+        val ownsScaledFallback = scaledFallback != null && scaledFallback !== fallbackMaskBitmap
+        return try {
+            when {
+                target is AdaptiveIconDrawable -> {
+                    val rendered = scaledFallback ?: renderToBitmap(target, size)
+                    try {
+                        if (rendered != null) {
+                            transformAdaptiveIcon(
+                                adaptive = target,
+                                renderedFallback = rendered,
+                                size = size,
+                                preferRenderedMask = scaledFallback != null,
+                            )
+                        } else {
+                            null
+                        }
+                    } finally {
+                        if (rendered != null && rendered !== scaledFallback) {
+                            rendered.recycle()
+                        }
+                    }
+                }
+                target is LayerDrawable && hasAdaptiveLayer(target) -> {
+                    val rendered = scaledFallback ?: renderToBitmap(target, size)
+                    try {
+                        if (rendered != null) {
+                            transformLayerDrawableToDark(target, rendered, size, depth = 1)
+                        } else {
+                            null
+                        }
+                    } finally {
+                        if (rendered != null && rendered !== scaledFallback) {
+                            rendered.recycle()
+                        }
+                    }
+                }
+                else -> null
+            }
+        } finally {
+            if (ownsScaledFallback) {
+                scaledFallback.recycle()
+            }
+        }
+    }
+
+    private fun loadAppIconDrawable(context: Context, entry: ComponentEntry): Drawable? {
+        val user = entry.userHandle
+        val myUser = Process.myUserHandle()
+        val pkg = entry.componentName.packageName
+        val clsName = entry.componentName.className
+        if (user != null && user != myUser && clsName.isNotEmpty()) {
+            val launcherApps = runCatching {
+                context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as? LauncherApps
+            }.getOrNull()
+            if (launcherApps != null) {
+                val activity = runCatching {
+                    launcherApps.getActivityList(pkg, user)
+                        ?.firstOrNull { it.componentName == entry.componentName }
+                }.getOrNull()
+                if (activity != null) {
+                    val densityDpi = context.resources.displayMetrics.densityDpi
+                    return runCatching { activity.getIcon(densityDpi) }.getOrNull()
+                }
+            }
+        }
+        val pm = context.packageManager
+        val defaultIcon = runCatching { pm.defaultActivityIcon }.getOrNull()
+        val activityIcon = if (clsName.isNotEmpty()) {
+            runCatching { pm.getActivityIcon(entry.componentName) }.getOrNull()
+        } else {
+            null
+        }
+        val isDefaultActivityIcon = activityIcon != null && defaultIcon != null && (
+            activityIcon === defaultIcon ||
+                (activityIcon.constantState != null && activityIcon.constantState == defaultIcon.constantState)
+            )
+        if (activityIcon != null && !isDefaultActivityIcon) {
+            val unwrapped = unwrapDrawable(activityIcon)
+            if (unwrapped is AdaptiveIconDrawable || (unwrapped is LayerDrawable && hasAdaptiveLayer(unwrapped))) {
+                return activityIcon
+            }
+        }
+        val appIcon = if (pkg.isNotEmpty()) {
+            runCatching { pm.getApplicationIcon(pkg) }.getOrNull()
+        } else {
+            null
+        }
+        if (appIcon != null) {
+            val unwrapped = unwrapDrawable(appIcon)
+            if (unwrapped is AdaptiveIconDrawable || (unwrapped is LayerDrawable && hasAdaptiveLayer(unwrapped))) {
+                return appIcon
+            }
+        }
+        return (activityIcon.takeUnless { isDefaultActivityIcon }) ?: appIcon ?: activityIcon
+    }
+
+    private fun isMultiItemContainer(parent: ViewGroup, child: View): Boolean {
+        val name = parent.javaClass.name
+        if (name.contains("CellLayout", ignoreCase = true) ||
+            name.contains("RecyclerView", ignoreCase = true) ||
+            name.contains("GridLayout", ignoreCase = true) ||
+            name.contains("OpenFolder", ignoreCase = true) ||
+            name.contains("FolderFRView", ignoreCase = true) ||
+            name.contains("ViewPager", ignoreCase = true) ||
+            name.contains("ListView", ignoreCase = true) ||
+            name.contains("Workspace", ignoreCase = true) ||
+            name.contains("Applist", ignoreCase = true)
+        ) {
+            return true
+        }
+        var sameClassCount = 0
+        var imageCount = 0
+        var textCount = 0
+        for (i in 0 until parent.childCount) {
+            val sibling = parent.getChildAt(i) ?: continue
+            if (sibling.javaClass === child.javaClass) sameClassCount += 1
+            if (sibling is ImageView) imageCount += 1
+            if (sibling is TextView) textCount += 1
+            if (sameClassCount >= 2 || imageCount >= 2 || textCount >= 2) return true
+        }
+        return false
+    }
+
+    private fun findComponentEntryInHierarchy(view: View, context: Context? = null): ComponentEntry? {
+        extractComponentEntry(view.tag, context)?.let { return it }
+        extractComponentEntry(view, context)?.let { return it }
+        var child: View = view
+        var parent = view.parent
+        var depth = 0
+        while (parent is ViewGroup && depth < 3) {
+            if (isMultiItemContainer(parent, child)) return null
+            extractComponentEntry(parent.tag, context)?.let { return it }
+            extractComponentEntry(parent, context)?.let { return it }
+            child = parent
+            parent = parent.parent
+            depth += 1
+        }
+        return null
+    }
+
+    private fun findComponentByUniqueLabel(
+        context: Context,
+        view: View,
+        renderedMask: Bitmap? = null,
+        checkParents: Boolean = false,
+    ): ComponentEntry? {
+        val map = getOrBuildLabelCandidatesMap(context)
+        if (map.isEmpty()) return null
+
+        val candidates = ArrayList<String>(4)
+        fun collectFrom(v: View) {
+            val desc = v.contentDescription?.toString()?.trim()
+            if (!desc.isNullOrEmpty()) {
+                candidates.add(desc)
+                val commaIdx = desc.indexOf(',')
+                if (commaIdx > 0) {
+                    val prefix = desc.substring(0, commaIdx).trim()
+                    if (prefix.isNotEmpty()) candidates.add(prefix)
+                }
+            }
+            val text = (v as? TextView)?.text?.toString()?.trim()
+            if (!text.isNullOrEmpty()) {
+                candidates.add(text)
+            }
+        }
+
+        collectFrom(view)
+        if (checkParents) {
+            var child: View = view
+            var parent = view.parent
+            var level = 0
+            while (parent is ViewGroup && level < 2) {
+                if (isMultiItemContainer(parent, child)) break
+                collectFrom(parent)
+                for (i in 0 until parent.childCount) {
+                    val sibling = parent.getChildAt(i)
+                    if (sibling !== view && sibling is TextView) {
+                        collectFrom(sibling)
+                    }
+                }
+                child = parent
+                parent = parent.parent
+                level += 1
+            }
+        }
+
+        for (raw in candidates) {
+            val entries = map[raw.lowercase(Locale.ROOT)] ?: continue
+            if (entries.size == 1) {
+                return entries[0]
+            }
+            if (renderedMask != null) {
+                for (candidate in entries) {
+                    val pmDrawable = loadAppIconDrawable(context, candidate) ?: continue
+                    val sample16 = buildSample16(pmDrawable) ?: continue
+                    if (doesBitmapMatchSample16(renderedMask, sample16)) {
+                        return candidate
+                    }
+                }
+            }
+        }
+        return null
+    }
+
+    private fun getOrBuildLabelCandidatesMap(context: Context): Map<String, List<ComponentEntry>> {
+        labelCandidatesMap?.let { return it }
+        if (labelMapBuildAttempted) return emptyMap()
+        synchronized(cacheLock) {
+            labelCandidatesMap?.let { return it }
+            if (labelMapBuildAttempted) return emptyMap()
+            labelMapBuildAttempted = true
+
+            val result = HashMap<String, MutableList<ComponentEntry>>()
+            fun addCandidate(label: String, entry: ComponentEntry) {
+                val list = result.getOrPut(label) { ArrayList(1) }
+                if (list.none { it.componentName == entry.componentName }) {
+                    list.add(entry)
+                }
+            }
+
+            val launcherApps = runCatching {
+                context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as? LauncherApps
+            }.getOrNull()
+
+            if (launcherApps != null) {
+                val activities = runCatching {
+                    launcherApps.getActivityList(null, Process.myUserHandle())
+                }.getOrNull()
+                if (!activities.isNullOrEmpty()) {
+                    for (info in activities) {
+                        val label = info.label?.toString()?.trim()?.lowercase(Locale.ROOT)
+                            ?: continue
+                        if (label.isEmpty()) continue
+                        addCandidate(label, ComponentEntry(info.componentName, info.user))
+                    }
+                }
+            }
+
+            if (result.isEmpty()) {
+                val pm = context.packageManager
+                val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+                val resolveInfos = runCatching {
+                    pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
+                }.getOrNull()
+                if (!resolveInfos.isNullOrEmpty()) {
+                    for (ri in resolveInfos) {
+                        val ai = ri.activityInfo ?: continue
+                        val cn = ComponentName(ai.packageName, ai.name)
+                        val label = runCatching { ri.loadLabel(pm)?.toString() }.getOrNull()
+                            ?.trim()?.lowercase(Locale.ROOT) ?: continue
+                        if (label.isEmpty()) continue
+                        addCandidate(label, ComponentEntry(cn, null))
+                    }
+                }
+            }
+
+            labelCandidatesMap = result
+            return result
+        }
+    }
+
+    /**
+     * Walks standard Android object references (up to [MAX_COMPONENT_SCAN_DEPTH]) looking for a
+     * [ComponentName] or [Intent.getComponent] plus an optional sibling [UserHandle] without
+     * depending on obfuscated HoneySpace field names.
+     */
+    private fun extractComponentEntry(root: Any?, context: Context? = null): ComponentEntry? {
+        if (root == null) return null
+        val visited = IdentityHashMap<Any, Boolean>()
+        var inspectedCount = 0
+        var fallbackStringEntry: ComponentEntry? = null
+
+        fun scan(obj: Any?, depth: Int, inheritedUser: UserHandle?): ComponentEntry? {
+            if (obj == null || depth > MAX_COMPONENT_SCAN_DEPTH) return null
+            if (inspectedCount >= MAX_COMPONENT_SCAN_OBJECTS) return null
+            if (visited.put(obj, java.lang.Boolean.TRUE) != null) return null
+            inspectedCount += 1
+
+            when (obj) {
+                is ComponentName -> {
+                    return if (obj.packageName.isNotEmpty()) {
+                        ComponentEntry(obj, inheritedUser)
+                    } else {
+                        null
+                    }
+                }
+                is Intent -> {
+                    return extractFromIntent(obj, inheritedUser)
+                }
+                is ShortcutInfo -> {
+                    return extractFromShortcutInfo(obj, inheritedUser)
+                }
+                is String -> {
+                    if (fallbackStringEntry == null && context != null) {
+                        fallbackStringEntry = extractFromPackageOrComponentString(obj, inheritedUser, context)
+                    }
+                    return null
+                }
+                is CharSequence, is Number, is Boolean, is Enum<*>,
+                is Class<*>, is Drawable, is Bitmap, is Context, is Resources,
+                is Paint, is Canvas, is Rect, is RectF, is Matrix, is Path, is Throwable,
+                -> return null
+            }
+
+            val cls = obj.javaClass
+            if (cls.isArray || cls.isPrimitive) return null
+
+            var localUser = inheritedUser
+            val children = ArrayList<Any>(4)
+            var currentCls: Class<*>? = cls
+            var level = 0
+            while (currentCls != null && level < 5) {
+                val pkgName = currentCls.`package`?.name ?: ""
+                if (shouldSkipDeclaredClass(currentCls, pkgName)) {
+                    break
+                }
+                val fields = runCatching { currentCls.declaredFields }.getOrNull() ?: emptyArray()
+                for (field in fields) {
+                    if (Modifier.isStatic(field.modifiers) || field.type.isPrimitive) continue
+                    val type = field.type
+                    if (type == Int::class.javaPrimitiveType ||
+                        Number::class.java.isAssignableFrom(type) ||
+                        Boolean::class.java.isAssignableFrom(type) ||
+                        Drawable::class.java.isAssignableFrom(type) ||
+                        Bitmap::class.java.isAssignableFrom(type) ||
+                        Context::class.java.isAssignableFrom(type) ||
+                        Resources::class.java.isAssignableFrom(type) ||
+                        View::class.java.isAssignableFrom(type)
+                    ) {
+                        continue
+                    }
+                    val value = runCatching {
+                        field.isAccessible = true
+                        field.get(obj)
+                    }.getOrNull() ?: continue
+
+                    when (value) {
+                        is ComponentName -> {
+                            if (value.packageName.isNotEmpty() && value.className.isNotEmpty()) {
+                                return ComponentEntry(value, localUser)
+                            }
+                        }
+                        is Intent -> {
+                            extractFromIntent(value, localUser)?.let { return it }
+                        }
+                        is ShortcutInfo -> {
+                            extractFromShortcutInfo(value, localUser)?.let { return it }
+                        }
+                        is UserHandle -> {
+                            if (localUser == null) localUser = value
+                        }
+                        is String -> {
+                            if (fallbackStringEntry == null && context != null) {
+                                fallbackStringEntry = extractFromPackageOrComponentString(value, localUser, context)
+                            }
+                        }
+                        is Collection<*> -> {
+                            if (value.size == 1 && depth + 1 <= MAX_COMPONENT_SCAN_DEPTH) {
+                                value.firstOrNull()?.let { children.add(it) }
+                            }
+                        }
+                        is Map<*, *> -> Unit
+                        else -> children.add(value)
+                    }
+                }
+                currentCls = currentCls.superclass
+                level += 1
+            }
+
+            if (depth < MAX_COMPONENT_SCAN_DEPTH) {
+                for (child in children) {
+                    val found = scan(child, depth + 1, localUser)
+                    if (found != null) return found
+                }
+            }
+            return null
+        }
+
+        return scan(root, depth = 0, inheritedUser = null) ?: fallbackStringEntry
+    }
+
+    private fun extractFromPackageOrComponentString(
+        raw: String,
+        user: UserHandle?,
+        context: Context,
+    ): ComponentEntry? {
+        val s = raw.trim()
+        if (s.length !in 6..120 || s.any { it.isWhitespace() }) return null
+        if (s.contains('/')) {
+            val cn = ComponentName.unflattenFromString(s) ?: return null
+            if (isInstalledAppPackage(cn.packageName, context)) {
+                return ComponentEntry(cn, user)
+            }
+            return null
+        }
+        if (isInstalledAppPackage(s, context)) {
+            return ComponentEntry(ComponentName(s, ""), user)
+        }
+        return null
+    }
+
+    private fun isInstalledAppPackage(pkg: String, context: Context): Boolean {
+        if (pkg.length !in 6..100 || !pkg.contains('.')) return false
+        if (pkg.startsWith("com.honeyspace.") ||
+            pkg.startsWith("com.sec.android.app.launcher") ||
+            pkg.startsWith("android.") ||
+            pkg.startsWith("androidx.") ||
+            pkg.startsWith("java.") ||
+            pkg.startsWith("javax.") ||
+            pkg.startsWith("kotlin.") ||
+            pkg.startsWith("kotlinx.")
+        ) {
+            return false
+        }
+        val first = pkg[0]
+        val last = pkg[pkg.length - 1]
+        if (!first.isLetter() || !last.isLetterOrDigit()) return false
+        for (ch in pkg) {
+            if (!(ch.isLetterOrDigit() || ch == '_' || ch == '.')) return false
+        }
+        installedPackageCache[pkg]?.let { return it }
+        val installed = runCatching {
+            context.packageManager.getApplicationInfo(pkg, 0) != null
+        }.getOrDefault(false)
+        installedPackageCache[pkg] = installed
+        return installed
+    }
+
+    private fun extractAdaptiveDrawable(root: Any?): AdaptiveIconDrawable? {
+        if (root == null) return null
+        val visited = IdentityHashMap<Any, Boolean>()
+        var inspected = 0
+        fun scan(obj: Any?, depth: Int): AdaptiveIconDrawable? {
+            if (obj == null || depth > 2 || inspected >= 18) return null
+            if (visited.put(obj, java.lang.Boolean.TRUE) != null) return null
+            inspected += 1
+            if (obj is Drawable) {
+                return unwrapAdaptiveIcon(obj)
+            }
+            val cls = obj.javaClass
+            if (cls.isArray || cls.isPrimitive) return null
+            val pkg = cls.`package`?.name ?: ""
+            if (shouldSkipDeclaredClass(cls, pkg)) return null
+            val fields = runCatching { cls.declaredFields }.getOrNull() ?: return null
+            for (field in fields) {
+                if (Modifier.isStatic(field.modifiers) || field.type.isPrimitive) continue
+                val value = runCatching {
+                    field.isAccessible = true
+                    field.get(obj)
+                }.getOrNull() ?: continue
+                if (value is Drawable) {
+                    unwrapAdaptiveIcon(value)?.let { return it }
+                } else if (depth < 2 && value !is String && value !is Context && value !is View) {
+                    scan(value, depth + 1)?.let { return it }
+                }
+            }
+            return null
+        }
+        return scan(root, 0)
+    }
+
+    private fun extractFromIntent(intent: Intent, user: UserHandle?): ComponentEntry? {
+        intent.component?.let { cn ->
+            if (cn.packageName.isNotEmpty() && cn.className.isNotEmpty()) {
+                return ComponentEntry(cn, user)
+            }
+        }
+        intent.selector?.component?.let { cn ->
+            if (cn.packageName.isNotEmpty() && cn.className.isNotEmpty()) {
+                return ComponentEntry(cn, user)
+            }
+        }
+        val pkg = intent.`package` ?: intent.selector?.`package`
+        if (!pkg.isNullOrEmpty()) {
+            return ComponentEntry(ComponentName(pkg, ""), user)
+        }
+        return null
+    }
+
+    private fun extractFromShortcutInfo(info: ShortcutInfo, user: UserHandle?): ComponentEntry? {
+        val u = info.userHandle ?: user
+        info.activity?.let { cn ->
+            if (cn.packageName.isNotEmpty()) {
+                return ComponentEntry(cn, u)
+            }
+        }
+        val pkg = info.`package`
+        if (pkg.isNotEmpty()) {
+            return ComponentEntry(ComponentName(pkg, ""), u)
+        }
+        return null
+    }
+
+    private fun extractComponentEntryFromHint(hint: Any, context: Context): ComponentEntry? {
+        if (hint !is Array<*>) {
+            return extractComponentEntry(hint, context)
+        }
+        for (elem in hint) {
+            if (elem == null ||
+                elem is Number || elem is Boolean || elem is String ||
+                elem is Bitmap || elem is Canvas || elem is Context ||
+                elem is Resources || elem is Paint || elem is Rect || elem is RectF ||
+                elem is Drawable
+            ) {
+                continue
+            }
+            extractComponentEntry(elem, context)?.let { return it }
+        }
+        return null
+    }
+
+    private fun extractAdaptiveDrawableFromHint(hint: Any): AdaptiveIconDrawable? {
+        if (hint !is Array<*>) {
+            return extractAdaptiveDrawable(hint)
+        }
+        for (elem in hint) {
+            if (elem == null || elem is Number || elem is Boolean || elem is String) continue
+            extractAdaptiveDrawable(elem)?.let { return it }
+        }
+        return null
+    }
+
+    private fun buildSample16(drawable: Drawable): IntArray? {
+        val bmp = renderToBitmap(drawable, VISUAL_SAMPLE_RENDER_PX) ?: return null
+        return try {
+            buildOpaqueSample16(bmp)
+        } finally {
+            bmp.recycle()
+        }
+    }
+
+    internal fun buildOpaqueSample16(bmp: Bitmap): IntArray? {
+        val w = bmp.width
+        val h = bmp.height
+        if (w <= 0 || h <= 0 || bmp.isRecycled) return null
+        val tight = computeOpaqueBounds(bmp, alphaThreshold = 200)
+        val bounds = if (tight.width() >= 8 && tight.height() >= 8) {
+            tight
+        } else {
+            val looser = computeOpaqueBounds(bmp, alphaThreshold = 160)
+            if (looser.width() >= 8 && looser.height() >= 8) looser else Rect(0, 0, w, h)
+        }
+        val bw = bounds.width().coerceAtLeast(1)
+        val bh = bounds.height().coerceAtLeast(1)
+        val pixels = IntArray(w * h)
+        bmp.getPixels(pixels, 0, w, 0, 0, w, h)
+
+        val out = IntArray(256)
+        for (gy in 0 until 16) {
+            val y0 = (bounds.top + (gy * bh) / 16f).toInt().coerceIn(0, h - 1)
+            val y1 = (bounds.top + ((gy + 1) * bh) / 16f).toInt().coerceIn(y0 + 1, h)
+            for (gx in 0 until 16) {
+                val x0 = (bounds.left + (gx * bw) / 16f).toInt().coerceIn(0, w - 1)
+                val x1 = (bounds.left + ((gx + 1) * bw) / 16f).toInt().coerceIn(x0 + 1, w)
+                var sumA = 0
+                var totalCount = 0
+                var sumOpaqueR = 0
+                var sumOpaqueG = 0
+                var sumOpaqueB = 0
+                var opaqueCount = 0
+                var sumAllR = 0
+                var sumAllG = 0
+                var sumAllB = 0
+                for (py in y0 until y1) {
+                    val row = py * w
+                    for (pxIdx in x0 until x1) {
+                        val px = pixels[row + pxIdx]
+                        val a = (px ushr 24) and 0xFF
+                        val r = Color.red(px)
+                        val g = Color.green(px)
+                        val b = Color.blue(px)
+                        sumA += a
+                        sumAllR += r
+                        sumAllG += g
+                        sumAllB += b
+                        totalCount += 1
+                        if (a >= 128) {
+                            sumOpaqueR += r
+                            sumOpaqueG += g
+                            sumOpaqueB += b
+                            opaqueCount += 1
+                        }
+                    }
+                }
+                if (totalCount > 0) {
+                    val avgA = sumA / totalCount
+                    val avgR = if (opaqueCount > 0) sumOpaqueR / opaqueCount else sumAllR / totalCount
+                    val avgG = if (opaqueCount > 0) sumOpaqueG / opaqueCount else sumAllG / totalCount
+                    val avgB = if (opaqueCount > 0) sumOpaqueB / opaqueCount else sumAllB / totalCount
+                    out[gy * 16 + gx] = Color.argb(avgA, avgR, avgG, avgB)
+                }
+            }
+        }
+        return out
+    }
+
+    internal fun doesBitmapMatchSample16(bmp: Bitmap, sample16: IntArray): Boolean {
+        if (sample16.size != 256 || bmp.isRecycled) return true
+        val query = buildOpaqueSample16(bmp) ?: return true
+        var shared = 0
+        var sumDist = 0f
+        var mismatches = 0
+        for (y in 0 until 16) {
+            val dy = y + 0.5f - 8f
+            for (x in 0 until 16) {
+                val dx = x + 0.5f - 8f
+                if (dx * dx + dy * dy > 42.25f) continue
+                val idx = y * 16 + x
+                val pA = query[idx]
+                val pB = sample16[idx]
+                if (((pA ushr 24) and 0xFF) < 160 || ((pB ushr 24) and 0xFF) < 160) continue
+                shared += 1
+                val dist = colorDistance(pA, Color.red(pB), Color.green(pB), Color.blue(pB))
+                sumDist += dist
+                if (dist > 80f) mismatches += 1
+            }
+        }
+        if (shared < 12) return true
+        val avgDist = sumDist / shared
+        val mismatchRatio = mismatches.toFloat() / shared
+        return !(avgDist > 85f && mismatchRatio >= 0.30f)
+    }
+
+    private fun getOrBuildVisualAppSamples(context: Context): List<VisualAppSample> {
+        visualAppSamples?.let { return it }
+        if (visualSamplesBuildAttempted) return emptyList()
+        synchronized(cacheLock) {
+            visualAppSamples?.let { return it }
+            if (visualSamplesBuildAttempted) return emptyList()
+            visualSamplesBuildAttempted = true
+
+            val entries = ArrayList<ComponentEntry>(120)
+            val seen = HashSet<String>()
+            val launcherApps = runCatching {
+                context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as? LauncherApps
+            }.getOrNull()
+            if (launcherApps != null) {
+                val userManager = runCatching {
+                    context.getSystemService(Context.USER_SERVICE) as? UserManager
+                }.getOrNull()
+                val profiles = runCatching {
+                    userManager?.userProfiles?.takeIf { it.isNotEmpty() }
+                }.getOrNull() ?: listOf(Process.myUserHandle())
+                for (profile in profiles) {
+                    val activities = runCatching {
+                        launcherApps.getActivityList(null, profile)
+                    }.getOrNull() ?: continue
+                    val profileHash = profile.hashCode()
+                    for (info in activities) {
+                        val key = "${info.componentName.flattenToShortString()}@$profileHash"
+                        if (seen.add(key)) {
+                            entries.add(ComponentEntry(info.componentName, info.user))
+                        }
+                    }
+                }
+            }
+            if (entries.isEmpty()) {
+                val pm = context.packageManager
+                val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+                val resolveInfos = runCatching {
+                    pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
+                }.getOrNull()
+                if (!resolveInfos.isNullOrEmpty()) {
+                    for (ri in resolveInfos) {
+                        val ai = ri.activityInfo ?: continue
+                        val cn = ComponentName(ai.packageName, ai.name)
+                        val key = cn.flattenToShortString()
+                        if (seen.add(key)) {
+                            entries.add(ComponentEntry(cn, null))
+                        }
+                    }
+                }
+            }
+
+            val samples = ArrayList<VisualAppSample>(entries.size)
+            val scratch = runCatching {
+                Bitmap.createBitmap(VISUAL_SAMPLE_RENDER_PX, VISUAL_SAMPLE_RENDER_PX, Bitmap.Config.ARGB_8888)
+            }.getOrNull()
+            if (scratch != null) {
+                try {
+                    val canvas = Canvas(scratch)
+                    for (entry in entries) {
+                        val pmDrawable = loadAppIconDrawable(context, entry) ?: continue
+                        val unwrapped = unwrapDrawable(pmDrawable)
+                        val isAdaptive = when {
+                            unwrapped is AdaptiveIconDrawable -> unwrapped.foreground != null
+                            unwrapped is LayerDrawable -> hasAdaptiveLayer(unwrapped)
+                            else -> false
+                        }
+                        if (!isAdaptive) continue
+
+                        canvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR)
+                        val prevBounds = Rect(pmDrawable.bounds)
+                        pmDrawable.setBounds(0, 0, VISUAL_SAMPLE_RENDER_PX, VISUAL_SAMPLE_RENDER_PX)
+                        runCatching { pmDrawable.draw(canvas) }
+                        pmDrawable.bounds = prevBounds
+
+                        val sample16 = buildOpaqueSample16(scratch) ?: continue
+                        samples.add(VisualAppSample(entry, sample16))
+                    }
+                } finally {
+                    scratch.recycle()
+                }
+            }
+
+            visualAppSamples = samples
+            return samples
+        }
+    }
+
+    internal fun registerVisualSampleForTests(entry: ComponentEntry, drawable: Drawable) {
+        val sample16 = buildSample16(drawable) ?: return
+        synchronized(cacheLock) {
+            visualSamplesBuildAttempted = true
+            val current = visualAppSamples?.toMutableList() ?: ArrayList()
+            current.add(VisualAppSample(entry, sample16))
+            visualAppSamples = current
+            visualMatchCache.evictAll()
+        }
+    }
+
+    internal fun findAdaptiveEntryByVisualSample(context: Context, bitmap: Bitmap): ComponentEntry? {
+        if (bitmap.isRecycled || bitmap.width < 12 || bitmap.height < 12) return null
+        val contentHash = computeContentHash(bitmap)
+        visualMatchCache.get(contentHash)?.let { return it.entry }
+
+        val match = findBestVisualMatch(context, bitmap)
+        val accepted = if (match != null &&
+            match.score <= 48f &&
+            match.chamferMismatch <= 0.24f &&
+            match.rigidAvgDist <= 68f
+        ) {
+            if (visualMatchLogCount.getAndIncrement() < 8) {
+                XposedBridge.log(
+                    "$LOG_TAG: VisualMatch ${bitmap.width}x${bitmap.height} -> " +
+                        "${match.entry.componentName.flattenToShortString()} " +
+                        "(score=${match.score.roundToInt()}, rigid=${match.rigidAvgDist.roundToInt()}, mismatch=${(match.chamferMismatch * 100f).roundToInt()}%)"
+                )
+            }
+            match.entry
+        } else {
+            null
+        }
+        visualMatchCache.put(contentHash, VisualMatchCacheEntry(accepted))
+        return accepted
+    }
+
+    private fun describeClosestVisualCandidate(context: Context, bitmap: Bitmap): String {
+        val match = findBestVisualMatch(context, bitmap) ?: return "none"
+        return "${match.entry.componentName.flattenToShortString()}@${match.score.roundToInt()}/${(match.chamferMismatch * 100f).roundToInt()}%"
+    }
+
+    private class VisualMatchScore(
+        val entry: ComponentEntry,
+        val score: Float,
+        val rigidAvgDist: Float,
+        val chamferMismatch: Float,
+    )
+
+    private fun findBestVisualMatch(context: Context, bitmap: Bitmap): VisualMatchScore? {
+        val samples = getOrBuildVisualAppSamples(context)
+        if (samples.isEmpty()) return null
+        val query = buildOpaqueSample16(bitmap) ?: return null
+
+        var best: VisualMatchScore? = null
+        for (candidate in samples) {
+            var bestRigidAvg = Float.MAX_VALUE
+            var bestSx = 0
+            var bestSy = 0
+
+            for (sy in -1..1) {
+                for (sx in -1..1) {
+                    var compared = 0
+                    var sumDist = 0f
+                    for (y in 0 until 16) {
+                        val dy = y + 0.5f - 8f
+                        val cy = (y + sy).coerceIn(0, 15)
+                        for (x in 0 until 16) {
+                            val dx = x + 0.5f - 8f
+                            if (dx * dx + dy * dy > 36f) continue
+                            val qPx = query[y * 16 + x]
+                            val cPx = candidate.sample16[cy * 16 + (x + sx).coerceIn(0, 15)]
+                            val qAlpha = (qPx ushr 24) and 0xFF
+                            val cAlpha = (cPx ushr 24) and 0xFF
+                            if (qAlpha < 140 && cAlpha < 140) continue
+                            compared += 1
+                            if (qAlpha < 140 || cAlpha < 140) {
+                                sumDist += 200f
+                                continue
+                            }
+                            sumDist += colorDistance(qPx, Color.red(cPx), Color.green(cPx), Color.blue(cPx))
+                        }
+                    }
+                    if (compared >= 24) {
+                        val avg = sumDist / compared
+                        if (avg < bestRigidAvg) {
+                            bestRigidAvg = avg
+                            bestSx = sx
+                            bestSy = sy
+                        }
+                    }
+                }
+            }
+            if (bestRigidAvg == Float.MAX_VALUE) continue
+
+            // Compute symmetric 3x3 chamfer distance around the optimal shift to handle sub-pixel
+            // resampling on thin adaptive foreground strokes at small folder icon sizes.
+            var qToCSum = 0f
+            var qToCCount = 0
+            var qToCMismatch = 0
+            var cToQSum = 0f
+            var cToQCount = 0
+            var cToQMismatch = 0
+
+            for (y in 0 until 16) {
+                val dy = y + 0.5f - 8f
+                for (x in 0 until 16) {
+                    val dx = x + 0.5f - 8f
+                    if (dx * dx + dy * dy > 36f) continue
+                    val qPx = query[y * 16 + x]
+                    val qAlpha = (qPx ushr 24) and 0xFF
+                    if (qAlpha >= 140) {
+                        var minD = Float.MAX_VALUE
+                        val baseY = (y + bestSy).coerceIn(0, 15)
+                        val baseX = (x + bestSx).coerceIn(0, 15)
+                        for (oy in -1..1) {
+                            val cy = (baseY + oy).coerceIn(0, 15)
+                            for (ox in -1..1) {
+                                val cx = (baseX + ox).coerceIn(0, 15)
+                                val cPx = candidate.sample16[cy * 16 + cx]
+                                if (((cPx ushr 24) and 0xFF) < 140) continue
+                                val d = colorDistance(qPx, Color.red(cPx), Color.green(cPx), Color.blue(cPx))
+                                if (d < minD) minD = d
+                            }
+                        }
+                        val resolvedD = if (minD == Float.MAX_VALUE) 200f else minD
+                        qToCSum += resolvedD
+                        qToCCount += 1
+                        if (resolvedD > 64f) qToCMismatch += 1
+                    }
+
+                    val cCenterY = (y + bestSy).coerceIn(0, 15)
+                    val cCenterX = (x + bestSx).coerceIn(0, 15)
+                    val cPx = candidate.sample16[cCenterY * 16 + cCenterX]
+                    val cAlpha = (cPx ushr 24) and 0xFF
+                    if (cAlpha >= 140) {
+                        var minD = Float.MAX_VALUE
+                        val cR = Color.red(cPx)
+                        val cG = Color.green(cPx)
+                        val cB = Color.blue(cPx)
+                        for (oy in -1..1) {
+                            val qy = (y + oy).coerceIn(0, 15)
+                            for (ox in -1..1) {
+                                val qx = (x + ox).coerceIn(0, 15)
+                                val qNeighbor = query[qy * 16 + qx]
+                                if (((qNeighbor ushr 24) and 0xFF) < 140) continue
+                                val d = colorDistance(qNeighbor, cR, cG, cB)
+                                if (d < minD) minD = d
+                            }
+                        }
+                        val resolvedD = if (minD == Float.MAX_VALUE) 200f else minD
+                        cToQSum += resolvedD
+                        cToQCount += 1
+                        if (resolvedD > 64f) cToQMismatch += 1
+                    }
+                }
+            }
+            if (qToCCount < 24 || cToQCount < 24) continue
+            val symChamferAvg = 0.5f * ((qToCSum / qToCCount) + (cToQSum / cToQCount))
+            val chamferMismatch = max(
+                qToCMismatch.toFloat() / qToCCount,
+                cToQMismatch.toFloat() / cToQCount,
+            )
+            val score = 0.45f * bestRigidAvg + 0.55f * symChamferAvg
+            if (best == null || score < best.score) {
+                best = VisualMatchScore(
+                    entry = candidate.entry,
+                    score = score,
+                    rigidAvgDist = bestRigidAvg,
+                    chamferMismatch = chamferMismatch,
+                )
+            }
+        }
+        return best
+    }
+
+    private class FolderIslandBounds(
+        val label: Int,
+        val minX: Int,
+        val maxX: Int,
+        val minY: Int,
+        val maxY: Int,
+    )
+
+    /**
+     * Converts bright or colored mini-icon islands inside a closed folder preview composite by
+     * visually resolving matching [AdaptiveIconDrawable] entries and replacing their plates with
+     * `#151515` while keeping original foreground colors. Non-adaptive, unmatched, and
+     * already-dark icons are left untouched at default.
+     */
+    internal fun darkenClosedFolderCompositeIfLight(
+        incoming: Drawable,
+        context: Context? = null,
+    ): Bitmap? {
+        val size = resolveRenderSize(incoming)
+        val rendered = renderToBitmap(incoming, size) ?: return null
+        return try {
+            darkenFolderPreviewBitmapIfLight(rendered, context)
+        } finally {
+            rendered.recycle()
+        }
+    }
+
+    internal fun darkenFolderPreviewBitmapIfLight(
+        src: Bitmap,
+        context: Context? = null,
+    ): Bitmap? {
+        val w = src.width
+        val h = src.height
+        if (w < 24 || h < 24 || max(w, h) > MAX_DIRECT_BITMAP_PX) return null
+        val total = w * h
+        val pixels = IntArray(total)
+        src.getPixels(pixels, 0, w, 0, 0, w, h)
+
+        val labels = IntArray(total)
+        val queue = IntArray(total)
+        val maxIslandW = (w * 0.48f).toInt()
+        val maxIslandH = (h * 0.48f).toInt()
+        val minIslandDim = max(6, min(w, h) / 16)
+        var nextLabel = 0
+        val lightIslands = ArrayList<FolderIslandBounds>()
+        var validIslandCount = 0
+
+        for (start in 0 until total) {
+            if (labels[start] != 0 || ((pixels[start] ushr 24) and 0xFF) < 160) continue
+            nextLabel += 1
+            val label = nextLabel
+            var head = 0
+            var tail = 0
+            queue[tail++] = start
+            labels[start] = label
+            var minX = w
+            var maxX = -1
+            var minY = h
+            var maxY = -1
+            var borderLumSum = 0f
+            var borderChromaSum = 0f
+            var borderCount = 0
+
+            while (head < tail) {
+                val idx = queue[head++]
+                val x = idx % w
+                val y = idx / w
+                if (x < minX) minX = x
+                if (x > maxX) maxX = x
+                if (y < minY) minY = y
+                if (y > maxY) maxY = y
+
+                var isBorder = x == 0 || x == w - 1 || y == 0 || y == h - 1
+                if (x > 0) {
+                    val n = idx - 1
+                    if (((pixels[n] ushr 24) and 0xFF) >= 160) {
+                        if (labels[n] == 0) {
+                            labels[n] = label
+                            queue[tail++] = n
+                        }
+                    } else isBorder = true
+                }
+                if (x + 1 < w) {
+                    val n = idx + 1
+                    if (((pixels[n] ushr 24) and 0xFF) >= 160) {
+                        if (labels[n] == 0) {
+                            labels[n] = label
+                            queue[tail++] = n
+                        }
+                    } else isBorder = true
+                }
+                if (y > 0) {
+                    val n = idx - w
+                    if (((pixels[n] ushr 24) and 0xFF) >= 160) {
+                        if (labels[n] == 0) {
+                            labels[n] = label
+                            queue[tail++] = n
+                        }
+                    } else isBorder = true
+                }
+                if (y + 1 < h) {
+                    val n = idx + w
+                    if (((pixels[n] ushr 24) and 0xFF) >= 160) {
+                        if (labels[n] == 0) {
+                            labels[n] = label
+                            queue[tail++] = n
+                        }
+                    } else isBorder = true
+                }
+                if (isBorder) {
+                    val px = pixels[idx]
+                    borderLumSum += luminance(px)
+                    val r = Color.red(px)
+                    val g = Color.green(px)
+                    val b = Color.blue(px)
+                    borderChromaSum += (max(r, max(g, b)) - min(r, min(g, b))).toFloat()
+                    borderCount += 1
+                }
+            }
+
+            val compW = maxX - minX + 1
+            val compH = maxY - minY + 1
+            if (compW in minIslandDim..maxIslandW && compH in minIslandDim..maxIslandH) {
+                validIslandCount += 1
+                val avgBorderLum = if (borderCount > 0) borderLumSum / borderCount else 0f
+                val avgBorderChroma = if (borderCount > 0) borderChromaSum / borderCount else 0f
+                if (avgBorderLum > 0.34f || (avgBorderLum > 0.18f && avgBorderChroma > 45f)) {
+                    lightIslands.add(FolderIslandBounds(label, minX, maxX, minY, maxY))
+                }
+            }
+        }
+
+        if (validIslandCount < 1 || lightIslands.isEmpty() || context == null) return null
+
+        val outPixels = pixels.copyOf()
+        var replacedAny = false
+
+        for (island in lightIslands) {
+            if (tryReplaceFolderIslandWithAdaptive(
+                    srcPixels = pixels,
+                    labels = labels,
+                    width = w,
+                    height = h,
+                    island = island,
+                    context = context,
+                    outPixels = outPixels,
+                )
+            ) {
+                replacedAny = true
+            }
+        }
+
+        return if (replacedAny) {
+            Bitmap.createBitmap(outPixels, w, h, Bitmap.Config.ARGB_8888)
+        } else {
+            null
+        }
+    }
+
+    private fun tryReplaceFolderIslandWithAdaptive(
+        srcPixels: IntArray,
+        labels: IntArray,
+        width: Int,
+        height: Int,
+        island: FolderIslandBounds,
+        context: Context,
+        outPixels: IntArray,
+    ): Boolean {
+        val x0 = max(0, island.minX - 1)
+        val y0 = max(0, island.minY - 1)
+        val x1 = min(width - 1, island.maxX + 1)
+        val y1 = min(height - 1, island.maxY + 1)
+        val boxW = x1 - x0 + 1
+        val boxH = y1 - y0 + 1
+        if (boxW < 12 || boxH < 12) return false
+
+        val ownedMask = BooleanArray(boxW * boxH)
+        val islandPixels = IntArray(boxW * boxH)
+        for (y in y0..y1) {
+            val ly = y - y0
+            val srcRow = y * width
+            val dstRow = ly * boxW
+            for (x in x0..x1) {
+                val lx = x - x0
+                val srcIdx = srcRow + x
+                val pxLabel = labels[srcIdx]
+                if (pxLabel == island.label) {
+                    ownedMask[dstRow + lx] = true
+                    islandPixels[dstRow + lx] = srcPixels[srcIdx]
+                } else if (pxLabel == 0 && ((srcPixels[srcIdx] ushr 24) and 0xFF) >= 16) {
+                    // Include 1px anti-aliased fringe immediately bordering this island.
+                    val touchesIsland =
+                        (x > 0 && labels[srcIdx - 1] == island.label) ||
+                            (x + 1 < width && labels[srcIdx + 1] == island.label) ||
+                            (y > 0 && labels[srcIdx - width] == island.label) ||
+                            (y + 1 < height && labels[srcIdx + width] == island.label)
+                    if (touchesIsland) {
+                        ownedMask[dstRow + lx] = true
+                        islandPixels[dstRow + lx] = srcPixels[srcIdx]
+                    }
+                }
+            }
+        }
+
+        val islandBmp = Bitmap.createBitmap(islandPixels, boxW, boxH, Bitmap.Config.ARGB_8888)
+        val matchedEntry = try {
+            findAdaptiveEntryByVisualSample(context, islandBmp)
+        } catch (_: Throwable) {
+            null
+        }
+        if (matchedEntry == null) {
+            islandBmp.recycle()
+            return false
+        }
+
+        val targetSize = max(boxW, boxH).coerceIn(MIN_ICON_SIZE_PX, MAX_ICON_SIZE_PX)
+        val adaptiveResult = try {
+            resolveFromComponentEntry(
+                context = context,
+                entry = matchedEntry,
+                fallbackMaskBitmap = islandBmp,
+                size = targetSize,
+            )
+        } finally {
+            islandBmp.recycle()
+        } ?: return false
+
+        val scaledAdaptive = if (adaptiveResult.width != boxW || adaptiveResult.height != boxH) {
+            runCatching { Bitmap.createScaledBitmap(adaptiveResult, boxW, boxH, true) }.getOrNull()
+        } else {
+            adaptiveResult
+        } ?: return false
+
+        val ownsScaled = scaledAdaptive !== adaptiveResult
+        return try {
+            val adaptivePixels = IntArray(boxW * boxH)
+            scaledAdaptive.getPixels(adaptivePixels, 0, boxW, 0, 0, boxW, boxH)
+            for (y in y0..y1) {
+                val ly = y - y0
+                val srcRow = y * width
+                val boxRow = ly * boxW
+                for (x in x0..x1) {
+                    val lx = x - x0
+                    val boxIdx = boxRow + lx
+                    if (!ownedMask[boxIdx]) continue
+                    val origAlpha = (srcPixels[srcRow + x] ushr 24) and 0xFF
+                    if (origAlpha == 0) continue
+                    val aPx = adaptivePixels[boxIdx]
+                    val outPx = if (((aPx ushr 24) and 0xFF) >= 32) {
+                        Color.argb(origAlpha, Color.red(aPx), Color.green(aPx), Color.blue(aPx))
+                    } else {
+                        Color.argb(origAlpha, DARK_R, DARK_G, DARK_B)
+                    }
+                    outPixels[srcRow + x] = outPx
+                }
+            }
+            true
+        } finally {
+            if (ownsScaled) scaledAdaptive.recycle()
+        }
+    }
+
+    private fun shouldSkipDeclaredClass(cls: Class<*>, pkgName: String): Boolean {
+        if (cls == Any::class.java || cls == View::class.java) return true
+        return pkgName.startsWith("java.") ||
+            pkgName.startsWith("javax.") ||
+            pkgName.startsWith("kotlin.") ||
+            pkgName.startsWith("android.view") ||
+            pkgName.startsWith("android.widget") ||
+            pkgName.startsWith("android.graphics") ||
+            pkgName.startsWith("android.content.res") ||
+            pkgName.startsWith("android.app")
     }
 
     private fun getOrCreateDarkBitmap(drawable: Drawable, depth: Int = 0): Bitmap? {
@@ -213,7 +1948,6 @@ internal class HomeDarkIconController {
                 isStructuredLayer -> baseKey xor LAYERED_CACHE_SALT
                 else -> baseKey
             }
-            if (skippedBitmapKeys.get(key) == true) return null
             bitmapCache.get(key)?.let { cached ->
                 if (!cached.isRecycled) {
                     return cached
@@ -221,14 +1955,17 @@ internal class HomeDarkIconController {
             }
 
             val result = when {
-                target is AdaptiveIconDrawable -> transformAdaptiveIcon(target, rendered, size)
+                target is AdaptiveIconDrawable -> transformAdaptiveIcon(
+                    adaptive = target,
+                    renderedFallback = rendered,
+                    size = size,
+                    preferRenderedMask = false,
+                )
                 target is LayerDrawable -> transformLayerDrawableToDark(target, rendered, size, depth + 1)
-                else -> transformRasterIcon(rendered)
+                else -> null
             }
             if (result != null) {
                 bitmapCache.put(key, result)
-            } else {
-                skippedBitmapKeys.put(key, true)
             }
             result
         } catch (_: OutOfMemoryError) {
@@ -263,77 +2000,11 @@ internal class HomeDarkIconController {
         return unwrapDrawable(drawable) as? AdaptiveIconDrawable
     }
 
-    private fun renderLayerChildBitmap(
-        parent: LayerDrawable,
-        child: Drawable,
-        size: Int,
-    ): Bitmap? {
-        val prevParentBounds = android.graphics.Rect(parent.bounds)
-        val prevChildBounds = android.graphics.Rect(child.bounds)
-        return try {
-            parent.setBounds(0, 0, size, size)
-            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(bmp)
-            if (child.bounds.isEmpty) {
-                child.setBounds(0, 0, size, size)
-            }
-            child.draw(canvas)
-            bmp
-        } catch (_: Throwable) {
-            null
-        } finally {
-            child.bounds = prevChildBounds
-            parent.bounds = prevParentBounds
-        }
-    }
-
-    private fun renderLayerRangeBitmap(
-        parent: LayerDrawable,
-        startIndex: Int,
-        endExclusive: Int,
-        size: Int,
-    ): Bitmap? {
-        val prevParentBounds = android.graphics.Rect(parent.bounds)
-        val childCount = (endExclusive - startIndex).coerceAtLeast(0)
-        val prevChildBounds = ArrayList<Pair<Drawable, android.graphics.Rect>>(childCount)
-        return try {
-            parent.setBounds(0, 0, size, size)
-            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(bmp)
-            for (i in startIndex until endExclusive) {
-                val child = parent.getDrawable(i) ?: continue
-                prevChildBounds.add(child to android.graphics.Rect(child.bounds))
-                if (child.bounds.isEmpty) {
-                    child.setBounds(0, 0, size, size)
-                }
-                child.draw(canvas)
-            }
-            bmp
-        } catch (_: Throwable) {
-            null
-        } finally {
-            for ((child, bounds) in prevChildBounds) {
-                child.bounds = bounds
-            }
-            parent.bounds = prevParentBounds
-        }
-    }
-
-    private fun isBackgroundPlateDrawable(drawable: Drawable, size: Int): Boolean {
-        val target = unwrapDrawable(drawable)
-        if (target is ColorDrawable || target is GradientDrawable) return true
-        val bmp = renderToBitmap(target, size) ?: return false
-        return try {
-            if (!hasOpaqueFullBleedBackground(bmp)) return false
-            val w = bmp.width
-            val h = bmp.height
-            val pixels = IntArray(w * h)
-            bmp.getPixels(pixels, 0, w, 0, 0, w, h)
-            val plate = detectDominantRingColor(pixels, w, h, workBadge = null)
-            plate != null && plate.agreement >= 0.60f
-        } finally {
-            bmp.recycle()
-        }
+    private fun hasAdaptiveLayer(layerDrawable: LayerDrawable): Boolean {
+        val count = layerDrawable.numberOfLayers
+        if (count <= 0) return false
+        val layer0 = layerDrawable.getDrawable(0) ?: return false
+        return unwrapAdaptiveIcon(layer0) != null
     }
 
     private fun transformLayerDrawableToDark(
@@ -343,8 +2014,8 @@ internal class HomeDarkIconController {
         depth: Int,
     ): Bitmap? {
         val count = layerDrawable.numberOfLayers
-        if (count <= 0) return transformRasterIcon(renderedFallback)
-        val layer0 = layerDrawable.getDrawable(0) ?: return transformRasterIcon(renderedFallback)
+        if (count <= 0) return null
+        val layer0 = layerDrawable.getDrawable(0) ?: return null
         if (count == 1) return getOrCreateDarkBitmap(layer0, depth)
 
         val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
@@ -352,67 +2023,48 @@ internal class HomeDarkIconController {
         }
 
         if (count == 2) {
-            val layer1 = layerDrawable.getDrawable(1) ?: return transformRasterIcon(renderedFallback)
+            val layer1 = layerDrawable.getDrawable(1) ?: return null
             val layer1Bitmap = renderLayerChildBitmap(layerDrawable, layer1, size)
             if (layer1Bitmap != null && isCornerBadgeLayer(layer1Bitmap)) {
                 return transformCornerBadgedLayerDrawable(layer0, layer1Bitmap, size, depth)
-                    ?: transformRasterIcon(renderedFallback)
             }
             val adaptive0 = unwrapAdaptiveIcon(layer0)
             if (adaptive0 != null) {
-                val base = transformAdaptiveIcon(adaptive0, renderedFallback, size)
+                val base = transformAdaptiveIcon(
+                    adaptive = adaptive0,
+                    renderedFallback = renderedFallback,
+                    size = size,
+                    preferRenderedMask = false,
+                )
                 if (base != null && layer1Bitmap != null && hasAnyVisiblePixel(layer1Bitmap)) {
-                    ensureForegroundContrastOnDark(layer1Bitmap)
                     Canvas(base).drawBitmap(layer1Bitmap, 0f, 0f, xferPaint)
                 }
                 layer1Bitmap?.recycle()
-                return base ?: transformRasterIcon(renderedFallback)
-            }
-            if (layer1Bitmap != null &&
-                hasAnyVisiblePixel(layer1Bitmap) &&
-                !hasOpaqueFullBleedBackground(layer1Bitmap) &&
-                isBackgroundPlateDrawable(layer0, size)
-            ) {
-                val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-                val canvas = Canvas(output)
-                fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
-                ensureForegroundContrastOnDark(layer1Bitmap)
-                canvas.drawBitmap(layer1Bitmap, 0f, 0f, xferPaint)
-                layer1Bitmap.recycle()
-                return output
+                return base
             }
             layer1Bitmap?.recycle()
-            return transformRasterIcon(renderedFallback)
+            return null
         }
 
         val adaptive0 = unwrapAdaptiveIcon(layer0)
-        val overlay = renderLayerRangeBitmap(layerDrawable, 1, count, size)
         if (adaptive0 != null) {
-            val base = transformAdaptiveIcon(adaptive0, renderedFallback, size)
-            if (base != null) {
-                if (overlay != null && hasAnyVisiblePixel(overlay)) {
-                    ensureForegroundContrastOnDark(overlay)
+            val base = transformAdaptiveIcon(
+                adaptive = adaptive0,
+                renderedFallback = renderedFallback,
+                size = size,
+                preferRenderedMask = false,
+            ) ?: return null
+            val overlay = renderLayerRangeBitmap(layerDrawable, 1, count, size)
+            if (overlay != null) {
+                if (hasAnyVisiblePixel(overlay)) {
                     Canvas(base).drawBitmap(overlay, 0f, 0f, xferPaint)
                 }
-                overlay?.recycle()
-                return base
+                overlay.recycle()
             }
+            return base
         }
-        if (overlay != null &&
-            hasAnyVisiblePixel(overlay) &&
-            !hasOpaqueFullBleedBackground(overlay) &&
-            isBackgroundPlateDrawable(layer0, size)
-        ) {
-            val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(output)
-            fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
-            ensureForegroundContrastOnDark(overlay)
-            canvas.drawBitmap(overlay, 0f, 0f, xferPaint)
-            overlay.recycle()
-            return output
-        }
-        overlay?.recycle()
-        return transformRasterIcon(renderedFallback)
+
+        return null
     }
 
     private fun transformCornerBadgedLayerDrawable(
@@ -429,8 +2081,8 @@ internal class HomeDarkIconController {
             val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
             canvas.drawBitmap(
                 darkBase,
-                android.graphics.Rect(0, 0, darkBase.width, darkBase.height),
-                android.graphics.Rect(0, 0, size, size),
+                Rect(0, 0, darkBase.width, darkBase.height),
+                Rect(0, 0, size, size),
                 paint,
             )
             canvas.drawBitmap(badgeOverlay, 0f, 0f, paint)
@@ -505,6 +2157,170 @@ internal class HomeDarkIconController {
         bmp.setPixels(pixels, 0, w, 0, 0, w, h)
     }
 
+    /**
+     * Renders every [AdaptiveIconDrawable] onto the `#151515` dark background plate using the
+     * original foreground drawable without altering foreground colors.
+     */
+    private fun transformAdaptiveIcon(
+        adaptive: AdaptiveIconDrawable,
+        renderedFallback: Bitmap,
+        size: Int,
+        preferRenderedMask: Boolean,
+    ): Bitmap? {
+        val foreground = adaptive.foreground ?: return null
+
+        val useRenderedMask = preferRenderedMask && hasFilledPlateAlpha(renderedFallback)
+        val plateBounds = if (useRenderedMask) {
+            computeOpaqueBounds(renderedFallback)
+        } else {
+            Rect(0, 0, size, size)
+        }
+        val fgTargetSize = max(plateBounds.width(), plateBounds.height()).coerceAtLeast(1)
+
+        val fgBounds = computeNativeAdaptiveForegroundBounds(fgTargetSize)
+        val fgBitmap = renderForegroundAtBounds(foreground, fgTargetSize, fgBounds)
+        if (fgBitmap == null || !hasAnyVisiblePixel(fgBitmap)) {
+            fgBitmap?.recycle()
+            return null
+        }
+
+        val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(output)
+
+        if (useRenderedMask) {
+            fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
+        } else {
+            val maskPath = adaptive.iconMask
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+            val dstRect = RectF(0f, 0f, size.toFloat(), size.toFloat())
+            if (maskPath != null && !maskPath.isEmpty) {
+                val scaledPath = Path(maskPath)
+                val bounds = RectF()
+                scaledPath.computeBounds(bounds, true)
+                if (bounds.width() > 0f && bounds.height() > 0f) {
+                    val matrix = Matrix()
+                    matrix.setRectToRect(bounds, dstRect, Matrix.ScaleToFit.FILL)
+                    scaledPath.transform(matrix)
+                    paint.color = DARK_PLATE_COLOR
+                    canvas.drawPath(scaledPath, paint)
+                } else {
+                    fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
+                }
+            } else {
+                fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
+            }
+        }
+
+        val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
+        }
+        val srcRect = Rect(0, 0, fgBitmap.width, fgBitmap.height)
+        canvas.drawBitmap(fgBitmap, srcRect, plateBounds, xferPaint)
+        fgBitmap.recycle()
+        return output
+    }
+
+    /**
+     * Queries the platform's own [AdaptiveIconDrawable] layout bounds so the foreground renders
+     * at the exact scale and position declared by Android/One UI instead of over-scaling.
+     */
+    private fun computeNativeAdaptiveForegroundBounds(size: Int): Rect {
+        return runCatching {
+            val probe = ColorDrawable(Color.TRANSPARENT)
+            val temp = AdaptiveIconDrawable(ColorDrawable(DARK_PLATE_COLOR), probe)
+            temp.setBounds(0, 0, size, size)
+            val rect = Rect(probe.bounds)
+            if (!rect.isEmpty) rect else fallbackAdaptiveForegroundBounds(size)
+        }.getOrElse {
+            fallbackAdaptiveForegroundBounds(size)
+        }
+    }
+
+    private fun fallbackAdaptiveForegroundBounds(size: Int): Rect {
+        val extra = AdaptiveIconDrawable.getExtraInsetFraction()
+        val pad = (size * extra).roundToInt().coerceIn(0, size / 2)
+        return Rect(-pad, -pad, size + pad, size + pad)
+    }
+
+    private fun renderForegroundAtBounds(
+        foreground: Drawable,
+        targetSize: Int,
+        fgBounds: Rect,
+    ): Bitmap? {
+        if (foreground is BitmapDrawable) {
+            val bmp = foreground.bitmap
+            if (bmp != null && !bmp.isRecycled && bmp.width > 0 && bmp.height > 0) {
+                val soft = if (bmp.config == Bitmap.Config.HARDWARE) {
+                    runCatching { bmp.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
+                } else {
+                    bmp
+                }
+                if (soft != null) {
+                    return runCatching {
+                        val output = Bitmap.createBitmap(targetSize, targetSize, Bitmap.Config.ARGB_8888)
+                        val canvas = Canvas(output)
+                        val srcRect = Rect(0, 0, soft.width, soft.height)
+                        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+                        canvas.drawBitmap(soft, srcRect, fgBounds, paint)
+                        output
+                    }.also {
+                        if (soft !== bmp) soft.recycle()
+                    }.getOrNull()
+                }
+            }
+        }
+        return runCatching {
+            val bitmap = Bitmap.createBitmap(targetSize, targetSize, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            val prevBounds = Rect(foreground.bounds)
+            foreground.bounds = fgBounds
+            foreground.draw(canvas)
+            foreground.bounds = prevBounds
+            bitmap
+        }.getOrNull()
+    }
+
+    private fun hasFilledPlateAlpha(bmp: Bitmap): Boolean {
+        val w = bmp.width
+        val h = bmp.height
+        if (w < 16 || h < 16) return false
+        val cx = w * 0.5f
+        val cy = h * 0.5f
+        val radius = min(w, h) * 0.36f
+        var opaque = 0
+        for (i in 0 until MASK_RING_SAMPLES) {
+            val sx = (cx + radius * RING_COS_16[i]).roundToInt().coerceIn(0, w - 1)
+            val sy = (cy + radius * RING_SIN_16[i]).roundToInt().coerceIn(0, h - 1)
+            if (((bmp.getPixel(sx, sy) ushr 24) and 0xFF) >= 200) {
+                opaque += 1
+            }
+        }
+        return opaque >= 14
+    }
+
+    private fun computeOpaqueBounds(bmp: Bitmap, alphaThreshold: Int = 128): Rect {
+        val w = bmp.width
+        val h = bmp.height
+        var minX = w
+        var maxX = -1
+        var minY = h
+        var maxY = -1
+        for (y in 0 until h) {
+            for (x in 0 until w) {
+                if (((bmp.getPixel(x, y) ushr 24) and 0xFF) >= alphaThreshold) {
+                    if (x < minX) minX = x
+                    if (x > maxX) maxX = x
+                    if (y < minY) minY = y
+                    if (y > maxY) maxY = y
+                }
+            }
+        }
+        if (maxX < minX || maxY < minY) {
+            return Rect(0, 0, w, h)
+        }
+        return Rect(minX, minY, maxX + 1, maxY + 1)
+    }
+
     private fun hasAnyVisiblePixel(bmp: Bitmap): Boolean {
         val w = bmp.width
         val h = bmp.height
@@ -514,83 +2330,6 @@ internal class HomeDarkIconController {
             }
         }
         return false
-    }
-
-    private fun hasOpaqueFullBleedBackground(bmp: Bitmap): Boolean {
-        val w = bmp.width
-        val h = bmp.height
-        if (w < 16 || h < 16) return false
-        val cx = w * 0.5f
-        val cy = h * 0.5f
-        val radius = min(w, h) * 0.43f
-        var opaque = 0
-        for (i in 0 until FULL_BLEED_RING_SAMPLES) {
-            val sx = (cx + radius * RING_COS_36[i]).roundToInt().coerceIn(0, w - 1)
-            val sy = (cy + radius * RING_SIN_36[i]).roundToInt().coerceIn(0, h - 1)
-            if (((bmp.getPixel(sx, sy) ushr 24) and 0xFF) >= 220) {
-                opaque += 1
-            }
-        }
-        return opaque >= FULL_BLEED_MIN_OPAQUE
-    }
-
-    private fun transformAdaptiveIcon(
-        adaptive: AdaptiveIconDrawable,
-        renderedFallback: Bitmap,
-        size: Int,
-    ): Bitmap {
-        val foreground = adaptive.foreground ?: return transformRasterIcon(renderedFallback)
-
-        val extraFraction = AdaptiveIconDrawable.getExtraInsetFraction()
-        val fgPadPx = (size * (extraFraction / (1f - 2f * extraFraction)))
-            .roundToInt()
-            .coerceIn(0, size / 2)
-        val fgBitmap = renderToBitmap(foreground, size, paddingPx = fgPadPx)
-        if (fgBitmap == null || !hasAnyVisiblePixel(fgBitmap)) {
-            fgBitmap?.recycle()
-            return transformRasterIcon(renderedFallback)
-        }
-
-        val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(output)
-
-        // Always draw exact shape mask from AdaptiveIconDrawable.iconMask, or fallback to the
-        // rendered icon's alpha channel if iconMask is empty.
-        val maskPath = adaptive.iconMask
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        val dstRect = android.graphics.RectF(0f, 0f, size.toFloat(), size.toFloat())
-        if (maskPath != null && !maskPath.isEmpty) {
-            val scaledPath = Path(maskPath)
-            val bounds = android.graphics.RectF()
-            scaledPath.computeBounds(bounds, true)
-            if (bounds.width() > 0f && bounds.height() > 0f) {
-                val matrix = android.graphics.Matrix()
-                // Normalize any OEM iconMask coordinate system (0..100, 0..72, shifted, etc.)
-                // to fill the output icon bounds without clipping or shifting the plate.
-                matrix.setRectToRect(bounds, dstRect, android.graphics.Matrix.ScaleToFit.FILL)
-                scaledPath.transform(matrix)
-                paint.color = DARK_PLATE_COLOR
-                canvas.drawPath(scaledPath, paint)
-            } else {
-                fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
-            }
-        } else {
-            fillAlphaMask(canvas, renderedFallback, DARK_PLATE_COLOR)
-        }
-
-        val xferPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
-            xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
-        }
-        if (hasOpaqueFullBleedBackground(fgBitmap)) {
-            val processedFg = transformRasterIcon(fgBitmap)
-            canvas.drawBitmap(processedFg, 0f, 0f, xferPaint)
-            processedFg.recycle()
-        } else {
-            ensureForegroundContrastOnDark(fgBitmap)
-            canvas.drawBitmap(fgBitmap, 0f, 0f, xferPaint)
-        }
-        fgBitmap.recycle()
-        return output
     }
 
     private fun fillAlphaMask(canvas: Canvas, maskSource: Bitmap, color: Int) {
@@ -606,675 +2345,73 @@ internal class HomeDarkIconController {
             src[i] = if (a > 0) Color.argb(a, r, g, b) else 0
         }
         val plate = Bitmap.createBitmap(src, w, h, Bitmap.Config.ARGB_8888)
-        canvas.drawBitmap(plate, 0f, 0f, null)
+        if (w == canvas.width && h == canvas.height) {
+            canvas.drawBitmap(plate, 0f, 0f, null)
+        } else {
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+            canvas.drawBitmap(
+                plate,
+                Rect(0, 0, w, h),
+                Rect(0, 0, canvas.width, canvas.height),
+                paint,
+            )
+        }
         plate.recycle()
     }
 
-    private fun ensureForegroundContrastOnDark(fgBitmap: Bitmap) {
-        val w = fgBitmap.width
-        val h = fgBitmap.height
-        val pixels = IntArray(w * h)
-        fgBitmap.getPixels(pixels, 0, w, 0, 0, w, h)
-
-        var opaqueCount = 0
-        var darkNeutralCount = 0
-        val hsv = FloatArray(3)
-        for (px in pixels) {
-            val a = (px ushr 24) and 0xFF
-            if (a < 180) continue
-            opaqueCount += 1
-            val lum = luminance(px)
-            Color.colorToHSV(px, hsv)
-            if (lum < 0.26f && hsv[1] < 0.28f) {
-                darkNeutralCount += 1
+    private fun renderLayerChildBitmap(
+        parent: LayerDrawable,
+        child: Drawable,
+        size: Int,
+    ): Bitmap? {
+        val prevParentBounds = Rect(parent.bounds)
+        val prevChildBounds = Rect(child.bounds)
+        return try {
+            parent.setBounds(0, 0, size, size)
+            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bmp)
+            if (child.bounds.isEmpty) {
+                child.setBounds(0, 0, size, size)
             }
+            child.draw(canvas)
+            bmp
+        } catch (_: Throwable) {
+            null
+        } finally {
+            child.bounds = prevChildBounds
+            parent.bounds = prevParentBounds
         }
-        if (opaqueCount == 0 || darkNeutralCount.toFloat() / opaqueCount < 0.55f) return
+    }
 
-        for (i in pixels.indices) {
-            val px = pixels[i]
-            val a = (px ushr 24) and 0xFF
-            if (a < 8) continue
-            val lum = luminance(px)
-            Color.colorToHSV(px, hsv)
-            if (lum < 0.35f && hsv[1] < 0.28f) {
-                val lifted = (0.86f - lum * 0.45f).coerceIn(0.68f, 0.92f)
-                val v = (lifted * 255f).roundToInt().coerceIn(0, 255)
-                pixels[i] = Color.argb(a, v, v, v)
+    private fun renderLayerRangeBitmap(
+        parent: LayerDrawable,
+        startIndex: Int,
+        endExclusive: Int,
+        size: Int,
+    ): Bitmap? {
+        val prevParentBounds = Rect(parent.bounds)
+        val childCount = (endExclusive - startIndex).coerceAtLeast(0)
+        val prevChildBounds = ArrayList<Pair<Drawable, Rect>>(childCount)
+        return try {
+            parent.setBounds(0, 0, size, size)
+            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bmp)
+            for (i in startIndex until endExclusive) {
+                val child = parent.getDrawable(i) ?: continue
+                prevChildBounds.add(child to Rect(child.bounds))
+                if (child.bounds.isEmpty) {
+                    child.setBounds(0, 0, size, size)
+                }
+                child.draw(canvas)
             }
-        }
-        fgBitmap.setPixels(pixels, 0, w, 0, 0, w, h)
-    }
-
-    private fun transformRasterIcon(srcBitmap: Bitmap): Bitmap {
-        val w = srcBitmap.width
-        val h = srcBitmap.height
-        val pixels = IntArray(w * h)
-        srcBitmap.getPixels(pixels, 0, w, 0, 0, w, h)
-
-        val workBadge = detectWorkBadge(pixels, w, h)
-        val origPixels = if (workBadge != null) pixels.clone() else null
-
-        val plate = detectDominantRingColor(pixels, w, h, workBadge)
-        val hsv = FloatArray(3)
-
-        if (plate != null && plate.agreement >= 0.42f) {
-            val bgR = Color.red(plate.color)
-            val bgG = Color.green(plate.color)
-            val bgB = Color.blue(plate.color)
-            val bgLum = luminance(plate.color)
-            Color.colorToHSV(plate.color, hsv)
-            val bgSat = hsv[1]
-
-            when {
-                // Light/white or off-white/light-gray background plate (e.g. Gemini, Chrome,
-                // Proton VPN, Messages): replace background with #151515 and lift near-black glyphs.
-                (bgLum >= 0.70f && bgSat <= 0.26f) ||
-                    (bgLum >= 0.58f && bgSat <= 0.26f && plate.agreement >= 0.48f) -> {
-                    val hasDarkNeutralGlyph = hasMostlyDarkNeutralForeground(
-                        pixels, w, h, bgR, bgG, bgB, workBadge,
-                    )
-                    for (i in pixels.indices) {
-                        val px = pixels[i]
-                        val a = (px ushr 24) and 0xFF
-                        if (a < 8) continue
-                        val dist = colorDistance(px, bgR, bgG, bgB)
-                        val bgBlend = smoothStep(BG_LOW_DIST_LIGHT, BG_HIGH_DIST_LIGHT, dist)
-                        var outR = lerpInt(DARK_R, Color.red(px), bgBlend)
-                        var outG = lerpInt(DARK_G, Color.green(px), bgBlend)
-                        var outB = lerpInt(DARK_B, Color.blue(px), bgBlend)
-                        if (hasDarkNeutralGlyph && bgBlend > 0.45f) {
-                            val pxLum = luminance(px)
-                            Color.colorToHSV(px, hsv)
-                            if (pxLum < 0.34f && hsv[1] < 0.28f) {
-                                val t = ((0.34f - pxLum) / 0.34f).coerceIn(0f, 1f) * bgBlend
-                                outR = lerpInt(outR, LIFTED_GLYPH_GRAY, t)
-                                outG = lerpInt(outG, LIFTED_GLYPH_GRAY, t)
-                                outB = lerpInt(outB, LIFTED_GLYPH_GRAY, t)
-                            }
-                        }
-                        pixels[i] = Color.argb(a, outR, outG, outB)
-                    }
-                }
-
-                // Saturated colored background + white/light glyph (e.g. Phone, Discord, Camera,
-                // Voice Recorder): swap background to #151515 and tint the glyph with the vibrant
-                // brand accent color.
-                bgSat >= 0.28f && plate.agreement >= 0.45f &&
-                    measureWhiteGlyphShare(pixels, w, h, workBadge) >= 0.025f -> {
-                    val accent = deriveDarkModeAccent(plate.color)
-                    val accR = Color.red(accent)
-                    val accG = Color.green(accent)
-                    val accB = Color.blue(accent)
-                    for (i in pixels.indices) {
-                        val px = pixels[i]
-                        val a = (px ushr 24) and 0xFF
-                        if (a < 8) continue
-                        val dist = colorDistance(px, bgR, bgG, bgB)
-                        val bgBlend = smoothStep(BG_LOW_DIST_COLOR, BG_HIGH_DIST_COLOR, dist)
-                        if (bgBlend < 0.99f) {
-                            val pxLum = luminance(px)
-                            Color.colorToHSV(px, hsv)
-                            val isLightGlyph = pxLum >= 0.65f && hsv[1] <= 0.30f
-                            val fgR: Int
-                            val fgG: Int
-                            val fgB: Int
-                            if (isLightGlyph) {
-                                val strength = ((pxLum - 0.65f) / 0.35f).coerceIn(0f, 1f)
-                                fgR = lerpInt(Color.red(px), accR, strength)
-                                fgG = lerpInt(Color.green(px), accG, strength)
-                                fgB = lerpInt(Color.blue(px), accB, strength)
-                            } else {
-                                fgR = Color.red(px)
-                                fgG = Color.green(px)
-                                fgB = Color.blue(px)
-                            }
-                            val outR = lerpInt(DARK_R, fgR, bgBlend)
-                            val outG = lerpInt(DARK_G, fgG, bgBlend)
-                            val outB = lerpInt(DARK_B, fgB, bgBlend)
-                            pixels[i] = Color.argb(a, outR, outG, outB)
-                        } else {
-                            val pxLum = luminance(px)
-                            Color.colorToHSV(px, hsv)
-                            if (pxLum >= 0.65f && hsv[1] <= 0.30f) {
-                                val strength = ((pxLum - 0.65f) / 0.35f).coerceIn(0f, 1f)
-                                val outR = lerpInt(Color.red(px), accR, strength)
-                                val outG = lerpInt(Color.green(px), accG, strength)
-                                val outB = lerpInt(Color.blue(px), accB, strength)
-                                pixels[i] = Color.argb(a, outR, outG, outB)
-                            }
-                        }
-                    }
-                }
-
-                // Saturated colored plate with dark neutral glyph: swap background to #151515 and
-                // lift dark neutral glyphs so they remain legible.
-                bgSat >= 0.28f && plate.agreement >= 0.50f &&
-                    hasMostlyDarkNeutralForeground(pixels, w, h, bgR, bgG, bgB, workBadge) -> {
-                    for (i in pixels.indices) {
-                        val px = pixels[i]
-                        val a = (px ushr 24) and 0xFF
-                        if (a < 8) continue
-                        val dist = colorDistance(px, bgR, bgG, bgB)
-                        val bgBlend = smoothStep(BG_LOW_DIST_COLOR, BG_HIGH_DIST_COLOR, dist)
-                        var outR = lerpInt(DARK_R, Color.red(px), bgBlend)
-                        var outG = lerpInt(DARK_G, Color.green(px), bgBlend)
-                        var outB = lerpInt(DARK_B, Color.blue(px), bgBlend)
-                        if (bgBlend > 0.45f) {
-                            val pxLum = luminance(px)
-                            Color.colorToHSV(px, hsv)
-                            if (pxLum < 0.34f && hsv[1] < 0.28f) {
-                                val t = ((0.34f - pxLum) / 0.34f).coerceIn(0f, 1f) * bgBlend
-                                outR = lerpInt(outR, LIFTED_GLYPH_GRAY, t)
-                                outG = lerpInt(outG, LIFTED_GLYPH_GRAY, t)
-                                outB = lerpInt(outB, LIFTED_GLYPH_GRAY, t)
-                            }
-                        }
-                        pixels[i] = Color.argb(a, outR, outG, outB)
-                    }
-                }
-
-                // Already-dark background plate: unify to exact #151515 for cohesive dark theme.
-                bgLum < 0.22f -> {
-                    for (i in pixels.indices) {
-                        val px = pixels[i]
-                        val a = (px ushr 24) and 0xFF
-                        if (a < 8) continue
-                        val dist = colorDistance(px, bgR, bgG, bgB)
-                        val bgBlend = smoothStep(18f, 52f, dist)
-                        val outR = lerpInt(DARK_R, Color.red(px), bgBlend)
-                        val outG = lerpInt(DARK_G, Color.green(px), bgBlend)
-                        val outB = lerpInt(DARK_B, Color.blue(px), bgBlend)
-                        pixels[i] = Color.argb(a, outR, outG, outB)
-                    }
-                }
-
-                // Non-qualifying multi-tone/pastel/artwork icon: tint directly with dark plate color.
-                else -> applyDirectDarkPlateTint(pixels)
+            bmp
+        } catch (_: Throwable) {
+            null
+        } finally {
+            for ((child, bounds) in prevChildBounds) {
+                child.bounds = bounds
             }
-        } else {
-            // Non-qualifying full-bleed icon without uniform plate: tint directly with dark plate color.
-            applyDirectDarkPlateTint(pixels)
-        }
-
-        if (workBadge != null && origPixels != null) {
-            applyDarkWorkBadge(pixels, origPixels, w, h, workBadge)
-        }
-
-        return Bitmap.createBitmap(pixels, w, h, Bitmap.Config.ARGB_8888)
-    }
-
-    private fun applyDirectDarkPlateTint(pixels: IntArray) {
-        for (i in pixels.indices) {
-            val px = pixels[i]
-            val a = (px ushr 24) and 0xFF
-            if (a < 8) continue
-            val outR = lerpInt(Color.red(px), DARK_R, DIRECT_DARK_TINT_ALPHA)
-            val outG = lerpInt(Color.green(px), DARK_G, DIRECT_DARK_TINT_ALPHA)
-            val outB = lerpInt(Color.blue(px), DARK_B, DIRECT_DARK_TINT_ALPHA)
-            pixels[i] = Color.argb(a, outR, outG, outB)
-        }
-    }
-
-    private fun hasMostlyDarkNeutralForeground(
-        pixels: IntArray,
-        w: Int,
-        h: Int,
-        bgR: Int,
-        bgG: Int,
-        bgB: Int,
-        workBadge: DetectedWorkBadge?,
-    ): Boolean {
-        var fgTotal = 0
-        var darkNeutral = 0
-        val hsv = FloatArray(3)
-        val xStart = w / 5
-        val xEnd = w - xStart
-        val yStart = h / 5
-        val yEnd = h - yStart
-        for (y in yStart until yEnd step 2) {
-            val row = y * w
-            for (x in xStart until xEnd step 2) {
-                if (workBadge != null && workBadge.containsApprox(x, y)) continue
-                val px = pixels[row + x]
-                val a = (px ushr 24) and 0xFF
-                if (a < 180) continue
-                if (colorDistance(px, bgR, bgG, bgB) < 42f) continue
-                fgTotal += 1
-                Color.colorToHSV(px, hsv)
-                if (luminance(px) < 0.30f && hsv[1] < 0.28f) {
-                    darkNeutral += 1
-                }
-            }
-        }
-        return fgTotal >= 8 && darkNeutral.toFloat() / fgTotal >= 0.40f
-    }
-
-    private fun measureWhiteGlyphShare(
-        pixels: IntArray,
-        w: Int,
-        h: Int,
-        workBadge: DetectedWorkBadge?,
-    ): Float {
-        var opaque = 0
-        var white = 0
-        val hsv = FloatArray(3)
-        val xStart = (w * 0.20f).toInt()
-        val xEnd = (w * 0.80f).toInt()
-        val yStart = (h * 0.20f).toInt()
-        val yEnd = (h * 0.80f).toInt()
-        for (y in yStart until yEnd step 2) {
-            val row = y * w
-            for (x in xStart until xEnd step 2) {
-                if (workBadge != null && workBadge.containsApprox(x, y)) continue
-                val px = pixels[row + x]
-                if (((px ushr 24) and 0xFF) < 200) continue
-                opaque += 1
-                Color.colorToHSV(px, hsv)
-                if (luminance(px) >= 0.65f && hsv[1] <= 0.30f) {
-                    white += 1
-                }
-            }
-        }
-        return if (opaque == 0) 0f else white.toFloat() / opaque
-    }
-
-    private fun deriveDarkModeAccent(bgColor: Int): Int {
-        val hsv = FloatArray(3)
-        Color.colorToHSV(bgColor, hsv)
-        hsv[1] = (hsv[1] * 1.08f).coerceIn(0.32f, 0.96f)
-        hsv[2] = max(hsv[2], 0.86f).coerceAtMost(1f)
-        return Color.HSVToColor(hsv)
-    }
-
-    private data class DominantColor(val color: Int, val agreement: Float)
-
-    private fun detectDominantRingColor(
-        pixels: IntArray,
-        w: Int,
-        h: Int,
-        workBadge: DetectedWorkBadge?,
-    ): DominantColor? {
-        val counts = HashMap<Int, Int>(32)
-        val rSums = HashMap<Int, Long>(32)
-        val gSums = HashMap<Int, Long>(32)
-        val bSums = HashMap<Int, Long>(32)
-        var total = 0
-
-        // Sample an inner ring inset from the masked icon boundary (handles squircle/circle corners).
-        val inset = max(3, (min(w, h) * 0.14f).roundToInt())
-        val step = max(1, min(w, h) / 28)
-
-        fun sample(x: Int, y: Int) {
-            if (x !in 0 until w || y !in 0 until h) return
-            if (workBadge != null && workBadge.containsApprox(x, y)) return
-            val px = pixels[y * w + x]
-            if (((px ushr 24) and 0xFF) < 220) return
-            val r = Color.red(px)
-            val g = Color.green(px)
-            val b = Color.blue(px)
-            val bucket = ((r shr 4) shl 8) or ((g shr 4) shl 4) or (b shr 4)
-            counts[bucket] = (counts[bucket] ?: 0) + 1
-            rSums[bucket] = (rSums[bucket] ?: 0L) + r
-            gSums[bucket] = (gSums[bucket] ?: 0L) + g
-            bSums[bucket] = (bSums[bucket] ?: 0L) + b
-            total += 1
-        }
-
-        // Top & bottom bands
-        for (x in inset until (w - inset) step step) {
-            sample(x, inset)
-            sample(x, h - 1 - inset)
-        }
-        // Left & right bands
-        for (y in inset until (h - inset) step step) {
-            sample(inset, y)
-            sample(w - 1 - inset, y)
-        }
-        if (total < 12) return null
-
-        val bestBucket = counts.maxByOrNull { it.value } ?: return null
-        val count = bestBucket.value
-        val key = bestBucket.key
-        val avgR = (rSums[key]!! / count).toInt().coerceIn(0, 255)
-        val avgG = (gSums[key]!! / count).toInt().coerceIn(0, 255)
-        val avgB = (bSums[key]!! / count).toInt().coerceIn(0, 255)
-        return DominantColor(
-            color = Color.rgb(avgR, avgG, avgB),
-            agreement = count.toFloat() / total,
-        )
-    }
-
-    private class DetectedWorkBadge(
-        val cx: Float,
-        val cy: Float,
-        val baseR: Float,
-        val bgR: Int,
-        val bgG: Int,
-        val bgB: Int,
-        val edgeRadii: FloatArray,
-        val maxEdgeR: Float,
-    ) {
-        private val approxRadiusSq = (maxEdgeR * 1.05f) * (maxEdgeR * 1.05f)
-
-        fun containsApprox(x: Int, y: Int): Boolean {
-            val dx = x - cx
-            val dy = y - cy
-            return dx * dx + dy * dy <= approxRadiusSq
-        }
-
-        fun edgeRadiusAt(dx: Float, dy: Float): Float {
-            val n = edgeRadii.size
-            var deg = atan2(dy.toDouble(), dx.toDouble()) * (180.0 / PI)
-            if (deg < 0.0) deg += 360.0
-            val pos = (deg / (360.0 / n)).toFloat()
-            val idx0 = pos.toInt() % n
-            val idx1 = (idx0 + 1) % n
-            val frac = pos - pos.toInt()
-            return edgeRadii[idx0] + (edgeRadii[idx1] - edgeRadii[idx0]) * frac
-        }
-    }
-
-    private fun detectWorkBadge(
-        pixels: IntArray,
-        w: Int,
-        h: Int,
-    ): DetectedWorkBadge? {
-        val s = min(w, h)
-        if (s < 32) return null
-        return findWorkBadgeInCorner(pixels, w, h, s, bottomRight = true)
-            ?: findWorkBadgeInCorner(pixels, w, h, s, bottomRight = false)
-    }
-
-    private fun findWorkBadgeInCorner(
-        pixels: IntArray,
-        w: Int,
-        h: Int,
-        s: Int,
-        bottomRight: Boolean,
-    ): DetectedWorkBadge? {
-        val hsv = FloatArray(3)
-
-        // Quick precheck for light neutral badge pixels in the target bottom corner.
-        val preX0 = if (bottomRight) (w * 0.55f).toInt() else (w * 0.04f).toInt()
-        val preX1 = if (bottomRight) (w * 0.96f).toInt() else (w * 0.45f).toInt()
-        val preY0 = (h * 0.55f).toInt()
-        val preY1 = (h * 0.96f).toInt()
-        val preStep = max(1, s / 32)
-        var preTotal = 0
-        var preWhite = 0
-        for (y in preY0 until preY1 step preStep) {
-            val row = y * w
-            for (x in preX0 until preX1 step preStep) {
-                val px = pixels[row + x]
-                if (((px ushr 24) and 0xFF) < 200) continue
-                preTotal += 1
-                Color.colorToHSV(px, hsv)
-                if (luminance(px) >= 0.78f && hsv[1] <= 0.22f) {
-                    preWhite += 1
-                }
-            }
-        }
-        if (preTotal < 8 || preWhite < max(6, (preTotal * 0.14f).toInt())) return null
-
-        val cxMin = if (bottomRight) (w * 0.65f).roundToInt() else (w * 0.13f).roundToInt()
-        val cxMax = if (bottomRight) (w * 0.87f).roundToInt() else (w * 0.35f).roundToInt()
-        val cyMin = (h * 0.65f).roundToInt()
-        val cyMax = (h * 0.87f).roundToInt()
-        val centerStep = max(1, s / 44)
-
-        val rMin = max(4f, s * 0.11f)
-        val rMax = s * 0.23f
-        val rStep = max(0.8f, s * 0.016f)
-
-        var bestScore = -1f
-        var bestCx = 0f
-        var bestCy = 0f
-        var bestR = 0f
-        var bestAvgR = 255
-        var bestAvgG = 255
-        var bestAvgB = 255
-
-        for (cyInt in cyMin..cyMax step centerStep) {
-            val cy = cyInt.toFloat()
-            for (cxInt in cxMin..cxMax step centerStep) {
-                val cx = cxInt.toFloat()
-                var r = rMin
-                while (r <= rMax) {
-                    if (cx + r * 0.5f < w && cx - r * 0.5f >= 0f &&
-                        cy + r * 0.5f < h && cy - r * 0.5f >= 0f
-                    ) {
-                        var ringWhite = 0
-                        var rSum = 0
-                        var gSum = 0
-                        var bSum = 0
-                        for (i in 0 until BADGE_RING_SAMPLES) {
-                            val sx = (cx + r * 0.78f * RING_COS_16[i]).roundToInt()
-                            val sy = (cy + r * 0.78f * RING_SIN_16[i]).roundToInt()
-                            if (sx !in 0 until w || sy !in 0 until h) continue
-                            val px = pixels[sy * w + sx]
-                            if (((px ushr 24) and 0xFF) < 200) continue
-                            Color.colorToHSV(px, hsv)
-                            if (luminance(px) >= 0.76f && hsv[1] <= 0.22f) {
-                                ringWhite += 1
-                                rSum += Color.red(px)
-                                gSum += Color.green(px)
-                                bSum += Color.blue(px)
-                            }
-                        }
-                        if (ringWhite >= 15) {
-                            var innerRingWhite = 0
-                            for (i in 0 until BADGE_INNER_RING_SAMPLES) {
-                                val sx = (cx + r * 0.62f * RING_COS_12[i]).roundToInt()
-                                val sy = (cy + r * 0.62f * RING_SIN_12[i]).roundToInt()
-                                if (sx !in 0 until w || sy !in 0 until h) continue
-                                val px = pixels[sy * w + sx]
-                                if (((px ushr 24) and 0xFF) < 200) continue
-                                Color.colorToHSV(px, hsv)
-                                if (luminance(px) >= 0.78f && hsv[1] <= 0.20f) {
-                                    innerRingWhite += 1
-                                }
-                            }
-                            if (innerRingWhite >= 10) {
-                                val avgR = rSum / ringWhite
-                                val avgG = gSum / ringWhite
-                                val avgB = bSum / ringWhite
-                                val ringLum = luminance(Color.rgb(avgR, avgG, avgB))
-
-                                val coreHalf = (r * 0.50f).roundToInt().coerceAtLeast(2)
-                                val coreStep = max(1, (r * 0.22f).roundToInt())
-                                val coreLimitSq = (r * 0.52f) * (r * 0.52f)
-                                var coreTotal = 0
-                                var coreGlyph = 0
-                                for (dy in -coreHalf..coreHalf step coreStep) {
-                                    val py = cyInt + dy
-                                    if (py !in 0 until h) continue
-                                    val row = py * w
-                                    for (dx in -coreHalf..coreHalf step coreStep) {
-                                        if (dx * dx + dy * dy > coreLimitSq) continue
-                                        val pxX = cxInt + dx
-                                        if (pxX !in 0 until w) continue
-                                        val px = pixels[row + pxX]
-                                        if (((px ushr 24) and 0xFF) < 180) continue
-                                        coreTotal += 1
-                                        if (colorDistance(px, avgR, avgG, avgB) >= 48f) {
-                                            coreGlyph += 1
-                                        }
-                                    }
-                                }
-                                val glyphRatio = if (coreTotal == 0) 0f else coreGlyph.toFloat() / coreTotal
-                                if (coreTotal >= 5 && coreGlyph >= 3 && glyphRatio in 0.14f..0.78f) {
-                                    // Verify crisp circular boundary along the icon-facing outer arc so
-                                    // white/light icon corners (e.g. Calendar digits) are never notched.
-                                    val arcAngles = if (bottomRight) ARC_COS_BR else ARC_COS_BL
-                                    val arcSins = if (bottomRight) ARC_SIN_BR else ARC_SIN_BL
-                                    var contrastCount = 0
-                                    var opaqueContrastCount = 0
-                                    for (i in arcAngles.indices) {
-                                        var contrasted = false
-                                        var opaqueContrasted = false
-                                        for (mult in OUTER_CHECK_MULTS) {
-                                            val ox = (cx + r * mult * arcAngles[i]).roundToInt()
-                                            val oy = (cy + r * mult * arcSins[i]).roundToInt()
-                                            if (ox !in 0 until w || oy !in 0 until h) {
-                                                contrasted = true
-                                                break
-                                            }
-                                            val opx = pixels[oy * w + ox]
-                                            val oa = (opx ushr 24) and 0xFF
-                                            if (oa < 120) {
-                                                contrasted = true
-                                                break
-                                            }
-                                            if (colorDistance(opx, avgR, avgG, avgB) >= 48f ||
-                                                luminance(opx) <= ringLum - 0.14f
-                                            ) {
-                                                contrasted = true
-                                                opaqueContrasted = true
-                                                break
-                                            }
-                                        }
-                                        if (contrasted) contrastCount += 1
-                                        if (opaqueContrasted) opaqueContrastCount += 1
-                                    }
-
-                                    if (contrastCount >= 10 && opaqueContrastCount >= 7) {
-                                        val ringScore = ringWhite / BADGE_RING_SAMPLES.toFloat()
-                                        val contrastScore = contrastCount / arcAngles.size.toFloat()
-                                        val idealGlyph = 1f - (kotlin.math.abs(glyphRatio - 0.42f) / 0.45f).coerceIn(0f, 1f)
-                                        val radiusBias = 1f - (kotlin.math.abs(r / s - 0.175f) / 0.08f).coerceIn(0f, 1f)
-                                        val score = ringScore * 3.0f + contrastScore * 2.0f + idealGlyph + radiusBias * 0.4f
-                                        if (score > bestScore) {
-                                            bestScore = score
-                                            bestCx = cx
-                                            bestCy = cy
-                                            bestR = r
-                                            bestAvgR = avgR
-                                            bestAvgG = avgG
-                                            bestAvgB = avgB
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    r += rStep
-                }
-            }
-        }
-
-        if (bestScore < 0f) return null
-
-        val rayCount = BADGE_EDGE_RAY_COUNT
-        val rawRadii = FloatArray(rayCount)
-        val rayStep = max(0.5f, bestR * 0.05f)
-        for (i in 0 until rayCount) {
-            val angle = i * (2.0 * PI / rayCount)
-            val cosA = cos(angle).toFloat()
-            val sinA = sin(angle).toFloat()
-            var lastPlateR = bestR * 0.85f
-            var misses = 0
-            var probe = bestR * 0.65f
-            while (probe <= bestR * 1.22f) {
-                val pxX = (bestCx + probe * cosA).roundToInt()
-                val pxY = (bestCy + probe * sinA).roundToInt()
-                val onPlate = if (pxX in 0 until w && pxY in 0 until h) {
-                    val px = pixels[pxY * w + pxX]
-                    val a = (px ushr 24) and 0xFF
-                    a >= 160 &&
-                        luminance(px) >= 0.72f &&
-                        colorDistance(px, bestAvgR, bestAvgG, bestAvgB) <= 44f
-                } else {
-                    false
-                }
-                if (onPlate) {
-                    lastPlateR = probe
-                    misses = 0
-                } else if (probe >= bestR * 0.78f) {
-                    misses += 1
-                    if (misses >= 2) break
-                }
-                probe += rayStep
-            }
-            rawRadii[i] = lastPlateR.coerceIn(bestR * 0.85f, bestR * 1.18f)
-        }
-
-        val smoothed = FloatArray(rayCount)
-        var maxEdgeR = bestR
-        for (i in 0 until rayCount) {
-            val prev = rawRadii[(i + rayCount - 1) % rayCount]
-            val curr = rawRadii[i]
-            val next = rawRadii[(i + 1) % rayCount]
-            val value = (prev + 2f * curr + next) * 0.25f
-            smoothed[i] = value
-            if (value > maxEdgeR) maxEdgeR = value
-        }
-
-        return DetectedWorkBadge(
-            cx = bestCx,
-            cy = bestCy,
-            baseR = bestR,
-            bgR = bestAvgR,
-            bgG = bestAvgG,
-            bgB = bestAvgB,
-            edgeRadii = smoothed,
-            maxEdgeR = maxEdgeR,
-        )
-    }
-
-    private fun applyDarkWorkBadge(
-        pixels: IntArray,
-        origPixels: IntArray,
-        w: Int,
-        h: Int,
-        badge: DetectedWorkBadge,
-    ) {
-        val bound = ceil((badge.maxEdgeR + 2f).toDouble()).toInt()
-        val x0 = max(0, badge.cx.roundToInt() - bound)
-        val x1 = min(w - 1, badge.cx.roundToInt() + bound)
-        val y0 = max(0, badge.cy.roundToInt() - bound)
-        val y1 = min(h - 1, badge.cy.roundToInt() + bound)
-        val hsv = FloatArray(3)
-
-        for (y in y0..y1) {
-            val row = y * w
-            val dy = y - badge.cy
-            for (x in x0..x1) {
-                val dx = x - badge.cx
-                val d = hypot(dx, dy)
-                val rLimit = badge.edgeRadiusAt(dx, dy)
-                if (d > rLimit + 1.5f) continue
-
-                val idx = row + x
-                val origPx = origPixels[idx]
-                val origA = (origPx ushr 24) and 0xFF
-                if (origA < 8) continue
-
-                val dist = colorDistance(origPx, badge.bgR, badge.bgG, badge.bgB)
-                Color.colorToHSV(origPx, hsv)
-                val isBriefcaseCore = d <= rLimit * 0.78f ||
-                    (d <= rLimit * 0.90f && hsv[1] >= 0.25f && dist >= 42f)
-
-                if (isBriefcaseCore) {
-                    val fgBlend = smoothStep(BADGE_LOW_DIST, BADGE_HIGH_DIST, dist)
-                    val outR = lerpInt(DARK_R, Color.red(origPx), fgBlend)
-                    val outG = lerpInt(DARK_G, Color.green(origPx), fgBlend)
-                    val outB = lerpInt(DARK_B, Color.blue(origPx), fgBlend)
-                    pixels[idx] = Color.argb(origA, outR, outG, outB)
-                } else {
-                    val edgeAlpha = smoothStep(rLimit + 1.5f, rLimit - 0.8f, d)
-                    val dstPx = pixels[idx]
-                    val dstA = (dstPx ushr 24) and 0xFF
-                    if (dstA < 8) {
-                        pixels[idx] = Color.argb(origA, DARK_R, DARK_G, DARK_B)
-                    } else {
-                        val outR = lerpInt(Color.red(dstPx), DARK_R, edgeAlpha)
-                        val outG = lerpInt(Color.green(dstPx), DARK_G, edgeAlpha)
-                        val outB = lerpInt(Color.blue(dstPx), DARK_B, edgeAlpha)
-                        pixels[idx] = Color.argb(max(dstA, origA), outR, outG, outB)
-                    }
-                }
-            }
+            parent.bounds = prevParentBounds
         }
     }
 
@@ -1297,13 +2434,8 @@ internal class HomeDarkIconController {
                     return runCatching {
                         val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
                         val canvas = Canvas(output)
-                        val srcRect = android.graphics.Rect(0, 0, soft.width, soft.height)
-                        val dstRect = android.graphics.Rect(
-                            -paddingPx,
-                            -paddingPx,
-                            size + paddingPx,
-                            size + paddingPx,
-                        )
+                        val srcRect = Rect(0, 0, soft.width, soft.height)
+                        val dstRect = Rect(-paddingPx, -paddingPx, size + paddingPx, size + paddingPx)
                         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
                         canvas.drawBitmap(soft, srcRect, dstRect, paint)
                         output
@@ -1316,7 +2448,7 @@ internal class HomeDarkIconController {
         val direct = runCatching {
             val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap)
-            val prevBounds = android.graphics.Rect(drawable.bounds)
+            val prevBounds = Rect(drawable.bounds)
             drawable.setBounds(-paddingPx, -paddingPx, size + paddingPx, size + paddingPx)
             drawable.draw(canvas)
             drawable.bounds = prevBounds
@@ -1392,71 +2524,33 @@ internal class HomeDarkIconController {
     }
 
     companion object {
+        private const val LOG_TAG = "LockBlurHome"
         const val DARK_PLATE_COLOR: Int = 0xFF151515.toInt()
         private const val DARK_R = 0x15
         private const val DARK_G = 0x15
         private const val DARK_B = 0x15
-        private const val LIFTED_GLYPH_GRAY = 0xE6
-        private const val DIRECT_DARK_TINT_ALPHA = 0.52f
 
-        private const val BG_LOW_DIST_LIGHT = 26f
-        private const val BG_HIGH_DIST_LIGHT = 76f
-        private const val BG_LOW_DIST_COLOR = 28f
-        private const val BG_HIGH_DIST_COLOR = 82f
         private const val BADGE_LOW_DIST = 26f
         private const val BADGE_HIGH_DIST = 72f
 
-        private const val FULL_BLEED_RING_SAMPLES = 36
-        private const val FULL_BLEED_MIN_OPAQUE = 31
-
-        private val RING_COS_36 = FloatArray(FULL_BLEED_RING_SAMPLES) { i ->
-            cos(i * (2.0 * PI / FULL_BLEED_RING_SAMPLES)).toFloat()
+        private const val MASK_RING_SAMPLES = 16
+        private val RING_COS_16 = FloatArray(MASK_RING_SAMPLES) { i ->
+            cos(i * (2.0 * PI / MASK_RING_SAMPLES)).toFloat()
         }
-        private val RING_SIN_36 = FloatArray(FULL_BLEED_RING_SAMPLES) { i ->
-            sin(i * (2.0 * PI / FULL_BLEED_RING_SAMPLES)).toFloat()
+        private val RING_SIN_16 = FloatArray(MASK_RING_SAMPLES) { i ->
+            sin(i * (2.0 * PI / MASK_RING_SAMPLES)).toFloat()
         }
 
-        private const val BADGE_RING_SAMPLES = 16
-        private const val BADGE_INNER_RING_SAMPLES = 12
-        private const val BADGE_EDGE_RAY_COUNT = 36
-
-        private val OUTER_CHECK_MULTS = floatArrayOf(1.12f, 1.24f)
-
-        private val RING_COS_16 = FloatArray(BADGE_RING_SAMPLES) { i ->
-            cos(i * (2.0 * PI / BADGE_RING_SAMPLES)).toFloat()
-        }
-        private val RING_SIN_16 = FloatArray(BADGE_RING_SAMPLES) { i ->
-            sin(i * (2.0 * PI / BADGE_RING_SAMPLES)).toFloat()
-        }
-        private val RING_COS_12 = FloatArray(BADGE_INNER_RING_SAMPLES) { i ->
-            cos(i * (2.0 * PI / BADGE_INNER_RING_SAMPLES)).toFloat()
-        }
-        private val RING_SIN_12 = FloatArray(BADGE_INNER_RING_SAMPLES) { i ->
-            sin(i * (2.0 * PI / BADGE_INNER_RING_SAMPLES)).toFloat()
-        }
-
-        // Inward-facing arc angles around a bottom-right corner badge (125°..325°).
-        private val ARC_COS_BR = FloatArray(12) { i ->
-            cos((125.0 + i * (200.0 / 11.0)) * PI / 180.0).toFloat()
-        }
-        private val ARC_SIN_BR = FloatArray(12) { i ->
-            sin((125.0 + i * (200.0 / 11.0)) * PI / 180.0).toFloat()
-        }
-
-        // Inward-facing arc angles around a bottom-left corner badge (215°..415°).
-        private val ARC_COS_BL = FloatArray(12) { i ->
-            cos((215.0 + i * (200.0 / 11.0)) * PI / 180.0).toFloat()
-        }
-        private val ARC_SIN_BL = FloatArray(12) { i ->
-            sin((215.0 + i * (200.0 / 11.0)) * PI / 180.0).toFloat()
-        }
-
+        private const val VISUAL_SAMPLE_RENDER_PX = 48
         private const val DEFAULT_ICON_SIZE_PX = 128
         private const val MIN_ICON_SIZE_PX = 96
         private const val MAX_ICON_SIZE_PX = 192
         private const val MAX_DIRECT_BITMAP_PX = 320
         private const val MAX_DRAWABLE_DEPTH = 4
+        private const val MAX_COMPONENT_SCAN_DEPTH = 4
+        private const val MAX_COMPONENT_SCAN_OBJECTS = 48
         private const val MAX_CACHED_BITMAPS = 160
+        private const val MAX_CACHED_COMPONENTS = 240
 
         private const val ADAPTIVE_CACHE_SALT = 0x5A3C7E1B
         private const val LAYERED_CACHE_SALT = 0x2F91D46C

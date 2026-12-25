@@ -1,6 +1,5 @@
 package com.example.hook
 
-import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -12,9 +11,10 @@ import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
+import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.DecelerateInterpolator
+import android.view.ViewTreeObserver
 import com.example.data.PrefsContract
 import java.lang.ref.WeakReference
 import java.util.WeakHashMap
@@ -45,6 +45,8 @@ internal class HomeDockBackdropController(
         val containerRef: WeakReference<ViewGroup>,
         val wrapper: DockBackdropDrawable,
         val layoutListener: View.OnLayoutChangeListener,
+        val preDrawListener: ViewTreeObserver.OnPreDrawListener,
+        val reconcileCallbacks: MutableList<Runnable> = ArrayList(3),
     )
 
     fun updateSettings(enabled: Boolean, opacity: Float) {
@@ -63,6 +65,51 @@ internal class HomeDockBackdropController(
             val view = entry.containerRef.get() ?: return@forEach
             entry.wrapper.syncVisibility()
             view.invalidate()
+        }
+    }
+
+    fun invalidateIfNeeded(container: ViewGroup) {
+        val entry = trackedContainers[container] ?: return
+        if (container.background !== entry.wrapper) {
+            entry.wrapper.updateUnderlying(container.background)
+            container.background = entry.wrapper
+        }
+        if (entry.wrapper.needsRedraw()) {
+            entry.wrapper.syncVisibility()
+            container.invalidate()
+        }
+    }
+
+    fun onExternalTransition() {
+        snapshotContainers().forEach { entry ->
+            val view = entry.containerRef.get() ?: return@forEach
+            cancelReconcileCallbacks(view, entry)
+            if (view.background !== entry.wrapper) {
+                entry.wrapper.updateUnderlying(view.background)
+                view.background = entry.wrapper
+            }
+            entry.wrapper.syncVisibility()
+            view.invalidate()
+            if (!entry.wrapper.isRenderedVisible || entry.wrapper.needsRedraw()) {
+                for (delayMs in RECONCILE_DELAYS_MS) {
+                    val runnable = Runnable {
+                        val live = entry.containerRef.get() ?: return@Runnable
+                        if (trackedContainers[live] !== entry || !live.isAttachedToWindow) {
+                            return@Runnable
+                        }
+                        if (live.background !== entry.wrapper) {
+                            entry.wrapper.updateUnderlying(live.background)
+                            live.background = entry.wrapper
+                        }
+                        if (!entry.wrapper.isRenderedVisible || entry.wrapper.needsRedraw()) {
+                            entry.wrapper.syncVisibility()
+                            live.invalidate()
+                        }
+                    }
+                    entry.reconcileCallbacks.add(runnable)
+                    view.postDelayed(runnable, delayMs)
+                }
+            }
         }
     }
 
@@ -89,12 +136,30 @@ internal class HomeDockBackdropController(
             wrapper.syncVisibility()
             container.invalidate()
         }
+        val preDrawListener = ViewTreeObserver.OnPreDrawListener {
+            if (container.background !== wrapper) {
+                wrapper.updateUnderlying(container.background)
+                container.background = wrapper
+            }
+            if (wrapper.needsRedraw()) {
+                wrapper.syncVisibility()
+                container.invalidate()
+            }
+            true
+        }
         container.addOnLayoutChangeListener(layoutListener)
+        runCatching {
+            val vto = container.viewTreeObserver
+            if (vto.isAlive) {
+                vto.addOnPreDrawListener(preDrawListener)
+            }
+        }
         container.background = wrapper
         trackedContainers[container] = DockEntry(
             containerRef = WeakReference(container),
             wrapper = wrapper,
             layoutListener = layoutListener,
+            preDrawListener = preDrawListener,
         )
         requestWallpaperIfNeeded(container)
         wrapper.syncVisibility()
@@ -117,11 +182,26 @@ internal class HomeDockBackdropController(
 
     fun detach(container: ViewGroup) {
         val entry = trackedContainers.remove(container) ?: return
+        cancelReconcileCallbacks(container, entry)
         runCatching { container.removeOnLayoutChangeListener(entry.layoutListener) }
+        runCatching {
+            val vto = container.viewTreeObserver
+            if (vto.isAlive) {
+                vto.removeOnPreDrawListener(entry.preDrawListener)
+            }
+        }
         if (container.background === entry.wrapper) {
             container.background = entry.wrapper.underlyingDrawable
         }
         entry.wrapper.release()
+    }
+
+    private fun cancelReconcileCallbacks(view: View, entry: DockEntry) {
+        if (entry.reconcileCallbacks.isEmpty()) return
+        for (callback in entry.reconcileCallbacks) {
+            view.removeCallbacks(callback)
+        }
+        entry.reconcileCallbacks.clear()
     }
 
     private fun requestWallpaperIfNeeded(view: View) {
@@ -165,7 +245,22 @@ internal class HomeDockBackdropController(
         private val shaderMatrix = Matrix()
         private val windowLoc = IntArray(2)
         private var drawableAlpha = 255
-        private var currentVisible = false
+        private var blockedSinceMs = 0L
+
+        @Volatile
+        private var lastRenderedVisible = false
+
+        @Volatile
+        private var lastDrawAttemptedBlocked = false
+
+        @Volatile
+        private var lastRenderedNativeAlpha = 0f
+
+        @Volatile
+        private var lastUsedSnapshot = false
+
+        val isRenderedVisible: Boolean
+            get() = lastRenderedVisible
 
         val underlyingDrawable: Drawable?
             get() = underlying
@@ -175,18 +270,68 @@ internal class HomeDockBackdropController(
             underlying = newUnderlying
         }
 
-        private var lastAllowedContext = true
-        private var hideAnimator: ValueAnimator? = null
-
         fun syncVisibility() {
             val container = containerRef.get() ?: return
-            val allowed = isEnabledProvider() && isAllowedHomeDockContext(container)
-            if (allowed != lastAllowedContext) {
-                lastAllowedContext = allowed
-                hideAnimator?.cancel()
-                container.alpha = if (allowed) 1f else 0f
+            if (!isEnabledProvider()) {
+                blockedSinceMs = 0L
+                return
             }
-            currentVisible = allowed
+            val viewModel = readHotseatViewModel(container)
+            if (viewModel == null || !isBlockedHoneyState(viewModel)) {
+                blockedSinceMs = 0L
+            }
+        }
+
+        fun needsRedraw(): Boolean {
+            val container = containerRef.get() ?: return false
+            if (container.width <= 0 || container.height <= 0 || !container.isAttachedToWindow) {
+                return false
+            }
+            if (container.background !== this) return true
+            if (!isEnabledProvider()) {
+                return lastRenderedVisible
+            }
+            if (!container.isShown || isDisallowedActivity(container)) {
+                return lastRenderedVisible
+            }
+            val ancestorAlpha = computeEffectiveAncestorAlpha(container)
+            val cellLayout = findHotseatCellLayout(container)
+            val contentAlpha = computeHotseatContentAlpha(cellLayout)
+            if (ancestorAlpha <= MIN_VISIBLE_ALPHA || contentAlpha <= MIN_VISIBLE_ALPHA) {
+                return lastRenderedVisible
+            }
+            val viewModel = readHotseatViewModel(container)
+            if (viewModel != null && isTaskbarOrDocked(viewModel)) {
+                return lastRenderedVisible
+            }
+            val isBlockedState = viewModel != null && isBlockedHoneyState(viewModel)
+            if (isBlockedState != lastDrawAttemptedBlocked) {
+                return true
+            }
+            if (!isBlockedState && blockedSinceMs != 0L) {
+                return true
+            }
+            val nativeEffectiveAlpha = ancestorAlpha * contentAlpha
+            val isNativeFading = nativeEffectiveAlpha < NATIVE_FADE_THRESHOLD
+            val shouldDrawNow = if (isBlockedState && !isNativeFading) {
+                val startMs = blockedSinceMs
+                startMs == 0L || computeBlockedStateAlpha(SystemClock.uptimeMillis() - startMs) > 0.01f
+            } else {
+                true
+            }
+            if (shouldDrawNow != lastRenderedVisible) {
+                return true
+            }
+            if (lastRenderedVisible && abs(nativeEffectiveAlpha - lastRenderedNativeAlpha) > 0.02f) {
+                return true
+            }
+            if (lastRenderedVisible && !lastUsedSnapshot) {
+                val (displayW, displayH) = BackdropGeometry.readDisplaySize(container.context)
+                if (wallpaperProvider.getCached(displayW, displayH) != null) {
+                    return true
+                }
+            }
+            return false
         }
 
         override fun onBoundsChange(bounds: Rect) {
@@ -200,15 +345,75 @@ internal class HomeDockBackdropController(
                 bg.draw(canvas)
             }
 
+            lastRenderedVisible = false
             val container = containerRef.get() ?: return
-            if (!isEnabledProvider()) return
-            if (!isAllowedHomeDockContext(container)) return
-            if (container.width <= 0 || container.height <= 0 || !container.isShown) return
+            if (!isEnabledProvider()) {
+                blockedSinceMs = 0L
+                lastDrawAttemptedBlocked = false
+                lastRenderedNativeAlpha = 0f
+                return
+            }
+            if (container.width <= 0 || container.height <= 0 || !container.isShown) {
+                lastDrawAttemptedBlocked = false
+                lastRenderedNativeAlpha = 0f
+                return
+            }
+            if (isDisallowedActivity(container)) {
+                blockedSinceMs = 0L
+                lastDrawAttemptedBlocked = false
+                lastRenderedNativeAlpha = 0f
+                return
+            }
+            val ancestorAlpha = computeEffectiveAncestorAlpha(container)
+            val viewModel = readHotseatViewModel(container)
+            val isBlockedState = viewModel != null && isBlockedHoneyState(viewModel)
+            if (ancestorAlpha <= MIN_VISIBLE_ALPHA) {
+                blockedSinceMs = 0L
+                lastDrawAttemptedBlocked = isBlockedState
+                lastRenderedNativeAlpha = 0f
+                return
+            }
 
-            if (!computeDockPillRect(container, pillRect)) return
+            if (viewModel != null && isTaskbarOrDocked(viewModel)) {
+                blockedSinceMs = 0L
+                lastDrawAttemptedBlocked = false
+                lastRenderedNativeAlpha = 0f
+                return
+            }
+
+            val cellLayout = findHotseatCellLayout(container)
+            val contentAlpha = computeHotseatContentAlpha(cellLayout)
+            if (contentAlpha <= MIN_VISIBLE_ALPHA) {
+                blockedSinceMs = 0L
+                lastDrawAttemptedBlocked = isBlockedState
+                lastRenderedNativeAlpha = 0f
+                return
+            }
+
+            val nativeEffectiveAlpha = ancestorAlpha * contentAlpha
+            val isNativeFading = nativeEffectiveAlpha < NATIVE_FADE_THRESHOLD
+            val nowMs = SystemClock.uptimeMillis()
+            val blockedResult = if (isBlockedState && !isNativeFading) {
+                val startMs = if (blockedSinceMs == 0L) nowMs else blockedSinceMs
+                blockedSinceMs = startMs
+                computeBlockedStateAlpha(nowMs - startMs)
+            } else {
+                blockedSinceMs = 0L
+                1f
+            }
+            lastDrawAttemptedBlocked = isBlockedState
+            lastRenderedNativeAlpha = nativeEffectiveAlpha
+            if (blockedResult <= 0.01f) return
+            if (isBlockedState && !isNativeFading) {
+                container.postInvalidateOnAnimation()
+            }
+
+            if (!computeDockPillRect(container, cellLayout, pillRect)) return
 
             val opacity = opacityProvider().coerceIn(0f, 1f)
-            val visAlpha = (drawableAlpha / 255f).coerceIn(0f, 1f)
+            // Do not multiply ancestorAlpha/container.alpha here; Android applies view alpha once to background + children.
+            val visAlpha = ((drawableAlpha / 255f) * contentAlpha * blockedResult).coerceIn(0f, 1f)
+            if (visAlpha <= 0.01f) return
             val cornerRadius = min(pillRect.height() * 0.42f, MAX_PILL_RADIUS_DP * density)
             val tintColor = BackdropGeometry.blurTintForMode(container.context)
             val fallbackTint = BackdropGeometry.fallbackTintForMode(container.context)
@@ -240,6 +445,8 @@ internal class HomeDockBackdropController(
                         tintOpacity = opacity,
                         visibilityAlpha = visAlpha,
                     )
+                    lastRenderedVisible = true
+                    lastUsedSnapshot = true
                     return
                 }
             }
@@ -254,11 +461,16 @@ internal class HomeDockBackdropController(
                 (0.28f + 0.55f * opacity) * visAlpha,
             )
             canvas.drawRoundRect(pillRect, cornerRadius, cornerRadius, fallbackPaint)
+            lastRenderedVisible = true
+            lastUsedSnapshot = false
         }
 
-        private fun computeDockPillRect(container: ViewGroup, out: RectF): Boolean {
+        private fun computeDockPillRect(
+            container: ViewGroup,
+            cellLayout: ViewGroup?,
+            out: RectF,
+        ): Boolean {
             val minDim = BackdropGeometry.MIN_TARGET_DIM_DP * density
-            val cellLayout = findHotseatCellLayout(container)
             val hasContent = if (cellLayout != null && cellLayout.width > 0 && cellLayout.height > 0) {
                 collectHotseatIconBounds(container, cellLayout, unionRect)
             } else {
@@ -374,32 +586,49 @@ internal class HomeDockBackdropController(
             return current === ancestor
         }
 
-        private fun isAllowedHomeDockContext(container: ViewGroup): Boolean {
-            if (container.alpha <= 0.05f) return false
-            val activity = findActivity(container.context)
-            if (activity != null) {
-                val actName = activity.javaClass.name
-                if (actName.contains("Recents", ignoreCase = true) ||
-                    actName.contains("Overview", ignoreCase = true)
-                ) {
-                    return false
+        private fun isDisallowedActivity(container: ViewGroup): Boolean {
+            val activity = findActivity(container.context) ?: return false
+            val actName = activity.javaClass.name
+            return actName.contains("Recents", ignoreCase = true) ||
+                actName.contains("Overview", ignoreCase = true)
+        }
+
+        private fun computeEffectiveAncestorAlpha(container: ViewGroup): Float {
+            var current: View? = container
+            var depth = 0
+            var alpha = 1f
+            while (current != null && depth < MAX_ANCESTOR_DEPTH) {
+                if (current.visibility != View.VISIBLE) return 0f
+                alpha *= current.alpha.coerceIn(0f, 1f)
+                if (alpha <= MIN_VISIBLE_ALPHA) return 0f
+                current = current.parent as? View
+                depth += 1
+            }
+            return alpha
+        }
+
+        private fun computeHotseatContentAlpha(cellLayout: ViewGroup?): Float {
+            if (cellLayout == null) return 1f
+            if (cellLayout.visibility != View.VISIBLE) return 0f
+            val layoutAlpha = cellLayout.alpha.coerceIn(0f, 1f)
+            if (layoutAlpha <= MIN_VISIBLE_ALPHA) return 0f
+            if (cellLayout.childCount <= 0) return 0f
+            var maxChildAlpha = 0f
+            for (i in 0 until cellLayout.childCount) {
+                val child = cellLayout.getChildAt(i) ?: continue
+                if (child.visibility == View.VISIBLE && child.width > 0 && child.height > 0) {
+                    val childAlpha = child.alpha.coerceIn(0f, 1f)
+                    if (childAlpha > maxChildAlpha) {
+                        maxChildAlpha = childAlpha
+                    }
                 }
             }
-            val viewModel = readHotseatViewModel(container) ?: return true
-            if (isTaskbarOrDocked(viewModel)) return false
-            val stateName = readHoneyStateName(viewModel)
-            if (stateName != null) {
-                val isBlocked = stateName.contains("Recents", ignoreCase = true) ||
-                    stateName.contains("Overview", ignoreCase = true) ||
-                    stateName.contains("AppScreen", ignoreCase = true) ||
-                    stateName.contains("FinderScreen", ignoreCase = true) ||
-                    stateName.contains("Finder", ignoreCase = true) ||
-                    stateName.contains("Search", ignoreCase = true) ||
-                    (stateName.contains("Folder", ignoreCase = true) &&
-                        !stateName.contains("PopupFolderMode", ignoreCase = true))
-                if (isBlocked) return false
-            }
-            return true
+            return (layoutAlpha * maxChildAlpha).coerceIn(0f, 1f)
+        }
+
+        private fun isBlockedHoneyState(viewModel: Any): Boolean {
+            val stateName = readHoneyStateName(viewModel) ?: return false
+            return isBlockedHoneyStateName(stateName)
         }
 
         private fun readHotseatViewModel(container: ViewGroup): Any? {
@@ -456,6 +685,7 @@ internal class HomeDockBackdropController(
         }
 
         fun release() {
+            blockedSinceMs = 0L
             glassPainter.release()
             underlying = null
         }
@@ -478,9 +708,35 @@ internal class HomeDockBackdropController(
         private const val VERTICAL_MARGIN_DP = 2f
         private const val MAX_PILL_RADIUS_DP = 30f
         private const val MAX_DOCK_PILL_HEIGHT_DP = 128f
+        private const val MAX_ANCESTOR_DEPTH = 10
+        private const val MIN_VISIBLE_ALPHA = 0.02f
+        private const val NATIVE_FADE_THRESHOLD = 0.99f
+        internal const val BLOCKED_FADE_DELAY_MS = 50L
+        internal const val BLOCKED_FADE_DURATION_MS = 180L
+        private val RECONCILE_DELAYS_MS = longArrayOf(80L, 200L, 360L)
 
         @Volatile
         private var loggedStateReadFailure = false
+
+        internal fun isBlockedHoneyStateName(stateName: String): Boolean {
+            return stateName.contains("Recents", ignoreCase = true) ||
+                stateName.contains("Overview", ignoreCase = true) ||
+                stateName.contains("AppScreen", ignoreCase = true) ||
+                stateName.contains("FinderScreen", ignoreCase = true) ||
+                stateName.contains("Finder", ignoreCase = true) ||
+                stateName.contains("Search", ignoreCase = true) ||
+                (stateName.contains("Folder", ignoreCase = true) &&
+                    !stateName.contains("PopupFolderMode", ignoreCase = true))
+        }
+
+        internal fun computeBlockedStateAlpha(elapsedMs: Long): Float {
+            if (elapsedMs <= BLOCKED_FADE_DELAY_MS) return 1f
+            val fadeElapsed = (elapsedMs - BLOCKED_FADE_DELAY_MS).toFloat()
+            val progress = (fadeElapsed / BLOCKED_FADE_DURATION_MS.toFloat()).coerceIn(0f, 1f)
+            // Ease-out quadratic curve matching One UI Home fade timing.
+            val inv = 1f - progress
+            return (inv * inv).coerceIn(0f, 1f)
+        }
 
         internal fun findActivity(context: Context?): Activity? {
             var current = context

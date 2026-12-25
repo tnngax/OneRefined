@@ -225,6 +225,46 @@ internal class LockNotifStackController {
         return isPointInsideExcludedRow(nssl, nsslX, nsslY)
     }
 
+    fun isExpandedStackActive(): Boolean {
+        return enabled && stackUserExpanded && !stackTransitionActive && lastKnownKeyguardNotDozing
+    }
+
+    fun isPointInExpandedStack(panelView: View, x: Float, y: Float): Boolean {
+        if (!isExpandedStackActive()) return false
+        val nssl = lastNsslRef?.get() ?: return false
+        if (!nssl.isAttachedToWindow || nssl.width <= 0 || nssl.height <= 0) return false
+
+        panelView.getLocationOnScreen(panelScreenLoc)
+        nssl.getLocationOnScreen(nsslScreenLoc)
+        val nsslX = x + (panelScreenLoc[0] - nsslScreenLoc[0])
+        val nsslY = y + (panelScreenLoc[1] - nsslScreenLoc[1])
+        if (nsslX < 0f || nsslX > nssl.width || nsslY < 0f || nsslY > nssl.height) {
+            return false
+        }
+        if (isPointInsideExcludedRow(nssl, nsslX, nsslY)) return true
+
+        val metrics = computeExpandedListMetrics(nssl) ?: return false
+        val hitSlop = TOUCH_HIT_SLOP_DP * nssl.resources.displayMetrics.density
+        val minVisibleTop = max(metrics.minNativeTop - listScrollY, metrics.frameTop)
+        val maxVisibleBottom = min(metrics.maxNativeBottom - listScrollY, metrics.frameBottom)
+        if (maxVisibleBottom <= minVisibleTop || nsslY < minVisibleTop - hitSlop || nsslY > maxVisibleBottom) {
+            return false
+        }
+        var minLeft = Float.MAX_VALUE
+        var maxRight = -Float.MAX_VALUE
+        for (i in metrics.rows.indices) {
+            val row = metrics.rows[i]
+            val l = row.x
+            val r = l + row.width
+            if (l < minLeft) minLeft = l
+            if (r > maxRight) maxRight = r
+        }
+        if (minLeft != Float.MAX_VALUE && maxRight > minLeft) {
+            return nsslX >= minLeft - hitSlop && nsslX <= maxRight + hitSlop
+        }
+        return true
+    }
+
     fun readStackedTopOnScreen(): Int? {
         if (!enabled) return null
         if (stackUserExpanded && !stackTransitionActive) return null

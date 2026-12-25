@@ -1,5 +1,6 @@
 package com.example.hook
 
+import android.content.Context
 import android.graphics.Canvas
 import android.graphics.ColorFilter
 import android.graphics.Matrix
@@ -10,10 +11,13 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.view.View
+import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.widget.TextView
 import com.example.data.PrefsContract
 import java.lang.ref.WeakReference
 import java.util.WeakHashMap
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -37,16 +41,32 @@ internal class HomeFolderBackdropController(
     private class ClosedFolderState(
         val painter: BackdropGeometry.GlassRoundRectPainter,
         val strokePx: Float,
+        var lastWinX: Int = Int.MIN_VALUE,
+        var lastWinY: Int = Int.MIN_VALUE,
+        var lastScaleX: Float = 1f,
+        var lastScaleY: Float = 1f,
+        var lastHadSnapshot: Boolean = false,
+        var lastWasOffscreen: Boolean = false,
+        var lastRenderedBlur: Boolean = false,
     )
 
-    private val openFolders = WeakHashMap<View, FolderCardBackdropDrawable>()
+    private class OpenFolderEntry(
+        val wrapper: FolderCardBackdropDrawable,
+        val preDrawListener: ViewTreeObserver.OnPreDrawListener,
+    )
+
+    private val openFolders = WeakHashMap<View, OpenFolderEntry>()
     private val closedFolders = WeakHashMap<View, ClosedFolderState>()
+    private val closedRootListeners = WeakHashMap<View, Pair<ViewTreeObserver, ViewTreeObserver.OnPreDrawListener>>()
 
     private val closedRect = RectF()
     private val closedPath = Path()
     private val closedUnitMatrix = Matrix()
     private val closedShaderMatrix = Matrix()
     private val closedWindowLoc = IntArray(2)
+    private val closedScale = FloatArray(2)
+    private val closedPreDrawLoc = IntArray(2)
+    private val closedPreDrawScale = FloatArray(2)
     private val closedFallbackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }
@@ -80,8 +100,14 @@ internal class HomeFolderBackdropController(
      * folder background and mini app icons.
      */
     fun drawClosedFolderBlur(view: View, canvas: Canvas) {
-        if (!enabled) return
-        if (view.width <= 0 || view.height <= 0 || !view.isShown || view.alpha <= 0.05f) return
+        if (!enabled) {
+            closedFolders[view]?.lastRenderedBlur = false
+            return
+        }
+        if (view.width <= 0 || view.height <= 0 || !isEffectiveVisible(view) || isDisallowedActivity(view.context)) {
+            closedFolders[view]?.lastRenderedBlur = false
+            return
+        }
 
         if (!computeClosedFolderRect(view, closedRect)) return
 
@@ -99,6 +125,9 @@ internal class HomeFolderBackdropController(
                 strokePx = strokePx,
             ).also { closedFolders[view] = it }
         }
+        if (view.isAttachedToWindow) {
+            ensureClosedFolderPreDrawListener(view)
+        }
         val painter = state.painter
         closedFallbackStrokePaint.strokeWidth = strokePx
 
@@ -115,10 +144,26 @@ internal class HomeFolderBackdropController(
         val opacity = this.opacity.coerceIn(0f, 1f)
 
         val (displayW, displayH) = BackdropGeometry.readDisplaySize(view.context)
+        view.getLocationInWindow(closedWindowLoc)
+        computeEffectiveScale(view, closedScale)
+        val effScaleX = closedScale[0]
+        val effScaleY = closedScale[1]
+        state.lastWinX = closedWindowLoc[0]
+        state.lastWinY = closedWindowLoc[1]
+        state.lastScaleX = effScaleX
+        state.lastScaleY = effScaleY
+        state.lastWasOffscreen = !isRectOnScreen(
+            winX = closedWindowLoc[0],
+            winY = closedWindowLoc[1],
+            effWidth = view.width * effScaleX,
+            effHeight = view.height * effScaleY,
+            displayW = displayW,
+            displayH = displayH,
+        )
+
         wallpaperProvider.refreshIfWallpaperChanged(view.context)
         val snapshot = wallpaperProvider.getCached(displayW, displayH)
         if (snapshot != null && !snapshot.bitmap.isRecycled) {
-            view.getLocationInWindow(closedWindowLoc)
             val mapped = BackdropGeometry.computeCenterCropMatrix(
                 bitmapWidth = snapshot.bitmap.width,
                 bitmapHeight = snapshot.bitmap.height,
@@ -129,6 +174,13 @@ internal class HomeFolderBackdropController(
                 outMatrix = closedShaderMatrix,
             )
             if (mapped) {
+                if (effScaleX > MIN_SCALE_FOR_MATRIX && effScaleY > MIN_SCALE_FOR_MATRIX &&
+                    (abs(effScaleX - 1f) > SCALE_MATRIX_EPSILON || abs(effScaleY - 1f) > SCALE_MATRIX_EPSILON)
+                ) {
+                    closedShaderMatrix.postScale(1f / effScaleX, 1f / effScaleY)
+                }
+                state.lastHadSnapshot = true
+                state.lastRenderedBlur = true
                 painter.drawPath(
                     canvas = canvas,
                     path = closedPath,
@@ -143,6 +195,8 @@ internal class HomeFolderBackdropController(
             }
         }
 
+        state.lastHadSnapshot = false
+        state.lastRenderedBlur = true
         wallpaperProvider.loadAsync(view.context, displayW, displayH) { ready ->
             if (ready != null) {
                 invalidateAll()
@@ -153,6 +207,66 @@ internal class HomeFolderBackdropController(
             0.28f + 0.55f * opacity,
         )
         canvas.drawPath(closedPath, closedFallbackPaint)
+    }
+
+    private fun ensureClosedFolderPreDrawListener(view: View) {
+        val root = view.rootView ?: return
+        val existing = closedRootListeners[root]
+        if (existing != null && existing.first.isAlive) return
+        val vto = root.viewTreeObserver
+        if (!vto.isAlive) return
+        val listener = ViewTreeObserver.OnPreDrawListener {
+            if (!enabled || closedFolders.isEmpty()) return@OnPreDrawListener true
+            var displayW = 0
+            var displayH = 0
+            var hasSnapshot = false
+            var displayResolved = false
+            val entries = closedFolders.entries.toList()
+            for ((folderView, state) in entries) {
+                if (!folderView.isAttachedToWindow ||
+                    folderView.width <= 0 ||
+                    folderView.height <= 0 ||
+                    !isEffectiveVisible(folderView)
+                ) {
+                    continue
+                }
+                if (!displayResolved) {
+                    val size = BackdropGeometry.readDisplaySize(folderView.context)
+                    displayW = size.first
+                    displayH = size.second
+                    hasSnapshot = wallpaperProvider.getCached(displayW, displayH) != null
+                    displayResolved = true
+                }
+                folderView.getLocationInWindow(closedPreDrawLoc)
+                computeEffectiveScale(folderView, closedPreDrawScale)
+                val sx = closedPreDrawScale[0]
+                val sy = closedPreDrawScale[1]
+                val onScreenNow = isRectOnScreen(
+                    winX = closedPreDrawLoc[0],
+                    winY = closedPreDrawLoc[1],
+                    effWidth = folderView.width * sx,
+                    effHeight = folderView.height * sy,
+                    displayW = displayW,
+                    displayH = displayH,
+                )
+                if (!onScreenNow) continue
+
+                val moved = state.lastWinX == Int.MIN_VALUE ||
+                    abs(closedPreDrawLoc[0] - state.lastWinX) >= POSITION_DELTA_PX ||
+                    abs(closedPreDrawLoc[1] - state.lastWinY) >= POSITION_DELTA_PX
+                val scaled = abs(sx - state.lastScaleX) > SCALE_DELTA_EPSILON ||
+                    abs(sy - state.lastScaleY) > SCALE_DELTA_EPSILON
+                val snapshotReady = !state.lastHadSnapshot && hasSnapshot
+                if (!state.lastRenderedBlur || state.lastWasOffscreen || moved || scaled || snapshotReady) {
+                    folderView.invalidate()
+                }
+            }
+            true
+        }
+        runCatching {
+            vto.addOnPreDrawListener(listener)
+            closedRootListeners[root] = vto to listener
+        }
     }
 
     private fun computeClosedFolderRect(view: View, out: RectF): Boolean {
@@ -186,9 +300,9 @@ internal class HomeFolderBackdropController(
     fun attachOrRefreshOpenFolder(view: View) {
         val existing = openFolders[view]
         if (existing != null) {
-            if (view.background !== existing) {
-                existing.updateUnderlying(view.background)
-                view.background = existing
+            if (view.background !== existing.wrapper) {
+                existing.wrapper.updateUnderlying(view.background)
+                view.background = existing.wrapper
             }
             view.invalidate()
             return
@@ -200,22 +314,52 @@ internal class HomeFolderBackdropController(
             isEnabledProvider = { enabled },
             opacityProvider = { opacity },
         )
+        val preDrawListener = ViewTreeObserver.OnPreDrawListener {
+            if (view.background !== wrapper) {
+                wrapper.updateUnderlying(view.background)
+                view.background = wrapper
+            }
+            if (wrapper.needsRedraw()) {
+                view.invalidate()
+            }
+            true
+        }
+        runCatching {
+            val vto = view.viewTreeObserver
+            if (vto.isAlive) {
+                vto.addOnPreDrawListener(preDrawListener)
+            }
+        }
         view.background = wrapper
-        openFolders[view] = wrapper
+        openFolders[view] = OpenFolderEntry(wrapper = wrapper, preDrawListener = preDrawListener)
         requestWallpaperIfNeeded(view)
         view.invalidate()
     }
 
     fun detachOpenFolder(view: View) {
-        val wrapper = openFolders.remove(view) ?: return
-        if (view.background === wrapper) {
-            view.background = wrapper.underlyingDrawable
+        val entry = openFolders.remove(view) ?: return
+        runCatching {
+            val vto = view.viewTreeObserver
+            if (vto.isAlive) {
+                vto.removeOnPreDrawListener(entry.preDrawListener)
+            }
         }
-        wrapper.release()
+        if (view.background === entry.wrapper) {
+            view.background = entry.wrapper.underlyingDrawable
+        }
+        entry.wrapper.release()
     }
 
     fun detachClosedFolder(view: View) {
         closedFolders.remove(view)?.painter?.release()
+        if (closedFolders.isEmpty() && closedRootListeners.isNotEmpty()) {
+            closedRootListeners.values.toList().forEach { (vto, listener) ->
+                runCatching {
+                    if (vto.isAlive) vto.removeOnPreDrawListener(listener)
+                }
+            }
+            closedRootListeners.clear()
+        }
     }
 
     private fun requestWallpaperIfNeeded(view: View) {
@@ -252,7 +396,31 @@ internal class HomeFolderBackdropController(
         private val cardRect = RectF()
         private val shaderMatrix = Matrix()
         private val windowLoc = IntArray(2)
+        private val scratchLoc = IntArray(2)
+        private val drawScale = FloatArray(2)
+        private val scratchScale = FloatArray(2)
         private var drawableAlpha = 255
+
+        @Volatile
+        private var lastShouldDraw = false
+
+        @Volatile
+        private var lastDrewBlur = false
+
+        @Volatile
+        private var lastUsedSnapshot = false
+
+        @Volatile
+        private var lastWinX = Int.MIN_VALUE
+
+        @Volatile
+        private var lastWinY = Int.MIN_VALUE
+
+        @Volatile
+        private var lastScaleX = 1f
+
+        @Volatile
+        private var lastScaleY = 1f
 
         val underlyingDrawable: Drawable?
             get() = underlying
@@ -260,6 +428,36 @@ internal class HomeFolderBackdropController(
         fun updateUnderlying(newUnderlying: Drawable?) {
             if (newUnderlying === this) return
             underlying = newUnderlying
+        }
+
+        fun needsRedraw(): Boolean {
+            val host = hostRef.get() ?: return false
+            if (host.width <= 0 || host.height <= 0 || !host.isAttachedToWindow) return false
+            if (host.background !== this) return true
+            if (!isEnabledProvider()) {
+                return lastDrewBlur
+            }
+            val (displayW, displayH) = BackdropGeometry.readDisplaySize(host.context)
+            val shouldDrawNow = shouldDrawOpenFolderBlur(host, displayW, displayH)
+            if (shouldDrawNow != lastShouldDraw) {
+                return true
+            }
+            if (!shouldDrawNow) return false
+
+            host.getLocationInWindow(scratchLoc)
+            computeEffectiveScale(host, scratchScale)
+            if (lastWinX == Int.MIN_VALUE ||
+                abs(scratchLoc[0] - lastWinX) >= POSITION_DELTA_PX ||
+                abs(scratchLoc[1] - lastWinY) >= POSITION_DELTA_PX ||
+                abs(scratchScale[0] - lastScaleX) > SCALE_DELTA_EPSILON ||
+                abs(scratchScale[1] - lastScaleY) > SCALE_DELTA_EPSILON
+            ) {
+                return true
+            }
+            if (!lastUsedSnapshot && wallpaperProvider.getCached(displayW, displayH) != null) {
+                return true
+            }
+            return false
         }
 
         override fun onBoundsChange(bounds: Rect) {
@@ -270,22 +468,33 @@ internal class HomeFolderBackdropController(
         override fun draw(canvas: Canvas) {
             val host = hostRef.get() ?: return
             if (!isEnabledProvider()) {
+                lastShouldDraw = false
+                lastDrewBlur = false
+                lastUsedSnapshot = false
                 underlying?.let { bg ->
                     bg.bounds = bounds
                     bg.draw(canvas)
                 }
                 return
             }
-            if (host.width <= 0 || host.height <= 0 || !host.isAttachedToWindow) return
+            if (host.width <= 0 || host.height <= 0 || !host.isAttachedToWindow) {
+                lastShouldDraw = false
+                lastDrewBlur = false
+                return
+            }
 
             val (displayW, displayH) = BackdropGeometry.readDisplaySize(host.context)
             if (!shouldDrawOpenFolderBlur(host, displayW, displayH)) {
+                lastShouldDraw = false
+                lastDrewBlur = false
+                lastUsedSnapshot = false
                 underlying?.let { bg ->
                     bg.bounds = bounds
                     bg.draw(canvas)
                 }
                 return
             }
+            lastShouldDraw = true
 
             val visAlpha = (drawableAlpha / 255f).coerceIn(0f, 1f)
             cardRect.set(0f, 0f, host.width.toFloat(), host.height.toFloat())
@@ -295,11 +504,19 @@ internal class HomeFolderBackdropController(
             val strokeColor = BackdropGeometry.strokeForMode(host.context)
             val opacity = opacityProvider().coerceIn(0f, 1f)
 
+            host.getLocationInWindow(windowLoc)
+            computeEffectiveScale(host, drawScale)
+            val effScaleX = drawScale[0]
+            val effScaleY = drawScale[1]
+            lastWinX = windowLoc[0]
+            lastWinY = windowLoc[1]
+            lastScaleX = effScaleX
+            lastScaleY = effScaleY
+
             wallpaperProvider.refreshIfWallpaperChanged(host.context)
             val snapshot = wallpaperProvider.getCached(displayW, displayH)
             var drewBlur = false
             if (snapshot != null && !snapshot.bitmap.isRecycled) {
-                host.getLocationInWindow(windowLoc)
                 val mapped = BackdropGeometry.computeCenterCropMatrix(
                     bitmapWidth = snapshot.bitmap.width,
                     bitmapHeight = snapshot.bitmap.height,
@@ -310,6 +527,11 @@ internal class HomeFolderBackdropController(
                     outMatrix = shaderMatrix,
                 )
                 if (mapped) {
+                    if (effScaleX > MIN_SCALE_FOR_MATRIX && effScaleY > MIN_SCALE_FOR_MATRIX &&
+                        (abs(effScaleX - 1f) > SCALE_MATRIX_EPSILON || abs(effScaleY - 1f) > SCALE_MATRIX_EPSILON)
+                    ) {
+                        shaderMatrix.postScale(1f / effScaleX, 1f / effScaleY)
+                    }
                     glassPainter.draw(
                         canvas = canvas,
                         rect = cardRect,
@@ -337,6 +559,8 @@ internal class HomeFolderBackdropController(
                 )
                 canvas.drawRoundRect(cardRect, cornerRadius, cornerRadius, fallbackPaint)
             }
+            lastDrewBlur = true
+            lastUsedSnapshot = drewBlur
 
             underlying?.let { bg ->
                 bg.bounds = bounds
@@ -377,6 +601,47 @@ internal class HomeFolderBackdropController(
         private const val MAX_CLOSED_FOLDER_DP = 120f
         private const val FULL_SCREEN_WIDTH_RATIO = 0.98f
         private const val FULL_SCREEN_HEIGHT_RATIO = 0.85f
+        private const val POSITION_DELTA_PX = 2
+        private const val SCALE_DELTA_EPSILON = 0.01f
+        private const val SCALE_MATRIX_EPSILON = 0.005f
+        private const val MIN_SCALE_FOR_MATRIX = 0.05f
+
+        private fun isDisallowedActivity(context: Context?): Boolean {
+            val activity = HomeDockBackdropController.findActivity(context) ?: return false
+            val actName = activity.javaClass.name
+            return actName.contains("Recents", ignoreCase = true) ||
+                actName.contains("Overview", ignoreCase = true)
+        }
+
+        private fun computeEffectiveScale(view: View, out: FloatArray) {
+            var sx = 1f
+            var sy = 1f
+            var current: View? = view
+            var depth = 0
+            while (current != null && depth < 12) {
+                sx *= current.scaleX
+                sy *= current.scaleY
+                current = current.parent as? View
+                depth += 1
+            }
+            out[0] = sx
+            out[1] = sy
+        }
+
+        private fun isRectOnScreen(
+            winX: Int,
+            winY: Int,
+            effWidth: Float,
+            effHeight: Float,
+            displayW: Int,
+            displayH: Int,
+        ): Boolean {
+            if (displayW <= 0 || displayH <= 0) return true
+            return winX + effWidth > 0f &&
+                winX < displayW.toFloat() &&
+                winY + effHeight > 0f &&
+                winY < displayH.toFloat()
+        }
 
         private fun isEffectiveVisible(view: View): Boolean {
             if (!view.isShown) return false
@@ -396,7 +661,7 @@ internal class HomeFolderBackdropController(
             return true
         }
 
-        private fun hasVisibleChild(group: android.view.ViewGroup): Boolean {
+        private fun hasVisibleChild(group: ViewGroup): Boolean {
             for (i in 0 until group.childCount) {
                 val child = group.getChildAt(i) ?: continue
                 if (child.visibility == View.VISIBLE &&
@@ -412,15 +677,7 @@ internal class HomeFolderBackdropController(
 
         private fun shouldDrawOpenFolderBlur(host: View, displayW: Int, displayH: Int): Boolean {
             if (!isEffectiveVisible(host)) return false
-            val activity = HomeDockBackdropController.findActivity(host.context)
-            if (activity != null) {
-                val actName = activity.javaClass.name
-                if (actName.contains("Recents", ignoreCase = true) ||
-                    actName.contains("Overview", ignoreCase = true)
-                ) {
-                    return false
-                }
-            }
+            if (isDisallowedActivity(host.context)) return false
             // Reject full-screen or workspace-sized overlays so blur never leaks onto Home screen.
             if (displayW > 0 && displayH > 0 &&
                 host.width >= displayW * FULL_SCREEN_WIDTH_RATIO &&
@@ -428,7 +685,7 @@ internal class HomeFolderBackdropController(
             ) {
                 return false
             }
-            if (host is android.view.ViewGroup && !hasVisibleChild(host)) {
+            if (host is ViewGroup && !hasVisibleChild(host)) {
                 return false
             }
             return true
