@@ -65,6 +65,14 @@ object HomeScreenBlurHook {
         "com.honeyspace.search.ui.honeypot.presentation.control.GestureControlView"
     const val CLASS_ENTER_ANIMATE_RECYCLER_VIEW =
         "com.honeyspace.search.ui.honeypot.presentation.content.animatable.EnterAnimateRecyclerView"
+    const val CLASS_WIDGET_LIST_CONTAINER =
+        "com.honeyspace.ui.honeypots.widgetlist.presentation.WidgetListContainer"
+    const val CLASS_LIST_HEADER_CONTAINER =
+        "com.honeyspace.ui.honeypots.widgetlist.presentation.ListHeaderContainer"
+    const val CLASS_LIST_EXPAND_CONTAINER =
+        "com.honeyspace.ui.honeypots.widgetlist.presentation.ListExpandContainer"
+    const val CLASS_ADD_WIDGET_VIEW =
+        "com.honeyspace.ui.honeypots.widgetlist.presentation.AddWidgetView"
 
     @Volatile
     private var prefs: XSharedPreferences? = null
@@ -124,6 +132,7 @@ object HomeScreenBlurHook {
     private val pageIndicatorHooked = AtomicBoolean(false)
     private val detachHookInstalled = AtomicBoolean(false)
     private val touchHookInstalled = AtomicBoolean(false)
+    private val packageReceiverRegistered = AtomicBoolean(false)
     private val initialProviderSynced = AtomicBoolean(false)
     private val providerSyncInFlight = AtomicBoolean(false)
     private val hookedCustomMethods = HashSet<Method>()
@@ -146,6 +155,7 @@ object HomeScreenBlurHook {
     private val folderBackdropController = HomeFolderBackdropController(wallpaperProvider)
     private val recentsStackController = HomeRecentsStackController(darkIconController)
     private val finderIconController = HomeFinderIconController(darkIconController)
+    private val widgetPickerIconController = HomeWidgetPickerIconController(darkIconController)
 
     @Volatile
     private var hotseatClassRef: Class<*>? = null
@@ -198,13 +208,14 @@ object HomeScreenBlurHook {
         val folderOk = installFolderHooks(classLoader)
         val recentsOk = installRecentsHooks(classLoader)
         val finderOk = installFinderHooks(classLoader)
+        val widgetPickerOk = installWidgetPickerHooks(classLoader)
         if (hotseatOk || widgetOk || indicatorOk || labelOk || folderOk) {
             installDetachHook()
         }
         if (indicatorOk || recentsOk) {
             installSharedTouchHook()
         }
-        return hotseatOk && widgetOk && indicatorOk && labelOk && iconOk && folderOk && recentsOk && finderOk
+        return hotseatOk && widgetOk && indicatorOk && labelOk && iconOk && folderOk && recentsOk && finderOk && widgetPickerOk
     }
 
     private fun ensureInitialSync(context: Context?) {
@@ -372,7 +383,8 @@ object HomeScreenBlurHook {
                         }
                         val handledRecents = recentsStackController.onDispatchDraw(viewGroup)
                         val handledFinder = finderIconController.onDispatchDraw(viewGroup)
-                        if (handledRecents || handledFinder) {
+                        val handledPicker = widgetPickerIconController.onDispatchDraw(viewGroup)
+                        if (handledRecents || handledFinder || handledPicker) {
                             ensureInitialSync(viewGroup.context)
                         }
                     }
@@ -595,6 +607,22 @@ object HomeScreenBlurHook {
         return gestureCls != null || recyclerCls != null
     }
 
+    private fun installWidgetPickerHooks(classLoader: ClassLoader): Boolean {
+        val listCls = XposedHelpers.findClassIfExists(CLASS_WIDGET_LIST_CONTAINER, classLoader)
+        val headerCls = XposedHelpers.findClassIfExists(CLASS_LIST_HEADER_CONTAINER, classLoader)
+        val expandCls = XposedHelpers.findClassIfExists(CLASS_LIST_EXPAND_CONTAINER, classLoader)
+        val addWidgetCls = XposedHelpers.findClassIfExists(CLASS_ADD_WIDGET_VIEW, classLoader)
+        widgetPickerIconController.setTargetClasses(
+            widgetListContainerClass = listCls,
+            listHeaderContainerClass = headerCls,
+            listExpandContainerClass = expandCls,
+            addWidgetViewClass = addWidgetCls,
+        )
+        installSharedImageViewHooks()
+        installSharedDispatchDrawHook()
+        return listCls != null || headerCls != null || expandCls != null || addWidgetCls != null
+    }
+
     private fun isTaskIconOrDescendant(view: View, taskIconCls: Class<*>): Boolean {
         var current: Any? = view
         var depth = 0
@@ -632,9 +660,14 @@ object HomeScreenBlurHook {
                         }
                         if (darkIconController.isEnabled) {
                             ensureInitialSync(iv.context)
-                            val replaced = finderIconController.onImageViewSetDrawable(iv, incoming)
-                            if (replaced != null && replaced !== incoming) {
-                                param.args[0] = replaced
+                            val finderReplaced = finderIconController.onImageViewSetDrawable(iv, incoming)
+                            if (finderReplaced != null && finderReplaced !== incoming) {
+                                param.args[0] = finderReplaced
+                            } else {
+                                val pickerReplaced = widgetPickerIconController.onImageViewSetDrawable(iv, incoming)
+                                if (pickerReplaced != null && pickerReplaced !== incoming) {
+                                    param.args[0] = pickerReplaced
+                                }
                             }
                         }
                     }
@@ -668,9 +701,14 @@ object HomeScreenBlurHook {
                             return
                         }
                         ensureInitialSync(iv.context)
-                        val replaced = finderIconController.onImageViewSetBitmap(iv, incoming)
-                        if (replaced != null && replaced !== incoming) {
-                            param.args[0] = replaced
+                        val finderReplaced = finderIconController.onImageViewSetBitmap(iv, incoming)
+                        if (finderReplaced != null && finderReplaced !== incoming) {
+                            param.args[0] = finderReplaced
+                        } else {
+                            val pickerReplaced = widgetPickerIconController.onImageViewSetBitmap(iv, incoming)
+                            if (pickerReplaced != null && pickerReplaced !== incoming) {
+                                param.args[0] = pickerReplaced
+                            }
                         }
                     }
                 },
@@ -1053,6 +1091,31 @@ object HomeScreenBlurHook {
                 XposedBridge.log("$LOG_TAG: Failed registering Home receivers: ${it.message}")
             }
         }
+        if (packageReceiverRegistered.compareAndSet(false, true)) {
+            val pkgReceiver = object : BroadcastReceiver() {
+                override fun onReceive(ctx: Context?, intent: Intent?) {
+                    val pkg = intent?.data?.schemeSpecificPart ?: return
+                    when (intent.action) {
+                        Intent.ACTION_PACKAGE_ADDED,
+                        Intent.ACTION_PACKAGE_REPLACED,
+                        Intent.ACTION_PACKAGE_REMOVED,
+                        -> darkIconController.onPackageChanged(ctx ?: appContext, pkg)
+                    }
+                }
+            }
+            val pkgFilter = IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED)
+                addAction(Intent.ACTION_PACKAGE_REPLACED)
+                addAction(Intent.ACTION_PACKAGE_REMOVED)
+                addDataScheme("package")
+            }
+            runCatching {
+                appContext.registerReceiver(pkgReceiver, pkgFilter, Context.RECEIVER_EXPORTED)
+            }.onFailure {
+                packageReceiverRegistered.set(false)
+                XposedBridge.log("$LOG_TAG: Failed registering package receiver: ${it.message}")
+            }
+        }
         if (colorsListenerRegistered.compareAndSet(false, true)) {
             runCatching {
                 val manager = WallpaperManager.getInstance(appContext)
@@ -1117,6 +1180,9 @@ object HomeScreenBlurHook {
                 } else {
                     readFromXSharedPrefs()
                 }
+                if (darkIconsEnabled) {
+                    darkIconController.prewarmDiskCache(appContext)
+                }
                 mainHandler.post { applySettingsToControllers() }
             } finally {
                 providerSyncInFlight.set(false)
@@ -1155,6 +1221,7 @@ object HomeScreenBlurHook {
         recentsStackController.updateSettings(stackEnabled = recentsStackEnabled)
         recentsStackController.onDarkIconsChanged()
         finderIconController.onDarkIconsChanged()
+        widgetPickerIconController.onDarkIconsChanged()
     }
 
     private fun readFromXSharedPrefs() {

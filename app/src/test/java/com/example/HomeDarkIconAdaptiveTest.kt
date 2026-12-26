@@ -531,4 +531,76 @@ class HomeDarkIconAdaptiveTest {
             darkController.isDarkIconDrawable(returnedShortcutDrawable),
         )
     }
+
+    @Test
+    fun `work profile corner badge keeps original appearance on dark adaptive base and non-adaptive stays untouched`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val controller = HomeDarkIconController().apply { updateSettings(enabled = true) }
+
+        val size = 108
+        val fgColor = Color.rgb(40, 130, 240)
+        val adaptiveBase = AdaptiveIconDrawable(
+            ColorDrawable(Color.WHITE),
+            BitmapDrawable(context.resources, createForegroundBitmap(size, fgColor)),
+        )
+
+        val badgeColor = Color.rgb(25, 118, 210)
+        val workBadgeBmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply {
+            val c = Canvas(this)
+            val p = Paint(Paint.ANTI_ALIAS_FLAG)
+            // White circular badge in the bottom-right corner with a briefcase mark in the center.
+            p.color = Color.WHITE
+            c.drawCircle(84f, 84f, 18f, p)
+            p.color = badgeColor
+            c.drawRect(78f, 80f, 90f, 88f, p)
+        }
+        val badgedAdaptive = android.graphics.drawable.LayerDrawable(
+            arrayOf(
+                adaptiveBase,
+                BitmapDrawable(context.resources, workBadgeBmp),
+            ),
+        )
+
+        val view = ImageView(context)
+        val result = controller.transformDrawable(view, badgedAdaptive) as? BitmapDrawable
+        assertNotNull("Expected darkened base with preserved Work badge", result)
+        val outBmp = result!!.bitmap
+        val outSize = outBmp.width
+        val scale = outSize.toFloat() / size.toFloat()
+
+        assertEquals(
+            "Base adaptive plate should still be darkened to #151515",
+            HomeDarkIconController.DARK_PLATE_COLOR,
+            outBmp.getPixel(outSize / 2, (10 * scale).toInt()),
+        )
+        assertEquals(
+            "Base adaptive foreground should keep original color",
+            fgColor,
+            outBmp.getPixel(outSize / 2, outSize / 2),
+        )
+        assertEquals(
+            "Work profile badge white ring must remain original white",
+            Color.WHITE,
+            outBmp.getPixel((72 * scale).toInt(), (84 * scale).toInt()),
+        )
+        assertEquals(
+            "Work profile badge briefcase mark must keep original color",
+            badgeColor,
+            outBmp.getPixel((84 * scale).toInt(), (84 * scale).toInt()),
+        )
+
+        // Non-adaptive badged icon must remain completely untouched.
+        val nonAdaptiveBase = BitmapDrawable(
+            context.resources,
+            Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) },
+        )
+        val badgedNonAdaptive = android.graphics.drawable.LayerDrawable(
+            arrayOf(
+                nonAdaptiveBase,
+                BitmapDrawable(context.resources, workBadgeBmp),
+            ),
+        )
+        val nonAdaptiveResult = controller.transformDrawable(view, badgedNonAdaptive)
+        assertSame("Non-adaptive Work-badged shortcut must stay completely untouched", badgedNonAdaptive, nonAdaptiveResult)
+    }
 }

@@ -5,6 +5,9 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import com.example.BuildConfig
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.IOException
@@ -34,6 +37,16 @@ internal object AppUpdateChecker {
     private const val CONNECT_TIMEOUT_MS = 8_000
     private const val READ_TIMEOUT_MS = 8_000
 
+    private val _latestResult = MutableStateFlow<UpdateCheckResult?>(null)
+    val latestResult: StateFlow<UpdateCheckResult?> = _latestResult.asStateFlow()
+
+    val hasUpdateAvailable: Boolean
+        get() = _latestResult.value is UpdateCheckResult.UpdateAvailable
+
+    internal fun setLatestResultForTests(result: UpdateCheckResult?) {
+        _latestResult.value = result
+    }
+
     fun isNetworkAvailable(context: Context): Boolean {
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
         val network = cm.activeNetwork ?: return false
@@ -57,7 +70,7 @@ internal object AppUpdateChecker {
                 setRequestProperty("User-Agent", "$REPO_NAME/$currentVersion")
             }
 
-            when (connection.responseCode) {
+            val result = when (connection.responseCode) {
                 HttpURLConnection.HTTP_OK -> {
                     val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
                     parseLatestReleaseJson(body, currentVersion)
@@ -65,9 +78,19 @@ internal object AppUpdateChecker {
                 HttpURLConnection.HTTP_NOT_FOUND -> UpdateCheckResult.UpToDate(latestVersion = null)
                 else -> UpdateCheckResult.NoConnection
             }
+            if (result !is UpdateCheckResult.NoConnection || _latestResult.value == null) {
+                _latestResult.value = result
+            }
+            result
         } catch (_: IOException) {
+            if (_latestResult.value == null) {
+                _latestResult.value = UpdateCheckResult.NoConnection
+            }
             UpdateCheckResult.NoConnection
         } catch (_: Exception) {
+            if (_latestResult.value == null) {
+                _latestResult.value = UpdateCheckResult.NoConnection
+            }
             UpdateCheckResult.NoConnection
         } finally {
             connection?.disconnect()

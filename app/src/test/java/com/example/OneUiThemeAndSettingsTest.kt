@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.TextView
 import androidx.appcompat.view.menu.SeslMenuItem
 import androidx.apppickerview.widget.AppPickerView
+import androidx.core.view.MenuItemCompat
 import androidx.preference.Preference
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.AppUpdateChecker
@@ -31,6 +32,7 @@ import com.example.ui.SwitchActionPreference
 import com.example.ui.WidgetExclusionPickerActivity
 import com.google.android.material.tabs.TabLayout
 import dev.oneuiproject.oneui.layout.AppInfoLayout
+import dev.oneuiproject.oneui.layout.Badge
 import dev.oneuiproject.oneui.layout.ToolbarLayout
 import dev.oneuiproject.oneui.widget.RoundedFrameLayout
 import org.junit.Assert.assertEquals
@@ -269,6 +271,49 @@ class OneUiThemeAndSettingsTest {
             UpdateCheckResult.NoConnection,
             AppUpdateChecker.parseLatestReleaseJson("not-json", "3.0"),
         )
+    }
+
+    @Test
+    fun updateAvailableAddsDotBadgeToOverflowSettingsMenuItemAndAboutPreference() {
+        try {
+            AppUpdateChecker.setLatestResultForTests(
+                UpdateCheckResult.UpdateAvailable(
+                    latestVersion = "v9.9.9",
+                    releaseUrl = AppUpdateChecker.RELEASES_PAGE_URL,
+                ),
+            )
+            val mainController = Robolectric.buildActivity(MainActivity::class.java).setup()
+            val mainActivity = mainController.get()
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+
+            val toolbar = mainActivity.findViewById<ToolbarLayout>(R.id.toolbar_layout).toolbar
+            val settingsItem = toolbar.menu.findItem(R.id.action_app_settings)
+            assertNotNull(settingsItem)
+            mainActivity.applyAppSettingsMenuState(toolbar.menu, updateAvailable = true)
+            assertEquals(Badge.DOT.toBadgeText(), (settingsItem as SeslMenuItem).badgeText)
+            assertTrue(
+                MenuItemCompat.getContentDescription(settingsItem)?.toString()
+                    ?.contains(mainActivity.getString(androidx.appcompat.R.string.sesl_action_menu_overflow_badge_description)) == true,
+            )
+
+            mainActivity.applyAppSettingsMenuState(toolbar.menu, updateAvailable = false)
+            assertEquals(Badge.NONE.toBadgeText(), settingsItem.badgeText)
+
+            val settingsController = Robolectric.buildActivity(AppSettingsActivity::class.java).setup()
+            val settingsActivity = settingsController.get()
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+            val prefs = settingsActivity.supportFragmentManager
+                .findFragmentById(R.id.frag_container) as AppSettingsFragment
+            val aboutPref = prefs.findPreference<Preference>("about")
+            assertNotNull(aboutPref)
+            assertTrue("Expected dot badge on Thông tin OneRefined when update is available", aboutPref!!.dotVisibility)
+
+            AppUpdateChecker.setLatestResultForTests(UpdateCheckResult.UpToDate("3.2.2"))
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+            assertFalse("Expected dot badge cleared when up to date", aboutPref.dotVisibility)
+        } finally {
+            AppUpdateChecker.setLatestResultForTests(null)
+        }
     }
 
     @Test

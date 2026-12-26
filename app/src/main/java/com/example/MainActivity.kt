@@ -22,6 +22,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.data.AppUpdateChecker
 import com.example.data.PendingChanges
 import com.example.databinding.ActivityMainBinding
 import com.example.ui.AppSettingsActivity
@@ -49,6 +50,7 @@ class MainActivity : AppCompatActivity() {
     private var selectedTabIndex: Int = TAB_LOCK_SCREEN
     private var restartPopup: PopupWindow? = null
     private var isRestartEnabled: Boolean = false
+    private var hasAppUpdate: Boolean = false
     private var latestPendingChanges: PendingChanges = PendingChanges()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,6 +84,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         viewModel.refreshModuleStatus()
+        viewModel.checkForAppUpdates(AppUpdateChecker.isNetworkAvailable(this))
     }
 
     override fun onPause() {
@@ -106,10 +109,12 @@ class MainActivity : AppCompatActivity() {
                 override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
                     menuInflater.inflate(R.menu.menu_main_toolbar, menu)
                     applyRestartMenuState(menu)
+                    applyAppSettingsMenuState(menu)
                 }
 
                 override fun onPrepareMenu(menu: Menu) {
                     applyRestartMenuState(menu)
+                    applyAppSettingsMenuState(menu)
                 }
 
                 override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
@@ -150,6 +155,24 @@ class MainActivity : AppCompatActivity() {
                     getString(androidx.appcompat.R.string.sesl_action_menu_overflow_badge_description)
             } else {
                 getString(R.string.toolbar_restart_cd)
+            },
+        )
+    }
+
+    internal fun applyAppSettingsMenuState(menu: Menu?, updateAvailable: Boolean = hasAppUpdate) {
+        val item = menu?.findItem(R.id.action_app_settings) ?: return
+        (item as? SeslMenuItem)?.badgeText = if (updateAvailable) {
+            Badge.DOT.toBadgeText()
+        } else {
+            Badge.NONE.toBadgeText()
+        }
+        val baseLabel = getString(R.string.toolbar_settings_cd)
+        MenuItemCompat.setContentDescription(
+            item,
+            if (updateAvailable) {
+                "$baseLabel, ${getString(androidx.appcompat.R.string.sesl_action_menu_overflow_badge_description)}"
+            } else {
+                baseLabel
             },
         )
     }
@@ -307,12 +330,20 @@ class MainActivity : AppCompatActivity() {
         val nextHasBadge = newPending.totalCount > 0
         latestPendingChanges = newPending
 
-        if (isRestartEnabled != restartAllowed || prevHasBadge != nextHasBadge) {
+        val prevHasUpdate = hasAppUpdate
+        val nextHasUpdate = state.hasAppUpdate
+        hasAppUpdate = nextHasUpdate
+
+        if (isRestartEnabled != restartAllowed ||
+            prevHasBadge != nextHasBadge ||
+            prevHasUpdate != nextHasUpdate
+        ) {
             isRestartEnabled = restartAllowed
             if (!restartAllowed) {
                 restartPopup?.dismiss()
             }
             applyRestartMenuState(binding.toolbarLayout.toolbar.menu)
+            applyAppSettingsMenuState(binding.toolbarLayout.toolbar.menu)
             invalidateOptionsMenu()
         }
 

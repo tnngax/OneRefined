@@ -5,10 +5,13 @@ import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.BuildConfig
+import com.example.data.AppUpdateChecker
 import com.example.data.BlurConfig
 import com.example.data.EnvironmentInfo
 import com.example.data.PendingChanges
 import com.example.data.SettingsRepository
+import com.example.data.UpdateCheckResult
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -48,6 +51,7 @@ data class MainUiState(
     val isApplyingChanges: Boolean = false,
     val pendingApplyResult: ApplyChangesResult? = null,
     val pendingClockPosMessage: ClockPosMessage? = null,
+    val hasAppUpdate: Boolean = false,
 ) {
     val pendingChanges: PendingChanges
         get() = config.computePendingChanges(appliedConfig)
@@ -72,7 +76,9 @@ class MainViewModel(
     private var probeJob: Job? = null
     private var restartJob: Job? = null
     private var saveJob: Job? = null
+    private var updateCheckJob: Job? = null
     private var lastProbeFinishedAtMs: Long = 0L
+    private var lastUpdateCheckAtMs: Long = 0L
     private var notifyOnProbeComplete: Boolean = false
 
     private val _uiState = MutableStateFlow(
@@ -82,6 +88,7 @@ class MainViewModel(
                 appliedConfig = loaded,
                 isModuleActive = repository.isModuleActive(),
                 isProbingEnv = true,
+                hasAppUpdate = AppUpdateChecker.hasUpdateAvailable,
             )
         },
     )
@@ -89,6 +96,25 @@ class MainViewModel(
 
     init {
         probeEnvironmentAsync(forceShowLoading = true)
+        viewModelScope.launch {
+            AppUpdateChecker.latestResult.collect { result ->
+                _uiState.update { current ->
+                    current.copy(hasAppUpdate = result is UpdateCheckResult.UpdateAvailable)
+                }
+            }
+        }
+    }
+
+    fun checkForAppUpdates(isNetworkAvailable: Boolean, force: Boolean = false) {
+        if (!isNetworkAvailable || updateCheckJob?.isActive == true) return
+        val now = SystemClock.elapsedRealtime()
+        if (!force && lastUpdateCheckAtMs > 0L && now - lastUpdateCheckAtMs < AUTO_UPDATE_CHECK_COOLDOWN_MS) {
+            return
+        }
+        lastUpdateCheckAtMs = now
+        updateCheckJob = viewModelScope.launch {
+            AppUpdateChecker.checkForUpdates(BuildConfig.VERSION_NAME)
+        }
     }
 
     fun refreshModuleStatus() {
@@ -501,6 +527,7 @@ class MainViewModel(
 
     companion object {
         private const val AUTO_REPROBE_COOLDOWN_MS = 3_000L
+        private const val AUTO_UPDATE_CHECK_COOLDOWN_MS = 60_000L
         private const val OPACITY_SAVE_DEBOUNCE_MS = 180L
 
         fun factory(context: Context): ViewModelProvider.Factory {

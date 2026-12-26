@@ -3,12 +3,19 @@ package com.example.ui
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.example.R
+import com.example.data.AppUpdateChecker
+import com.example.data.UpdateCheckResult
 import dev.oneuiproject.oneui.preference.HorizontalRadioPreference
+import kotlinx.coroutines.launch
 
 class AppSettingsFragment :
     PreferenceFragmentCompat(),
@@ -19,6 +26,17 @@ class AppSettingsFragment :
         setPreferencesFromResource(R.xml.app_settings_preferences, rootKey)
         disablePersistence()
         initPreferences()
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                AppUpdateChecker.latestResult.collect { result ->
+                    applyAboutUpdateBadge(result is UpdateCheckResult.UpdateAvailable)
+                }
+            }
+        }
     }
 
     private fun disablePersistence() {
@@ -44,6 +62,19 @@ class AppSettingsFragment :
         autoDarkModePref.isChecked = darkMode == DarkModeUtils.DARK_MODE_AUTO
 
         findPreference<Preference>("about")?.onPreferenceClickListener = this
+        applyAboutUpdateBadge(AppUpdateChecker.hasUpdateAvailable)
+    }
+
+    private fun applyAboutUpdateBadge(hasUpdate: Boolean) {
+        val aboutPref = findPreference<Preference>("about") ?: return
+        aboutPref.setDotVisibility(hasUpdate)
+        aboutPref.setDotContentDescription(
+            if (hasUpdate) {
+                getString(androidx.appcompat.R.string.sesl_action_menu_overflow_badge_description)
+            } else {
+                null
+            },
+        )
     }
 
     override fun onPreferenceClick(preference: Preference): Boolean {

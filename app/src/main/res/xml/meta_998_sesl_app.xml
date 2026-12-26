@@ -4,8 +4,8 @@
         Name="OneRefined"
         TargetApi="21"
         TargetPackageName="com.tn.onerefined"
-        VersionCode="8"
-        VersionName="3.2.1">
+        VersionCode="9"
+        VersionName="3.2.2">
         <Include RefName="SESL" />
         <Property
             Comment="Primary Color - Dummy"

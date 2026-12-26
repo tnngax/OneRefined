@@ -75,6 +75,7 @@ internal class HomeDarkIconController {
     private val rawIcons = WeakHashMap<View, Drawable>()
     private val viewCache = WeakHashMap<View, CachedEntry>()
     private val externalViewCache = WeakHashMap<View, CachedEntry>()
+    private val nonAdaptiveViewCache = WeakHashMap<View, Drawable>()
     private val retryAttempted = WeakHashMap<View, Drawable>()
     private val folderIconViews = WeakHashMap<View, Unit>()
     private val folderIconRawIcons = WeakHashMap<View, Drawable>()
@@ -82,6 +83,7 @@ internal class HomeDarkIconController {
     private val componentDarkCache = LruCache<String, ComponentCacheEntry>(MAX_CACHED_COMPONENTS)
     private val installedPackageCache = ConcurrentHashMap<String, Boolean>()
     private val visualMatchCache = LruCache<Int, VisualMatchCacheEntry>(MAX_CACHED_COMPONENTS)
+    private val diskCache = HomeDarkIconDiskCache()
 
     @Volatile
     private var labelCandidatesMap: Map<String, List<ComponentEntry>>? = null
@@ -114,6 +116,7 @@ internal class HomeDarkIconController {
         val bitmap: Bitmap?,
         val isAdaptive: Boolean,
         val sample16: IntArray? = null,
+        val lastUpdateTime: Long = 0L,
     )
 
     private class VisualAppSample(
@@ -145,6 +148,7 @@ internal class HomeDarkIconController {
         val snapshot = synchronized(cacheLock) {
             viewCache.clear()
             externalViewCache.clear()
+            nonAdaptiveViewCache.clear()
             retryAttempted.clear()
             rawIcons.entries.toList()
         }
@@ -169,6 +173,59 @@ internal class HomeDarkIconController {
             }
         }
     }
+
+    /**
+     * Loads the persisted visual sample index off the main thread so first icon binds avoid
+     * scanning all installed packages synchronously.
+     */
+    fun prewarmDiskCache(context: Context) {
+        if (!enabled) return
+        if (visualAppSamples != null || visualSamplesBuildAttempted) return
+        val persisted = diskCache.readVisualSamples(context) ?: return
+        if (persisted.isEmpty()) return
+        synchronized(cacheLock) {
+            if (visualAppSamples == null && !visualSamplesBuildAttempted) {
+                visualSamplesBuildAttempted = true
+                visualAppSamples = persisted.map {
+                    VisualAppSample(
+                        entry = ComponentEntry(it.componentName, it.userHandle),
+                        sample16 = it.sample16,
+                    )
+                }
+            }
+        }
+    }
+
+    fun onPackageChanged(context: Context?, packageName: String) {
+        if (packageName.isEmpty()) return
+        diskCache.invalidatePackage(context, packageName)
+        installedPackageCache.remove(packageName)
+        val prefix = "$packageName/"
+        val snapshot = componentDarkCache.snapshot()
+        for (key in snapshot.keys) {
+            if (key.startsWith(prefix)) {
+                componentDarkCache.remove(key)
+            }
+        }
+        synchronized(cacheLock) {
+            nonAdaptiveViewCache.clear()
+            visualMatchCache.evictAll()
+            labelCandidatesMap = null
+            labelMapBuildAttempted = false
+            visualAppSamples = null
+            visualSamplesBuildAttempted = false
+        }
+    }
+
+    internal fun flushDiskCacheForTests() {
+        diskCache.flushForTests()
+    }
+
+    internal fun clearDiskCacheForTests(context: Context) {
+        diskCache.clearAll(context)
+    }
+
+    internal fun getDiskCacheDirForTests(context: Context) = diskCache.getCacheDir(context)
 
     fun onSetIcon(iconView: View, incoming: Drawable?): Drawable? {
         if (incoming == null) return null
@@ -203,9 +260,15 @@ internal class HomeDarkIconController {
         }
         if (!enabled) return incoming
 
-        val existing = synchronized(cacheLock) { viewCache[iconView] }
-        if (existing != null && existing.raw === incoming) {
+        val existing = synchronized(cacheLock) {
+            viewCache[iconView]?.takeIf { it.raw === incoming }
+        }
+        if (existing != null) {
             return existing.dark
+        }
+        val knownNonAdaptive = synchronized(cacheLock) { nonAdaptiveViewCache[iconView] === incoming }
+        if (knownNonAdaptive) {
+            return incoming
         }
 
         val resolved = resolveDarkBitmapForView(
@@ -228,9 +291,16 @@ internal class HomeDarkIconController {
                         view = iconView,
                         incoming = incoming,
                         allowLabelFallback = true,
-                    ) ?: return@post
+                    )
+                    if (retryResolved == null) {
+                        synchronized(cacheLock) {
+                            nonAdaptiveViewCache[iconView] = incoming
+                        }
+                        return@post
+                    }
                     val retryWrapped = DarkIconBitmapDrawable(iconView.resources, retryResolved.bitmap)
                     synchronized(cacheLock) {
+                        nonAdaptiveViewCache.remove(iconView)
                         viewCache[iconView] = CachedEntry(
                             raw = incoming,
                             dark = retryWrapped,
@@ -241,12 +311,17 @@ internal class HomeDarkIconController {
                         XposedHelpers.callMethod(iconView, METHOD_SET_ICON, retryWrapped)
                     }
                 }
+            } else {
+                synchronized(cacheLock) {
+                    nonAdaptiveViewCache[iconView] = incoming
+                }
             }
             return incoming
         }
 
         val wrapped = DarkIconBitmapDrawable(iconView.resources, resolved.bitmap)
         synchronized(cacheLock) {
+            nonAdaptiveViewCache.remove(iconView)
             viewCache[iconView] = CachedEntry(
                 raw = incoming,
                 dark = wrapped,
@@ -277,6 +352,12 @@ internal class HomeDarkIconController {
             bitmapCache.get(hashKey)?.let { cached ->
                 if (!cached.isRecycled) {
                     return cached
+                }
+            }
+            if (context != null) {
+                diskCache.readBitmap(context, hashKey)?.let { diskBmp ->
+                    bitmapCache.put(hashKey, diskBmp)
+                    return diskBmp
                 }
             }
 
@@ -310,6 +391,7 @@ internal class HomeDarkIconController {
                             adaptiveResult
                         }
                         bitmapCache.put(hashKey, sizedResult)
+                        diskCache.writeBitmapAsync(context, hashKey, sizedResult)
                         return sizedResult
                     }
                 }
@@ -342,6 +424,7 @@ internal class HomeDarkIconController {
                                 darkAdaptive
                             }
                             bitmapCache.put(hashKey, sizedResult)
+                            diskCache.writeBitmapAsync(context, hashKey, sizedResult)
                             return sizedResult
                         }
                     }
@@ -376,6 +459,10 @@ internal class HomeDarkIconController {
                 }
             }
             val context = view.context
+            diskCache.readBitmap(context, key)?.let { diskBmp ->
+                bitmapCache.put(key, diskBmp)
+                return diskBmp
+            }
             val entry = findComponentEntryInHierarchy(view, context)
                 ?: findComponentByUniqueLabel(context, view, software, checkParents = true)
                 ?: findAdaptiveEntryByVisualSample(context, software)
@@ -389,6 +476,7 @@ internal class HomeDarkIconController {
                 )
                 if (adaptiveResult != null) {
                     bitmapCache.put(key, adaptiveResult)
+                    diskCache.writeBitmapAsync(context, key, adaptiveResult)
                     return adaptiveResult
                 }
             }
@@ -402,7 +490,12 @@ internal class HomeDarkIconController {
         }
     }
 
-    internal fun transformDrawable(view: View, incoming: Drawable?): Drawable? {
+    internal fun transformDrawable(
+        view: View,
+        incoming: Drawable?,
+        labelHint: String? = null,
+        componentHint: Any? = null,
+    ): Drawable? {
         if (incoming == null) return null
         if (incoming is DarkIconBitmapDrawable) return incoming
         if (!enabled) return incoming
@@ -410,12 +503,19 @@ internal class HomeDarkIconController {
         if (existing != null && existing.raw === incoming) {
             return existing.dark
         }
+        val knownNonAdaptive = labelHint == null && componentHint == null &&
+            synchronized(cacheLock) { nonAdaptiveViewCache[view] === incoming }
+        if (knownNonAdaptive) {
+            return incoming
+        }
         val resolved = resolveDarkBitmapForView(
             context = view.context,
             view = view,
             incoming = incoming,
             allowLabelFallback = true,
             checkParentHierarchy = true,
+            labelHint = labelHint,
+            componentHint = componentHint,
         )
         if (resolved == null) {
             if (view is ImageView && shouldRetryDeferredBinding(view, incoming)) {
@@ -428,9 +528,18 @@ internal class HomeDarkIconController {
                         incoming = incoming,
                         allowLabelFallback = true,
                         checkParentHierarchy = true,
-                    ) ?: return@post
+                        labelHint = labelHint,
+                        componentHint = componentHint,
+                    )
+                    if (retryResolved == null) {
+                        synchronized(cacheLock) {
+                            nonAdaptiveViewCache[view] = incoming
+                        }
+                        return@post
+                    }
                     val retryWrapped = DarkIconBitmapDrawable(view.resources, retryResolved.bitmap)
                     synchronized(cacheLock) {
+                        nonAdaptiveViewCache.remove(view)
                         externalViewCache[view] = CachedEntry(
                             raw = incoming,
                             dark = retryWrapped,
@@ -444,6 +553,7 @@ internal class HomeDarkIconController {
         }
         val wrapped = DarkIconBitmapDrawable(view.resources, resolved.bitmap)
         synchronized(cacheLock) {
+            nonAdaptiveViewCache.remove(view)
             externalViewCache[view] = CachedEntry(
                 raw = incoming,
                 dark = wrapped,
@@ -613,26 +723,29 @@ internal class HomeDarkIconController {
         incoming: Drawable,
         allowLabelFallback: Boolean,
         checkParentHierarchy: Boolean = false,
+        labelHint: String? = null,
+        componentHint: Any? = null,
     ): ResolvedIcon? {
         val target = unwrapDrawable(incoming)
         val size = resolveRenderSize(if (target is AdaptiveIconDrawable) target else incoming)
 
         // 1. Incoming drawable itself is already an AdaptiveIconDrawable or wraps one.
         if (target is AdaptiveIconDrawable || (target is LayerDrawable && hasAdaptiveLayer(target))) {
-            val bmp = getOrCreateDarkBitmap(incoming)
+            val bmp = getOrCreateDarkBitmap(incoming, context = context)
             if (bmp != null) {
                 return ResolvedIcon(bitmap = bmp, isAdaptive = true)
             }
         }
 
-        // 2. HoneySpace frequently passes pre-flattened BitmapDrawables to IconView/Finder/Recents.
+        // 2. HoneySpace frequently passes pre-flattened BitmapDrawables to IconView/Finder/Recents/WidgetPicker.
         //    Resolve the real unflattened AdaptiveIconDrawable via ComponentName, unique/disambiguated
         //    label, or visual adaptive icon matching.
-        val directEntry = if (checkParentHierarchy) {
-            findComponentEntryInHierarchy(view, context)
-        } else {
-            extractComponentEntry(view.tag, context) ?: extractComponentEntry(view, context)
-        }
+        val directEntry = componentHint?.let { extractComponentEntry(it, context) }
+            ?: if (checkParentHierarchy) {
+                findComponentEntryInHierarchy(view, context)
+            } else {
+                extractComponentEntry(view.tag, context) ?: extractComponentEntry(view, context)
+            }
         val renderedMask = renderToBitmap(incoming, size)
         try {
             val componentEntry = directEntry
@@ -642,6 +755,7 @@ internal class HomeDarkIconController {
                         view = view,
                         renderedMask = renderedMask,
                         checkParents = checkParentHierarchy,
+                        labelHint = labelHint,
                     )
                 } else {
                     null
@@ -701,12 +815,39 @@ internal class HomeDarkIconController {
     ): Bitmap? {
         val userId = entry.userHandle?.hashCode() ?: 0
         val cacheKey = "${entry.componentName.flattenToShortString()}@$userId#$size"
+        val lastUpdateTime = diskCache.getPackageLastUpdateTime(context, entry.componentName.packageName)
         componentDarkCache.get(cacheKey)?.let { cached ->
-            if (!cached.isAdaptive) return null
-            val bmp = cached.bitmap
+            if (cached.lastUpdateTime == lastUpdateTime) {
+                if (!cached.isAdaptive) return null
+                val bmp = cached.bitmap
+                if (bmp != null && !bmp.isRecycled) {
+                    if (fallbackMaskBitmap != null && cached.sample16 != null &&
+                        !doesBitmapMatchSample16(fallbackMaskBitmap, cached.sample16)
+                    ) {
+                        return null
+                    }
+                    return bmp
+                }
+            } else {
+                componentDarkCache.remove(cacheKey)
+            }
+        }
+
+        diskCache.readComponent(context, cacheKey, lastUpdateTime)?.let { persisted ->
+            componentDarkCache.put(
+                cacheKey,
+                ComponentCacheEntry(
+                    bitmap = persisted.bitmap,
+                    isAdaptive = persisted.isAdaptive,
+                    sample16 = persisted.sample16,
+                    lastUpdateTime = lastUpdateTime,
+                ),
+            )
+            if (!persisted.isAdaptive) return null
+            val bmp = persisted.bitmap
             if (bmp != null && !bmp.isRecycled) {
-                if (fallbackMaskBitmap != null && cached.sample16 != null &&
-                    !doesBitmapMatchSample16(fallbackMaskBitmap, cached.sample16)
+                if (fallbackMaskBitmap != null && persisted.sample16 != null &&
+                    !doesBitmapMatchSample16(fallbackMaskBitmap, persisted.sample16)
                 ) {
                     return null
                 }
@@ -715,7 +856,22 @@ internal class HomeDarkIconController {
         }
 
         val pmDrawable = loadAppIconDrawable(context, entry) ?: run {
-            componentDarkCache.put(cacheKey, ComponentCacheEntry(bitmap = null, isAdaptive = false))
+            componentDarkCache.put(
+                cacheKey,
+                ComponentCacheEntry(
+                    bitmap = null,
+                    isAdaptive = false,
+                    lastUpdateTime = lastUpdateTime,
+                ),
+            )
+            diskCache.writeComponentAsync(
+                context = context,
+                componentKey = cacheKey,
+                lastUpdateTime = lastUpdateTime,
+                bitmap = null,
+                isAdaptive = false,
+                sample16 = null,
+            )
             return null
         }
 
@@ -750,7 +906,16 @@ internal class HomeDarkIconController {
                 bitmap = adaptiveBitmap,
                 isAdaptive = adaptiveBitmap != null,
                 sample16 = chosenSample16,
+                lastUpdateTime = lastUpdateTime,
             ),
+        )
+        diskCache.writeComponentAsync(
+            context = context,
+            componentKey = cacheKey,
+            lastUpdateTime = lastUpdateTime,
+            bitmap = adaptiveBitmap,
+            isAdaptive = adaptiveBitmap != null,
+            sample16 = chosenSample16,
         )
         if (adaptiveBitmap != null && fallbackMaskBitmap != null && chosenSample16 != null &&
             !doesBitmapMatchSample16(fallbackMaskBitmap, chosenSample16)
@@ -918,11 +1083,13 @@ internal class HomeDarkIconController {
         view: View,
         renderedMask: Bitmap? = null,
         checkParents: Boolean = false,
+        labelHint: String? = null,
     ): ComponentEntry? {
         val map = getOrBuildLabelCandidatesMap(context)
         if (map.isEmpty()) return null
 
         val candidates = ArrayList<String>(4)
+        labelHint?.trim()?.takeIf { it.isNotEmpty() }?.let { candidates.add(it) }
         fun collectFrom(v: View) {
             val desc = v.contentDescription?.toString()?.trim()
             if (!desc.isNullOrEmpty()) {
@@ -1404,6 +1571,18 @@ internal class HomeDarkIconController {
             if (visualSamplesBuildAttempted) return emptyList()
             visualSamplesBuildAttempted = true
 
+            val persistedSamples = diskCache.readVisualSamples(context)
+            if (!persistedSamples.isNullOrEmpty()) {
+                val restored = persistedSamples.map {
+                    VisualAppSample(
+                        entry = ComponentEntry(it.componentName, it.userHandle),
+                        sample16 = it.sample16,
+                    )
+                }
+                visualAppSamples = restored
+                return restored
+            }
+
             val entries = ArrayList<ComponentEntry>(120)
             val seen = HashSet<String>()
             val launcherApps = runCatching {
@@ -1479,6 +1658,18 @@ internal class HomeDarkIconController {
             }
 
             visualAppSamples = samples
+            if (samples.isNotEmpty()) {
+                diskCache.writeVisualSamplesAsync(
+                    context,
+                    samples.map {
+                        HomeDarkIconDiskCache.PersistedVisualSample(
+                            componentName = it.entry.componentName,
+                            userHandle = it.entry.userHandle,
+                            sample16 = it.sample16,
+                        )
+                    },
+                )
+            }
             return samples
         }
     }
@@ -1933,7 +2124,11 @@ internal class HomeDarkIconController {
             pkgName.startsWith("android.app")
     }
 
-    private fun getOrCreateDarkBitmap(drawable: Drawable, depth: Int = 0): Bitmap? {
+    private fun getOrCreateDarkBitmap(
+        drawable: Drawable,
+        depth: Int = 0,
+        context: Context? = null,
+    ): Bitmap? {
         if (depth >= MAX_DRAWABLE_DEPTH) return null
         val target = unwrapDrawable(drawable)
         val isStructuredAdaptive = target is AdaptiveIconDrawable
@@ -1953,6 +2148,12 @@ internal class HomeDarkIconController {
                     return cached
                 }
             }
+            if (context != null) {
+                diskCache.readBitmap(context, key)?.let { diskBmp ->
+                    bitmapCache.put(key, diskBmp)
+                    return diskBmp
+                }
+            }
 
             val result = when {
                 target is AdaptiveIconDrawable -> transformAdaptiveIcon(
@@ -1966,6 +2167,9 @@ internal class HomeDarkIconController {
             }
             if (result != null) {
                 bitmapCache.put(key, result)
+                if (context != null) {
+                    diskCache.writeBitmapAsync(context, key, result)
+                }
             }
             result
         } catch (_: OutOfMemoryError) {
@@ -2076,7 +2280,6 @@ internal class HomeDarkIconController {
         return try {
             val darkBase = getOrCreateDarkBitmap(layer0, depth) ?: return null
             val output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            transformIsolatedWorkBadgeBitmap(badgeOverlay)
             val canvas = Canvas(output)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
             canvas.drawBitmap(
@@ -2085,6 +2288,7 @@ internal class HomeDarkIconController {
                 Rect(0, 0, size, size),
                 paint,
             )
+            // Keep the corner Work profile badge in its original colors.
             canvas.drawBitmap(badgeOverlay, 0f, 0f, paint)
             output
         } finally {
@@ -2131,30 +2335,6 @@ internal class HomeDarkIconController {
         val inBottomLeft = maxX <= (w * 0.60f).toInt()
         if (!inBottomRight && !inBottomLeft) return false
         return lightNeutralCount.toFloat() / opaqueCount >= 0.30f
-    }
-
-    private fun transformIsolatedWorkBadgeBitmap(bmp: Bitmap) {
-        val w = bmp.width
-        val h = bmp.height
-        val pixels = IntArray(w * h)
-        bmp.getPixels(pixels, 0, w, 0, 0, w, h)
-        val hsv = FloatArray(3)
-        for (i in pixels.indices) {
-            val px = pixels[i]
-            val a = (px ushr 24) and 0xFF
-            if (a < 16) continue
-            val lum = luminance(px)
-            Color.colorToHSV(px, hsv)
-            if (lum >= 0.66f && hsv[1] <= 0.28f) {
-                val distFromWhite = colorDistance(px, 255, 255, 255)
-                val fgBlend = smoothStep(BADGE_LOW_DIST, BADGE_HIGH_DIST, distFromWhite)
-                val outR = lerpInt(DARK_R, Color.red(px), fgBlend)
-                val outG = lerpInt(DARK_G, Color.green(px), fgBlend)
-                val outB = lerpInt(DARK_B, Color.blue(px), fgBlend)
-                pixels[i] = Color.argb(a, outR, outG, outB)
-            }
-        }
-        bmp.setPixels(pixels, 0, w, 0, 0, w, h)
     }
 
     /**
@@ -2514,24 +2694,12 @@ internal class HomeDarkIconController {
             0.0722f * Color.blue(color)) / 255f
     }
 
-    private fun smoothStep(edge0: Float, edge1: Float, x: Float): Float {
-        val t = ((x - edge0) / (edge1 - edge0)).coerceIn(0f, 1f)
-        return t * t * (3f - 2f * t)
-    }
-
-    private fun lerpInt(a: Int, b: Int, t: Float): Int {
-        return (a + (b - a) * t).roundToInt().coerceIn(0, 255)
-    }
-
     companion object {
         private const val LOG_TAG = "LockBlurHome"
         const val DARK_PLATE_COLOR: Int = 0xFF151515.toInt()
         private const val DARK_R = 0x15
         private const val DARK_G = 0x15
         private const val DARK_B = 0x15
-
-        private const val BADGE_LOW_DIST = 26f
-        private const val BADGE_HIGH_DIST = 72f
 
         private const val MASK_RING_SAMPLES = 16
         private val RING_COS_16 = FloatArray(MASK_RING_SAMPLES) { i ->
@@ -2549,8 +2717,8 @@ internal class HomeDarkIconController {
         private const val MAX_DRAWABLE_DEPTH = 4
         private const val MAX_COMPONENT_SCAN_DEPTH = 4
         private const val MAX_COMPONENT_SCAN_OBJECTS = 48
-        private const val MAX_CACHED_BITMAPS = 160
-        private const val MAX_CACHED_COMPONENTS = 240
+        private const val MAX_CACHED_BITMAPS = 320
+        private const val MAX_CACHED_COMPONENTS = 480
 
         private const val ADAPTIVE_CACHE_SALT = 0x5A3C7E1B
         private const val LAYERED_CACHE_SALT = 0x2F91D46C
