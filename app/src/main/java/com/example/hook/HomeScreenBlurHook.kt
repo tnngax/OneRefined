@@ -542,7 +542,6 @@ object HomeScreenBlurHook {
                         override fun afterHookedMethod(param: MethodHookParam) {
                             val view = param.thisObject as? View ?: return
                             ensureInitialSync(view.context)
-                            folderBackdropController.attachOrRefreshOpenFolder(view)
                             if (darkIconController.isEnabled && view is ViewGroup) {
                                 darkIconController.applyDarkIconsInContainer(view)
                             }
@@ -996,13 +995,26 @@ object HomeScreenBlurHook {
                         }
                         val openFolderCls = openFolderFRViewClassRef
                         if (openFolderCls != null && openFolderCls.isInstance(view)) {
-                            folderBackdropController.detachOpenFolder(view)
                             dockController.onExternalTransition()
                             return
                         }
                         val folderCls = folderIconViewClassRef
                         if (folderCls != null && folderCls.isInstance(view)) {
                             folderBackdropController.detachClosedFolder(view)
+                        }
+                    }
+                },
+            )
+            XposedHelpers.findAndHookMethod(
+                View::class.java,
+                "onAttachedToWindow",
+                object : XC_MethodHook() {
+                    override fun afterHookedMethod(param: MethodHookParam) {
+                        val view = param.thisObject as? View ?: return
+                        val folderCls = folderIconViewClassRef ?: return
+                        if (folderCls.isInstance(view)) {
+                            ensureInitialSync(view.context)
+                            folderBackdropController.attachOrRefreshClosedFolder(view)
                         }
                     }
                 },
@@ -1024,9 +1036,7 @@ object HomeScreenBlurHook {
                         }
                         val openFolderCls = openFolderFRViewClassRef
                         if (openFolderCls != null && openFolderCls.isInstance(view)) {
-                            if (isVisible) {
-                                folderBackdropController.attachOrRefreshOpenFolder(view)
-                            } else {
+                            if (!isVisible) {
                                 dockController.onExternalTransition()
                             }
                         }

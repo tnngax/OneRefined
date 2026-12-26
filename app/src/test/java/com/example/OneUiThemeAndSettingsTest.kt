@@ -308,7 +308,7 @@ class OneUiThemeAndSettingsTest {
             assertNotNull(aboutPref)
             assertTrue("Expected dot badge on Thông tin OneRefined when update is available", aboutPref!!.dotVisibility)
 
-            AppUpdateChecker.setLatestResultForTests(UpdateCheckResult.UpToDate("3.2.2"))
+            AppUpdateChecker.setLatestResultForTests(UpdateCheckResult.UpToDate("3.2.3"))
             Shadows.shadowOf(Looper.getMainLooper()).idle()
             assertFalse("Expected dot badge cleared when up to date", aboutPref.dotVisibility)
         } finally {
