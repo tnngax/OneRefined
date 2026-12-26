@@ -1,5 +1,10 @@
 package com.example.hook
 
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.pm.ShortcutInfo
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -24,6 +29,9 @@ import com.example.data.PrefsContract
 import java.lang.ref.WeakReference
 import java.lang.reflect.Field
 import java.lang.reflect.Method
+import java.lang.reflect.Modifier
+import java.util.IdentityHashMap
+import java.util.Locale
 import java.util.WeakHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
@@ -72,6 +80,12 @@ internal class HomeRecentsStackController(
     private val rawTaskIcons = WeakHashMap<ImageView, Drawable>()
     private val pendingIconUpdates = WeakHashMap<ImageView, Unit>()
     private val pkgLabelCache = LruCache<String, String>(64)
+    @Volatile
+    private var installedAppLabels: InstalledLabelIndex? = null
+
+    @Volatile
+    private var installedAppLabelsBuiltAtMs: Long = 0L
+
     private val labelExecutor = java.util.concurrent.Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "OneRefined-RecentsLabel").apply {
             isDaemon = true
@@ -96,13 +110,24 @@ internal class HomeRecentsStackController(
     private var cachedShadowOffsetY: Float = 0f
     private var cachedBaselineOffset: Float = 0f
 
+    private class InstalledLabelIndex(
+        val exactLowerSet: Set<String>,
+        val prefixesDesc: List<String>,
+    )
+
     private class TaskAccessor(
         val getTask: Method?,
         val taskField: Field?,
+        val getTasks: Method?,
+        val tasksField: Field?,
+        val getTaskList: Method?,
+        val taskListField: Field?,
         val getTaskData: Method?,
         val taskDataField: Field?,
         val getPackageName: Method?,
         val getComponent: Method?,
+        val getTopComponent: Method?,
+        val getValue: Method?,
         val keyField: Field?,
         val componentFields: Array<Field>,
     )
@@ -136,8 +161,12 @@ internal class HomeRecentsStackController(
     private var activeDismissCardRef: WeakReference<View>? = null
     private var activeDismissListRef: WeakReference<ViewGroup>? = null
     private var activeDismissPrevChildCount: Int = -1
+    private var activeDismissFadedAtMs: Long = 0L
+    private var activeDismissCardRawLeft: Int = Int.MIN_VALUE
     private var prevActiveListRef: WeakReference<ViewGroup>? = null
     private var prevActiveChildCount: Int = -1
+    private var prevFrameSequence: Long = 0L
+    private val prevVisibleCards = ArrayList<WeakReference<View>>()
     private val stackEaseInterpolator = PathInterpolator(0.22f, 1.0f, 0.36f, 1.0f)
     private var compactAnimActive: Boolean = false
     private var openAnimActive: Boolean = false
@@ -204,10 +233,10 @@ internal class HomeRecentsStackController(
         var lastCheckedRawDrawableRef: WeakReference<Drawable>? = null,
         var cachedLabel: String? = null,
         var labelSourceDesc: CharSequence? = null,
+        var labelSourceIconDrawableRef: WeakReference<Drawable>? = null,
         var labelSourcePkg: String? = null,
         var labelRetryAtMs: Long = 0L,
         var lastLabelDescTried: CharSequence? = null,
-        var pkgRecheckAtMs: Long = 0L,
         var cachedEllipsizedLabel: String? = null,
         var cachedEllipsizedSource: String? = null,
         var cachedEllipsizedWidth: Float = -1f,
@@ -255,6 +284,9 @@ internal class HomeRecentsStackController(
         var lastDrawnLabelBaselineY: Float = Float.NaN,
         var cachedIsLocked: Boolean = false,
         var lockCheckAtMs: Long = 0L,
+        var lastSeenListRef: WeakReference<ViewGroup>? = null,
+        var lastSeenFrameSeq: Long = -1L,
+        var lastRawCardLeft: Int = Int.MIN_VALUE,
     )
 
     private data class BackCardPose(
@@ -335,6 +367,7 @@ internal class HomeRecentsStackController(
         synchronized(mapLock) {
             rawTaskIcons[imageView] = incoming
         }
+        lastFrameDrawingTime = -1L
         if (!darkIconController.isEnabled) return incoming
         return darkIconController.transformDrawable(imageView, incoming)
     }
@@ -417,20 +450,26 @@ internal class HomeRecentsStackController(
             openAnimDoneLists.remove(taskListGroup)
             if (prevActiveListRef?.get() === taskListGroup) {
                 prevActiveChildCount = -1
+                prevVisibleCards.clear()
             }
             if (activeDismissListRef?.get() === taskListGroup) {
                 activeDismissCardRef = null
                 activeDismissListRef = null
                 activeDismissPrevChildCount = -1
+                activeDismissFadedAtMs = 0L
+                activeDismissCardRawLeft = Int.MIN_VALUE
             }
             clearCardAnimSnapshots(taskListGroup)
             clearLockedSnapshots(taskListGroup)
         } else {
             openAnimDoneLists.clear()
             prevActiveChildCount = -1
+            prevVisibleCards.clear()
             activeDismissCardRef = null
             activeDismissListRef = null
             activeDismissPrevChildCount = -1
+            activeDismissFadedAtMs = 0L
+            activeDismissCardRawLeft = Int.MIN_VALUE
         }
         openAnimActive = false
         compactAnimActive = false
@@ -852,6 +891,65 @@ internal class HomeRecentsStackController(
         }
     }
 
+    private fun resetRecycledCardState(saved: SavedCardState) {
+        saved.appliedTranslationX = Float.NaN
+        saved.appliedTranslationY = Float.NaN
+        saved.appliedScale = Float.NaN
+        saved.appliedAlpha = Float.NaN
+        saved.appliedZ = Float.NaN
+        saved.wasStacked = false
+        saved.restingSceneTop = Float.NaN
+        saved.lastHeaderSceneTop = Float.NaN
+        saved.lastRawCardLeft = Int.MIN_VALUE
+        saved.lastAppliedViewportCenterX = Float.NaN
+        saved.lastAppliedLabelAlpha = Float.NaN
+        saved.lockedVisualCenterX = Float.NaN
+        saved.lockedBackScale = Float.NaN
+        saved.lockedBackAlpha = Float.NaN
+        saved.lockedBackZ = Float.NaN
+        saved.lockedLabelAlpha = Float.NaN
+        saved.animFromCenterX = Float.NaN
+        saved.animFromScale = Float.NaN
+        saved.animFromAlpha = Float.NaN
+        saved.animFromZ = Float.NaN
+        saved.animFromLabelAlpha = Float.NaN
+        saved.animDelayFraction = 0f
+    }
+
+    private fun hasAnyCandidateShiftedFromLocked(
+        taskListGroup: ViewGroup,
+        viewportCenterX: Float,
+        listLeftOffset: Float,
+        density: Float,
+    ): Boolean {
+        val centerThresholdPx = 1.2f * density
+        val childCount = taskListGroup.childCount
+        for (i in 0 until childCount) {
+            val c = taskListGroup.getChildAt(i) ?: continue
+            if (c.visibility != View.VISIBLE || c.width <= 0 || c.height <= 0) continue
+            val st = modifiedCards[c] ?: continue
+            val lockedCenterX = st.lockedVisualCenterX
+            if (lockedCenterX.isNaN()) continue
+            val cardCenterX = listLeftOffset + c.left.toFloat() + c.width * 0.5f
+            val norm = (cardCenterX - viewportCenterX) / c.width.toFloat()
+            if (norm > 0.35f) continue
+            val targetPose = if (norm < 0f) {
+                computeBackPose(-norm, c.width.toFloat(), viewportCenterX, density)
+            } else {
+                BackCardPose(viewportCenterX, 1f, 1f, BASE_Z_PX, 1f)
+            }
+            val lockedScale = st.lockedBackScale.takeIf { !it.isNaN() } ?: c.scaleX
+            val lockedAlpha = st.lockedBackAlpha.takeIf { !it.isNaN() } ?: c.alpha
+            if (abs(targetPose.centerX - lockedCenterX) > centerThresholdPx ||
+                abs(targetPose.scale - lockedScale) > 0.008f ||
+                abs(targetPose.alpha - lockedAlpha) > 0.05f
+            ) {
+                return true
+            }
+        }
+        return false
+    }
+
     private fun startCompactAnimationFromSnapshots(
         taskListGroup: ViewGroup,
         viewportCenterX: Float,
@@ -859,44 +957,85 @@ internal class HomeRecentsStackController(
         density: Float,
         nowMs: Long,
         useLocked: Boolean,
+        allowSyntheticEntry: Boolean = false,
     ): Boolean {
         var anyAnimated = false
         val childCount = taskListGroup.childCount
+        val centerThresholdPx = 1.2f * density
         // Sort surviving candidates front-to-back for subtle cascading stagger.
         val ranks = ArrayList<Pair<View, Float>>(childCount)
         for (i in 0 until childCount) {
             val c = taskListGroup.getChildAt(i) ?: continue
             if (c.visibility != View.VISIBLE || c.width <= 0 || c.height <= 0) continue
-            val st = modifiedCards[c] ?: continue
-            val fromCenterX = if (useLocked) st.lockedVisualCenterX else st.lastAppliedViewportCenterX
-            if (fromCenterX.isNaN()) continue
-            val cardCenterX = listLeftOffset + c.left.toFloat() + c.width * 0.5f
-            val norm = (cardCenterX - viewportCenterX) / c.width.toFloat()
+            val cardW = c.width.toFloat()
+            val cardCenterX = listLeftOffset + c.left.toFloat() + cardW * 0.5f
+            val norm = (cardCenterX - viewportCenterX) / cardW
             if (norm > 0.35f) continue
-            val fromScale = (if (useLocked) st.lockedBackScale else st.appliedScale)
-                .takeIf { !it.isNaN() } ?: c.scaleX
-            val fromAlpha = (if (useLocked) st.lockedBackAlpha else st.appliedAlpha)
-                .takeIf { !it.isNaN() } ?: c.alpha
-            val fromZ = (if (useLocked) st.lockedBackZ else st.appliedZ)
-                .takeIf { !it.isNaN() } ?: c.translationZ
-            val fromLabelAlpha = (if (useLocked) st.lockedLabelAlpha else st.lastAppliedLabelAlpha)
-                .takeIf { !it.isNaN() } ?: st.headerLabelAlpha
+
+            val existing = modifiedCards[c]
+            val lockedCenter = if (useLocked) existing?.lockedVisualCenterX ?: Float.NaN else Float.NaN
+            val appliedCenter = existing?.lastAppliedViewportCenterX ?: Float.NaN
+            val baseFromCenter = if (!lockedCenter.isNaN()) lockedCenter else appliedCenter
 
             val targetPose = if (norm < 0f) {
-                computeBackPose(-norm, c.width.toFloat(), viewportCenterX, density)
+                computeBackPose(-norm, cardW, viewportCenterX, density)
             } else {
                 BackCardPose(viewportCenterX, 1f, 1f, BASE_Z_PX, 1f)
             }
-            if (abs(targetPose.centerX - fromCenterX) > 2f * density ||
-                abs(targetPose.scale - fromScale) > 0.01f
-            ) {
-                st.animFromCenterX = fromCenterX
-                st.animFromScale = fromScale
-                st.animFromAlpha = fromAlpha
-                st.animFromZ = fromZ
-                st.animFromLabelAlpha = fromLabelAlpha
-                ranks.add(c to -norm)
-                anyAnimated = true
+
+            if (!baseFromCenter.isNaN()) {
+                val st = existing ?: continue
+                val fromScale = (if (!lockedCenter.isNaN()) st.lockedBackScale else st.appliedScale)
+                    .takeIf { !it.isNaN() } ?: c.scaleX
+                val fromAlpha = (if (!lockedCenter.isNaN()) st.lockedBackAlpha else st.appliedAlpha)
+                    .takeIf { !it.isNaN() } ?: c.alpha
+                val fromZ = (if (!lockedCenter.isNaN()) st.lockedBackZ else st.appliedZ)
+                    .takeIf { !it.isNaN() } ?: c.translationZ
+                val fromLabelAlpha = (if (!lockedCenter.isNaN()) st.lockedLabelAlpha else st.lastAppliedLabelAlpha)
+                    .takeIf { !it.isNaN() } ?: st.headerLabelAlpha
+                if (abs(targetPose.centerX - baseFromCenter) > centerThresholdPx ||
+                    abs(targetPose.scale - fromScale) > 0.008f ||
+                    abs(targetPose.alpha - fromAlpha) > 0.05f
+                ) {
+                    st.animFromCenterX = baseFromCenter
+                    st.animFromScale = fromScale
+                    st.animFromAlpha = fromAlpha
+                    st.animFromZ = fromZ
+                    st.animFromLabelAlpha = fromLabelAlpha
+                    ranks.add(c to -norm)
+                    anyAnimated = true
+                }
+            } else if (allowSyntheticEntry && norm < -0.1f) {
+                // Card was newly attached/recycled into the back of the stack as the front tab closed.
+                val st = existing ?: SavedCardState(
+                    translationX = c.translationX,
+                    translationY = c.translationY,
+                    scaleX = c.scaleX,
+                    scaleY = c.scaleY,
+                    alpha = c.alpha,
+                    elevation = c.elevation,
+                    translationZ = c.translationZ,
+                ).also { modifiedCards[c] = it }
+                val fromDepth = (-norm + 1f)
+                val fromPose = computeBackPose(
+                    depth = fromDepth.coerceAtMost(MAX_BACK_DEPTH),
+                    cardW = cardW,
+                    viewportCenterX = viewportCenterX,
+                    density = density,
+                )
+                val fromAlpha = computeBackAlpha(fromDepth)
+                if (abs(targetPose.centerX - fromPose.centerX) > centerThresholdPx ||
+                    abs(targetPose.scale - fromPose.scale) > 0.008f ||
+                    abs(targetPose.alpha - fromAlpha) > 0.05f
+                ) {
+                    st.animFromCenterX = fromPose.centerX
+                    st.animFromScale = fromPose.scale
+                    st.animFromAlpha = fromAlpha
+                    st.animFromZ = fromPose.z
+                    st.animFromLabelAlpha = fromPose.labelAlpha
+                    ranks.add(c to -norm)
+                    anyAnimated = true
+                }
             }
         }
         if (anyAnimated) {
@@ -1024,6 +1163,12 @@ internal class HomeRecentsStackController(
             if (card.visibility != View.VISIBLE || card.width <= 0 || card.height <= 0) continue
             val saved = modifiedCards[card] ?: return true
             if (!saved.wasStacked) return true
+            if (saved.lastSeenListRef?.get() !== taskListGroup || saved.lastSeenFrameSeq != prevFrameSequence) {
+                return true
+            }
+            if (saved.lastRawCardLeft != Int.MIN_VALUE && card.left != saved.lastRawCardLeft) {
+                return true
+            }
             val iconView = saved.cachedIconViewRef?.get()
             if (iconView != null && iconView.isAttachedToWindow) {
                 if (abs(iconView.scaleX - saved.targetIconScale) > UNIT_EPSILON ||
@@ -1033,6 +1178,13 @@ internal class HomeRecentsStackController(
                 ) {
                     return true
                 }
+                val liveToken = resolveRawIconToken(iconView, saved)
+                if (liveToken != null && liveToken !== saved.labelSourceIconDrawableRef?.get()) {
+                    return true
+                }
+            }
+            if (!saved.labelResolveInFlight && card.contentDescription != saved.labelSourceDesc) {
+                return true
             }
             val sceneView = saved.cachedSceneViewRef?.get()
             if (sceneView != null && sceneView.isAttachedToWindow && saved.lastRawSceneTop != Int.MIN_VALUE) {
@@ -1209,13 +1361,16 @@ internal class HomeRecentsStackController(
             clearAllMinFade = 1f
             clearAllDrivenCards.clear()
         } else {
+            val recentSingleGesture = isCardGestureActive ||
+                (nowMs - lastUpwardGestureTimeMs) <= CLEAR_ALL_TOUCH_GRACE_MS
             val externalClearAllTrigger = !clearAllDismissActive &&
                 movingUpCount >= 1 &&
                 dismissingCount >= 1 &&
-                !isCardGestureActive &&
-                activeDismissCardRef?.get() == null &&
-                (nowMs - lastUpwardGestureTimeMs) > CLEAR_ALL_TOUCH_GRACE_MS
+                !recentSingleGesture &&
+                activeDismissCardRef?.get() == null
             val multiCardClearAllTrigger = !clearAllDismissActive &&
+                !recentSingleGesture &&
+                activeDismissCardRef?.get() == null &&
                 movingUpCount >= 2
             if (externalClearAllTrigger || multiCardClearAllTrigger) {
                 // Re-evaluate lock state fresh at Clear All start so recently toggled locks are respected.
@@ -1233,6 +1388,8 @@ internal class HomeRecentsStackController(
                 activeDismissCardRef = null
                 activeDismissListRef = null
                 activeDismissPrevChildCount = -1
+                activeDismissFadedAtMs = 0L
+                activeDismissCardRawLeft = Int.MIN_VALUE
                 clearCardAnimSnapshots(taskListGroup)
                 clearLockedSnapshots(taskListGroup)
             } else if (clearAllDismissActive) {
@@ -1261,66 +1418,128 @@ internal class HomeRecentsStackController(
 
         val sameListAsPrev = prevActiveListRef?.get() === taskListGroup
         val childRemoved = sameListAsPrev && prevActiveChildCount > 0 && childCount < prevActiveChildCount
+        var anyPrevCardVanished = false
+        if (sameListAsPrev && prevVisibleCards.isNotEmpty()) {
+            for (k in 0 until prevVisibleCards.size) {
+                val prevCard = prevVisibleCards[k].get() ?: continue
+                if (prevCard.parent !== taskListGroup ||
+                    prevCard.visibility != View.VISIBLE ||
+                    prevCard.width <= 0 ||
+                    prevCard.height <= 0
+                ) {
+                    anyPrevCardVanished = true
+                    break
+                }
+            }
+        }
+        val activePrevDismissCard = activeDismissCardRef?.get()
+        val activeDismissRecycled = activePrevDismissCard != null &&
+            activePrevDismissCard.parent === taskListGroup &&
+            activeDismissCardRawLeft != Int.MIN_VALUE &&
+            abs(activePrevDismissCard.left - activeDismissCardRawLeft) > max(1, activePrevDismissCard.width) * 0.5f
+        val cardRemoved = childRemoved || anyPrevCardVanished || activeDismissRecycled
+
+        // Clear stale state from cards recycled or newly attached to this task list before compact checks.
+        for (i in 0 until childCount) {
+            val c = taskListGroup.getChildAt(i) ?: continue
+            if (c.visibility != View.VISIBLE || c.width <= 0 || c.height <= 0) continue
+            val st = modifiedCards[c] ?: continue
+            if (!sameListAsPrev ||
+                st.lastSeenListRef?.get() !== taskListGroup ||
+                st.lastSeenFrameSeq != prevFrameSequence ||
+                (c === activePrevDismissCard && activeDismissRecycled)
+            ) {
+                resetRecycledCardState(st)
+            }
+        }
+
+        var awaitingDismissRemovalCard: View? = null
         if (clearAllDismissActive) {
             dismissingCard = null
             activeDismissCardRef = null
             activeDismissListRef = null
             activeDismissPrevChildCount = -1
+            activeDismissFadedAtMs = 0L
+            activeDismissCardRawLeft = Int.MIN_VALUE
         } else if (dismissingCard != null) {
             if (compactAnimActive || openAnimActive) {
                 compactAnimActive = false
                 openAnimActive = false
                 clearCardAnimSnapshots(taskListGroup)
             }
+            activeDismissFadedAtMs = 0L
             if (activeDismissCardRef?.get() !== dismissingCard) {
                 activeDismissCardRef = WeakReference(dismissingCard)
                 activeDismissListRef = WeakReference(taskListGroup)
                 activeDismissPrevChildCount = childCount
-                val dismissCenterX = listLeftOffset + dismissingCard.left.toFloat() +
-                    dismissingCard.width * 0.5f + dismissingCard.translationX
-                // Snapshot current back-card viewport centers so they stay frozen even if scrollX drifts.
+                activeDismissCardRawLeft = dismissingCard.left
+                // Snapshot current neighbor viewport centers so they stay frozen even if scrollX/layout drifts.
                 for (i in 0 until childCount) {
                     val c = taskListGroup.getChildAt(i) ?: continue
                     val st = modifiedCards[c] ?: continue
-                    if (c !== dismissingCard && !st.appliedTranslationX.isNaN()) {
-                        val visualCenterX = listLeftOffset + c.left.toFloat() +
-                            c.width * 0.5f + st.appliedTranslationX
-                        if (visualCenterX < dismissCenterX - 1f) {
-                            st.lockedVisualCenterX = visualCenterX
-                            st.lockedBackScale = st.appliedScale
-                            st.lockedBackAlpha = st.appliedAlpha
-                            st.lockedBackZ = st.appliedZ
-                            st.lockedLabelAlpha = st.headerLabelAlpha
-                        }
+                    if (c !== dismissingCard && (!st.lastAppliedViewportCenterX.isNaN() || !st.appliedTranslationX.isNaN())) {
+                        val visualCenterX = st.lastAppliedViewportCenterX.takeIf { !it.isNaN() }
+                            ?: (listLeftOffset + c.left.toFloat() + c.width * 0.5f + st.appliedTranslationX)
+                        st.lockedVisualCenterX = visualCenterX
+                        st.lockedBackScale = st.appliedScale
+                        st.lockedBackAlpha = st.appliedAlpha
+                        st.lockedBackZ = st.appliedZ
+                        st.lockedLabelAlpha = st.headerLabelAlpha
                     }
                 }
             }
         } else {
             if (activeDismissCardRef != null) {
                 val prevCard = activeDismissCardRef?.get()
-                val prevCardGone = prevCard == null ||
+                val prevCardDetachedOrHidden = prevCard == null ||
                     prevCard.parent !== taskListGroup ||
-                    prevCard.visibility != View.VISIBLE ||
+                    prevCard.visibility != View.VISIBLE
+                val prevCardFadedOut = prevCard != null &&
+                    !prevCardDetachedOrHidden &&
+                    !activeDismissRecycled &&
                     prevCard.alpha <= 0.05f
                 val countDropped = activeDismissListRef?.get() === taskListGroup &&
                     activeDismissPrevChildCount > 0 &&
                     childCount < activeDismissPrevChildCount
-                if (stackEnabled && (prevCardGone || countDropped)) {
-                    startCompactAnimationFromSnapshots(
-                        taskListGroup = taskListGroup,
-                        viewportCenterX = viewportCenterX,
-                        listLeftOffset = listLeftOffset,
-                        density = density,
-                        nowMs = nowMs,
-                        useLocked = true,
-                    )
+                val shiftedFromLocked = hasAnyCandidateShiftedFromLocked(
+                    taskListGroup = taskListGroup,
+                    viewportCenterX = viewportCenterX,
+                    listLeftOffset = listLeftOffset,
+                    density = density,
+                )
+                val stillAwaitingRemoval = if (prevCardFadedOut && !cardRemoved && !countDropped && !shiftedFromLocked) {
+                    if (activeDismissFadedAtMs == 0L) {
+                        activeDismissFadedAtMs = nowMs
+                    }
+                    (nowMs - activeDismissFadedAtMs) < DISMISS_AWAIT_REMOVAL_TIMEOUT_MS
+                } else {
+                    false
                 }
-                activeDismissCardRef = null
-                activeDismissListRef = null
-                activeDismissPrevChildCount = -1
-                clearLockedSnapshots(taskListGroup)
-            } else if (stackEnabled && childRemoved && !compactAnimActive) {
-                // Also handle quick-fling / button dismissals where a card disappears without long drag lock.
+                if (stillAwaitingRemoval) {
+                    awaitingDismissRemovalCard = prevCard
+                } else {
+                    if (stackEnabled &&
+                        (prevCardDetachedOrHidden || activeDismissRecycled || countDropped || cardRemoved || shiftedFromLocked || prevCardFadedOut)
+                    ) {
+                        startCompactAnimationFromSnapshots(
+                            taskListGroup = taskListGroup,
+                            viewportCenterX = viewportCenterX,
+                            listLeftOffset = listLeftOffset,
+                            density = density,
+                            nowMs = nowMs,
+                            useLocked = true,
+                            allowSyntheticEntry = cardRemoved || prevCardDetachedOrHidden || activeDismissRecycled || countDropped,
+                        )
+                    }
+                    activeDismissCardRef = null
+                    activeDismissListRef = null
+                    activeDismissPrevChildCount = -1
+                    activeDismissFadedAtMs = 0L
+                    activeDismissCardRawLeft = Int.MIN_VALUE
+                    clearLockedSnapshots(taskListGroup)
+                }
+            } else if (stackEnabled && cardRemoved) {
+                // Also handle quick-fling / button / recycled dismissals (including mid-animation).
                 startCompactAnimationFromSnapshots(
                     taskListGroup = taskListGroup,
                     viewportCenterX = viewportCenterX,
@@ -1328,6 +1547,7 @@ internal class HomeRecentsStackController(
                     density = density,
                     nowMs = nowMs,
                     useLocked = false,
+                    allowSyntheticEntry = true,
                 )
             }
         }
@@ -1364,6 +1584,9 @@ internal class HomeRecentsStackController(
             openAnimActive = false
         }
 
+        prevFrameSequence += 1L
+        val currentFrameSeq = prevFrameSequence
+        prevVisibleCards.clear()
         prevActiveListRef = WeakReference(taskListGroup)
         prevActiveChildCount = childCount
 
@@ -1374,6 +1597,7 @@ internal class HomeRecentsStackController(
         for (i in 0 until childCount) {
             val card = taskListGroup.getChildAt(i) ?: continue
             if (card.visibility != View.VISIBLE || card.width <= 0 || card.height <= 0) continue
+            prevVisibleCards.add(WeakReference(card))
 
             val existing = modifiedCards[card]
 
@@ -1478,7 +1702,11 @@ internal class HomeRecentsStackController(
                 continue
             }
 
-            if (card === dismissingCard) {
+            saved.lastSeenListRef = WeakReference(taskListGroup)
+            saved.lastSeenFrameSeq = currentFrameSeq
+            saved.lastRawCardLeft = card.left
+
+            if (card === dismissingCard || card === awaitingDismissRemovalCard) {
                 // Let One UI move card/scene vertically & fade during dismiss, while keeping
                 // horizontal alignment & topmost Z above back cards, and keep header tracking live.
                 val dismissZ = BASE_Z_PX + 2f
@@ -1497,7 +1725,7 @@ internal class HomeRecentsStackController(
                 continue
             }
 
-            if (dismissingCard != null && !saved.lockedVisualCenterX.isNaN()) {
+            if ((dismissingCard != null || awaitingDismissRemovalCard != null) && !saved.lockedVisualCenterX.isNaN()) {
                 // Freeze back cards strictly at their viewport coordinates until the closing app finishes dismissing.
                 val tx = saved.lockedVisualCenterX - cardCenterX
                 val sc = saved.lockedBackScale.takeIf { !it.isNaN() } ?: card.scaleX
@@ -1622,7 +1850,7 @@ internal class HomeRecentsStackController(
             }
             saved.lastAppliedLabelAlpha = saved.headerLabelAlpha
         }
-        if ((isAnimatingNow && animRawT < 1f) || clearAllDismissActive) {
+        if ((isAnimatingNow && animRawT < 1f) || clearAllDismissActive || awaitingDismissRemovalCard != null) {
             taskListGroup.postInvalidateOnAnimation()
             container.postInvalidateOnAnimation()
         } else if (isAnimatingNow) {
@@ -1896,9 +2124,31 @@ internal class HomeRecentsStackController(
         return maxDim.coerceAtLeast(1f)
     }
 
+    private fun resolveTaskIconImageView(iconView: View, saved: SavedCardState?): ImageView? {
+        saved?.cachedDarkImageViewRef?.get()?.takeIf { it.isAttachedToWindow }?.let { return it }
+        val found = when (iconView) {
+            is ImageView -> iconView
+            is ViewGroup -> findFirstDescendantOfClass(iconView, ImageView::class.java, maxDepth = 2) as? ImageView
+            else -> null
+        } ?: return null
+        saved?.cachedDarkImageViewRef = WeakReference(found)
+        return found
+    }
+
+    private fun resolveRawIconToken(iconView: View, saved: SavedCardState): Drawable? {
+        val iv = resolveTaskIconImageView(iconView, saved) ?: return null
+        val live = iv.drawable
+        val raw = synchronized(mapLock) { rawTaskIcons[iv] }
+        return raw ?: live
+    }
+
     /**
      * Returns any cached label immediately during `dispatchDraw` and offloads reflection +
      * `PackageManager` IPC lookups off the draw pass so scrolling stays stutter-free.
+     *
+     * Always resolves the authoritative application label from the task's package/component
+     * before falling back to `contentDescription` (which on One UI often concatenates
+     * `"<AppName> <ActivityName>"`, such as `"Cài đặt Thông tin ứng dụng"`).
      */
     private fun resolveAppLabelCachedOrSchedule(
         card: ViewGroup,
@@ -1908,22 +2158,25 @@ internal class HomeRecentsStackController(
         nowMs: Long,
     ): String? {
         val cardDesc = card.contentDescription
-        val cachedLabel = saved.cachedLabel
-        if (!cachedLabel.isNullOrEmpty() && cardDesc == saved.labelSourceDesc) {
-            return cachedLabel
-        }
-        if (cachedLabel.isNullOrEmpty() && cardDesc == saved.lastLabelDescTried && nowMs < saved.labelRetryAtMs) {
-            return null
+        val rawIconToken = resolveRawIconToken(iconView, saved)
+        val iconTokenMatches = rawIconToken == null || rawIconToken === saved.labelSourceIconDrawableRef?.get()
+        if (!iconTokenMatches) {
+            saved.cachedLabel = null
+            saved.labelSourcePkg = null
+            saved.labelSourceDesc = null
+            saved.labelSourceIconDrawableRef = null
         }
 
-        // Fast zero-IPC, zero-reflection path for an already-known contentDescription.
-        if (cachedLabel.isNullOrEmpty()) {
-            val fromCardDesc = cleanContentDesc(cardDesc)
-            if (!fromCardDesc.isNullOrEmpty()) {
-                saved.labelSourceDesc = cardDesc
-                saved.cachedLabel = fromCardDesc
-                return fromCardDesc
-            }
+        val cachedLabel = saved.cachedLabel
+        if (!cachedLabel.isNullOrEmpty() && cardDesc == saved.labelSourceDesc && iconTokenMatches) {
+            return cachedLabel
+        }
+        if (cachedLabel.isNullOrEmpty() &&
+            cardDesc == saved.lastLabelDescTried &&
+            iconTokenMatches &&
+            nowMs < saved.labelRetryAtMs
+        ) {
+            return null
         }
 
         if (saved.labelResolveInFlight) {
@@ -1933,6 +2186,7 @@ internal class HomeRecentsStackController(
         val cardRef = WeakReference(card)
         val iconRef = WeakReference(iconView)
         val snapshotDesc = cardDesc
+        val snapshotIconToken = rawIconToken
         card.post {
             val liveCard = cardRef.get() ?: run {
                 saved.labelResolveInFlight = false
@@ -1948,6 +2202,7 @@ internal class HomeRecentsStackController(
                 if (memHit != null) {
                     saved.labelSourcePkg = pkg
                     saved.labelSourceDesc = snapshotDesc
+                    saved.labelSourceIconDrawableRef = snapshotIconToken?.let { WeakReference(it) }
                     saved.cachedLabel = memHit
                     saved.labelResolveInFlight = false
                     liveCard.invalidate()
@@ -1955,16 +2210,25 @@ internal class HomeRecentsStackController(
                     return@post
                 }
                 val pm = liveCard.context.packageManager
+                val fallbackRaw = findRawFallbackLabelText(liveCard, liveIcon, sceneCls)
                 labelExecutor.execute {
-                    val resolved = runCatching {
+                    val pmLabel = runCatching {
                         val appInfo = pm.getApplicationInfo(pkg, 0)
                         pm.getApplicationLabel(appInfo).toString().trim()
-                    }.getOrNull()?.takeIf { it.isNotEmpty() && !isIgnoredActionLabel(it) }
+                    }.getOrNull()?.takeIf {
+                        it.isNotEmpty() && !isIgnoredActionLabel(it) && !isValidPackageName(it)
+                    }
+                    val resolved = pmLabel ?: fallbackRaw?.let { raw ->
+                        sanitizeFallbackLabel(raw, getOrBuildInstalledLabelIndex(pm))
+                    }
                     mainHandler.post {
                         if (resolved != null) {
-                            pkgLabelCache.put(pkg, resolved)
-                            saved.labelSourcePkg = pkg
+                            if (pmLabel != null) {
+                                pkgLabelCache.put(pkg, resolved)
+                                saved.labelSourcePkg = pkg
+                            }
                             saved.labelSourceDesc = snapshotDesc
+                            saved.labelSourceIconDrawableRef = snapshotIconToken?.let { WeakReference(it) }
                             saved.cachedLabel = resolved
                             saved.labelResolveInFlight = false
                             cardRef.get()?.let { c ->
@@ -1981,15 +2245,28 @@ internal class HomeRecentsStackController(
                 return@post
             }
 
-            val fromCardDesc = cleanContentDesc(liveCard.contentDescription)
-                ?: findHeaderLabelTextView(liveCard, sceneCls)
-                ?: cleanContentDesc(liveIcon.contentDescription)
-            if (!fromCardDesc.isNullOrEmpty()) {
-                saved.labelSourceDesc = snapshotDesc
-                saved.cachedLabel = fromCardDesc
-                saved.labelResolveInFlight = false
-                liveCard.invalidate()
-                (liveCard.parent as? View)?.invalidate()
+            val fallbackRaw = findRawFallbackLabelText(liveCard, liveIcon, sceneCls)
+            if (!fallbackRaw.isNullOrEmpty()) {
+                val pm = liveCard.context.packageManager
+                labelExecutor.execute {
+                    val cleaned = sanitizeFallbackLabel(fallbackRaw, getOrBuildInstalledLabelIndex(pm))
+                    mainHandler.post {
+                        if (!cleaned.isNullOrEmpty()) {
+                            saved.labelSourceDesc = snapshotDesc
+                            saved.labelSourceIconDrawableRef = snapshotIconToken?.let { WeakReference(it) }
+                            saved.cachedLabel = cleaned
+                            saved.labelResolveInFlight = false
+                            cardRef.get()?.let { c ->
+                                c.invalidate()
+                                (c.parent as? View)?.invalidate()
+                            }
+                        } else {
+                            saved.lastLabelDescTried = snapshotDesc
+                            saved.labelRetryAtMs = SystemClock.uptimeMillis() + LABEL_RETRY_BACKOFF_MS
+                            saved.labelResolveInFlight = false
+                        }
+                    }
+                }
                 return@post
             }
 
@@ -2007,16 +2284,102 @@ internal class HomeRecentsStackController(
         return cachedLabel?.takeUnless(::isIgnoredActionLabel)
     }
 
+    private fun findRawFallbackLabelText(
+        card: ViewGroup,
+        iconView: View,
+        sceneCls: Class<*>,
+    ): String? {
+        return cleanContentDesc(card.contentDescription)
+            ?: findHeaderLabelTextView(card, sceneCls)
+            ?: cleanContentDesc(iconView.contentDescription)
+    }
+
     private fun cleanContentDesc(desc: CharSequence?): String? {
         val raw = desc?.toString()?.trim() ?: return null
         if (raw.isEmpty() || raw.equals("null", ignoreCase = true)) return null
-        val firstSegment = raw.substringBefore(',').trim()
-        if (firstSegment.isEmpty() || isIgnoredActionLabel(firstSegment)) return null
-        return firstSegment
+        for (line in raw.lineSequence()) {
+            val trimmedLine = line.trim()
+            if (trimmedLine.isEmpty() || trimmedLine.equals("null", ignoreCase = true)) continue
+            if (!trimmedLine.contains(',')) {
+                if (!isIgnoredActionLabel(trimmedLine)) return trimmedLine
+            } else {
+                for (segment in trimmedLine.split(',')) {
+                    val trimmed = segment.trim()
+                    if (trimmed.isNotEmpty() && !trimmed.equals("null", ignoreCase = true) && !isIgnoredActionLabel(trimmed)) {
+                        return trimmed
+                    }
+                }
+            }
+        }
+        return null
     }
 
+    private fun getOrBuildInstalledLabelIndex(pm: PackageManager): InstalledLabelIndex? {
+        val now = SystemClock.uptimeMillis()
+        val cached = installedAppLabels
+        if (cached != null && now - installedAppLabelsBuiltAtMs < INSTALLED_LABELS_TTL_MS) {
+            return cached
+        }
+        val apps = runCatching { pm.getInstalledApplications(0) }.getOrNull() ?: return cached
+        val labels = HashSet<String>(apps.size)
+        for (appInfo in apps) {
+            val label = runCatching { pm.getApplicationLabel(appInfo).toString().trim() }.getOrNull()
+                ?: continue
+            if (label.length >= 2 && !isIgnoredActionLabel(label) && !isValidPackageName(label)) {
+                labels.add(label)
+            }
+        }
+        if (labels.isEmpty()) return cached
+        val exactLower = HashSet<String>(labels.size)
+        for (l in labels) {
+            exactLower.add(l.lowercase(Locale.ROOT))
+        }
+        val prefixes = labels.sortedByDescending { it.length }
+        return InstalledLabelIndex(exactLower, prefixes).also {
+            installedAppLabels = it
+            installedAppLabelsBuiltAtMs = now
+        }
+    }
+
+    private fun sanitizeFallbackLabel(rawText: String, index: InstalledLabelIndex?): String? {
+        val cleaned = cleanContentDesc(rawText) ?: return null
+        if (index == null) return cleaned
+        val lower = cleaned.lowercase(Locale.ROOT)
+        if (lower in index.exactLowerSet) {
+            return cleaned
+        }
+        for (appLabel in index.prefixesDesc) {
+            if (cleaned.length > appLabel.length + 1 &&
+                cleaned.startsWith(appLabel, ignoreCase = true) &&
+                cleaned[appLabel.length].isWhitespace()
+            ) {
+                val remainder = cleaned.substring(appLabel.length).trim()
+                if (remainder.isNotEmpty()) {
+                    return appLabel
+                }
+            }
+        }
+        return cleaned
+    }
+
+    internal fun sanitizeFallbackLabelForTests(rawText: String, context: Context): String? {
+        return sanitizeFallbackLabel(rawText, getOrBuildInstalledLabelIndex(context.packageManager))
+    }
+
+    internal fun awaitLabelExecutorForTests() {
+        labelExecutor.submit {}.get()
+    }
+
+    internal fun getResolvedHeaderLabelForTests(card: View): String? {
+        return modifiedCards[card]?.cachedLabel
+    }
+
+    internal fun isCompactAnimActiveForTests(): Boolean = compactAnimActive
+
+    internal fun isClearAllDismissActiveForTests(): Boolean = clearAllDismissActive
+
     private fun isIgnoredActionLabel(label: String): Boolean {
-        val normalized = label.trim().lowercase()
+        val normalized = label.trim().lowercase(Locale.ROOT)
         if (normalized.isEmpty()) return true
         return normalized in IGNORED_ACTION_LABELS ||
             normalized.contains("tùy chọn chuyên sâu") ||
@@ -2044,9 +2407,22 @@ internal class HomeRecentsStackController(
 
     private fun getTaskAccessor(cls: Class<*>): TaskAccessor {
         taskAccessorCache[cls]?.let { return it }
-        fun findMethod(name: String): java.lang.reflect.Method? = runCatching {
-            cls.getMethod(name).also { runCatching { it.isAccessible = true } }
-        }.getOrNull()
+        fun findMethod(name: String): Method? {
+            runCatching { cls.getMethod(name) }.getOrNull()?.let {
+                runCatching { it.isAccessible = true }
+                return it
+            }
+            var cur: Class<*>? = cls
+            while (cur != null && cur !== Any::class.java) {
+                val m = runCatching { cur.getDeclaredMethod(name) }.getOrNull()
+                if (m != null) {
+                    runCatching { m.isAccessible = true }
+                    return m
+                }
+                cur = cur.superclass
+            }
+            return null
+        }
         fun findField(name: String): Field? {
             var cur: Class<*>? = cls
             while (cur != null && cur !== Any::class.java) {
@@ -2063,112 +2439,184 @@ internal class HomeRecentsStackController(
         return TaskAccessor(
             getTask = findMethod("getTask"),
             taskField = findField("task"),
+            getTasks = findMethod("getTasks"),
+            tasksField = findField("tasks"),
+            getTaskList = findMethod("getTaskList"),
+            taskListField = findField("taskList"),
             getTaskData = findMethod("getTaskData"),
             taskDataField = findField("taskData"),
             getPackageName = findMethod("getPackageName"),
             getComponent = findMethod("getComponent"),
+            getTopComponent = findMethod("getTopComponent"),
+            getValue = findMethod("getValue"),
             keyField = findField("key"),
             componentFields = compFields,
         ).also { taskAccessorCache[cls] = it }
     }
 
-    private fun extractPackageName(target: Any?): String? {
+    internal fun extractPackageName(target: Any?): String? {
         if (target == null) return null
-        extractPackageFromTaskObject(target)?.let { return it }
+        val visited = IdentityHashMap<Any, Boolean>()
+        var inspectedCount = 0
 
-        val acc = getTaskAccessor(target.javaClass)
-        val taskObj = runCatching { acc.getTask?.invoke(target) }.getOrNull()
-            ?: runCatching { acc.taskField?.get(target) }.getOrNull()
-            ?: runCatching { acc.getTaskData?.invoke(target) }.getOrNull()
-            ?: runCatching { acc.taskDataField?.get(target) }.getOrNull()
-        if (taskObj != null) {
-            extractPackageFromTaskObject(taskObj)?.let { return it }
-            // Handle HoneySpace list/wrapper holding Task objects.
-            if (taskObj is Iterable<*>) {
-                for (item in taskObj) {
-                    extractPackageFromTaskObject(item)?.let { return it }
+        fun inspect(obj: Any?, depth: Int): String? {
+            if (obj == null || depth > MAX_TASK_SCAN_DEPTH) return null
+            if (inspectedCount >= MAX_TASK_SCAN_OBJECTS) return null
+            if (obj is ComponentName) {
+                return obj.packageName.takeIf(::isValidPackageName)
+            }
+            if (obj is Intent) {
+                return (obj.component?.packageName ?: obj.`package`)?.takeIf(::isValidPackageName)
+            }
+            if (obj is ShortcutInfo) {
+                return obj.`package`.takeIf(::isValidPackageName)
+            }
+            if (obj is CharSequence || obj is Number || obj is Boolean || obj is Enum<*> ||
+                obj is Class<*> || obj is Drawable || obj is android.graphics.Bitmap ||
+                obj is Context || obj is android.content.res.Resources
+            ) {
+                return null
+            }
+            if (visited.put(obj, java.lang.Boolean.TRUE) != null) return null
+            inspectedCount += 1
+
+            if (obj is WeakReference<*>) {
+                return inspect(obj.get(), depth)
+            }
+            if (obj is Iterable<*>) {
+                for (item in obj) {
+                    inspect(item, depth)?.let { return it }
+                }
+                return null
+            }
+            if (obj is Array<*>) {
+                for (item in obj) {
+                    inspect(item, depth)?.let { return it }
+                }
+                return null
+            }
+
+            if (obj is View) {
+                val tag = obj.tag
+                if (tag != null) {
+                    inspect(tag, depth)?.let { return it }
                 }
             }
-        }
 
-        // Shallow field scan for Task / TaskKey / ComponentName / Intent on obfuscated HoneySpace views.
-        return scanDeclaredFieldsForPackage(target, depth = 0)
-    }
+            val acc = getTaskAccessor(obj.javaClass)
+            val directPkg = runCatching {
+                acc.getPackageName?.invoke(obj) as? String
+            }.getOrNull()?.takeIf(::isValidPackageName)
+            if (directPkg != null) return directPkg
 
-    private fun extractPackageFromTaskObject(obj: Any?): String? {
-        if (obj == null) return null
-        if (obj is android.content.ComponentName) {
-            return obj.packageName.takeIf(::isValidPackageName)
-        }
-        if (obj is android.content.Intent) {
-            return (obj.component?.packageName ?: obj.`package`)?.takeIf(::isValidPackageName)
-        }
-        val acc = getTaskAccessor(obj.javaClass)
-        val directPkg = runCatching {
-            acc.getPackageName?.invoke(obj) as? String
-        }.getOrNull()?.takeIf(::isValidPackageName)
-        if (directPkg != null) return directPkg
+            val component = runCatching {
+                acc.getComponent?.invoke(obj) as? ComponentName
+            }.getOrNull() ?: runCatching {
+                acc.getTopComponent?.invoke(obj) as? ComponentName
+            }.getOrNull()
+            component?.packageName?.takeIf(::isValidPackageName)?.let { return it }
 
-        val component = runCatching {
-            acc.getComponent?.invoke(obj) as? android.content.ComponentName
-        }.getOrNull()
-        component?.packageName?.takeIf(::isValidPackageName)?.let { return it }
-
-        val key = runCatching { acc.keyField?.get(obj) }.getOrNull()
-        if (key != null && key !== obj) {
-            extractPackageFromTaskObject(key)?.let { return it }
-        }
-        for (field in acc.componentFields) {
-            val fieldVal = runCatching { field.get(obj) }.getOrNull()
-            if (fieldVal is android.content.ComponentName) {
-                fieldVal.packageName.takeIf(::isValidPackageName)?.let { return it }
-            } else if (fieldVal is android.content.Intent) {
-                (fieldVal.component?.packageName ?: fieldVal.`package`)
-                    ?.takeIf(::isValidPackageName)
-                    ?.let { return it }
+            val key = runCatching { acc.keyField?.get(obj) }.getOrNull()
+            if (key != null && key !== obj) {
+                inspect(key, depth)?.let { return it }
             }
-        }
-        return null
-    }
-
-    private fun scanDeclaredFieldsForPackage(target: Any, depth: Int): String? {
-        if (depth > 1) return null
-        var cls: Class<*>? = target.javaClass
-        var hops = 0
-        while (cls != null && cls !== Any::class.java && hops < 2) {
-            val clsName = cls.name
-            if (clsName.startsWith("android.view.") || clsName.startsWith("android.widget.")) break
-            val currentCls = cls
-            val fields = interestingFieldsCache[currentCls] ?: run {
-                val collected = runCatching {
-                    currentCls.declaredFields.filter { field ->
-                        if (field.type.isPrimitive || field.type == String::class.java) return@filter false
-                        val typeName = field.type.name
-                        typeName.contains("ComponentName") ||
-                            typeName.contains("Intent") ||
-                            typeName.contains("Task") ||
-                            typeName.contains("Key")
-                    }.onEach { runCatching { it.isAccessible = true } }.toTypedArray()
-                }.getOrDefault(emptyArray())
-                interestingFieldsCache[currentCls] = collected
-                collected
+            for (field in acc.componentFields) {
+                val fieldVal = runCatching { field.get(obj) }.getOrNull() ?: continue
+                inspect(fieldVal, depth)?.let { return it }
             }
-            for (field in fields) {
-                val typeName = field.type.name
-                val value = runCatching { field.get(target) }.getOrNull() ?: continue
-                extractPackageFromTaskObject(value)?.let { return it }
-                if (value is Iterable<*>) {
-                    for (item in value) {
-                        extractPackageFromTaskObject(item)?.let { return it }
+
+            val candidateChildren = arrayOf(
+                runCatching { acc.getTask?.invoke(obj) }.getOrNull(),
+                runCatching { acc.taskField?.get(obj) }.getOrNull(),
+                runCatching { acc.getTasks?.invoke(obj) }.getOrNull(),
+                runCatching { acc.tasksField?.get(obj) }.getOrNull(),
+                runCatching { acc.getTaskList?.invoke(obj) }.getOrNull(),
+                runCatching { acc.taskListField?.get(obj) }.getOrNull(),
+                runCatching { acc.getTaskData?.invoke(obj) }.getOrNull(),
+                runCatching { acc.taskDataField?.get(obj) }.getOrNull(),
+                runCatching { acc.getValue?.invoke(obj) }.getOrNull(),
+            )
+            for (child in candidateChildren) {
+                if (child != null && child !== obj) {
+                    inspect(child, depth)?.let { return it }
+                }
+            }
+
+            if (depth >= MAX_TASK_SCAN_DEPTH) return null
+            var cls: Class<*>? = obj.javaClass
+            var hops = 0
+            while (cls != null && cls !== Any::class.java && hops < 3) {
+                val clsName = cls.name
+                if (clsName.startsWith("android.view.") ||
+                    clsName.startsWith("android.widget.") ||
+                    clsName.startsWith("android.graphics.") ||
+                    clsName.startsWith("android.content.") ||
+                    clsName.startsWith("android.app.") ||
+                    clsName.startsWith("android.os.") ||
+                    clsName.startsWith("java.") ||
+                    clsName.startsWith("kotlin.")
+                ) {
+                    break
+                }
+                val currentCls = cls
+                val fields = interestingFieldsCache[currentCls] ?: run {
+                    val collected = runCatching {
+                        currentCls.declaredFields.filter { field ->
+                            if (Modifier.isStatic(field.modifiers) || field.type.isPrimitive) return@filter false
+                            val fieldType = field.type
+                            val fLower = field.name.lowercase(Locale.ROOT)
+                            if (fieldType == String::class.java) {
+                                return@filter fLower.contains("package") || fLower.contains("pkg")
+                            }
+                            if (Drawable::class.java.isAssignableFrom(fieldType) ||
+                                android.graphics.Bitmap::class.java.isAssignableFrom(fieldType) ||
+                                Context::class.java.isAssignableFrom(fieldType) ||
+                                android.content.res.Resources::class.java.isAssignableFrom(fieldType) ||
+                                View::class.java.isAssignableFrom(fieldType) ||
+                                Paint::class.java.isAssignableFrom(fieldType) ||
+                                Canvas::class.java.isAssignableFrom(fieldType) ||
+                                Number::class.java.isAssignableFrom(fieldType)
+                            ) {
+                                return@filter false
+                            }
+                            val typeName = fieldType.name
+                            ComponentName::class.java.isAssignableFrom(fieldType) ||
+                                Intent::class.java.isAssignableFrom(fieldType) ||
+                                ShortcutInfo::class.java.isAssignableFrom(fieldType) ||
+                                Iterable::class.java.isAssignableFrom(fieldType) ||
+                                typeName.contains("Task") ||
+                                typeName.contains("Key") ||
+                                typeName.contains("LiveData") ||
+                                typeName.contains("StateFlow") ||
+                                fLower.contains("task") ||
+                                fLower.contains("key") ||
+                                fLower.contains("item") ||
+                                fLower.contains("data") ||
+                                fLower.contains("info") ||
+                                fLower.contains("component") ||
+                                fLower.contains("intent") ||
+                                fLower.contains("pkg") ||
+                                fLower.contains("package")
+                        }.onEach { runCatching { it.isAccessible = true } }.toTypedArray()
+                    }.getOrDefault(emptyArray())
+                    interestingFieldsCache[currentCls] = collected
+                    collected
+                }
+                for (field in fields) {
+                    val value = runCatching { field.get(obj) }.getOrNull() ?: continue
+                    if (value is String) {
+                        if (isValidPackageName(value)) return value
+                    } else {
+                        inspect(value, depth + 1)?.let { return it }
                     }
-                } else if (depth == 0 && (typeName.contains("Task") || typeName.contains("Key"))) {
-                    scanDeclaredFieldsForPackage(value, depth = 1)?.let { return it }
                 }
+                cls = cls.superclass
+                hops += 1
             }
-            cls = cls.superclass
-            hops += 1
+            return null
         }
-        return null
+
+        return inspect(target, depth = 0)
     }
 
     private fun isValidPackageName(value: String?): Boolean {
@@ -2381,13 +2829,7 @@ internal class HomeRecentsStackController(
                         saved?.cachedIconViewRef = WeakReference(it)
                     }
                     ?: return
-                when (rawIconView) {
-                    is ImageView -> rawIconView
-                    is ViewGroup -> findFirstDescendantOfClass(rawIconView, ImageView::class.java, maxDepth = 2) as? ImageView
-                    else -> null
-                }?.also {
-                    saved?.cachedDarkImageViewRef = WeakReference(it)
-                } ?: return
+                resolveTaskIconImageView(rawIconView, saved) ?: return
             }
         val current = imageView.drawable ?: return
         if (current === saved?.lastCheckedRawDrawableRef?.get()) return
@@ -2469,6 +2911,7 @@ internal class HomeRecentsStackController(
         saved.cachedIconViewRef = null
         saved.cachedSceneViewRef = null
         saved.cachedDarkImageViewRef = null
+        saved.labelSourceIconDrawableRef = null
         val iconState = saved.savedIcon ?: return
         val iconView = iconState.viewRef.get() ?: return
         iconView.translationX = iconState.translationX
@@ -2497,8 +2940,12 @@ internal class HomeRecentsStackController(
         activeDismissCardRef = null
         activeDismissListRef = null
         activeDismissPrevChildCount = -1
+        activeDismissFadedAtMs = 0L
+        activeDismissCardRawLeft = Int.MIN_VALUE
         prevActiveListRef = null
         prevActiveChildCount = -1
+        prevVisibleCards.clear()
+        prevFrameSequence = 0L
         compactAnimActive = false
         openAnimActive = false
         clearAllDismissActive = false
@@ -2552,6 +2999,7 @@ internal class HomeRecentsStackController(
         private const val ANIM_STAGGER_STEP = 0.055f
         private const val ANIM_MAX_STAGGER = 0.165f
         private const val CANCEL_ANIM_SCROLL_DP = 14f
+        private const val DISMISS_AWAIT_REMOVAL_TIMEOUT_MS = 450L
         private const val OPEN_RESET_FOCUS_DELAY_MS = 150L
         private const val LOCK_CHECK_TTL_MS = 250L
         private const val CLEAR_ALL_TOUCH_GRACE_MS = 300L
@@ -2581,6 +3029,9 @@ internal class HomeRecentsStackController(
         private const val UNIT_EPSILON = 0.008f
 
         private const val LABEL_RETRY_BACKOFF_MS = 2000L
+        private const val INSTALLED_LABELS_TTL_MS = 300_000L
+        private const val MAX_TASK_SCAN_DEPTH = 6
+        private const val MAX_TASK_SCAN_OBJECTS = 64
 
         private const val HEADER_ICON_SIZE_DP = 24f
         private const val MIN_HEADER_ICON_SCALE = 0.20f
@@ -2595,11 +3046,14 @@ internal class HomeRecentsStackController(
         private const val LABEL_FADE_SPAN_NORM = 0.42f
 
         private val TASK_COMPONENT_FIELDS = arrayOf(
+            "baseIntent",
             "baseActivity",
-            "topActivity",
             "realActivity",
             "origActivity",
-            "baseIntent",
+            "topActivity",
+            "sourceComponent",
+            "componentName",
+            "component",
         )
         private val IGNORED_ACTION_LABELS = setOf(
             "tùy chọn chuyên sâu",

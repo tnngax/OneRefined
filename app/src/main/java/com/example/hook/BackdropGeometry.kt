@@ -280,14 +280,38 @@ internal object BackdropGeometry {
 
     fun readDisplaySize(context: Context): Pair<Int, Int> {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val wm = context.getSystemService(WindowManager::class.java)
-            if (wm != null) {
+            val size = runCatching {
+                val wm = context.getSystemService(WindowManager::class.java) ?: return@runCatching null
                 val bounds = wm.maximumWindowMetrics.bounds
-                return bounds.width() to bounds.height()
-            }
+                if (bounds.width() > 0 && bounds.height() > 0) {
+                    bounds.width() to bounds.height()
+                } else {
+                    null
+                }
+            }.getOrNull()
+            if (size != null) return size
         }
         val dm = context.resources.displayMetrics
         return dm.widthPixels to dm.heightPixels
+    }
+
+    fun readUsableDisplaySize(context: Context): Pair<Int, Int> {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val size = runCatching {
+                val wm = context.getSystemService(WindowManager::class.java) ?: return@runCatching null
+                val metrics = wm.currentWindowMetrics
+                val bounds = metrics.bounds
+                val insets = metrics.windowInsets.getInsetsIgnoringVisibility(
+                    android.view.WindowInsets.Type.navigationBars() or
+                        android.view.WindowInsets.Type.displayCutout(),
+                )
+                val usableW = (bounds.width() - insets.left - insets.right).coerceAtLeast(1)
+                val usableH = (bounds.height() - insets.top - insets.bottom).coerceAtLeast(1)
+                usableW to usableH
+            }.getOrNull()
+            if (size != null) return size
+        }
+        return readDisplaySize(context)
     }
 
     /**

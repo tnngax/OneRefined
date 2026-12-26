@@ -599,8 +599,10 @@ internal class HomeFolderBackdropController(
         private const val FALLBACK_FOLDER_ICON_RATIO = 0.70f
         private const val OPEN_FOLDER_RADIUS_DP = 28f
         private const val MAX_CLOSED_FOLDER_DP = 120f
-        private const val FULL_SCREEN_WIDTH_RATIO = 0.98f
-        private const val FULL_SCREEN_HEIGHT_RATIO = 0.85f
+        private const val FULL_SCREEN_WIDTH_RATIO = 0.97f
+        private const val FULL_SCREEN_HEIGHT_RATIO = 0.82f
+        private const val USABLE_SCREEN_WIDTH_RATIO = 0.97f
+        private const val USABLE_SCREEN_HEIGHT_RATIO = 0.82f
         private const val POSITION_DELTA_PX = 2
         private const val SCALE_DELTA_EPSILON = 0.01f
         private const val SCALE_MATRIX_EPSILON = 0.005f
@@ -678,10 +680,18 @@ internal class HomeFolderBackdropController(
         private fun shouldDrawOpenFolderBlur(host: View, displayW: Int, displayH: Int): Boolean {
             if (!isEffectiveVisible(host)) return false
             if (isDisallowedActivity(host.context)) return false
-            // Reject full-screen or workspace-sized overlays so blur never leaks onto Home screen.
+            // Reject full-screen or workspace-sized overlays (including 3-button nav insets)
+            // so blur never leaks onto the Home screen.
             if (displayW > 0 && displayH > 0 &&
                 host.width >= displayW * FULL_SCREEN_WIDTH_RATIO &&
                 host.height >= displayH * FULL_SCREEN_HEIGHT_RATIO
+            ) {
+                return false
+            }
+            val (usableW, usableH) = BackdropGeometry.readUsableDisplaySize(host.context)
+            if (usableW > 0 && usableH > 0 &&
+                host.width >= usableW * USABLE_SCREEN_WIDTH_RATIO &&
+                host.height >= usableH * USABLE_SCREEN_HEIGHT_RATIO
             ) {
                 return false
             }

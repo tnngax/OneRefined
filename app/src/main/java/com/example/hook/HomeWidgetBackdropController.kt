@@ -210,6 +210,13 @@ internal class HomeWidgetBackdropController(
             ) {
                 return false
             }
+            val (usableW, usableH) = BackdropGeometry.readUsableDisplaySize(widget.context)
+            if (usableW > 0 && usableH > 0 &&
+                widget.width >= usableW * USABLE_SCREEN_WIDTH_RATIO &&
+                widget.height >= usableH * USABLE_SCREEN_HEIGHT_RATIO
+            ) {
+                return false
+            }
             val activity = HomeDockBackdropController.findActivity(widget.context)
             if (activity != null) {
                 val actName = activity.javaClass.name
@@ -369,6 +376,8 @@ internal class HomeWidgetBackdropController(
         private const val METHOD_COMPUTE_ENFORCED_RADIUS = "computeEnforcedRadius"
         private const val FULL_SCREEN_WIDTH_RATIO = 0.96f
         private const val FULL_SCREEN_HEIGHT_RATIO = 0.68f
+        private const val USABLE_SCREEN_WIDTH_RATIO = 0.94f
+        private const val USABLE_SCREEN_HEIGHT_RATIO = 0.68f
         private const val HOME_WIDGET_BLUR_TINT_OPACITY = 0.28f
 
         private fun isEffectiveVisible(view: View): Boolean {

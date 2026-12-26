@@ -321,4 +321,99 @@ class HomeDockAndFolderLifecycleTest {
         controller.detachClosedFolder(closedFolder)
         shadowOf(Looper.getMainLooper()).idle()
     }
+
+    @Test
+    fun openFolderBackdrop_rejectsThreeButtonNavigationWorkspaceSizedHost() {
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val root = FrameLayout(activity)
+        activity.setContentView(root)
+
+        val wallpaper = WallpaperBlurProvider(preferSystemWallpaper = true)
+        seedWallpaper(wallpaper, activity, Color.rgb(60, 120, 210))
+        val controller = HomeFolderBackdropController(wallpaper)
+        controller.updateSettings(enabled = true, opacity = 0.5f)
+
+        // Mimic 3-button navigation Home workspace container (~83.4% of 1280px height = 1068px).
+        val workspaceSizedHost = FakeOpenFolderView(activity)
+        val child = View(activity)
+        workspaceSizedHost.addView(child, FrameLayout.LayoutParams(680, 960))
+        root.addView(workspaceSizedHost, FrameLayout.LayoutParams(720, 1068))
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(1280, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, 720, 1280)
+        workspaceSizedHost.layout(0, 0, 720, 1068)
+        child.layout(20, 40, 700, 1000)
+
+        controller.attachOrRefreshOpenFolder(workspaceSizedHost)
+        val hostBmp = Bitmap.createBitmap(720, 1068, Bitmap.Config.ARGB_8888)
+        workspaceSizedHost.background.setBounds(0, 0, 720, 1068)
+        workspaceSizedHost.background.draw(Canvas(hostBmp))
+        assertFalse(
+            "Expected 3-button navigation workspace-sized OpenFolderFRView host to remain transparent",
+            hasNonZeroPixels(hostBmp),
+        )
+
+        shadowOf(Looper.getMainLooper()).idle()
+        controller.detachOpenFolder(workspaceSizedHost)
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    @Test
+    fun openFolderBackdrop_allowsLargeAndFullWidthOpenFolders() {
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val root = FrameLayout(activity)
+        activity.setContentView(root)
+
+        val wallpaper = WallpaperBlurProvider(preferSystemWallpaper = true)
+        seedWallpaper(wallpaper, activity, Color.rgb(60, 120, 210))
+        val controller = HomeFolderBackdropController(wallpaper)
+        controller.updateSettings(enabled = true, opacity = 0.5f)
+
+        // Large One UI open folder (~94.4% width x ~81.3% height on 720x1280) must keep its blur.
+        val largeFolder = FakeOpenFolderView(activity)
+        val largeChild = View(activity)
+        largeFolder.addView(largeChild, FrameLayout.LayoutParams(620, 960))
+        root.addView(largeFolder, FrameLayout.LayoutParams(680, 1040))
+
+        // Full-width moderately tall folder (100% width x 75% height) must also keep its blur.
+        val fullWidthFolder = FakeOpenFolderView(activity)
+        val wideChild = View(activity)
+        fullWidthFolder.addView(wideChild, FrameLayout.LayoutParams(660, 880))
+        root.addView(fullWidthFolder, FrameLayout.LayoutParams(720, 960))
+
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(1280, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, 720, 1280)
+        largeFolder.layout(20, 120, 700, 1160)
+        largeChild.layout(30, 40, 650, 1000)
+        fullWidthFolder.layout(0, 160, 720, 1120)
+        wideChild.layout(30, 40, 690, 920)
+
+        controller.attachOrRefreshOpenFolder(largeFolder)
+        val largeBmp = Bitmap.createBitmap(680, 1040, Bitmap.Config.ARGB_8888)
+        largeFolder.background.setBounds(0, 0, 680, 1040)
+        largeFolder.background.draw(Canvas(largeBmp))
+        assertTrue(
+            "Expected large One UI open folder to render frosted blur backdrop",
+            hasNonZeroPixels(largeBmp),
+        )
+
+        controller.attachOrRefreshOpenFolder(fullWidthFolder)
+        val wideBmp = Bitmap.createBitmap(720, 960, Bitmap.Config.ARGB_8888)
+        fullWidthFolder.background.setBounds(0, 0, 720, 960)
+        fullWidthFolder.background.draw(Canvas(wideBmp))
+        assertTrue(
+            "Expected full-width open folder below workspace height to render frosted blur backdrop",
+            hasNonZeroPixels(wideBmp),
+        )
+
+        shadowOf(Looper.getMainLooper()).idle()
+        controller.detachOpenFolder(largeFolder)
+        controller.detachOpenFolder(fullWidthFolder)
+        shadowOf(Looper.getMainLooper()).idle()
+    }
 }
